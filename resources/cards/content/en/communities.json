@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "language": "en",
+  "cards": [
+    {
+      "id": "community.highborne",
+      "name": "Highborne",
+      "description": "Being part of a highborne community means you're accustomed to a life of elegance,\nopulence, and prestige within the upper echelons of society. Traditionally, members\nof a highborne community possess incredible material wealth. While this can take a\nvariety of forms depending on the community—including gold and other minerals,\nland, or controlling the means of production—this status always comes with power\nand influence. Highborne place great value on titles and possessions, and there is\nlittle social mobility within their ranks. Members of a highborne community often\ncontrol the political and economic status of the areas in which they live due to\ntheir ability to influence people and the economy with their substantial wealth.\nThe health and safety of the less affluent people who live in these locations often\nhinges on the ability of this highborne ruling class to prioritize the well-being\nof their subjects over profit.\n\n*Highborne are often amiable, candid, conniving, enterprising, ostentatious, and\nunflappable.*",
+      "features": [
+        {
+          "id": "privilege",
+          "name": "Privilege",
+          "rulesText": "You have advantage on rolls to consort with\n  nobles, negotiate prices, or leverage your reputation to get what you want."
+        }
+      ]
+    },
+    {
+      "id": "community.loreborne",
+      "name": "Loreborne",
+      "description": "Being part of a loreborne community means you're from a society that favors strong\nacademic or political prowess. Loreborne communities highly value knowledge,\nfrequently in the form of historical preservation, political advancement,\nscientific study, skill development, or lore and mythology compilation. Most members\nof these communities research in institutions built in bastions of civilization,\nwhile some eclectic few thrive in gathering information from the natural world. Some\nmay be isolationists, operating in smaller enclaves, schools, or guilds and\nfollowing their own unique ethos. Others still wield their knowledge on a larger\nscale, making deft political maneuvers across governmental landscapes.\n\n*Loreborne are often direct, eloquent, inquisitive, patient, rhapsodic, and witty.*",
+      "features": [
+        {
+          "id": "well-read",
+          "name": "Well-Read",
+          "rulesText": "You have advantage on rolls that involve the\n  history, culture, or politics of a prominent person or place."
+        }
+      ]
+    },
+    {
+      "id": "community.orderborne",
+      "name": "Orderborne",
+      "description": "Being part of an orderborne community means you're from a collective that focuses\non discipline or faith, and you uphold a set of principles that reflect your\nexperience there. Orderborne are frequently some of the most powerful among the\nsurrounding communities. By aligning the members of their society around a common\nvalue or goal, such as a god, doctrine, ethos, or even a shared business or trade,\nthe ruling bodies of these enclaves can mobilize larger populations with less\neffort. While orderborne communities take a variety of forms—some even profoundly\npacifistic—perhaps the most feared are those that structure themselves around\nmilitary prowess. In such a case, it's not uncommon for orderborne to provide\nsoldiers for hire to other cities or countries.\n\n*Orderborne are often ambitious, benevolent, pensive, prudent, sardonic, and\nstoic.*",
+      "features": [
+        {
+          "id": "dedicated",
+          "name": "Dedicated",
+          "rulesText": "Record three sayings or values your upbringing\n  instilled in you. Once per rest, when you describe how you're embodying one of\n  these principles through your current action, you can roll a d20 as your Hope\n  Die."
+        }
+      ]
+    },
+    {
+      "id": "community.ridgeborne",
+      "name": "Ridgeborne",
+      "description": "Being part of a ridgeborne community means you've called the rocky peaks and sharp\ncliffs of the mountainside home. Those who've lived in the mountains often consider\nthemselves hardier than most because they've thrived among the most dangerous\nterrain many continents have to offer. These groups are adept at adaptation,\ndeveloping unique technologies and equipment to move both people and products\nacross difficult terrain. As such, ridgeborne grow up scrambling and climbing,\nmaking them sturdy and strong-willed. Ridgeborne localities appear in a variety of\nforms—some cities carve out entire cliff faces, others construct castles of stone,\nand still more live in small homes on windblown peaks. Outside forces often struggle\nto attack ridgeborne groups, as the small militias and large military forces of the\nmountains are adept at utilizing their high-ground advantage.\n\n*Ridgeborne are often bold, hardy, indomitable, loyal, reserved, and stubborn.*",
+      "features": [
+        {
+          "id": "steady",
+          "name": "Steady",
+          "rulesText": "You have advantage on rolls to traverse dangerous\n  cliffs and ledges, navigate harsh environments, and use your survival knowledge."
+        }
+      ]
+    },
+    {
+      "id": "community.seaborne",
+      "name": "Seaborne",
+      "description": "Being part of a seaborne community means you lived on or near a large body of\nwater. Seaborne communities are built, both physically and culturally, around the\nspecific waters they call home. Some of these groups live along the shore,\nconstructing ports for locals and travelers alike. These harbors function as\ncenters of commerce, tourist attractions, or even just a safe place to lay down\none's head after weeks of travel. Other seaborne live on the water in small boats\nor large ships, with the idea of \"home\" comprising a ship and its crew, rather than\nany one landmass. No matter their exact location, seaborne communities are closely\ntied to the ocean tides and the creatures who inhabit them. Seaborne learn to fish\nat a young age, and train from birth to hold their breath and swim in even the most\ntumultuous waters. Individuals from these groups are highly sought after for their\nsailing skills, and many become captains of vessels, whether within their own\ncommunity, working for another, or even at the helm of a powerful naval operation.\n\n*Seaborne are often candid, cooperative, exuberant, fierce, resolute, and\nweathered.*",
+      "features": [
+        {
+          "id": "know-the-tide",
+          "name": "Know the Tide",
+          "rulesText": "You can sense the ebb and flow of life.\n  When you roll with Fear, place a token on your community card. You can hold a\n  number of tokens equal to your level. Before you make an action roll, you can\n  spend any number of these tokens to gain a +1 bonus to the roll for each token\n  spent. At the end of each session, clear all unspent tokens."
+        }
+      ]
+    },
+    {
+      "id": "community.slyborne",
+      "name": "Slyborne",
+      "description": "Being part of a slyborne community means you come from a group that operates\noutside the law, including all manner of criminals, grifters, and con artists.\nMembers of slyborne communities are brought together by their disreputable goals\nand their clever means of achieving them. Many people in these communities have an\narray of unscrupulous skills: forging, thievery, smuggling, and violence. People of\nany social class can be slyborne, from those who have garnered vast wealth and\ninfluence to those without a coin to their name. To the outside eye, slyborne might\nappear to be ruffians with no loyalty, but these communities possess some of the\nstrictest codes of honor which, when broken, can result in a terrifying end for the\ntransgressor.\n\n*Slyborne are often calculating, clever, formidable, perceptive, shrewd, and\ntenacious.*",
+      "features": [
+        {
+          "id": "scoundrel",
+          "name": "Scoundrel",
+          "rulesText": "You have advantage on rolls to negotiate with\n  criminals, detect lies, or find a safe place to hide."
+        }
+      ]
+    },
+    {
+      "id": "community.underborne",
+      "name": "Underborne",
+      "description": "Being part of an underborne community means you're from a subterranean society.\nMany underborne live right beneath the cities and villages of other collectives,\nwhile some live much deeper. These communities range from small family groups in\nburrows to massive metropolises in caverns of stone. In many locales, underborne\nare recognized for their incredible boldness and skill that enable great feats of\narchitecture and engineering. Underborne are regularly hired for their bravery, as\neven the least daring among them has likely encountered formidable belowground\nbeasts, and learning to dispatch such creatures is common practice amongst these\nsocieties. Because of the dangers of their environment, many underborne communities\ndevelop unique nonverbal languages that prove equally useful on the surface.\n\n*Underborne are often composed, elusive, indomitable, innovative, resourceful, and\nunpretentious.*",
+      "features": [
+        {
+          "id": "low-light-living",
+          "name": "Low-Light Living",
+          "rulesText": "When you're in an area with low light\n  or heavy shadow, you have advantage on rolls to hide, investigate, or perceive\n  details within that area."
+        }
+      ]
+    },
+    {
+      "id": "community.wanderborne",
+      "name": "Wanderborne",
+      "description": "Being part of a wanderborne community means you've lived as a nomad, forgoing a\npermanent home and experiencing a wide variety of cultures. Unlike many communities\nthat are defined by their locale, wanderborne are defined by their traveling\nlifestyle. Because of their frequent migration, wanderborne put less value on the\naccumulation of material possessions in favor of acquiring information, skills, and\nconnections. While some wanderborne are allied by a common ethos, such as a\nreligion or a set of political or economic values, others come together after\nshared tragedy, such as the loss of their home or land. No matter the reason, the\ndangers posed by life on the road and the choice to continue down that road together\nmean that wanderborne are known for their unwavering loyalty.\n\n*Wanderborne are often inscrutable, magnanimous, mirthful, reliable, savvy, and\nunorthodox.*",
+      "features": [
+        {
+          "id": "nomadic-pack",
+          "name": "Nomadic Pack",
+          "rulesText": "Add a Nomadic Pack to your inventory. Once\n  per session, you can spend a Hope to reach into this pack and pull out a mundane\n  item that's useful to your situation. Work with the GM to figure out what item\n  you take out."
+        }
+      ]
+    },
+    {
+      "id": "community.wildborne",
+      "name": "Wildborne",
+      "description": "Being part of a wildborne community means you lived deep within the forest.\nWildborne communities are defined by their dedication to the conservation of their\nhomelands, and many have strong religious or cultural ties to the fauna they live\namong. This results in unique architectural and technological advancements that\nfavor sustainability over short-term, high-yield results. It is a hallmark of\nwildborne societies to integrate their villages and cities with the natural\nenvironment and avoid disturbing the lives of the plants and animals. While some\nconstruct their lodgings high in the branches of trees, others establish their homes\non the ground beneath the forest canopy. It's not uncommon for wildborne to remain\nreclusive and hidden within their woodland homes.\n\n*Wildborne are often hardy, loyal, nurturing, reclusive, sagacious, and vibrant.*",
+      "features": [
+        {
+          "id": "lightfoot",
+          "name": "Lightfoot",
+          "rulesText": "Your movement is naturally silent. You have\n  advantage on rolls to move without being heard."
+        }
+      ]
+    }
+  ]
+}

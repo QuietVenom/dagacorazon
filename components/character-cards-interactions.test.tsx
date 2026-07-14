@@ -1,0 +1,494 @@
+// @vitest-environment jsdom
+
+import { cleanup, fireEvent, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { renderCharacterCardsPanel } from "@/components/test/character-sheet-fixtures";
+import { getCard } from "@/lib/card-catalog";
+import { createCharacterCardInstance } from "@/lib/card-runtime";
+
+afterEach(cleanup);
+
+describe("Character card interactions", () => {
+  it("submits a bounded state correction through the public card-panel facade", async () => {
+    const guardian = createCharacterCardInstance({
+      id: "guardian",
+      definitionId: "class.guardian",
+      location: { kind: "always" },
+    });
+    guardian.states["unstoppable.unstoppable-use"] = {
+      kind: "usage",
+      used: 1,
+    };
+    const resolved = getCard(guardian.definitionId, "en");
+    if (!resolved) throw new Error("Missing Guardian card");
+    const onStateChange = vi.fn();
+    const user = userEvent.setup();
+
+    renderCharacterCardsPanel({
+      cards: [guardian],
+      resolvedCards: [resolved],
+      onStateChange,
+    });
+
+    const decrease = screen.getByRole("button", {
+      name: "Decrease Unstoppable",
+    });
+    decrease.focus();
+    await user.keyboard("{Enter}");
+    expect(onStateChange).toHaveBeenCalledWith(
+      guardian.id,
+      "unstoppable",
+      "unstoppable-use",
+      "decrement",
+      undefined,
+    );
+  });
+
+  it("routes shared numeric state corrections through canonical operations", async () => {
+    const guardian = createCharacterCardInstance({
+      id: "guardian-numeric",
+      definitionId: "class.guardian",
+      location: { kind: "always" },
+    });
+    guardian.states["unstoppable.unstoppable-die"] = {
+      kind: "stepDie",
+      face: 2,
+    };
+    const slayer = createCharacterCardInstance({
+      id: "slayer-numeric",
+      definitionId: "subclass.warrior.call-of-the-slayer.foundation",
+      location: { kind: "always" },
+    });
+    slayer.states["slayer.slayer-dice"] = {
+      kind: "dicePool",
+      remaining: 0,
+    };
+    const wildSurge = createCharacterCardInstance({
+      id: "surge-numeric",
+      definitionId: "domain.sage.wild-surge",
+      location: { kind: "domain", zone: "loadout" },
+    });
+    wildSurge.states["main.wild-surge"] = { kind: "counter", value: 2 };
+    const thornSkin = createCharacterCardInstance({
+      id: "thorn-numeric",
+      definitionId: "domain.sage.thorn-skin",
+      location: { kind: "domain", zone: "loadout" },
+    });
+    thornSkin.states["main.current-tokens"] = { kind: "tokens", value: 1 };
+    const cards = [guardian, slayer, wildSurge, thornSkin];
+    const resolvedCards = cards.map((card) => getCard(card.definitionId, "en"));
+    if (resolvedCards.some((card) => !card)) {
+      throw new Error("Missing numeric state fixture");
+    }
+    const onStateChange = vi.fn();
+    const user = userEvent.setup();
+
+    renderCharacterCardsPanel({
+      cards,
+      resolvedCards: resolvedCards as NonNullable<
+        (typeof resolvedCards)[number]
+      >[],
+      onStateChange,
+    });
+
+    for (const [name, index = 0] of [
+      ["Increase Unstoppable Die"],
+      ["Increase Slayer Dice"],
+      ["Increase Wild Surge", 0],
+      ["Decrease Current Tokens"],
+    ] as const) {
+      const control = screen.getAllByRole("button", { name })[index];
+      if (!control) throw new Error(`Missing correction control: ${name}`);
+      control.focus();
+      await user.keyboard("{Enter}");
+    }
+
+    expect(onStateChange).toHaveBeenCalledWith(
+      guardian.id,
+      "unstoppable",
+      "unstoppable-die",
+      "advance",
+      undefined,
+    );
+    expect(onStateChange).toHaveBeenCalledWith(
+      slayer.id,
+      "slayer",
+      "slayer-dice",
+      "increment",
+      undefined,
+    );
+    expect(onStateChange).toHaveBeenCalledWith(
+      wildSurge.id,
+      "main",
+      "wild-surge",
+      "increment",
+      undefined,
+    );
+    expect(onStateChange).toHaveBeenCalledWith(
+      thornSkin.id,
+      "main",
+      "current-tokens",
+      "decrement",
+      undefined,
+    );
+  });
+
+  it("keeps toggle, mode, selected value, and note controls semantic", async () => {
+    const galapa = createCharacterCardInstance({
+      id: "galapa-semantic",
+      definitionId: "ancestry.galapa",
+      location: { kind: "always" },
+    });
+    const elementalist = createCharacterCardInstance({
+      id: "elementalist-semantic",
+      definitionId: "subclass.sorcerer.elemental-origin.foundation",
+      location: { kind: "always" },
+    });
+    const wizard = createCharacterCardInstance({
+      id: "wizard-semantic",
+      definitionId: "class.wizard",
+      location: { kind: "always" },
+    });
+    const copycat = createCharacterCardInstance({
+      id: "copycat-semantic",
+      definitionId: "domain.grace.copycat",
+      location: { kind: "domain", zone: "loadout" },
+    });
+    const cards = [galapa, elementalist, wizard, copycat];
+    const resolvedCards = cards.map((card) => getCard(card.definitionId, "en"));
+    if (resolvedCards.some((card) => !card)) {
+      throw new Error("Missing semantic state fixture");
+    }
+    const onStateChange = vi.fn();
+    const user = userEvent.setup();
+
+    renderCharacterCardsPanel({
+      cards,
+      resolvedCards: resolvedCards as NonNullable<
+        (typeof resolvedCards)[number]
+      >[],
+      longRestPlanning: true,
+      onStateChange,
+    });
+
+    const toggle = screen.getByRole("button", { name: /Retracted/ });
+    toggle.focus();
+    await user.keyboard(" ");
+    expect(onStateChange).toHaveBeenCalledWith(
+      galapa.id,
+      "retract",
+      "retracted",
+      "set",
+      true,
+    );
+
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Element" }),
+      "fire",
+    );
+    expect(onStateChange).toHaveBeenCalledWith(
+      elementalist.id,
+      "elementalist",
+      "element",
+      "set",
+      "fire",
+    );
+
+    const pattern = screen.getByRole("spinbutton", {
+      name: "Strange Patterns Number",
+    });
+    fireEvent.change(pattern, { target: { value: "8" } });
+    expect(onStateChange).toHaveBeenCalledWith(
+      wizard.id,
+      "strange-patterns",
+      "pattern-number",
+      "set",
+      8,
+    );
+
+    const note = screen.getByRole("textbox", {
+      name: /Copied Card or Feature/,
+    });
+    note.focus();
+    await user.keyboard("R");
+    expect(onStateChange).toHaveBeenCalledWith(
+      copycat.id,
+      "main",
+      "copied-feature",
+      "set",
+      "R",
+    );
+  });
+
+  it("adds and removes stored results with keyboard-operable controls", async () => {
+    const seraph = createCharacterCardInstance({
+      id: "seraph-stored",
+      definitionId: "class.seraph",
+      location: { kind: "always" },
+    });
+    seraph.states["prayer-dice.prayer-dice"] = {
+      kind: "storedResults",
+      values: [2],
+    };
+    const resolved = getCard(seraph.definitionId, "en");
+    if (!resolved) throw new Error("Missing stored result fixture");
+    const onStateChange = vi.fn();
+    const user = userEvent.setup();
+
+    renderCharacterCardsPanel({
+      cards: [seraph],
+      resolvedCards: [resolved],
+      onStateChange,
+    });
+
+    const remove = screen.getByRole("button", {
+      name: "Remove stored Prayer Dice 2",
+    });
+    remove.focus();
+    await user.keyboard("{Enter}");
+    expect(onStateChange).toHaveBeenCalledWith(
+      seraph.id,
+      "prayer-dice",
+      "prayer-dice",
+      "spend",
+      2,
+    );
+
+    const value = screen.getByRole("spinbutton", {
+      name: "Add Prayer Dice",
+    });
+    await user.clear(value);
+    await user.type(value, "4");
+    const add = screen.getByRole("button", { name: "Add" });
+    add.focus();
+    await user.keyboard("{Enter}");
+    expect(onStateChange).toHaveBeenCalledWith(
+      seraph.id,
+      "prayer-dice",
+      "prayer-dice",
+      "store",
+      4,
+    );
+  });
+
+  it("resets a transient token-spend amount after confirmation", async () => {
+    const thornSkin = createCharacterCardInstance({
+      id: "thorn-skin",
+      definitionId: "domain.sage.thorn-skin",
+      location: { kind: "domain", zone: "loadout" },
+    });
+    thornSkin.states["main.current-tokens"] = { kind: "tokens", value: 3 };
+    const resolved = getCard(thornSkin.definitionId, "en");
+    if (!resolved) throw new Error("Missing Thorn Skin card");
+    const onExecute = vi.fn();
+    const user = userEvent.setup();
+
+    renderCharacterCardsPanel({
+      cards: [thornSkin],
+      resolvedCards: [resolved],
+      onExecute,
+    });
+
+    const action = screen.getByRole("group", {
+      name: "Spend Tokens And Roll",
+    });
+    const amount = within(action).getByRole("spinbutton", {
+      name: /Tokens Spent/,
+    }) as HTMLInputElement;
+    await user.clear(amount);
+    await user.type(amount, "2");
+    const execute = within(action).getByRole("button", { name: "Execute" });
+    execute.focus();
+    await user.keyboard("{Enter}");
+
+    expect(onExecute).toHaveBeenCalledOnce();
+    expect(amount.value).toBe("0");
+  });
+
+  it("keeps an unavailable action disabled with a visible explanation", () => {
+    const thornSkin = createCharacterCardInstance({
+      id: "thorn-skin-empty",
+      definitionId: "domain.sage.thorn-skin",
+      location: { kind: "domain", zone: "loadout" },
+    });
+    const resolved = getCard(thornSkin.definitionId, "en");
+    if (!resolved) throw new Error("Missing Thorn Skin card");
+
+    renderCharacterCardsPanel({
+      cards: [thornSkin],
+      resolvedCards: [resolved],
+    });
+
+    const action = screen.getByRole("group", {
+      name: "Spend Tokens And Roll",
+    });
+    const execute = within(action).getByRole("button", {
+      name: "Execute",
+    }) as HTMLButtonElement;
+    expect(execute.disabled).toBe(true);
+    expect(within(action).getByRole("status").textContent).toBeTruthy();
+  });
+
+  it("submits lifecycle commands through the public card-panel facade", async () => {
+    const onLifecycle = vi.fn();
+    const user = userEvent.setup();
+    renderCharacterCardsPanel({ onLifecycle });
+
+    const startSession = screen.getByRole("button", {
+      name: "Start session",
+    });
+    startSession.focus();
+    await user.keyboard(" ");
+    expect(onLifecycle).toHaveBeenCalledWith("sessionStart");
+  });
+
+  it("selects an action alternative and submits it from the keyboard", async () => {
+    const card = createCharacterCardInstance({
+      id: "rousing-strike",
+      definitionId: "domain.valor.rousing-strike",
+      location: { kind: "domain", zone: "loadout" },
+    });
+    const resolved = getCard(card.definitionId, "en");
+    if (!resolved) throw new Error("Missing Rousing Strike card");
+    const onExecute = vi.fn();
+    const user = userEvent.setup();
+    renderCharacterCardsPanel({
+      cards: [card],
+      resolvedCards: [resolved],
+      onExecute,
+    });
+
+    const action = screen.getByRole("group", { name: "Rousing Strike" });
+    const rollAlternative = within(action).getByRole("radio", {
+      name: "Roll 1d4",
+    });
+    rollAlternative.focus();
+    await user.keyboard(" ");
+    const execute = within(action).getByRole("button", { name: "Execute" });
+    execute.focus();
+    await user.keyboard("{Enter}");
+
+    expect(onExecute).toHaveBeenCalledWith(
+      expect.objectContaining({
+        sourceInstanceId: card.id,
+        featureId: "main",
+        actionId: "rousing-strike",
+        alternativeId: "feature-roll",
+      }),
+    );
+  });
+
+  it("cancels and confirms a permanent Vault choice without making the card recallable", async () => {
+    const card = createCharacterCardInstance({
+      id: "vitality",
+      definitionId: "domain.blade.vitality",
+      location: { kind: "domain", zone: "vault" },
+    });
+    card.states["main.benefits"] = {
+      kind: "multiSelect",
+      values: ["stress-slot", "hit-point-slot"],
+    };
+    const resolved = getCard(card.definitionId, "en");
+    if (!resolved) throw new Error("Missing Vitality card");
+    const onStateChange = vi.fn();
+    const user = userEvent.setup();
+    renderCharacterCardsPanel({
+      cards: [card],
+      resolvedCards: [resolved],
+      onStateChange,
+      restPlanning: true,
+    });
+
+    const stress = screen.getByRole("checkbox", { name: "Stress Slot" });
+    stress.focus();
+    await user.keyboard(" ");
+    const cancel = screen.getByRole("button", { name: "Cancel changes" });
+    cancel.focus();
+    await user.keyboard("{Enter}");
+    expect((stress as HTMLInputElement).checked).toBe(true);
+
+    await user.click(stress);
+    await user.click(
+      screen.getByRole("checkbox", { name: "Damage Thresholds" }),
+    );
+    const confirm = screen.getByRole("button", {
+      name: "Confirm selection",
+    });
+    confirm.focus();
+    await user.keyboard("{Enter}");
+    expect(onStateChange).toHaveBeenCalledWith(
+      card.id,
+      "main",
+      "benefits",
+      "set",
+      ["hit-point-slot", "damage-thresholds"],
+    );
+    expect(screen.queryByRole("button", { name: "Recall" })).toBeNull();
+  });
+
+  it("keeps ordinary Vault state read-only while permanent choices remain editable", () => {
+    const card = createCharacterCardInstance({
+      id: "thorn-skin-vault",
+      definitionId: "domain.sage.thorn-skin",
+      location: { kind: "domain", zone: "vault" },
+    });
+    card.states["main.current-tokens"] = { kind: "tokens", value: 2 };
+    const resolved = getCard(card.definitionId, "en");
+    if (!resolved) throw new Error("Missing Thorn Skin card");
+    renderCharacterCardsPanel({
+      cards: [card],
+      resolvedCards: [resolved],
+    });
+
+    expect(screen.getByText("Current Tokens: 2")).toBeTruthy();
+    expect(
+      screen.queryByRole("button", { name: "Decrease Current Tokens" }),
+    ).toBeNull();
+  });
+
+  it("offers the session rules of Slayer and Luckbringer as card actions", async () => {
+    const slayer = createCharacterCardInstance({
+      id: "slayer-session",
+      definitionId: "subclass.warrior.call-of-the-slayer.foundation",
+      location: { kind: "always" },
+    });
+    slayer.states["slayer.slayer-dice"] = { kind: "dicePool", remaining: 2 };
+    const halfling = createCharacterCardInstance({
+      id: "halfling-session",
+      definitionId: "ancestry.halfling",
+      location: { kind: "always" },
+    });
+    halfling.states["luckbringer.luckbringer-use"] = { kind: "usage", used: 1 };
+    const cards = [slayer, halfling];
+    const resolvedCards = cards.map((card) => getCard(card.definitionId, "en"));
+    if (resolvedCards.some((card) => !card)) throw new Error("Missing session fixture");
+    const onExecute = vi.fn();
+    const user = userEvent.setup();
+
+    renderCharacterCardsPanel({
+      cards,
+      resolvedCards: resolvedCards as NonNullable<(typeof resolvedCards)[number]>[],
+      onExecute,
+    });
+
+    const convert = screen.getByRole("group", { name: "Convert Slayer Dice To Hope" });
+    await user.click(within(convert).getByRole("button", { name: "Execute" }));
+    expect(onExecute).toHaveBeenCalledWith(
+      expect.objectContaining({
+        sourceInstanceId: slayer.id,
+        featureId: "slayer",
+        actionId: "convert-slayer-dice-to-hope",
+      }),
+    );
+
+    // The use is marked: the Hope was already taken this session.
+    const luck = screen.getByRole("group", { name: "Gain Session Hope" });
+    expect(
+      (within(luck).getByRole("button", { name: "Execute" }) as HTMLButtonElement).disabled,
+    ).toBe(true);
+    expect(
+      (screen.getByRole("button", { name: "Decrease Luckbringer" }) as HTMLButtonElement).disabled,
+    ).toBe(false);
+  });
+});

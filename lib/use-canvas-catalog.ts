@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo } from "react";
 import { equipmentCategoryGroups } from "@/lib/creators";
-import type { Language } from "@/lib/i18n";
+import { resourceLanguage, type Language } from "@/lib/i18n";
 import type { ResourceLanguage } from "@/lib/resource-types";
 import { useBrews, type SavedBrew } from "@/lib/storage";
 import { useResources } from "@/lib/use-resources";
@@ -15,7 +15,7 @@ export function useCanvasCatalog({
   equipCategory: string;
 }) {
   const { brews: allBrews } = useBrews();
-  const preferredLanguage: ResourceLanguage = language === "pt" ? "pt-br" : "es";
+  const preferredLanguage: ResourceLanguage = resourceLanguage(language);
   const officialAdversaries = useResources("adversary", preferredLanguage).resources;
   const officialColossi = useResources("colossus", preferredLanguage).resources;
   const officialEnvironments = useResources("environment", preferredLanguage).resources;

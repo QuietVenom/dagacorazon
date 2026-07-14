@@ -1,0 +1,1354 @@
+{
+  "schemaVersion": 1,
+  "source": "Daggerheart SRD 1.0",
+  "beastforms": [
+    {
+      "id": "beastform.agile-scout",
+      "tier": 1,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Agile Scout"
+      },
+      "trait": "agility",
+      "traitBonus": 1,
+      "evasionBonus": 2,
+      "attack": {
+        "range": "Melee",
+        "trait": "agility",
+        "damage": "d4",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "deceive",
+        "locate",
+        "sneak"
+      ],
+      "features": [
+        {
+          "id": "agile",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "agile"
+            }
+          ],
+          "actions": [
+            {
+              "id": "move-far",
+              "label": "Spend 1 Hope — Move up to Far range",
+              "costs": [
+                {
+                  "resource": "hope",
+                  "operation": "spend",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        },
+        {
+          "id": "fragile",
+          "mechanicalCoverage": "structured",
+          "effects": [
+            {
+              "kind": "exitOnDamage",
+              "minimum": "major"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.household-friend",
+      "tier": 1,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Household Friend"
+      },
+      "trait": "instinct",
+      "traitBonus": 1,
+      "evasionBonus": 2,
+      "attack": {
+        "range": "Melee",
+        "trait": "instinct",
+        "damage": "d6",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "climb",
+        "locate",
+        "protect"
+      ],
+      "features": [
+        {
+          "id": "companion",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "companion"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "fragile",
+          "mechanicalCoverage": "structured",
+          "effects": [
+            {
+              "kind": "exitOnDamage",
+              "minimum": "major"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.nimble-grazer",
+      "tier": 1,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Nimble Grazer"
+      },
+      "trait": "agility",
+      "traitBonus": 1,
+      "evasionBonus": 3,
+      "attack": {
+        "range": "Melee",
+        "trait": "agility",
+        "damage": "d6",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "leap",
+        "sneak",
+        "sprint"
+      ],
+      "features": [
+        {
+          "id": "elusive-prey",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "elusive-prey"
+            }
+          ],
+          "actions": [
+            {
+              "id": "elusive-prey",
+              "label": "Mark 1 Stress — Use Elusive Prey",
+              "costs": [
+                {
+                  "resource": "stress",
+                  "operation": "mark",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        },
+        {
+          "id": "fragile",
+          "mechanicalCoverage": "structured",
+          "effects": [
+            {
+              "kind": "exitOnDamage",
+              "minimum": "major"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.pack-predator",
+      "tier": 1,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Pack Predator"
+      },
+      "trait": "strength",
+      "traitBonus": 2,
+      "evasionBonus": 1,
+      "attack": {
+        "range": "Melee",
+        "trait": "strength",
+        "damage": "d8+2",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "attack",
+        "sprint",
+        "track"
+      ],
+      "features": [
+        {
+          "id": "hobbling-strike",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "hobbling-strike"
+            }
+          ],
+          "actions": [
+            {
+              "id": "hobbling-strike",
+              "label": "Mark 1 Stress — Use Hobbling Strike",
+              "costs": [
+                {
+                  "resource": "stress",
+                  "operation": "mark",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        },
+        {
+          "id": "pack-hunting",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "pack-hunting"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.aquatic-scout",
+      "tier": 1,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Aquatic Scout"
+      },
+      "trait": "agility",
+      "traitBonus": 1,
+      "evasionBonus": 2,
+      "attack": {
+        "range": "Melee",
+        "trait": "agility",
+        "damage": "d4",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "navigate",
+        "sneak",
+        "swim"
+      ],
+      "features": [
+        {
+          "id": "aquatic",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "aquatic"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.stalking-arachnid",
+      "tier": 1,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Stalking Arachnid"
+      },
+      "trait": "finesse",
+      "traitBonus": 1,
+      "evasionBonus": 2,
+      "attack": {
+        "range": "Melee",
+        "trait": "finesse",
+        "damage": "d6+1",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "attack",
+        "climb",
+        "sneak"
+      ],
+      "features": [
+        {
+          "id": "venomous-bite",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "venomous-bite"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "webslinger",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "webslinger"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.armored-sentry",
+      "tier": 2,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Armored Sentry"
+      },
+      "trait": "strength",
+      "traitBonus": 1,
+      "evasionBonus": 1,
+      "attack": {
+        "range": "Melee",
+        "trait": "strength",
+        "damage": "d8+2",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "dig",
+        "locate",
+        "protect"
+      ],
+      "features": [
+        {
+          "id": "armored-shell",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "physicalResistance"
+            },
+            {
+              "kind": "contextual",
+              "effect": "shell-armor-reduction"
+            }
+          ],
+          "actions": [
+            {
+              "id": "retract-into-shell",
+              "label": "Mark 1 Armor Slot — Retract into shell",
+              "costs": [
+                {
+                  "resource": "armorSlots",
+                  "operation": "mark",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        },
+        {
+          "id": "cannonball",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "cannonball"
+            }
+          ],
+          "actions": [
+            {
+              "id": "cannonball",
+              "label": "Mark 1 Stress — Use Cannonball",
+              "costs": [
+                {
+                  "resource": "stress",
+                  "operation": "mark",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            },
+            {
+              "id": "cannonball-extra-target",
+              "label": "Spend 1 Hope — Add Cannonball target",
+              "costs": [
+                {
+                  "resource": "hope",
+                  "operation": "spend",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.powerful-beast",
+      "tier": 2,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Powerful Beast"
+      },
+      "trait": "strength",
+      "traitBonus": 3,
+      "evasionBonus": 1,
+      "attack": {
+        "range": "Melee",
+        "trait": "strength",
+        "damage": "d10+4",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "navigate",
+        "protect",
+        "scare"
+      ],
+      "features": [
+        {
+          "id": "rampage",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "rampage"
+            }
+          ],
+          "actions": [
+            {
+              "id": "rampage-proficiency",
+              "label": "Mark 1 Stress — Add 1 Proficiency",
+              "costs": [
+                {
+                  "resource": "stress",
+                  "operation": "mark",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        },
+        {
+          "id": "thick-hide",
+          "mechanicalCoverage": "structured",
+          "effects": [
+            {
+              "kind": "thresholdModifier",
+              "value": 2
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.mighty-strider",
+      "tier": 2,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Mighty Strider"
+      },
+      "trait": "agility",
+      "traitBonus": 1,
+      "evasionBonus": 2,
+      "attack": {
+        "range": "Melee",
+        "trait": "agility",
+        "damage": "d8+1",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "leap",
+        "navigate",
+        "sprint"
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "carrier"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "trample",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "trample"
+            }
+          ],
+          "actions": [
+            {
+              "id": "trample",
+              "label": "Mark 1 Stress — Use Trample",
+              "costs": [
+                {
+                  "resource": "stress",
+                  "operation": "mark",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.striking-serpent",
+      "tier": 2,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Striking Serpent"
+      },
+      "trait": "finesse",
+      "traitBonus": 1,
+      "evasionBonus": 2,
+      "attack": {
+        "range": "Very Close",
+        "trait": "finesse",
+        "damage": "d8+4",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "climb",
+        "deceive",
+        "sprint"
+      ],
+      "features": [
+        {
+          "id": "venomous-strike",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "venomous-strike"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "warning-hiss",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "warning-hiss"
+            }
+          ],
+          "actions": [
+            {
+              "id": "warning-hiss",
+              "label": "Mark 1 Stress — Use Warning Hiss",
+              "costs": [
+                {
+                  "resource": "stress",
+                  "operation": "mark",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.pouncing-predator",
+      "tier": 2,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Pouncing Predator"
+      },
+      "trait": "instinct",
+      "traitBonus": 1,
+      "evasionBonus": 3,
+      "attack": {
+        "range": "Melee",
+        "trait": "instinct",
+        "damage": "d8+6",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "attack",
+        "climb",
+        "sneak"
+      ],
+      "features": [
+        {
+          "id": "fleet",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "fleet"
+            }
+          ],
+          "actions": [
+            {
+              "id": "move-far",
+              "label": "Spend 1 Hope — Move up to Far range",
+              "costs": [
+                {
+                  "resource": "hope",
+                  "operation": "spend",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        },
+        {
+          "id": "takedown",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "takedown"
+            }
+          ],
+          "actions": [
+            {
+              "id": "takedown",
+              "label": "Mark 1 Stress — Use Takedown",
+              "costs": [
+                {
+                  "resource": "stress",
+                  "operation": "mark",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.winged-beast",
+      "tier": 2,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Winged Beast"
+      },
+      "trait": "finesse",
+      "traitBonus": 1,
+      "evasionBonus": 3,
+      "attack": {
+        "range": "Melee",
+        "trait": "finesse",
+        "damage": "d4+2",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "deceive",
+        "locate",
+        "scare"
+      ],
+      "features": [
+        {
+          "id": "birds-eye-view",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "birds-eye-view"
+            }
+          ],
+          "actions": [
+            {
+              "id": "birds-eye-view",
+              "label": "Mark Bird's-Eye View used",
+              "costs": [],
+              "instructions": [],
+              "refresh": "rest"
+            }
+          ]
+        },
+        {
+          "id": "hollow-bones",
+          "mechanicalCoverage": "structured",
+          "effects": [
+            {
+              "kind": "thresholdModifier",
+              "value": -2
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.great-predator",
+      "tier": 3,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Great Predator"
+      },
+      "trait": "strength",
+      "traitBonus": 2,
+      "evasionBonus": 2,
+      "attack": {
+        "range": "Melee",
+        "trait": "strength",
+        "damage": "d12+8",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "attack",
+        "sneak",
+        "sprint"
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "carrier"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "vicious-maul",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "vicious-maul"
+            }
+          ],
+          "actions": [
+            {
+              "id": "vicious-maul",
+              "label": "Spend 1 Hope — Use Vicious Maul",
+              "costs": [
+                {
+                  "resource": "hope",
+                  "operation": "spend",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.mighty-lizard",
+      "tier": 3,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Mighty Lizard"
+      },
+      "trait": "instinct",
+      "traitBonus": 2,
+      "evasionBonus": 1,
+      "attack": {
+        "range": "Melee",
+        "trait": "instinct",
+        "damage": "d10+7",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "attack",
+        "sneak",
+        "track"
+      ],
+      "features": [
+        {
+          "id": "physical-defense",
+          "mechanicalCoverage": "structured",
+          "effects": [
+            {
+              "kind": "thresholdModifier",
+              "value": 3
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "snapping-strike",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "snapping-strike"
+            }
+          ],
+          "actions": [
+            {
+              "id": "snapping-strike",
+              "label": "Spend 1 Hope — Use Snapping Strike",
+              "costs": [
+                {
+                  "resource": "hope",
+                  "operation": "spend",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.great-winged-beast",
+      "tier": 3,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Great Winged Beast"
+      },
+      "trait": "finesse",
+      "traitBonus": 2,
+      "evasionBonus": 3,
+      "attack": {
+        "range": "Melee",
+        "trait": "finesse",
+        "damage": "d8+6",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "deceive",
+        "distract",
+        "locate"
+      ],
+      "features": [
+        {
+          "id": "birds-eye-view",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "birds-eye-view"
+            }
+          ],
+          "actions": [
+            {
+              "id": "birds-eye-view",
+              "label": "Mark Bird's-Eye View used",
+              "costs": [],
+              "instructions": [],
+              "refresh": "rest"
+            }
+          ]
+        },
+        {
+          "id": "carrier",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "carrier"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.aquatic-predator",
+      "tier": 3,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Aquatic Predator"
+      },
+      "trait": "agility",
+      "traitBonus": 2,
+      "evasionBonus": 4,
+      "attack": {
+        "range": "Melee",
+        "trait": "agility",
+        "damage": "d10+6",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "attack",
+        "swim",
+        "track"
+      ],
+      "features": [
+        {
+          "id": "aquatic",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "aquatic"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "vicious-maul",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "vicious-maul"
+            }
+          ],
+          "actions": [
+            {
+              "id": "vicious-maul",
+              "label": "Spend 1 Hope — Use Vicious Maul",
+              "costs": [
+                {
+                  "resource": "hope",
+                  "operation": "spend",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.legendary-beast",
+      "tier": 3,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Legendary Beast"
+      },
+      "advantageIds": [],
+      "features": [
+        {
+          "id": "evolved",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "evolved"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "evolved",
+        "sourceTierMaximum": 1,
+        "damageBonus": 6,
+        "traitBonus": 1,
+        "evasionBonus": 2,
+        "damageDieSteps": 0
+      }
+    },
+    {
+      "id": "beastform.legendary-hybrid",
+      "tier": 3,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Legendary Hybrid"
+      },
+      "trait": "strength",
+      "traitBonus": 2,
+      "evasionBonus": 3,
+      "attack": {
+        "range": "Melee",
+        "trait": "strength",
+        "damage": "d10+8",
+        "damageType": "Physical"
+      },
+      "advantageIds": [],
+      "features": [
+        {
+          "id": "hybrid-features",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "hybrid-features"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "hybrid",
+        "sourceTierMaximum": 2,
+        "sourceCount": 2,
+        "advantageCount": 4,
+        "featureCount": 2,
+        "additionalStress": 1
+      }
+    },
+    {
+      "id": "beastform.massive-behemoth",
+      "tier": 4,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Massive Behemoth"
+      },
+      "trait": "strength",
+      "traitBonus": 3,
+      "evasionBonus": 1,
+      "attack": {
+        "range": "Melee",
+        "trait": "strength",
+        "damage": "d12+12",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "locate",
+        "protect",
+        "scare",
+        "sprint"
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "carrier"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "demolish",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "demolish"
+            }
+          ],
+          "actions": [
+            {
+              "id": "demolish",
+              "label": "Spend 1 Hope — Use Demolish",
+              "costs": [
+                {
+                  "resource": "hope",
+                  "operation": "spend",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        },
+        {
+          "id": "undaunted",
+          "mechanicalCoverage": "structured",
+          "effects": [
+            {
+              "kind": "thresholdModifier",
+              "value": 2
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.terrible-lizard",
+      "tier": 4,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Terrible Lizard"
+      },
+      "trait": "strength",
+      "traitBonus": 3,
+      "evasionBonus": 2,
+      "attack": {
+        "range": "Melee",
+        "trait": "strength",
+        "damage": "d12+10",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "attack",
+        "deceive",
+        "scare",
+        "track"
+      ],
+      "features": [
+        {
+          "id": "devastating-strikes",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "devastating-strikes"
+            }
+          ],
+          "actions": [
+            {
+              "id": "devastating-strikes",
+              "label": "Mark 1 Stress — Use Devastating Strikes",
+              "costs": [
+                {
+                  "resource": "stress",
+                  "operation": "mark",
+                  "amount": 1
+                }
+              ],
+              "instructions": []
+            }
+          ]
+        },
+        {
+          "id": "massive-stride",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "massive-stride"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.mythic-aerial-hunter",
+      "tier": 4,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Mythic Aerial Hunter"
+      },
+      "trait": "finesse",
+      "traitBonus": 3,
+      "evasionBonus": 4,
+      "attack": {
+        "range": "Melee",
+        "trait": "finesse",
+        "damage": "d10+11",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "attack",
+        "deceive",
+        "locate",
+        "navigate"
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "carrier"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "deadly-raptor",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "deadly-raptor"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.epic-aquatic-beast",
+      "tier": 4,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Epic Aquatic Beast"
+      },
+      "trait": "agility",
+      "traitBonus": 3,
+      "evasionBonus": 3,
+      "attack": {
+        "range": "Melee",
+        "trait": "agility",
+        "damage": "d10+10",
+        "damageType": "Physical"
+      },
+      "advantageIds": [
+        "locate",
+        "protect",
+        "scare",
+        "track"
+      ],
+      "features": [
+        {
+          "id": "ocean-master",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "ocean-master"
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "unyielding",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "unyielding"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "standard"
+      }
+    },
+    {
+      "id": "beastform.mythic-beast",
+      "tier": 4,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Mythic Beast"
+      },
+      "advantageIds": [],
+      "features": [
+        {
+          "id": "evolved",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "evolved"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "evolved",
+        "sourceTierMaximum": 2,
+        "damageBonus": 9,
+        "traitBonus": 2,
+        "evasionBonus": 3,
+        "damageDieSteps": 1
+      }
+    },
+    {
+      "id": "beastform.mythic-hybrid",
+      "tier": 4,
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Mythic Hybrid"
+      },
+      "trait": "strength",
+      "traitBonus": 3,
+      "evasionBonus": 2,
+      "attack": {
+        "range": "Melee",
+        "trait": "strength",
+        "damage": "d12+10",
+        "damageType": "Physical"
+      },
+      "advantageIds": [],
+      "features": [
+        {
+          "id": "hybrid-features",
+          "mechanicalCoverage": "partial",
+          "effects": [
+            {
+              "kind": "contextual",
+              "effect": "hybrid-features"
+            }
+          ],
+          "actions": []
+        }
+      ],
+      "composition": {
+        "kind": "hybrid",
+        "sourceTierMaximum": 3,
+        "sourceCount": 3,
+        "advantageCount": 5,
+        "featureCount": 3,
+        "additionalStress": 2
+      }
+    }
+  ]
+}

@@ -6,9 +6,9 @@ export const FEATURE_TYPES = ["Passive", "Action", "Reaction"] as const;
 export type FeatureType = (typeof FEATURE_TYPES)[number];
 
 export const featureTypeOptions: { value: FeatureType; label: LocalizedText }[] = [
-  { value: "Passive", label: { es: "Pasiva", pt: "Passiva" } },
-  { value: "Action", label: { es: "Acción", pt: "Ação" } },
-  { value: "Reaction", label: { es: "Reacción", pt: "Reação" } },
+  { value: "Passive", label: { en: "Passive", es: "Pasiva", pt: "Passiva" } },
+  { value: "Action", label: { en: "Action", es: "Acción", pt: "Ação" } },
+  { value: "Reaction", label: { en: "Reaction", es: "Reacción", pt: "Reação" } },
 ];
 
 const contentLabels: Record<ResourceLanguage, Record<FeatureType, string>> = {

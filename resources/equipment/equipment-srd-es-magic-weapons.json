@@ -1,5 +1,6 @@
 [
   {
+    "id": "equipment.magic-weapons.arcane-gauntlets",
     "name": "Guanteletes arcanos",
     "category": "Magic Weapon",
     "tier": 1,
@@ -8,9 +9,10 @@
     "damage": "d10+3",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 1 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+3 mágico · Carga: Dos manos"
+    "description": "Tier 1 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+3 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.hallowed-axe",
     "name": "Hacha sagrada",
     "category": "Magic Weapon",
     "tier": 1,
@@ -19,9 +21,10 @@
     "damage": "d8+1",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 1 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d8+1 mágico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d8+1 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.glowing-rings",
     "name": "Anillos resplandecientes",
     "category": "Magic Weapon",
     "tier": 1,
@@ -30,9 +33,10 @@
     "damage": "d10+2",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 1 · Rasgo: Agilidad · Rango: Muy cerca · Daño: d10+2 mágico · Carga: Dos manos"
+    "description": "Tier 1 · Atributo: Agilidad · Rango: Muy cerca · Daño: d10+2 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.hand-runes",
     "name": "Runas de mano",
     "category": "Magic Weapon",
     "tier": 1,
@@ -41,9 +45,10 @@
     "damage": "d10",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 1 · Rasgo: Instinto · Rango: Muy cerca · Daño: d10 mágico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Instinto · Rango: Muy cerca · Daño: d10 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.returning-blade",
     "name": "Hoja retornante",
     "category": "Magic Weapon",
     "tier": 1,
@@ -53,11 +58,12 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Regresando:** Cuando esta arma se lanza dentro de su alcance, aparece en tu mano inmediatamente después del ataque."
+      "**Retornable:** Cuando esta arma se lanza dentro de su alcance, aparece en tu mano inmediatamente después del ataque."
     ],
-    "description": "Tier 1 · Rasgo: Fineza · Rango: Cerca · Daño: d8 mágico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Fineza · Rango: Cerca · Daño: d8 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.shortstaff",
     "name": "Bastón corto",
     "category": "Magic Weapon",
     "tier": 1,
@@ -66,9 +72,10 @@
     "damage": "d8+1",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 1 · Rasgo: Instinto · Rango: Cerca · Daño: d8+1 mágico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Instinto · Rango: Cerca · Daño: d8+1 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.dualstaff",
     "name": "Bastón dual",
     "category": "Magic Weapon",
     "tier": 1,
@@ -77,9 +84,10 @@
     "damage": "d6+3",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 1 · Rasgo: Instinto · Rango: Lejos · Daño: d6+3 mágico · Carga: Dos manos"
+    "description": "Tier 1 · Atributo: Instinto · Rango: Lejos · Daño: d6+3 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.scepter",
     "name": "Cetro",
     "category": "Magic Weapon",
     "tier": 1,
@@ -91,9 +99,10 @@
     "features": [
       "**Versátil:** Esta arma también se puede usar con estas estadísticas: Presencia, Cuerpo a cuerpo, d8."
     ],
-    "description": "Tier 1 · Rasgo: Presencia · Rango: Lejos · Daño: d6 mágico · Carga: Dos manos"
+    "description": "Tier 1 · Atributo: Presencia · Rango: Lejos · Daño: d6 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.wand",
     "name": "Varita",
     "category": "Magic Weapon",
     "tier": 1,
@@ -102,9 +111,10 @@
     "damage": "d6+1",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 1 · Rasgo: Conocimiento · Rango: Lejos · Daño: d6+1 mágico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Conocimiento · Rango: Lejos · Daño: d6+1 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.greatstaff",
     "name": "Gran bastón",
     "category": "Magic Weapon",
     "tier": 1,
@@ -116,9 +126,10 @@
     "features": [
       "**Poderoso:** Con un ataque exitoso, tira un dado de daño adicional y descarta el resultado más bajo."
     ],
-    "description": "Tier 1 · Rasgo: Conocimiento · Rango: Muy lejos · Daño: d6 mágico · Carga: Dos manos"
+    "description": "Tier 1 · Atributo: Conocimiento · Rango: Muy lejos · Daño: d6 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.improved-arcane-gauntlets",
     "name": "Guanteletes arcanos mejorados",
     "category": "Magic Weapon",
     "tier": 2,
@@ -127,9 +138,10 @@
     "damage": "d10+6",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 2 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+6 mágico · Carga: Dos manos"
+    "description": "Tier 2 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+6 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.improved-hallowed-axe",
     "name": "Hacha sagrada mejorada",
     "category": "Magic Weapon",
     "tier": 2,
@@ -138,9 +150,10 @@
     "damage": "d8+4",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 2 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d8+4 mágico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d8+4 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.improved-glowing-rings",
     "name": "Anillos resplandecientes mejorados",
     "category": "Magic Weapon",
     "tier": 2,
@@ -149,9 +162,10 @@
     "damage": "d10+5",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 2 · Rasgo: Agilidad · Rango: Muy cerca · Daño: d10+5 mágico · Carga: Dos manos"
+    "description": "Tier 2 · Atributo: Agilidad · Rango: Muy cerca · Daño: d10+5 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.improved-hand-runes",
     "name": "Runas de mano mejoradas",
     "category": "Magic Weapon",
     "tier": 2,
@@ -160,9 +174,10 @@
     "damage": "d10+3",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 2 · Rasgo: Instinto · Rango: Muy cerca · Daño: d10+3 mágico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Instinto · Rango: Muy cerca · Daño: d10+3 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.improved-returning-blade",
     "name": "Hoja retornante mejorada",
     "category": "Magic Weapon",
     "tier": 2,
@@ -172,11 +187,12 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Regresando:** Cuando esta arma se lanza dentro de su alcance, aparece en tu mano inmediatamente después del ataque."
+      "**Retornable:** Cuando esta arma se lanza dentro de su alcance, aparece en tu mano inmediatamente después del ataque."
     ],
-    "description": "Tier 2 · Rasgo: Fineza · Rango: Cerca · Daño: d8+3 mágico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Fineza · Rango: Cerca · Daño: d8+3 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.improved-shortstaff",
     "name": "Bastón corto mejorado",
     "category": "Magic Weapon",
     "tier": 2,
@@ -185,9 +201,10 @@
     "damage": "d8+4",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 2 · Rasgo: Instinto · Rango: Cerca · Daño: d8+4 mágico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Instinto · Rango: Cerca · Daño: d8+4 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.improved-dualstaff",
     "name": "Bastón dual mejorado",
     "category": "Magic Weapon",
     "tier": 2,
@@ -196,9 +213,10 @@
     "damage": "d6+6",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 2 · Rasgo: Instinto · Rango: Lejos · Daño: d6+6 mágico · Carga: Dos manos"
+    "description": "Tier 2 · Atributo: Instinto · Rango: Lejos · Daño: d6+6 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.improved-scepter",
     "name": "Cetro mejorado",
     "category": "Magic Weapon",
     "tier": 2,
@@ -210,9 +228,10 @@
     "features": [
       "**Versátil:** Esta arma también se puede usar con estas estadísticas: Presencia, Cuerpo a cuerpo, d8+3."
     ],
-    "description": "Tier 2 · Rasgo: Presencia · Rango: Lejos · Daño: d6+3 mágico · Carga: Dos manos"
+    "description": "Tier 2 · Atributo: Presencia · Rango: Lejos · Daño: d6+3 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.improved-wand",
     "name": "Varita mejorada",
     "category": "Magic Weapon",
     "tier": 2,
@@ -221,9 +240,10 @@
     "damage": "d6+4",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 2 · Rasgo: Conocimiento · Rango: Lejos · Daño: d6+4 mágico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Conocimiento · Rango: Lejos · Daño: d6+4 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.improved-greatstaff",
     "name": "Gran bastón mejorado",
     "category": "Magic Weapon",
     "tier": 2,
@@ -235,9 +255,10 @@
     "features": [
       "**Poderoso:** Con un ataque exitoso, tira un dado de daño adicional y descarta el resultado más bajo."
     ],
-    "description": "Tier 2 · Rasgo: Conocimiento · Rango: Muy lejos · Daño: d6+3 mágico · Carga: Dos manos"
+    "description": "Tier 2 · Atributo: Conocimiento · Rango: Muy lejos · Daño: d6+3 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.advanced-arcane-gauntlets",
     "name": "Guanteletes arcanos avanzados",
     "category": "Magic Weapon",
     "tier": 3,
@@ -246,9 +267,10 @@
     "damage": "d10+9",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 3 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+9 mágico · Carga: Dos manos"
+    "description": "Tier 3 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+9 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.advanced-hallowed-axe",
     "name": "Hacha sagrada avanzada",
     "category": "Magic Weapon",
     "tier": 3,
@@ -257,9 +279,10 @@
     "damage": "d8+7",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 3 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d8+7 mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d8+7 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.advanced-glowing-rings",
     "name": "Anillos resplandecientes avanzados",
     "category": "Magic Weapon",
     "tier": 3,
@@ -268,9 +291,10 @@
     "damage": "d10+8",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 3 · Rasgo: Agilidad · Rango: Muy cerca · Daño: d10+8 mágico · Carga: Dos manos"
+    "description": "Tier 3 · Atributo: Agilidad · Rango: Muy cerca · Daño: d10+8 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.advanced-hand-runes",
     "name": "Runas de mano avanzadas",
     "category": "Magic Weapon",
     "tier": 3,
@@ -279,9 +303,10 @@
     "damage": "d10+6",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 3 · Rasgo: Instinto · Rango: Muy cerca · Daño: d10+6 mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Instinto · Rango: Muy cerca · Daño: d10+6 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.advanced-returning-blade",
     "name": "Hoja retornante avanzada",
     "category": "Magic Weapon",
     "tier": 3,
@@ -291,11 +316,12 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Regresando:** Cuando esta arma se lanza dentro de su alcance, aparece en tu mano inmediatamente después del ataque."
+      "**Retornable:** Cuando esta arma se lanza dentro de su alcance, aparece en tu mano inmediatamente después del ataque."
     ],
-    "description": "Tier 3 · Rasgo: Fineza · Rango: Cerca · Daño: d8+6 mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Fineza · Rango: Cerca · Daño: d8+6 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.advanced-shortstaff",
     "name": "Bastón corto avanzado",
     "category": "Magic Weapon",
     "tier": 3,
@@ -304,9 +330,10 @@
     "damage": "d8+7",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 3 · Rasgo: Instinto · Rango: Cerca · Daño: d8+7 mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Instinto · Rango: Cerca · Daño: d8+7 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.advanced-dualstaff",
     "name": "Bastón dual avanzado",
     "category": "Magic Weapon",
     "tier": 3,
@@ -315,9 +342,10 @@
     "damage": "d6+9",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 3 · Rasgo: Instinto · Rango: Lejos · Daño: d6+9 mágico · Carga: Dos manos"
+    "description": "Tier 3 · Atributo: Instinto · Rango: Lejos · Daño: d6+9 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.advanced-scepter",
     "name": "Cetro avanzado",
     "category": "Magic Weapon",
     "tier": 3,
@@ -329,9 +357,10 @@
     "features": [
       "**Versátil:** Esta arma también se puede usar con estas estadísticas: Presencia, Cuerpo a cuerpo, d8+4."
     ],
-    "description": "Tier 3 · Rasgo: Presencia · Rango: Lejos · Daño: d6+6 mágico · Carga: Dos manos"
+    "description": "Tier 3 · Atributo: Presencia · Rango: Lejos · Daño: d6+6 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.advanced-wand",
     "name": "Varita avanzada",
     "category": "Magic Weapon",
     "tier": 3,
@@ -340,9 +369,10 @@
     "damage": "d6+7",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 3 · Rasgo: Conocimiento · Rango: Lejos · Daño: d6+7 mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Conocimiento · Rango: Lejos · Daño: d6+7 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.advanced-greatstaff",
     "name": "Gran bastón avanzado",
     "category": "Magic Weapon",
     "tier": 3,
@@ -354,9 +384,10 @@
     "features": [
       "**Poderoso:** Con un ataque exitoso, tira un dado de daño adicional y descarta el resultado más bajo."
     ],
-    "description": "Tier 3 · Rasgo: Conocimiento · Rango: Muy lejos · Daño: d6+6 mágico · Carga: Dos manos"
+    "description": "Tier 3 · Atributo: Conocimiento · Rango: Muy lejos · Daño: d6+6 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.legendary-arcane-gauntlets",
     "name": "Guanteletes arcanos legendarios",
     "category": "Magic Weapon",
     "tier": 4,
@@ -365,9 +396,10 @@
     "damage": "d10+12",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 4 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+12 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+12 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.legendary-hallowed-axe",
     "name": "Hacha sagrada legendaria",
     "category": "Magic Weapon",
     "tier": 4,
@@ -376,9 +408,10 @@
     "damage": "d8+10",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 4 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d8+10 mágico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d8+10 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.legendary-glowing-rings",
     "name": "Anillos resplandecientes legendarios",
     "category": "Magic Weapon",
     "tier": 4,
@@ -387,9 +420,10 @@
     "damage": "d10+11",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 4 · Rasgo: Agilidad · Rango: Muy cerca · Daño: d10+11 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Agilidad · Rango: Muy cerca · Daño: d10+11 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.legendary-hand-runes",
     "name": "Runas de mano legendarias",
     "category": "Magic Weapon",
     "tier": 4,
@@ -398,9 +432,10 @@
     "damage": "d10+9",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 4 · Rasgo: Instinto · Rango: Muy cerca · Daño: d10+9 mágico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Instinto · Rango: Muy cerca · Daño: d10+9 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.legendary-returning-blade",
     "name": "Hoja retornante legendaria",
     "category": "Magic Weapon",
     "tier": 4,
@@ -410,11 +445,12 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Regresando:** Cuando esta arma se lanza dentro de su alcance, aparece en tu mano inmediatamente después del ataque."
+      "**Retornable:** Cuando esta arma se lanza dentro de su alcance, aparece en tu mano inmediatamente después del ataque."
     ],
-    "description": "Tier 4 · Rasgo: Fineza · Rango: Cerca · Daño: d8+9 mágico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Fineza · Rango: Cerca · Daño: d8+9 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.legendary-shortstaff",
     "name": "Bastón corto legendario",
     "category": "Magic Weapon",
     "tier": 4,
@@ -423,9 +459,10 @@
     "damage": "d8+10",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 4 · Rasgo: Instinto · Rango: Cerca · Daño: d8+10 mágico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Instinto · Rango: Cerca · Daño: d8+10 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.legendary-dualstaff",
     "name": "Bastón dual legendario",
     "category": "Magic Weapon",
     "tier": 4,
@@ -434,9 +471,10 @@
     "damage": "d8+12",
     "damageType": "mag",
     "burden": "Two-Handed",
-    "description": "Tier 4 · Rasgo: Instinto · Rango: Lejos · Daño: d8+12 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Instinto · Rango: Lejos · Daño: d8+12 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.legendary-scepter",
     "name": "Cetro legendario",
     "category": "Magic Weapon",
     "tier": 4,
@@ -448,9 +486,10 @@
     "features": [
       "**Versátil:** Esta arma también se puede usar con estas estadísticas: Presencia, Cuerpo a cuerpo, d8+6."
     ],
-    "description": "Tier 4 · Rasgo: Presencia · Rango: Lejos · Daño: d6+9 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Presencia · Rango: Lejos · Daño: d6+9 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.legendary-wand",
     "name": "Varita legendaria",
     "category": "Magic Weapon",
     "tier": 4,
@@ -459,9 +498,10 @@
     "damage": "d6+10",
     "damageType": "mag",
     "burden": "One-Handed",
-    "description": "Tier 4 · Rasgo: Conocimiento · Rango: Lejos · Daño: d6+10 mágico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Conocimiento · Rango: Lejos · Daño: d6+10 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.legendary-greatstaff",
     "name": "Gran bastón legendario",
     "category": "Magic Weapon",
     "tier": 4,
@@ -473,9 +513,10 @@
     "features": [
       "**Poderoso:** Con un ataque exitoso, tira un dado de daño adicional y descarta el resultado más bajo."
     ],
-    "description": "Tier 4 · Rasgo: Conocimiento · Rango: Muy lejos · Daño: d6+9 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Conocimiento · Rango: Muy lejos · Daño: d6+9 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.ego-blade",
     "name": "Espada del ego",
     "category": "Magic Weapon",
     "tier": 2,
@@ -485,12 +526,13 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Pomposo:** Debes tener un Presencia de 0 o menos para usar esta arma."
+      "**Pomposo:** Debes tener una Presencia de 0 o menos para usar esta arma."
     ],
-    "description": "Tier 2 · Rasgo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d12+4 mágico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d12+4 mágico · Carga: Una mano"
   },
   {
-    "name": "Espada de fundición",
+    "id": "equipment.magic-weapons.casting-sword",
+    "name": "Espada de conjuro",
     "category": "Magic Weapon",
     "tier": 2,
     "trait": "Strength",
@@ -501,9 +543,10 @@
     "features": [
       "**Versátil:** Esta arma también se puede usar con estas estadísticas: Conocimiento, Lejos, d6+3."
     ],
-    "description": "Tier 2 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+4 mágico · Carga: Dos manos"
+    "description": "Tier 2 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+4 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.devouring-dagger",
     "name": "Daga devoradora",
     "category": "Magic Weapon",
     "tier": 2,
@@ -515,9 +558,10 @@
     "features": [
       "**Aterrador:** Con un ataque exitoso, el objetivo debe marcar un Estrés."
     ],
-    "description": "Tier 2 · Rasgo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+4 mágico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+4 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.hammer-of-exota",
     "name": "Martillo de Exota",
     "category": "Magic Weapon",
     "tier": 2,
@@ -527,11 +571,12 @@
     "damageType": "mag",
     "burden": "Two-Handed",
     "features": [
-      "**Eruptivo:** En un ataque exitoso contra un objetivo dentro de alcance de Cuerpo a cuerpo, todos los demás adversarios dentro de alcance de Muy cerca deben tener éxito en una tirada de reacción (14) o recibir la mitad del daño."
+      "**Eruptivo:** Con un ataque exitoso contra un objetivo dentro del alcance Cuerpo a cuerpo, todos los demás adversarios dentro del alcance Muy cerca deben tener éxito en una tirada de reacción (14) o recibir la mitad del daño."
     ],
-    "description": "Tier 2 · Rasgo: Instinto · Rango: Cuerpo a cuerpo · Daño: d8+6 mágico · Carga: Dos manos"
+    "description": "Tier 2 · Atributo: Instinto · Rango: Cuerpo a cuerpo · Daño: d8+6 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.yutari-bloodbow",
     "name": "Arco sangriento Yutari",
     "category": "Magic Weapon",
     "tier": 2,
@@ -541,11 +586,12 @@
     "damageType": "mag",
     "burden": "Two-Handed",
     "features": [
-      "**Brutal:** Cuando obtienes el valor máximo en un dado de daño, lanza un dado de daño adicional."
+      "**Brutal:** Cuando obtienes el valor máximo en un dado de daño, tira un dado de daño adicional."
     ],
-    "description": "Tier 2 · Rasgo: Fineza · Rango: Lejos · Daño: d6+4 mágico · Carga: Dos manos"
+    "description": "Tier 2 · Atributo: Fineza · Rango: Lejos · Daño: d6+4 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.elder-bow",
     "name": "Arco anciano",
     "category": "Magic Weapon",
     "tier": 2,
@@ -557,9 +603,10 @@
     "features": [
       "**Poderoso:** Con un ataque exitoso, tira un dado de daño adicional y descarta el resultado más bajo."
     ],
-    "description": "Tier 2 · Rasgo: Instinto · Rango: Lejos · Daño: d6+4 mágico · Carga: Dos manos"
+    "description": "Tier 2 · Atributo: Instinto · Rango: Lejos · Daño: d6+4 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.scepter-of-elias",
     "name": "Cetro de Elías",
     "category": "Magic Weapon",
     "tier": 2,
@@ -569,11 +616,12 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Vigorizante:** En un ataque exitoso, tira un d4. Con un resultado de 4, borra un Estrés."
+      "**Vigorizante:** Con un ataque exitoso, tira un d4. Con un resultado de 4, limpia un Estrés."
     ],
-    "description": "Tier 2 · Rasgo: Presencia · Rango: Lejos · Daño: d6+3 mágico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Presencia · Rango: Lejos · Daño: d6+3 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.wand-of-enthrallment",
     "name": "Varita de fascinación",
     "category": "Magic Weapon",
     "tier": 2,
@@ -583,11 +631,21 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Persuasivo:** Antes de realizar un tirada de Presencia, puedes marcar un Estrés para obtener una bonificación de +2 al resultado."
+      "**Persuasivo:** Antes de realizar una tirada de Presencia, puedes marcar un Estrés para obtener una bonificación de +2 al resultado."
     ],
-    "description": "Tier 2 · Rasgo: Presencia · Rango: Lejos · Daño: d6+4 mágico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Presencia · Rango: Lejos · Daño: d6+4 mágico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "persuasive-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.magic-weapons.keepers-staff",
     "name": "Bastón del guardián",
     "category": "Magic Weapon",
     "tier": 2,
@@ -599,9 +657,20 @@
     "features": [
       "**Fiable:** +1 a las tiradas de ataque"
     ],
-    "description": "Tier 2 · Rasgo: Conocimiento · Rango: Lejos · Daño: d6+4 mágico · Carga: Dos manos"
+    "description": "Tier 2 · Atributo: Conocimiento · Rango: Lejos · Daño: d6+4 mágico · Carga: Dos manos",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.magic-weapons.axe-of-fortunis",
     "name": "Hacha de Fortunis",
     "category": "Magic Weapon",
     "tier": 3,
@@ -613,10 +682,20 @@
     "features": [
       "**Afortunado:** En un ataque fallido, puedes marcar un Estrés para repetir tu ataque."
     ],
-    "description": "Tier 3 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+8 mágico · Carga: Dos manos"
+    "description": "Tier 3 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+8 mágico · Carga: Dos manos",
+    "effects": [
+      {
+        "id": "lucky-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
-    "name": "Beato Anlace",
+    "id": "equipment.magic-weapons.blessed-anlace",
+    "name": "Anlace bendito",
     "category": "Magic Weapon",
     "tier": 3,
     "trait": "Instinct",
@@ -625,12 +704,13 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Curación:** Durante tiempo de inactividad, borra automáticamente un Punto de Golpe."
+      "**Curación:** Durante el descanso, limpia automáticamente un Punto de vida."
     ],
-    "description": "Tier 3 · Rasgo: Instinto · Rango: Cuerpo a cuerpo · Daño: d10+6 mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Instinto · Rango: Cuerpo a cuerpo · Daño: d10+6 mágico · Carga: Una mano"
   },
   {
-    "name": "espada fantasma",
+    "id": "equipment.magic-weapons.ghostblade",
+    "name": "Espada fantasma",
     "category": "Magic Weapon",
     "tier": 3,
     "trait": "Presence",
@@ -639,11 +719,12 @@
     "damageType": "phy or mag",
     "burden": "One-Handed",
     "features": [
-      "**Otro mundo:** En un ataque exitoso, puedes enfrentar daño físico o mágico."
+      "**Otro mundo:** Con un ataque exitoso, puedes infligir daño físico o mágico."
     ],
-    "description": "Tier 3 · Rasgo: Presencia · Rango: Cuerpo a cuerpo · Daño: d10+7 físico o mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Presencia · Rango: Cuerpo a cuerpo · Daño: d10+7 físico o mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.runes-of-ruination",
     "name": "Runas de ruina",
     "category": "Magic Weapon",
     "tier": 3,
@@ -655,9 +736,19 @@
     "features": [
       "**Doloroso:** Cada vez que realices un ataque exitoso, debes marcar un Estrés."
     ],
-    "description": "Tier 3 · Rasgo: Conocimiento · Rango: Muy cerca · Daño: d20+4 mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Conocimiento · Rango: Muy cerca · Daño: d20+4 mágico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "painful-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.magic-weapons.widogast-pendant",
     "name": "Colgante de Widogast",
     "category": "Magic Weapon",
     "tier": 3,
@@ -669,9 +760,10 @@
     "features": [
       "**Distorsión temporal:** Eliges el objetivo de tu ataque después de realizar tu tirada de ataque."
     ],
-    "description": "Tier 3 · Rasgo: Conocimiento · Rango: Cerca · Daño: d10+5 mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Conocimiento · Rango: Cerca · Daño: d10+5 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.gilded-bow",
     "name": "Arco dorado",
     "category": "Magic Weapon",
     "tier": 3,
@@ -681,11 +773,12 @@
     "damageType": "mag",
     "burden": "Two-Handed",
     "features": [
-      "**Autocorrección:** Cuando sacas un 1 en un dado de daño, en su lugar causa 6 daños."
+      "**Autocorrección:** Cuando sacas un 1 en un dado de daño, este inflige 6 de daño en su lugar."
     ],
-    "description": "Tier 3 · Rasgo: Fineza · Rango: Lejos · Daño: d6+7 mágico · Carga: Dos manos"
+    "description": "Tier 3 · Atributo: Fineza · Rango: Lejos · Daño: d6+7 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.firestaff",
     "name": "Bastón de fuego",
     "category": "Magic Weapon",
     "tier": 3,
@@ -697,9 +790,10 @@
     "features": [
       "**Quema:** Cuando sacas un 6 en un dado de daño, el objetivo debe marcar un Estrés."
     ],
-    "description": "Tier 3 · Rasgo: Instinto · Rango: Lejos · Daño: d6+7 mágico · Carga: Dos manos"
+    "description": "Tier 3 · Atributo: Instinto · Rango: Lejos · Daño: d6+7 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.mage-orb",
     "name": "Orbe de mago",
     "category": "Magic Weapon",
     "tier": 3,
@@ -711,9 +805,10 @@
     "features": [
       "**Poderoso:** Con un ataque exitoso, tira un dado de daño adicional y descarta el resultado más bajo."
     ],
-    "description": "Tier 3 · Rasgo: Conocimiento · Rango: Lejos · Daño: d6+7 mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Conocimiento · Rango: Lejos · Daño: d6+7 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.ilmaris-rifle",
     "name": "El rifle de Ilmari",
     "category": "Magic Weapon",
     "tier": 3,
@@ -725,9 +820,19 @@
     "features": [
       "**Recarga:** Después de realizar un ataque, tira un d6. Con un resultado de 1, debes marcar un Estrés para recargar esta arma antes de poder dispararla nuevamente."
     ],
-    "description": "Tier 3 · Rasgo: Fineza · Rango: Muy lejos · Daño: d6+6 mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Fineza · Rango: Muy lejos · Daño: d6+6 mágico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "reloading-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.magic-weapons.sword-of-light-flame",
     "name": "Espada de luz y llama",
     "category": "Magic Weapon",
     "tier": 4,
@@ -739,9 +844,10 @@
     "features": [
       "**Caliente:** Esta arma corta material sólido."
     ],
-    "description": "Tier 4 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+11 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d10+11 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.siphoning-gauntlets",
     "name": "Guanteletes de sifón",
     "category": "Magic Weapon",
     "tier": 4,
@@ -751,11 +857,12 @@
     "damageType": "mag",
     "burden": "Two-Handed",
     "features": [
-      "**Robo de vida:** En un ataque exitoso, tira un d6. Con un resultado de 6, borra un Punto de Golpe o borra un Estrés."
+      "**Robo de vida:** Con un ataque exitoso, tira un d6. Con un resultado de 6, limpia un Punto de vida o limpia un Estrés."
     ],
-    "description": "Tier 4 · Rasgo: Presencia · Rango: Cuerpo a cuerpo · Daño: d10+9 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Presencia · Rango: Cuerpo a cuerpo · Daño: d10+9 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.midas-scythe",
     "name": "Guadaña de Midas",
     "category": "Magic Weapon",
     "tier": 4,
@@ -765,11 +872,12 @@
     "damageType": "mag",
     "burden": "Two-Handed",
     "features": [
-      "**Codicioso:** Gasta un puñado de oro para obtener una bonificación de +1 a tu Proficiencia en una tirada de daño."
+      "**Codicioso:** Gasta un puñado de oro para obtener una bonificación de +1 a tu Competencia en una tirada de daño."
     ],
-    "description": "Tier 4 · Rasgo: Conocimiento · Rango: Cuerpo a cuerpo · Daño: d10+9 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Conocimiento · Rango: Cuerpo a cuerpo · Daño: d10+9 mágico · Carga: Dos manos"
   },
   {
+    "id": "equipment.magic-weapons.floating-bladeshards",
     "name": "Fragmentos de espada flotantes",
     "category": "Magic Weapon",
     "tier": 4,
@@ -781,9 +889,10 @@
     "features": [
       "**Poderoso:** Con un ataque exitoso, tira un dado de daño adicional y descarta el resultado más bajo."
     ],
-    "description": "Tier 4 · Rasgo: Instinto · Rango: Cerca · Daño: d8+9 mágico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Instinto · Rango: Cerca · Daño: d8+9 mágico · Carga: Una mano"
   },
   {
+    "id": "equipment.magic-weapons.bloodstaff",
     "name": "Bastón de sangre",
     "category": "Magic Weapon",
     "tier": 4,
@@ -795,10 +904,20 @@
     "features": [
       "**Doloroso:** Cada vez que realices un ataque exitoso, debes marcar un Estrés."
     ],
-    "description": "Tier 4 · Rasgo: Instinto · Rango: Lejos · Daño: d20+7 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Instinto · Rango: Lejos · Daño: d20+7 mágico · Carga: Dos manos",
+    "effects": [
+      {
+        "id": "painful-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
-    "name": "arco de cardo",
+    "id": "equipment.magic-weapons.thistlebow",
+    "name": "Arco de cardo",
     "category": "Magic Weapon",
     "tier": 4,
     "trait": "Instinct",
@@ -809,9 +928,20 @@
     "features": [
       "**Fiable:** +1 a las tiradas de ataque"
     ],
-    "description": "Tier 4 · Rasgo: Instinto · Rango: Lejos · Daño: d6+13 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Instinto · Rango: Lejos · Daño: d6+13 mágico · Carga: Dos manos",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.magic-weapons.wand-of-essek",
     "name": "Varita de Essek",
     "category": "Magic Weapon",
     "tier": 4,
@@ -823,10 +953,11 @@
     "features": [
       "**Distorsión temporal:** Puedes elegir el objetivo de tu ataque después de realizar tu tirada de ataque."
     ],
-    "description": "Tier 4 · Rasgo: Conocimiento · Rango: Lejos · Daño: d8+13 mágico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Conocimiento · Rango: Lejos · Daño: d8+13 mágico · Carga: Una mano"
   },
   {
-    "name": "Revólver Mago",
+    "id": "equipment.magic-weapons.magus-revolver",
+    "name": "Revólver mago",
     "category": "Magic Weapon",
     "tier": 4,
     "trait": "Finesse",
@@ -837,9 +968,19 @@
     "features": [
       "**Recarga:** Después de realizar un ataque, tira un d6. Con un resultado de 1, debes marcar un Estrés para recargar esta arma antes de poder dispararla nuevamente."
     ],
-    "description": "Tier 4 · Rasgo: Fineza · Rango: Muy lejos · Daño: d6+13 mágico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Fineza · Rango: Muy lejos · Daño: d6+13 mágico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "reloading-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.magic-weapons.fusion-gloves",
     "name": "Guantes de fusión",
     "category": "Magic Weapon",
     "tier": 4,
@@ -849,8 +990,8 @@
     "damageType": "mag",
     "burden": "Two-Handed",
     "features": [
-      "**Vinculado:** Obtén una bonificación a tus tiradas de daño igual a tu nivel."
+      "**Vinculado:** Gana una bonificación a tus tiradas de daño igual a tu nivel."
     ],
-    "description": "Tier 4 · Rasgo: Conocimiento · Rango: Muy lejos · Daño: d6+9 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Conocimiento · Rango: Muy lejos · Daño: d6+9 mágico · Carga: Dos manos"
   }
 ]

@@ -8,7 +8,7 @@ export function SiteFooter() {
   const { language } = useLanguage();
 
   return (
-    <footer className="border-t border-edge bg-abyss/60 py-5 text-center">
+    <footer data-site-footer className="border-t border-edge bg-abyss/60 py-5 text-center">
       <Link
         href={"/about" as Route}
         className="font-display text-[11px] font-semibold tracking-widest uppercase text-haze transition-colors hover:text-mist"

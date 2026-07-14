@@ -1,0 +1,571 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { CardActionControl } from "@/components/character-cards/action-control";
+import {
+  CardActionButton,
+  CardStateBox,
+  SheetCard,
+} from "@/components/character-cards/card-template";
+import { watermarkForDomain } from "@/components/character-cards/card-watermark";
+import { ChangeShapeControl } from "@/components/character-cards/change-shape";
+import {
+  copy,
+  coverageCopy,
+  humanize,
+} from "@/components/character-cards/copy";
+import { CardStateControl } from "@/components/character-cards/state-control";
+import type { CharacterCardsCommands } from "@/components/character-cards/types";
+import { FloatingModule } from "@/components/ui/floating-module";
+import { getCard } from "@/lib/card-catalog";
+import { fixedActionCosts, isOneStepAction } from "@/lib/card-chips";
+import {
+  getCardActionAvailability,
+  isCardActionConditionMet,
+  isMixedAncestryInstance,
+  resolveCardUsageLimit,
+  resolveEffectiveCardFeatures,
+  resolveOriginalCardFeatures,
+  type CardCompletedRollResult,
+  type CharacterCardInstance,
+  type ExecuteCardActionInput,
+} from "@/lib/card-runtime";
+import type {
+  CardActionDefinition,
+  CardFeatureDefinition,
+  CardMechanic,
+  CardStateDefinition,
+  ResolvedCard,
+} from "@/lib/card-types";
+import { cardActionErrorText } from "@/lib/card-ui";
+import { resourceLanguage, t, type Language } from "@/lib/i18n-core";
+import type { PlayerCharacterSheet } from "@/lib/player-character";
+
+export type SheetCardZone = "always" | "loadout" | "vault";
+
+const costLabel = {
+  hope: copy.chipHope,
+  stress: copy.chipStress,
+  hp: copy.chipHp,
+  armorSlots: copy.chipArmorSlots,
+} as const;
+
+const statusClass = (on: boolean) =>
+  `rounded-lg border px-2.5 py-1.5 text-[13px] leading-snug ${
+    on ? "border-gold-dim bg-gold/10 text-gold-bright" : "border-edge text-ash"
+  }`;
+
+/** What is open in a floating module from this card. */
+type OpenModule =
+  | { kind: "action"; feature: CardFeatureDefinition; action: CardActionDefinition }
+  | { kind: "choice"; feature: CardFeatureDefinition; state: CardStateDefinition };
+
+/**
+ * One card of the Sheet: its complete official text in the body, and every
+ * action and state of its features as controls on the card. An action that
+ * only applies a fixed cost runs with one press; one that needs input opens a
+ * floating module with the full action control.
+ */
+export function SheetCardEntry({
+  language,
+  character,
+  cards,
+  entry,
+  zone,
+  position,
+  total,
+  completedRoll,
+  immunities,
+  damageProficiencyModifiers,
+  longRestPlanning,
+  extraControls,
+  tag,
+  onExecute,
+  onStateChange,
+  onShapeshifterFeatureChange,
+  onShapeshifterReturn,
+}: {
+  language: Language;
+  character: PlayerCharacterSheet;
+  cards: readonly CharacterCardInstance[];
+  entry: { instance: CharacterCardInstance; card: ResolvedCard };
+  zone: SheetCardZone;
+  /** 1-based position of the card in its carousel, and the carousel's size. */
+  position: number;
+  total: number;
+  completedRoll?: CardCompletedRollResult;
+  immunities: ReturnType<
+    typeof import("@/lib/card-runtime").deriveActiveCardDamageImmunities
+  >;
+  damageProficiencyModifiers: ReturnType<
+    typeof import("@/lib/card-runtime").deriveActiveCardDamageProficiencyModifiers
+  >;
+  longRestPlanning: boolean;
+  /** Controls a host adds to this card (Beastform on the Druid card). */
+  extraControls?: ReactNode;
+  /** Mark shown at the card's corner (homebrew). */
+  tag?: string;
+  onExecute: (input: ExecuteCardActionInput) => void;
+  onStateChange: CharacterCardsCommands["changeState"];
+  onShapeshifterFeatureChange?: CharacterCardsCommands["changeShapeshifterFeature"];
+  onShapeshifterReturn?: CharacterCardsCommands["returnToOriginalForm"];
+}) {
+  const { instance, card } = entry;
+  const [open, setOpen] = useState<OpenModule | null>(null);
+  const inactive = zone === "vault";
+  const isPermanentVaultCard =
+    card.family === "domain" && card.loadoutPolicy.vaultPermanent;
+  const mixedAncestry = isMixedAncestryInstance(instance);
+  const ancestry = cards.find(
+    (candidate) =>
+      candidate.location.kind === "always" &&
+      (candidate.composition?.kind === "mixedAncestry" ||
+        candidate.definitionId.startsWith("ancestry.")),
+  );
+  const activeAncestryFeatures = instance.definitionId.startsWith("ancestry.")
+    ? new Set(
+        resolveEffectiveCardFeatures(instance).map(({ feature }) => feature.id),
+      )
+    : null;
+  const originalAncestryFeatures = mixedAncestry
+    ? resolveOriginalCardFeatures(instance)
+    : [];
+  const assumedForm = instance.shapeshifterFeature
+    ? getCard(
+        instance.shapeshifterFeature.definitionId,
+        resourceLanguage(language),
+      )
+    : undefined;
+  const armorUnequipped = !character.equipment.some(
+    (item) => item.equippedSlot === "armor",
+  );
+
+  const eyebrow =
+    card.family === "domain"
+      ? `${card.domain} · ${card.cardType}`
+      : card.family === "transformation"
+        ? t(copy.transformationCategory, language)
+        : card.family;
+  const place = `${position}/${total}`;
+  const footer =
+    card.family === "domain"
+      ? [
+          inactive
+            ? t(isPermanentVaultCard ? copy.permanent : copy.vault, language)
+            : undefined,
+          t(copy.footerLevel, language).replace("{level}", String(card.level)),
+          t(copy.footerRecall, language).replace(
+            "{cost}",
+            String(card.recallCost),
+          ),
+          place,
+        ]
+          .filter(Boolean)
+          .join(" · ")
+      : `${t(copy.footerAlways, language)} · ${place}`;
+
+  const actionLabel = (
+    feature: CardFeatureDefinition,
+    action: CardActionDefinition,
+  ) => {
+    const cost = fixedActionCosts(feature, action)
+      .map((item) => `${item.amount} ${t(costLabel[item.resource], language)}`)
+      .join(" + ");
+    return cost ? `${humanize(action.id)} · ${cost}` : humanize(action.id);
+  };
+
+  const body: ReactNode[] = [];
+  const controls: ReactNode[] = [];
+
+  if (card.family === "transformation") {
+    body.push(
+      <div key="transformation" className="flex flex-col gap-2">
+        {card.content.description ? <p>{card.content.description}</p> : null}
+        {card.content.guide ? (
+          <details className="rounded-lg border border-edge px-2.5">
+            <summary className="flex min-h-11 cursor-pointer items-center text-bone focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright">
+              {t(copy.rulesStory, language)}
+            </summary>
+            <p className="pb-2">{card.content.guide}</p>
+          </details>
+        ) : null}
+        <p className="text-xs text-mist">
+          Daggerheart SRD 2.0 · Transformations
+        </p>
+      </div>,
+    );
+  }
+  const feedTokens = instance.states["feed.feed-tokens"];
+  if (
+    instance.definitionId === "transformation.vampire" &&
+    feedTokens?.kind === "tokens" &&
+    feedTokens.value === 0
+  ) {
+    body.push(
+      <p key="vampire" role="status" className={statusClass(true)}>
+        {t(copy.vampireNoTokens, language)}
+      </p>,
+    );
+  }
+  if (mixedAncestry) {
+    body.push(
+      <div key="mixed" className={statusClass(false)}>
+        <p className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-gold">
+          {t(
+            instance.shapeshifterFeature
+              ? copy.originalMixedSources
+              : copy.mixedSources,
+            language,
+          )}
+        </p>
+        <p>
+          {t(copy.topFeature, language)}:{" "}
+          {card.content.details?.topSourceName ??
+            getCard(
+              instance.composition.top.definitionId,
+              resourceLanguage(language),
+            )?.content.name ??
+            instance.composition.top.definitionId}
+        </p>
+        <p>
+          {t(copy.bottomFeature, language)}:{" "}
+          {card.content.details?.bottomSourceName ??
+            getCard(
+              instance.composition.bottom.definitionId,
+              resourceLanguage(language),
+            )?.content.name ??
+            instance.composition.bottom.definitionId}
+        </p>
+      </div>,
+    );
+  }
+  if (
+    instance.definitionId === "transformation.shapeshifter" &&
+    ancestry &&
+    onShapeshifterFeatureChange &&
+    onShapeshifterReturn
+  ) {
+    controls.push(
+      <div key="change-shape" className="flex-[1_1_100%]">
+        <ChangeShapeControl
+          language={language}
+          originalAncestry={character.ancestry}
+          current={ancestry.shapeshifterFeature ?? null}
+          onAssume={onShapeshifterFeatureChange}
+          onReturn={onShapeshifterReturn}
+        />
+      </div>,
+    );
+  }
+
+  card.features.forEach((feature, featureIndex) => {
+    const featureActive =
+      !activeAncestryFeatures || activeAncestryFeatures.has(feature.id);
+    const content = card.content.features[featureIndex];
+    const originalPosition = originalAncestryFeatures.find(
+      (original) => original.feature.id === feature.id,
+    )?.position;
+    const isAssumedFeature =
+      instance.shapeshifterFeature?.featureId === feature.id;
+    const featureName = content?.name ?? feature.id;
+    const featureImmunities = immunities.filter(
+      (immunity) =>
+        immunity.source.instanceId === instance.id &&
+        immunity.source.featureId === feature.id,
+    );
+    const hasArmorUnequippedBenefits = feature.mechanics.some(
+      (mechanic) =>
+        mechanic.kind === "statModifier" &&
+        mechanic.condition?.kind === "armorUnequipped",
+    );
+    const declaresDamageProficiency = feature.mechanics.some(
+      (mechanic) => mechanic.kind === "damageProficiencyModifier",
+    );
+    const activeDamageProficiency = damageProficiencyModifiers.find(
+      (modifier) =>
+        modifier.source.instanceId === instance.id &&
+        modifier.source.featureId === feature.id,
+    );
+
+    body.push(
+      <section key={feature.id} className="flex flex-col gap-1.5">
+        {featureName !== card.content.name ? (
+          <h4 className="font-semibold text-bone">{featureName}</h4>
+        ) : null}
+        {/* Items of a list sit on consecutive lines. */}
+        <p>{content?.rulesText?.replace(/\n\n(?=[-•] )/g, "\n")}</p>
+        <p className="flex flex-wrap gap-x-2 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-mist">
+          <span>{t(coverageCopy[feature.mechanicalCoverage], language)}</span>
+          {originalPosition ? (
+            <span>
+              {t(
+                originalPosition === "top"
+                  ? copy.topFeature
+                  : copy.bottomFeature,
+                language,
+              )}
+            </span>
+          ) : null}
+          {isAssumedFeature ? (
+            <span className="text-gold">
+              {t(copy.shapeshifterAssumed, language).replace(
+                "{ancestry}",
+                assumedForm?.content.name ?? "",
+              )}
+            </span>
+          ) : null}
+        </p>
+        {!featureActive ? (
+          <p className="text-xs text-gold">
+            {t(copy.shapeshifterInactive, language)}
+          </p>
+        ) : null}
+        {featureImmunities.map((immunity) => (
+          <p
+            key={immunity.source.mechanicId}
+            role="status"
+            className={statusClass(true)}
+          >
+            {t(copy.immunityActive, language).replace(
+              "{type}",
+              humanize(immunity.damageType),
+            )}
+          </p>
+        ))}
+        {hasArmorUnequippedBenefits ? (
+          <p role="status" className={statusClass(armorUnequipped)}>
+            {t(
+              armorUnequipped ? copy.bareBonesActive : copy.bareBonesInactive,
+              language,
+            )}
+          </p>
+        ) : null}
+        {declaresDamageProficiency ? (
+          <p
+            role="status"
+            className={statusClass(activeDamageProficiency !== undefined)}
+          >
+            {activeDamageProficiency
+              ? t(copy.damageProficiencyActive, language).replace(
+                  "{value}",
+                  String(activeDamageProficiency.value),
+                )
+              : t(copy.damageProficiencyInactive, language)}
+          </p>
+        ) : null}
+      </section>,
+    );
+
+    if (!featureActive) return;
+
+    if (!inactive) {
+      const visibleActions = feature.actions.filter(
+        (action) =>
+          action.trigger.kind !== "manual" ||
+          isCardActionConditionMet({
+            character,
+            cards,
+            source: instance,
+            feature,
+            action,
+          }),
+      );
+      for (const action of visibleActions) {
+        const key = `${feature.id}.${action.id}`;
+        if (!isOneStepAction(feature, action)) {
+          controls.push(
+            <CardActionButton
+              key={key}
+              onClick={() => setOpen({ kind: "action", feature, action })}
+            >
+              {actionLabel(feature, action)} <span aria-hidden="true">›</span>
+            </CardActionButton>,
+          );
+          continue;
+        }
+        const input: ExecuteCardActionInput = {
+          character,
+          cards,
+          sourceInstanceId: instance.id,
+          featureId: feature.id,
+          actionId: action.id,
+          selectedDice: [],
+          selections: {},
+          inputs: {},
+        };
+        const availability = getCardActionAvailability(input);
+        controls.push(
+          <CardActionButton
+            key={key}
+            variant={fixedActionCosts(feature, action).length > 0 ? "cost" : "plain"}
+            disabledReason={
+              availability.available
+                ? undefined
+                : cardActionErrorText(availability.reason, language, {
+                    condition: availability.condition,
+                    feature,
+                  })
+            }
+            onClick={() => onExecute(input)}
+          >
+            {actionLabel(feature, action)}
+          </CardActionButton>,
+        );
+      }
+    }
+
+    for (const state of feature.states) {
+      const key = `${feature.id}.${state.id}`;
+      const value = instance.states[key];
+      if (!value) continue;
+      // A permanent choice is changed in a floating module from its card.
+      if (state.kind === "multiSelect" && value.kind === "multiSelect") {
+        const editable = !inactive || isPermanentVaultCard;
+        controls.push(
+          <CardStateBox
+            key={key}
+            label={`${state.label}: ${
+              value.values.map(humanize).join(" · ") || "—"
+            }`}
+          >
+            {editable ? (
+              <button
+                type="button"
+                onClick={() => setOpen({ kind: "choice", feature, state })}
+                className="min-h-9 rounded-lg border border-gold-dim pointer-coarse:min-h-11 px-2.5 text-sm text-gold-bright hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright"
+              >
+                {t(copy.changeChoice, language)}{" "}
+                <span aria-hidden="true">›</span>
+              </button>
+            ) : null}
+          </CardStateBox>,
+        );
+        continue;
+      }
+      controls.push(
+        <CardStateControl
+          key={key}
+          language={language}
+          character={character}
+          cards={cards}
+          state={state}
+          source={instance}
+          feature={feature}
+          value={value}
+          usageLimit={
+            state.kind === "usage"
+              ? resolveCardUsageLimit(character, cards, instance, feature, state)
+              : undefined
+          }
+          readOnly={inactive}
+          longRestWindowOpen={longRestPlanning}
+          onChange={(operation, nextValue) =>
+            onStateChange(instance.id, feature.id, state.id, operation, nextValue)
+          }
+        />,
+      );
+    }
+
+    if (!inactive) {
+      const summaryMechanic = feature.mechanics.find(
+        (mechanic): mechanic is Extract<CardMechanic, { kind: "roll" }> =>
+          mechanic.kind === "roll" && mechanic.summaryStateId !== undefined,
+      );
+      if (
+        summaryMechanic &&
+        completedRoll?.characterId === character.id &&
+        completedRoll.source?.instanceId === instance.id &&
+        completedRoll.source.featureId === feature.id &&
+        completedRoll.source.mechanicId === summaryMechanic.id &&
+        completedRoll.summaryValue !== undefined
+      ) {
+        const stateId = summaryMechanic.summaryStateId!;
+        const summaryValue = completedRoll.summaryValue;
+        controls.push(
+          <CardActionButton
+            key={`${feature.id}.summary`}
+            onClick={() =>
+              onStateChange(instance.id, feature.id, stateId, "set", summaryValue)
+            }
+          >
+            {t(copy.applyRollSummary, language)
+              .replace("{state}", humanize(stateId))
+              .replace("{value}", String(summaryValue))}
+          </CardActionButton>,
+        );
+      }
+    }
+  });
+
+  if (extraControls) controls.push(extraControls);
+
+  return (
+    <>
+      <SheetCard
+        name={card.content.name}
+        eyebrow={eyebrow}
+        watermark={watermarkForDomain(
+          card.family === "domain" ? card.domain : undefined,
+        )}
+        tag={tag}
+        footer={footer}
+        controls={controls.length > 0 ? controls : undefined}
+      >
+        <div className="flex flex-col gap-3 whitespace-pre-line">{body}</div>
+      </SheetCard>
+      {open?.kind === "action" ? (
+        <FloatingModule
+          eyebrow={card.content.name}
+          title={humanize(open.action.id)}
+          closeLabel={t(copy.moduleClose, language)}
+          onClose={() => setOpen(null)}
+        >
+          <CardActionControl
+            language={language}
+            character={character}
+            cards={cards}
+            instance={instance}
+            feature={open.feature}
+            action={open.action}
+            completedRoll={completedRoll}
+            onExecute={(input) => {
+              onExecute(input);
+              setOpen(null);
+            }}
+          />
+        </FloatingModule>
+      ) : null}
+      {open?.kind === "choice" ? (
+        <FloatingModule
+          eyebrow={card.content.name}
+          title={open.state.label}
+          closeLabel={t(copy.moduleClose, language)}
+          onClose={() => setOpen(null)}
+        >
+          <div className="flex flex-wrap">
+            <CardStateControl
+              language={language}
+              character={character}
+              cards={cards}
+              state={open.state}
+              source={instance}
+              feature={open.feature}
+              value={instance.states[`${open.feature.id}.${open.state.id}`]}
+              readOnly={false}
+              longRestWindowOpen={longRestPlanning}
+              onChange={(operation, nextValue) =>
+                onStateChange(
+                  instance.id,
+                  open.feature.id,
+                  open.state.id,
+                  operation,
+                  nextValue,
+                )
+              }
+            />
+          </div>
+        </FloatingModule>
+      ) : null}
+    </>
+  );
+}

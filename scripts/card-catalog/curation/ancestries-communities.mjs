@@ -1,0 +1,130 @@
+import {
+  constant,
+  reference,
+  usage,
+  override,
+  manualFeature,
+  manualAction,
+  resourceCostFeature,
+} from "../dsl.mjs";
+
+const manualAncestryFeatures = {
+  "ancestry.clank#purposeful-design": "The permanent Experience choice belongs to character creation and the core Experience editor; duplicating it on the card would create competing state.",
+  "ancestry.clank#efficient": "Downtime move selection and counting are resolved by the table during a rest.",
+  "ancestry.faun#caprine-leap": "Movement permission, obstacles, gaps, and barriers are narrative table facts.",
+  "ancestry.firbolg#unshakable": "The player can roll the d6 generically and omit the Stress mark on a 6; no persistent card state changes.",
+  "ancestry.fungril#fungril-network": "The generic roller covers the Instinct Roll and communication is narrative.",
+  "ancestry.goblin#surefooted": "Contextual Agility disadvantage is assembled by the player in the generic dice pool.",
+  "ancestry.halfling#internal-compass": "The Hope Die reroll is handled by the player's generic dice controls and changes no persistent state.",
+  "ancestry.infernis#dread-visage": "Hostility, intimidation, and advantage are contextual table judgments.",
+  "ancestry.katari#retracting-claws": "The generic Agility Roll is sufficient and Vulnerable belongs to an external target.",
+  "ancestry.orc#sturdy": "Adversary attack disadvantage is GM-owned; the sheet already displays the player's remaining Hit Points.",
+  "ancestry.ribbet#amphibious": "Breathing and movement permissions are narrative.",
+  "ancestry.simiah#natural-climber": "Balancing, climbing, and advantage are contextual dice choices.",
+};
+for (const [key, reason] of Object.entries(manualAncestryFeatures)) {
+  const [cardId, featureId] = key.split("#");
+  override(cardId, featureId, manualFeature(reason));
+}
+
+const manualCommunityFeatures = {
+  "community.highborne#privilege": "Nobility, negotiation, reputation, and advantage are contextual table judgments.",
+  "community.loreborne#well-read": "Historical, cultural, and political relevance is contextual table knowledge.",
+  "community.ridgeborne#steady": "Terrain, environment, survival knowledge, and advantage are contextual.",
+  "community.slyborne#scoundrel": "Criminal context, lies, hiding, and advantage are narrative table facts.",
+  "community.underborne#low-light-living": "Lighting, shadow, activity, and advantage are table facts.",
+  "community.wildborne#lightfoot": "Silent movement and any applicable advantage are narrative table facts.",
+};
+for (const [key, reason] of Object.entries(manualCommunityFeatures)) {
+  const [cardId, featureId] = key.split("#");
+  override(cardId, featureId, manualFeature(reason));
+}
+
+override("ancestry.drakona", "elemental-breath", {
+  mechanicalCoverage: "structured",
+  attackProfiles: [{ id: "elemental-breath", label: "Elemental Breath", range: "Very Close", trait: "instinct", damage: { kind: "fixed", expression: "d8", damageType: "Magical" } }],
+  states: [], mechanics: [], actions: [],
+});
+override("ancestry.galapa", "shell", {
+  mechanicalCoverage: "structured", states: [],
+  mechanics: [
+    { id: "major-threshold", kind: "statModifier", stat: "majorThreshold", operation: "add", value: reference("proficiency") },
+    { id: "severe-threshold", kind: "statModifier", stat: "severeThreshold", operation: "add", value: reference("proficiency") },
+  ], actions: [],
+});
+override("ancestry.giant", "endurance", { mechanicalCoverage: "structured", states: [], mechanics: [{ id: "max-hp", kind: "statModifier", stat: "maxHp", operation: "add", value: constant(1) }], actions: [] });
+override("ancestry.human", "high-stamina", { mechanicalCoverage: "structured", states: [], mechanics: [{ id: "max-stress", kind: "statModifier", stat: "maxStress", operation: "add", value: constant(1) }], actions: [] });
+override("ancestry.simiah", "nimble", { mechanicalCoverage: "structured", states: [], mechanics: [{ id: "evasion", kind: "statModifier", stat: "evasion", operation: "add", value: constant(1) }], actions: [] });
+
+for (const [cardId, featureId, resource, amount, actionId] of [
+  ["ancestry.drakona", "scales", "stress", 1, "use-scales"],
+  ["ancestry.dwarf", "thick-skin", "stress", 2, "use-thick-skin"],
+  ["ancestry.dwarf", "increased-fortitude", "hope", 3, "use-increased-fortitude"],
+  ["ancestry.elf", "quick-reactions", "stress", 1, "use-quick-reactions"],
+  ["ancestry.faerie", "wings", "stress", 1, "use-wings"],
+  ["ancestry.faun", "kick", "stress", 1, "use-kick"],
+  ["ancestry.firbolg", "charge", "stress", 1, "use-charge"],
+  ["ancestry.fungril", "death-connection", "stress", 1, "use-death-connection"],
+  ["ancestry.human", "adaptability", "stress", 1, "use-adaptability"],
+  ["ancestry.infernis", "fearless", "stress", 2, "use-fearless"],
+  ["ancestry.katari", "feline-instincts", "hope", 2, "use-feline-instincts"],
+  ["ancestry.orc", "tusks", "hope", 1, "use-tusks"],
+  ["ancestry.ribbet", "long-tongue", "stress", 1, "use-long-tongue"],
+]) override(cardId, featureId, resourceCostFeature(resource, amount, actionId));
+
+override("ancestry.ribbet", "long-tongue", {
+  ...resourceCostFeature("stress", 1, "use-long-tongue"),
+  attackProfiles: [{ id: "long-tongue", label: "Long Tongue", range: "Close", trait: "finesse", damage: { kind: "fixed", expression: "d12", damageType: "Physical" } }],
+});
+
+override("ancestry.faerie", "luckbender", {
+  mechanicalCoverage: "partial", states: [usage("luckbender-use", "Luckbender", "session", "onActivation")],
+  mechanics: [{ id: "hope-cost", kind: "resource", resource: "hope", operation: "spend", amount: constant(3) }],
+  actions: [manualAction("use-luckbender", [{ mechanicId: "hope-cost", role: "cost" }], { usageStateId: "luckbender-use" })],
+});
+override("ancestry.galapa", "retract", {
+  mechanicalCoverage: "partial", states: [{ id: "retracted", kind: "toggle", label: "Retracted", default: false }],
+  mechanics: [
+    { id: "stress-cost", kind: "resource", resource: "stress", operation: "mark", amount: constant(1) },
+    { id: "set-retracted", kind: "state", stateId: "retracted", operation: "set", value: true },
+  ],
+  actions: [manualAction("retract", [{ mechanicId: "stress-cost", role: "cost" }, { mechanicId: "set-retracted", role: "effect" }])],
+});
+override("ancestry.giant", "reach", { mechanicalCoverage: "partial", states: [], mechanics: [], actions: [] });
+override("ancestry.goblin", "danger-sense", {
+  mechanicalCoverage: "partial", states: [usage("danger-sense-use", "Danger Sense", "rest", "onActivation")],
+  mechanics: [{ id: "stress-cost", kind: "resource", resource: "stress", operation: "mark", amount: constant(1) }],
+  actions: [manualAction("use-danger-sense", [{ mechanicId: "stress-cost", role: "cost" }], { usageStateId: "danger-sense-use" })],
+});
+// "At the start of each session, everyone in your party gains a Hope." The card
+// offers the character's own Hope on demand and Start session runs the same
+// action; the per-session use keeps the two from both applying it.
+override("ancestry.halfling", "luckbringer", {
+  mechanicalCoverage: "partial",
+  states: [usage("luckbringer-use", "Luckbringer", "session", "onActivation")],
+  mechanics: [{ id: "session-hope", kind: "resource", resource: "hope", operation: "gain", amount: constant(1) }],
+  actions: [manualAction("gain-session-hope", [{ mechanicId: "session-hope", role: "effect" }], { usageStateId: "luckbringer-use", lifecycleEvent: "sessionStart" })],
+});
+// "During a rest, you can drop into a trance to choose an additional downtime
+// move." The player turns the trance on for a rest; the rest ends it.
+override("ancestry.elf", "celestial-trance", {
+  mechanicalCoverage: "partial",
+  states: [{ id: "trance", kind: "toggle", label: "Trance", default: false, transitions: [{ event: "rest", operation: "clear" }] }],
+  mechanics: [], actions: [],
+});
+
+override("community.orderborne", "dedicated", {
+  mechanicalCoverage: "partial", states: [usage("dedicated-use", "Dedicated", "rest", "onActivation")], mechanics: [],
+  actions: [manualAction("use-dedicated", [], { usageStateId: "dedicated-use" })],
+});
+override("community.seaborne", "know-the-tide", {
+  mechanicalCoverage: "partial",
+  states: [{ id: "tide-tokens", kind: "tokens", label: "Know the Tide tokens", minimum: 0, maximum: reference("level"), transitions: [{ event: "sessionEnd", operation: "clear" }] }],
+  mechanics: [], actions: [],
+});
+override("community.wanderborne", "nomadic-pack", {
+  mechanicalCoverage: "partial", states: [usage("nomadic-pack-use", "Nomadic Pack", "session", "onActivation")],
+  mechanics: [{ id: "hope-cost", kind: "resource", resource: "hope", operation: "spend", amount: constant(1) }],
+  actions: [manualAction("use-nomadic-pack", [{ mechanicId: "hope-cost", role: "cost" }], { usageStateId: "nomadic-pack-use" })],
+});
+

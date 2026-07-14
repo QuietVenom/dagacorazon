@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hoja de personaje — Ushi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a13}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#2a2a45 transparent}
+a{color:#d4a843}a:hover{color:#f0d060}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.35}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #f0d060;outline-offset:-2px}
+sc-if,sc-for{display:contents}
+@media (max-width:1180px){.sheet-traits{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
+@media (max-width:900px){
+.sheet-root{height:auto !important;overflow:visible !important}
+.sheet-body{grid-template-columns:minmax(0,1fr) !important}
+.sheet-rail{padding-right:14px !important}
+.sheet-nav{display:none !important}
+.sheet-track{min-height:460px}
+}
+</style>
+</helmet>
+<div id="sheet" class="sheet-root" style="position: relative; height: 100vh; min-height: 620px; display: flex; flex-direction: column; overflow: hidden; background: #0a0a13; color: #e8e4dc; font-family: 'Crimson Text', Georgia, serif">
+
+<header style="flex: none; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px; border-bottom: 1px solid #1e1e35; background: #0a0a13">
+<a href="#sheet" style="font-family: Cinzel, serif; font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: #d4a843; text-decoration: none">DAGACORAZÓN</a>
+<nav class="sheet-nav" aria-label="Principal" style="display: flex; gap: 4px">
+<a href="#sheet" style="display: flex; align-items: center; height: 44px; padding: 0 14px; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8698; text-decoration: none">Taller</a>
+<a href="#sheet" style="display: flex; align-items: center; height: 44px; padding: 0 14px; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8698; text-decoration: none">Mesa</a>
+<a href="#sheet" aria-current="page" style="display: flex; align-items: center; height: 32px; margin: 6px 0; padding: 0 14px; border-radius: 8px; background: #d4a843; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #11111f; text-decoration: none">Personajes</a>
+<a href="#sheet" style="display: flex; align-items: center; height: 44px; padding: 0 14px; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8698; text-decoration: none">Comunidad</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 14px; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase">
+<span style="color: #8a8698">ES</span>
+<a href="#sheet" style="display: flex; align-items: center; height: 44px; color: #d4a843; text-decoration: none">Entrar</a>
+</div>
+</header>
+
+<div class="sheet-body" style="flex: 1; min-height: 0; display: grid; grid-template-columns: {{railCols}}">
+
+<aside class="sheet-rail" aria-label="Estado del personaje" style="min-height: 0; display: flex; flex-direction: column; padding: 14px 0 16px 14px">
+<div style="position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; border: 1px solid #8a7230; border-radius: 4px; background: #11111f; box-shadow: inset 0 0 0 4px #11111f, inset 0 0 0 5px rgba(212, 168, 67, 0.3)">
+<sc-for list="{{corners}}" as="k" hint-placeholder-count="4">
+<span aria-hidden="true" style="position: absolute; top: {{k.top}}; right: {{k.right}}; bottom: {{k.bottom}}; left: {{k.left}}; width: 9px; height: 9px; transform: rotate(45deg); background: #d4a843; box-shadow: 0 0 0 3px #0a0a13"></span>
+</sc-for>
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px 14px 14px">
+
+<section aria-label="Identidad" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #d4a843">Hoja de personaje</span>
+<h1 style="margin: 0; font-family: Cinzel, serif; font-size: 30px; font-weight: 700; line-height: 1.05; letter-spacing: 0.04em; color: #e8e4dc">Ushi</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.3; color: #b9b5c6">Seraph · Winged Sentinel — Foundation · Infernal Elf · Seaborne</p>
+</div>
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 68px; height: 76px; border: 1px solid #d4a843; border-radius: 14px; background: #0e0e1b">
+<span style="font-family: 'Geist Mono', monospace; font-size: 26px; font-weight: 700; line-height: 1; color: #e8e4dc">10</span>
+<span style="font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #d4a843">Nivel</span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #8a8698">Tier 4</span>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="#sheet" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 10px; border: 1px solid #2a2a45; border-radius: 10px; background: #171728; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e8e4dc; text-decoration: none">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+Editar personaje</a>
+<button type="button" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 10px; border: 1px solid #d4a843; border-radius: 10px; background: rgba(212, 168, 67, 0.1); font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #f0d060">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+Descanso</button>
+</div>
+</section>
+
+<section aria-label="Competencia: 5 de 6" style="display: flex; flex-direction: column; align-items: center; gap: 7px">
+<div style="display: flex; align-items: center; gap: 10px; width: 100%">
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to right, transparent, #8a7230)"></span>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #d4a843">Competencia</h2>
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to left, transparent, #8a7230)"></span>
+</div>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 11px; min-height: 18px">
+<sc-for list="{{proficiency}}" as="pf" hint-placeholder-count="6">
+<span style="width: 12px; height: 12px; transform: rotate(45deg); border: 1.5px solid {{pf.bd}}; background: {{pf.bg}}"></span>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="Esperanza" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{hopeVitals}}" as="v" hint-placeholder-count="1">
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" aria-label="{{v.decLabel}}" disabled="{{v.atMin}}" onClick="{{v.dec}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">−</button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span aria-hidden="true" style="flex: 1; min-width: 0; height: 1px; background: linear-gradient(to right, transparent, #8a7230)"></span>
+<span style="flex: none; font-family: Cinzel, serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #d4a843">{{v.label}}</span>
+<span style="flex: none; font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 700; color: #e8e4dc">{{v.marked}}<span style="color: #8a8698">/{{v.total}}</span></span>
+<span aria-hidden="true" style="flex: 1; min-width: 0; height: 1px; background: linear-gradient(to left, transparent, #8a7230)"></span>
+</div>
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-height: 18px">
+<sc-for list="{{v.pips}}" as="pip" hint-placeholder-count="6">
+<span style="width: 11px; height: 11px; transform: rotate(45deg); border: 1.5px solid {{pip.bd}}; background: {{pip.bg}}"></span>
+</sc-for>
+</div>
+</div>
+<button type="button" aria-label="{{v.incLabel}}" disabled="{{v.atMax}}" onClick="{{v.inc}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">+</button>
+</div>
+</sc-for>
+</section>
+
+<span aria-hidden="true" style="flex: none; height: 1px; background: linear-gradient(to right, transparent, #d4a843, transparent)"></span>
+
+<section aria-label="Umbrales de daño" style="display: flex; align-items: stretch; gap: 4px; min-height: 48px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 8px 4px 4px 8px; background: #3a3270">
+<span style="font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #e8e4dc">Menor</span>
+<span style="font-size: 12px; line-height: 1.1; color: #cfcae6">Marca 1 PV</span>
+</div>
+<div style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; border: 2px solid #d4a843; border-radius: 8px; background: #e8e4dc; font-family: 'Geist Mono', monospace; font-size: 19px; font-weight: 700; color: #11111f">17</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 4px; background: #3a3270">
+<span style="font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #e8e4dc">Mayor</span>
+<span style="font-size: 12px; line-height: 1.1; color: #cfcae6">Marca 2 PV</span>
+</div>
+<div style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; border: 2px solid #d4a843; border-radius: 8px; background: #e8e4dc; font-family: 'Geist Mono', monospace; font-size: 19px; font-weight: 700; color: #11111f">25</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 4px 8px 8px 4px; background: #3a3270">
+<span style="font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #e8e4dc">Severo</span>
+<span style="font-size: 12px; line-height: 1.1; color: #cfcae6">Marca 3 PV</span>
+</div>
+</section>
+
+<section aria-label="Recursos" style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{vitals}}" as="v" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" aria-label="{{v.decLabel}}" disabled="{{v.atMin}}" onClick="{{v.dec}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">−</button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span aria-hidden="true" style="flex: 1; min-width: 0; height: 1px; background: linear-gradient(to right, transparent, #8a7230)"></span>
+<span style="flex: none; font-family: Cinzel, serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #d4a843">{{v.label}}</span>
+<span style="flex: none; font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 700; color: #e8e4dc">{{v.marked}}<span style="color: #8a8698">/{{v.total}}</span></span>
+<span aria-hidden="true" style="flex: 1; min-width: 0; height: 1px; background: linear-gradient(to left, transparent, #8a7230)"></span>
+</div>
+<div aria-hidden="true" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-height: 18px">
+<sc-for list="{{v.pips}}" as="pip" hint-placeholder-count="6">
+<span style="width: 11px; height: 11px; transform: rotate(45deg); border: 1.5px solid {{pip.bd}}; background: {{pip.bg}}"></span>
+</sc-for>
+</div>
+</div>
+<button type="button" aria-label="{{v.incLabel}}" disabled="{{v.atMax}}" onClick="{{v.inc}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">+</button>
+</div>
+</sc-for>
+</section>
+
+<section aria-label="Experiencias" style="display: flex; flex-direction: column; padding: 8px 10px; border: 1px solid #2a2a45; border-radius: 12px; background: #0e0e1b">
+<h2 style="margin: 0 0 4px; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #e8e4dc">Experiencias</h2>
+<sc-for list="{{experiences}}" as="x" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; border-top: 1px solid #1e1e35">
+<span style="min-width: 0; font-size: 15px; color: #e8e4dc">{{x.name}}</span>
+<span style="flex: none; padding: 1px 8px; border: 1px solid #8a7230; border-radius: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 700; color: #d4a843">{{x.mod}}</span>
+</div>
+</sc-for>
+</section>
+
+<p style="margin: auto 0 0; font-size: 12px; color: #8a8698">Guardado localmente</p>
+</div>
+</div>
+</aside>
+
+<main style="min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px">
+
+<section aria-label="Atributos del personaje" style="position: relative; flex: none; padding: 11px; border: 1px solid #8a7230; border-radius: 4px; background: #11111f; box-shadow: inset 0 0 0 4px #11111f, inset 0 0 0 5px rgba(212, 168, 67, 0.3)">
+<sc-for list="{{corners}}" as="k" hint-placeholder-count="4">
+<span aria-hidden="true" style="position: absolute; top: {{k.top}}; right: {{k.right}}; bottom: {{k.bottom}}; left: {{k.left}}; width: 9px; height: 9px; transform: rotate(45deg); background: #d4a843; box-shadow: 0 0 0 3px #0a0a13"></span>
+</sc-for>
+<div class="sheet-traits" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{traits}}" as="tr" hint-placeholder-count="6">
+<button type="button" aria-label="{{tr.aria}}" style="display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 8px 12px; border: 1px solid #2a2a45; border-radius: 12px; background: #171728; text-align: left">
+<span style="flex: none; font-family: 'Geist Mono', monospace; font-size: 24px; font-weight: 700; line-height: 1; color: #e8e4dc">{{tr.value}}</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d4a843">{{tr.label}}</span>
+<span style="font-size: 12px; line-height: 1.2; color: #8a8698">{{tr.verbs}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="Módulo de acción: defensas y armas activas" style="position: relative; flex: none; display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; padding: 11px; border: 1px solid #8a7230; border-radius: 4px; background: #11111f; box-shadow: inset 0 0 0 4px #11111f, inset 0 0 0 5px rgba(212, 168, 67, 0.3)">
+<sc-for list="{{corners}}" as="k" hint-placeholder-count="4">
+<span aria-hidden="true" style="position: absolute; top: {{k.top}}; right: {{k.right}}; bottom: {{k.bottom}}; left: {{k.left}}; width: 9px; height: 9px; transform: rotate(45deg); background: #d4a843; box-shadow: 0 0 0 3px #0a0a13"></span>
+</sc-for>
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 112px; padding: 8px; border: 1px solid #2a2a45; border-radius: 10px; background: #0e0e1b">
+<span style="font-family: 'Geist Mono', monospace; font-size: 26px; font-weight: 700; line-height: 1; color: #e8e4dc">8</span>
+<span style="font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #d4a843">Evasión</span>
+<span style="font-size: 12px; line-height: 1.2; color: #8a8698">Valor base 9 · −1</span>
+</div>
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 112px; padding: 8px; border: 1px solid #2a2a45; border-radius: 10px; background: #0e0e1b">
+<span style="font-family: 'Geist Mono', monospace; font-size: 26px; font-weight: 700; line-height: 1; color: #e8e4dc">5</span>
+<span style="font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #d4a843">Armadura</span>
+<span style="font-size: 12px; line-height: 1.2; color: #8a8698">Valor base 4 · +1</span>
+</div>
+<sc-for list="{{weapons}}" as="w" hint-placeholder-count="2">
+<div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 8px 10px; border: 1px solid #2a2a45; border-radius: 10px; background: #0e0e1b">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px">
+<div style="flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #d4a843">{{w.slot}}</span>
+<span style="font-size: 17px; font-weight: 600; line-height: 1.2; color: #e8e4dc">{{w.name}}</span>
+</div>
+<div style="display: flex; gap: 6px">
+<button type="button" aria-label="{{w.attackAria}}" style="flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 76px; min-height: 44px; border: 1px solid #2a2a45; border-radius: 8px; background: #171728">
+<span style="font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 700; line-height: 1; color: #e8e4dc">{{w.attack}}</span>
+<span style="font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8698">{{w.trait}}</span>
+</button>
+<button type="button" aria-label="{{w.damageAria}}" style="flex: none; min-width: 92px; padding: 0 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 44px; border: 1px solid #2a2a45; border-radius: 8px; background: #171728">
+<span style="font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 700; line-height: 1; color: #e8e4dc">{{w.damage}}</span>
+<span style="font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8698">{{w.damageType}}</span>
+</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px">
+<span style="font-size: 13px; line-height: 1.25; color: #8a8698">{{w.line}}</span>
+<sc-if value="{{w.hasFeature}}" hint-placeholder-val="{{ false }}">
+<span style="padding-left: 8px; border-left: 2px solid #8a7230; font-size: 13px; line-height: 1.25; color: #b9b5c6">{{w.feature}}</span>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section aria-label="Cartas del personaje" style="position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid #8a7230; border-radius: 4px; background: #11111f; box-shadow: inset 0 0 0 4px #11111f, inset 0 0 0 5px rgba(212, 168, 67, 0.3)">
+<sc-for list="{{corners}}" as="k" hint-placeholder-count="4">
+<span aria-hidden="true" style="position: absolute; top: {{k.top}}; right: {{k.right}}; bottom: {{k.bottom}}; left: {{k.left}}; width: 9px; height: 9px; transform: rotate(45deg); background: #d4a843; box-shadow: 0 0 0 3px #0a0a13"></span>
+</sc-for>
+
+<div role="tablist" aria-label="Secciones de la hoja" style="flex: none; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{tb.selected}}" onClick="{{tb.select}}" style="min-height: 44px; padding: 0 16px; border: 1px solid {{tb.bd}}; border-radius: 10px; background: {{tb.bg}}; color: {{tb.fg}}; font-family: Cinzel, serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">{{tb.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isCarousel}}" hint-placeholder-val="{{ true }}">
+<div role="tabpanel" aria-label="{{panelLabel}}" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px">
+
+<div style="flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px">
+<sc-if value="{{isVault}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px">
+<sc-for list="{{vaultFilters}}" as="fg" hint-placeholder-count="2">
+<div role="group" aria-label="{{fg.aria}}" style="display: flex; align-items: center; gap: 8px">
+<span style="font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d4a843">{{fg.label}}</span>
+<div style="display: flex; gap: 2px; padding: 3px; border: 1px solid #2a2a45; border-radius: 999px; background: #0e0e1b">
+<sc-for list="{{fg.options}}" as="op" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{op.selected}}" onClick="{{op.select}}" style="min-width: 36px; min-height: 36px; padding: 0 11px; border: 0; border-radius: 999px; background: {{op.bg}}; color: {{op.fg}}; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">{{op.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasSubs}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Tipo de carta" style="display: flex; gap: 2px; padding: 3px; border: 1px solid #2a2a45; border-radius: 999px; background: #0e0e1b">
+<sc-for list="{{subs}}" as="sb" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{sb.selected}}" onClick="{{sb.select}}" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: {{sb.bg}}; color: {{sb.fg}}; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">{{sb.label}}
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0">{{sb.count}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 8px">
+<sc-if value="{{showManage}}" hint-placeholder-val="{{ true }}">
+<a href="#sheet" style="margin-right: 6px; font-size: 14px">Gestionar Equipamiento y Bóveda</a>
+</sc-if>
+<button type="button" aria-label="Carta anterior" onClick="{{prev}}" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #8a7230; border-radius: 999px; background: transparent; color: #d4a843">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
+<button type="button" aria-label="Carta siguiente" onClick="{{next}}" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #8a7230; border-radius: 999px; background: transparent; color: #d4a843">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex; gap: 12px">
+<div id="domain-track" class="sheet-track" ref="{{setTrack}}" role="group" aria-label="{{trackLabel}}" tabIndex="0" style="flex: 1; min-width: 0; min-height: 0; display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 2px 2px 8px">
+<sc-if value="{{noCards}}" hint-placeholder-val="{{ false }}">
+<p style="margin: auto; font-size: 16px; color: #8a8698">Ninguna carta de la Bóveda coincide con estos filtros.</p>
+</sc-if>
+<sc-for list="{{carouselCards}}" as="d" hint-placeholder-count="5">
+<article aria-label="{{d.name}}" style="position: relative; flex: 0 0 clamp(264px, 30%, 340px); min-height: 0; display: flex; flex-direction: column; border: 1px solid #8a7230; border-radius: 18px; background: #1a1830; scroll-snap-align: start; overflow: hidden">
+<sc-if value="{{d.isValor}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#e8e4dc" stroke-width="0.9" stroke-linejoin="round" style="position: absolute; top: 50%; left: 50%; width: 68%; transform: translate(-50%, -50%); opacity: 0.07; pointer-events: none"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"></path><path d="M12 6v12"></path><path d="M7.5 10.5h9"></path></svg>
+</sc-if>
+<sc-if value="{{d.isSplendor}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#e8e4dc" stroke-width="0.9" stroke-linecap="round" style="position: absolute; top: 50%; left: 50%; width: 68%; transform: translate(-50%, -50%); opacity: 0.07; pointer-events: none"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4M4.6 4.6l2.8 2.8M16.6 16.6l2.8 2.8M4.6 19.4l2.8-2.8M16.6 7.4l2.8-2.8"></path></svg>
+</sc-if>
+<sc-if value="{{d.isSage}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#e8e4dc" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; top: 50%; left: 50%; width: 68%; transform: translate(-50%, -50%); opacity: 0.07; pointer-events: none"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16Z"></path><path d="M4 20 15 9"></path><path d="M9 15V9.5M9 15h5.5"></path></svg>
+</sc-if>
+<sc-if value="{{d.isFeature}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#e8e4dc" stroke-width="0.9" stroke-linejoin="round" style="position: absolute; top: 50%; left: 50%; width: 68%; transform: translate(-50%, -50%); opacity: 0.07; pointer-events: none"><path d="M12 2 22 12 12 22 2 12Z"></path><path d="M12 7l5 5-5 5-5-5Z"></path></svg>
+</sc-if>
+<div style="position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 14px 16px 0; text-align: center">
+<span style="font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d4a843">{{d.eyebrow}}</span>
+<h3 style="margin: 0; font-family: Cinzel, serif; font-size: 19px; font-weight: 700; line-height: 1.15; letter-spacing: 0.03em; color: #e8e4dc">{{d.name}}</h3>
+</div>
+<span aria-hidden="true" style="position: relative; flex: none; height: 1px; margin: 12px 18px 0; background: linear-gradient(to right, transparent, #d4a843, transparent)"></span>
+<div style="position: relative; flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px">
+<p style="margin: 0; white-space: pre-line; font-size: 14.5px; line-height: 1.35; color: #c9c5d6">{{d.text}}</p>
+</div>
+<sc-if value="{{d.hasControls}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px">
+<sc-for list="{{d.actions}}" as="a" hint-placeholder-count="2">
+<button type="button" disabled="{{a.disabled}}" title="{{a.title}}" onClick="{{a.run}}" style="flex: 1 1 120px; min-height: 44px; padding: 4px 8px; border: 1px solid {{a.bd}}; border-radius: 10px; background: {{a.bg}}; font-size: 14px; line-height: 1.2; color: #f0d060">{{a.label}}</button>
+</sc-for>
+<sc-for list="{{d.states}}" as="st" hint-placeholder-count="1">
+<span style="flex: 1 1 100%; padding: 8px 12px; border: 1px solid #2a2a45; border-radius: 10px; background: #0e0e1b; font-size: 14px; line-height: 1.2; color: #b9b5c6">{{st.label}}</span>
+</sc-for>
+<sc-if value="{{d.hasUsage}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 12px; border: 1px solid #2a2a45; border-radius: 10px; background: #0e0e1b">
+<span style="font-size: 14px; color: #b9b5c6">{{d.usageLabel}}</span>
+<span style="display: flex; gap: 4px">
+<button type="button" aria-label="{{d.usageDecLabel}}" disabled="{{d.usageAtMin}}" onClick="{{d.usageDec}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">−</button>
+<button type="button" aria-label="{{d.usageIncLabel}}" disabled="{{d.usageAtMax}}" onClick="{{d.usageInc}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">+</button>
+</span>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<div style="position: relative; flex: none; padding: 7px 12px; border-top: 1px solid #2a2a45; text-align: center; font-size: 13px; color: #8a8698">{{d.footer}}</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{isInventory}}" hint-placeholder-val="{{ false }}">
+<aside aria-label="Oro" style="flex: none; width: 150px; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 1px solid #8a7230; border-radius: 14px; background: #0e0e1b">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to right, transparent, #8a7230)"></span>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #d4a843">Oro</h2>
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to left, transparent, #8a7230)"></span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 8px; border: 1px solid #2a2a45; border-radius: 12px; background: #171728">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#d4a843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="29" cy="14" rx="12" ry="5.5" fill="#3d3423"></ellipse><path d="M17 14v7c0 3 5.4 5.5 12 5.5S41 24 41 21v-7"></path><path d="M7 29v7c0 3 5.4 5.5 12 5.5S31 39 31 36v-7Z" fill="#171728"></path><ellipse cx="19" cy="29" rx="12" ry="5.5" fill="#3d3423"></ellipse></svg>
+<span style="font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d4a843">Puñados</span>
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<button type="button" aria-label="Quitar un puñado" disabled="{{gold.handfuls.atMin}}" onClick="{{gold.handfuls.dec}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">−</button>
+<span style="flex: 1; text-align: center; font-family: 'Geist Mono', monospace; font-size: 24px; font-weight: 700; line-height: 1; color: #e8e4dc">{{gold.handfuls.value}}</span>
+<button type="button" aria-label="Añadir un puñado" onClick="{{gold.handfuls.inc}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">+</button>
+</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 8px; border: 1px solid #2a2a45; border-radius: 12px; background: #171728">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#d4a843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15C10 21 6 28 6 34c0 6 7 9 18 9s18-3 18-9c0-6-4-13-12-19Z" fill="#3d3423"></path><path d="M17 15h14"></path><path d="M18 15c-2.5-3-3.5-6.5-2.5-9 2.5 1.5 5.5 2 8.5 2s6-.5 8.5-2c1 2.5 0 6-2.5 9"></path><path d="M24 23l5 6.5-5 6.5-5-6.5Z"></path></svg>
+<span style="font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d4a843">Bolsas</span>
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<button type="button" aria-label="Quitar una bolsa" disabled="{{gold.bags.atMin}}" onClick="{{gold.bags.dec}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">−</button>
+<span style="flex: 1; text-align: center; font-family: 'Geist Mono', monospace; font-size: 24px; font-weight: 700; line-height: 1; color: #e8e4dc">{{gold.bags.value}}</span>
+<button type="button" aria-label="Añadir una bolsa" onClick="{{gold.bags.inc}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">+</button>
+</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 8px; border: 1px solid #2a2a45; border-radius: 12px; background: #171728">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#d4a843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23c0-8 4.5-13 11-13h14c6.5 0 11 5 11 13Z" fill="#3d3423"></path><path d="M6 23h36v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z" fill="#3d3423"></path><path d="M15 10.2V40M33 10.2V40"></path><rect x="20.5" y="19" width="7" height="9" rx="1.5" fill="#171728"></rect><path d="M24 22.5v2"></path></svg>
+<span style="font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #d4a843">Cofres</span>
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<button type="button" aria-label="Quitar un cofre" disabled="{{gold.chests.atMin}}" onClick="{{gold.chests.dec}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">−</button>
+<span style="flex: 1; text-align: center; font-family: 'Geist Mono', monospace; font-size: 24px; font-weight: 700; line-height: 1; color: #e8e4dc">{{gold.chests.value}}</span>
+<button type="button" aria-label="Añadir un cofre" onClick="{{gold.chests.inc}}" style="flex: none; width: 30px; height: 30px; padding: 0; border: 1px solid #8a7230; border-radius: 999px; background: transparent; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 1; color: #d4a843">+</button>
+</div>
+</div>
+</aside>
+</sc-if>
+</div>
+
+
+
+</div>
+</sc-if>
+
+
+<sc-if value="{{isDetails}}" hint-placeholder-val="{{ false }}">
+<div role="tabpanel" aria-label="Detalles" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="flex: none; display: flex; justify-content: flex-end">
+<a href="#sheet" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #8a7230; border-radius: 10px; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+Editar detalles en el Creador</a>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 12px">
+<div style="min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 1px solid #2a2a45; border-radius: 14px; background: #171728">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to right, transparent, #8a7230)"></span>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #d4a843">Identidad</h2>
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to left, transparent, #8a7230)"></span>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{identity}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 1px solid #1e1e35">
+<span style="flex: none; width: 96px; font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8698">{{f.label}}</span>
+<span style="min-width: 0; font-size: 15px; line-height: 1.3; color: #e8e4dc">{{f.value}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to right, transparent, #8a7230)"></span>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #d4a843">Descripción</h2>
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to left, transparent, #8a7230)"></span>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{description}}" as="f" hint-placeholder-count="5">
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 1px solid #1e1e35">
+<span style="flex: none; width: 96px; font-family: Cinzel, serif; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8698">{{f.label}}</span>
+<span style="min-width: 0; font-size: 15px; line-height: 1.3; color: #e8e4dc">{{f.value}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid #2a2a45; border-radius: 14px; background: #171728">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to right, transparent, #8a7230)"></span>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #d4a843">Trasfondo</h2>
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to left, transparent, #8a7230)"></span>
+</div>
+<sc-for list="{{background}}" as="q" hint-placeholder-count="4">
+<div style="display: flex; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #1e1e35">
+<span aria-hidden="true" style="flex: none; width: 7px; height: 7px; margin-top: 7px; transform: rotate(45deg); background: #d4a843"></span>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-style: italic; line-height: 1.3; color: #8a8698">{{q.question}}</span>
+<span style="font-size: 16px; line-height: 1.35; color: #e8e4dc">{{q.answer}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid #2a2a45; border-radius: 14px; background: #171728">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to right, transparent, #8a7230)"></span>
+<h2 style="margin: 0; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #d4a843">Conexiones</h2>
+<span aria-hidden="true" style="flex: 1; height: 1px; background: linear-gradient(to left, transparent, #8a7230)"></span>
+</div>
+<sc-for list="{{connections}}" as="q" hint-placeholder-count="4">
+<div style="display: flex; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #1e1e35">
+<span aria-hidden="true" style="flex: none; width: 7px; height: 7px; margin-top: 7px; transform: rotate(45deg); background: #d4a843"></span>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 14px; font-style: italic; line-height: 1.3; color: #8a8698">{{q.question}}</span>
+<span style="font-size: 16px; line-height: 1.35; color: #e8e4dc">{{q.answer}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+
+</section>
+</main>
+</div>
+
+<button type="button" aria-label="Tirar dados" style="position: absolute; right: 28px; bottom: 28px; z-index: 5; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 14px; background: #d4a843; color: #11111f; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5)">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 8h.01"></path><path d="M16 8h.01"></path><path d="M12 12h.01"></path><path d="M8 16h.01"></path><path d="M16 16h.01"></path></svg>
+</button>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rail":{"editor":"range","default":364,"min":320,"max":440,"step":4,"unit":"px","section":"Distribución"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { hp: 0, stress: 0, hope: 2, armor: 0, tab: "cards", sub: "domain", invSub: "equipped", vaultDomain: "all", vaultLevel: 0, secondWind: 0, handfuls: 1, bags: 0, chests: 0 };
+
+  setTrack = (el) => {
+    this.track = el;
+  };
+
+  scrollTrack = (direction) => {
+    const el = this.track || document.getElementById("domain-track");
+    if (!el) return;
+    const card = el.querySelector("article");
+    const step = card ? card.offsetWidth + 14 : 300;
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
+
+  renderVals() {
+    const s = this.state;
+    const rail = this.props.rail ?? 364;
+    const maxStress = 8;
+
+    const vital = (key, label, name, total, tone, up, down) => {
+      const marked = s[key];
+      const pips = [];
+      for (let i = 0; i < total; i += 1) {
+        pips.push(i < marked ? { bg: tone, bd: tone } : { bg: "transparent", bd: "#6c6888" });
+      }
+      return {
+        label, marked, total, pips,
+        atMin: marked <= 0,
+        atMax: marked >= total,
+        decLabel: down + " " + name,
+        incLabel: up + " " + name,
+        dec: () => this.setState({ [key]: Math.max(0, marked - 1) }),
+        inc: () => this.setState({ [key]: Math.min(total, marked + 1) }),
+      };
+    };
+
+    const cards = [
+      { id: "seraph", eyebrow: "Class", name: "Seraph", state: "",
+        text: "Spend 3 Hope to clear a Hit Point on an ally within Close range.",
+        actions: ["Life Support · 3 Esperanza"], states: ["Prayer Dice: 0"] },
+      { id: "winged", eyebrow: "Subclass", name: "Winged Sentinel — Foundation", state: "",
+        text: "You can fly. While flying, you can do the following:\n- Mark a Stress to pick up and carry another willing creature approximately your size or smaller.\n- Spend a Hope to deal an extra 1d8 damage on a successful attack.",
+        actions: ["Take Flight", "Carry Ally · 1 Estrés", "Wing Strike · 1 Esperanza"], states: ["Flying: Inactiva"] },
+      { id: "infernal", eyebrow: "Ancestry", name: "Infernal Elf", state: "",
+        text: "When you roll with Fear, you can mark 2 Stress to change it into a roll with Hope instead.",
+        actions: ["Use Fearless · 2 Estrés"], states: ["Trance: Inactiva"] },
+      { id: "seaborne", eyebrow: "Community", name: "Seaborne", state: "0/10",
+        text: "You can sense the ebb and flow of life. When you roll with Fear, place a token on your community card. You can hold a number of tokens equal to your level. Before you make an action roll, you can spend any number of these tokens to gain a +1 bonus to the roll for each token spent. At the end of each session, clear all unspent tokens.",
+        actions: [], states: ["Know the Tide tokens: 0 / 10"] },
+      { id: "druid", eyebrow: "Class", name: "Druid", state: "",
+        text: "Mark a Stress to magically transform into a creature of your tier or lower from the Beastform list. You can drop out of this form at any time. While transformed, you can't use weapons or cast spells from domain cards, but you can still use other features or abilities you have access to. Spells you cast before you transform stay active and last for their normal duration, and you can talk and communicate as normal. Additionally, you gain the Beastform's features, add their Evasion bonus to your Evasion, and use the trait specified in their statistics for your attack. While you're in a Beastform, your armor becomes part of your body and you mark Armor Slots as usual; when you drop out of a Beastform, those marked Armor Slots remain marked. If you mark your last Hit Point, you automatically drop out of this form.",
+        actions: ["Adoptar forma ›"], states: ["Forma animal: Sin forma"] },
+      { id: "warden-f", eyebrow: "Subclass", name: "Warden of the Elements — Foundation", state: "",
+        text: "Mark a Stress to Channel one of the following elements until you take Severe damage or until your next rest:\n- Fire: When an adversary within Melee range deals damage to you, they take 1d10 magic damage.\n- Earth: Gain a bonus to your damage thresholds equal to your Proficiency.\n- Water: When you deal damage to an adversary within Melee range, all other adversaries within Very Close range must mark a Stress.\n- Air: You can hover, gaining advantage on Agility Rolls.",
+        actions: ["Channel Fire · 1 Estrés", "Channel Earth · 1 Estrés", "Channel Water · 1 Estrés", "Channel Air · 1 Estrés"], states: ["Channeling: none"] },
+      { id: "warden-s", eyebrow: "Subclass", name: "Warden of the Elements — Specialization", state: "0/1",
+        text: "Once per rest while Channeling, you can assume an aura matching your element. The aura affects targets within Close range until your Channeling ends.\n- Fire: When an adversary marks 1 or more Hit Points, they must also mark a Stress.\n- Earth: Your allies gain a +1 bonus to Strength.\n- Water: When an adversary deals damage to you, you can mark a Stress to move them anywhere within Very Close range of where they are.\n- Air: When you or an ally takes damage from an attack beyond Melee range, reduce the damage by 1d8.",
+        actions: ["Assume Aura"], states: ["Elemental Aura: 0/1 usado"] },
+      { id: "demigod", eyebrow: "Herencia · Transformación", name: "Demigod", state: "",
+        text: "You gain a +1 bonus to action, reaction, and damage rolls.",
+        actions: [], states: [] },
+    ];
+
+    const roll = (label) => ({
+      label, disabled: false, title: "", run: () => {},
+      bd: "#8a7230", bg: "transparent",
+    });
+    const markStress = () => ({
+      label: "Mark Stress · 1 Estrés",
+      disabled: s.stress >= maxStress,
+      title: s.stress >= maxStress ? "Estrés al máximo" : "",
+      run: () => this.setState({ stress: Math.min(maxStress, s.stress + 1) }),
+      bd: "#d4a843", bg: "rgba(212, 168, 67, 0.14)",
+    });
+    const spendHope = () => ({
+      label: "Spend Hope · 1 Esperanza",
+      disabled: s.hope <= 0,
+      title: s.hope <= 0 ? "Sin Esperanza disponible" : "",
+      run: () => this.setState({ hope: Math.max(0, s.hope - 1) }),
+      bd: "#d4a843", bg: "rgba(212, 168, 67, 0.14)",
+    });
+    const secondWind = () => ({
+      label: "Second Wind ›",
+      disabled: s.secondWind >= 1,
+      title: s.secondWind >= 1 ? "Uso gastado hasta el próximo descanso" : "",
+      run: () => this.setState({ secondWind: 1 }),
+      bd: "#8a7230", bg: "transparent",
+    });
+
+    const domainCards = [
+      { domain: "Valor", type: "Ability", level: 1, cost: 0, name: "Bare Bones",
+        text: "When you choose not to equip armor, you have a base Armor Score of 3 + your Strength and use the following as your base damage thresholds:\n- Tier 1: 9/19\n- Tier 2: 11/24\n- Tier 3: 13/31\n- Tier 4: 15/38",
+        actions: [], usage: false },
+      { domain: "Valor", type: "Ability", level: 1, cost: 1, name: "I Am Your Shield",
+        text: "When an ally within Very Close range would take damage, you can mark a Stress to stand in the way and make yourself the target of the attack instead. When you take damage from this attack, you can mark any number of Armor Slots.",
+        actions: [markStress()], usage: false },
+      { domain: "Splendor", type: "Spell", level: 2, cost: 1, name: "Healing Hands",
+        text: "Make a Spellcast Roll (13) and target a creature other than yourself within Melee range. On a success, mark a Stress to clear 2 Hit Points or 2 Stress on the target. On a failure, mark a Stress to clear a Hit Point or a Stress on the target. You can’t heal the same target again until your next long rest.",
+        actions: [roll("Spellcast Roll ›"), markStress()], usage: false },
+      { domain: "Splendor", type: "Spell", level: 1, cost: 1, name: "Bolt Beacon",
+        text: "Make a Spellcast Roll against a target within Far range. On a success, spend a Hope to send a bolt of shimmering light toward them, dealing d8+2 magic damage using your Proficiency. The target becomes temporarily Vulnerable and glows brightly until this condition is cleared.",
+        actions: [roll("Spellcast Roll ›"), spendHope(), roll("Damage Roll ›")], usage: false },
+      { domain: "Splendor", type: "Ability", level: 3, cost: 2, name: "Second Wind",
+        text: "Once per rest, when you succeed on an attack against an adversary, you can clear 3 Stress or a Hit Point. On a success with Hope, you also clear 3 Stress or a Hit Point on an ally within Close range of you.",
+        actions: [secondWind()], usage: true },
+    ].map((card, index, all) => ({
+      name: card.name,
+      text: card.text,
+      eyebrow: card.domain + " · " + card.type,
+      footer: "Nivel " + card.level + " · Recuperación " + card.cost + " · " + (index + 1) + "/" + all.length,
+      isValor: card.domain === "Valor",
+      isSplendor: card.domain === "Splendor",
+      isFeature: false,
+      states: [],
+      actions: card.actions,
+      hasControls: card.actions.length > 0 || card.usage,
+      hasUsage: card.usage,
+      usageLabel: card.name + ": " + s.secondWind + "/1 usado",
+      usageAtMin: s.secondWind <= 0,
+      usageAtMax: s.secondWind >= 1,
+      usageDecLabel: "Restaurar uso de " + card.name,
+      usageIncLabel: "Marcar uso de " + card.name,
+      usageDec: () => this.setState({ secondWind: 0 }),
+      usageInc: () => this.setState({ secondWind: 1 }),
+    }));
+
+    const featureAction = (label) => {
+      const match = /· (\d+) (Estrés|Esperanza)$/.exec(label);
+      if (!match) return roll(label);
+      const amount = Number(match[1]);
+      const isStress = match[2] === "Estrés";
+      const blocked = isStress ? s.stress + amount > maxStress : s.hope < amount;
+      const reason = isStress ? "No quedan espacios de Estrés suficientes" : "No tienes Esperanza suficiente";
+      return {
+        label,
+        disabled: blocked,
+        title: blocked ? reason : "",
+        run: () => this.setState(isStress ? { stress: s.stress + amount } : { hope: s.hope - amount }),
+        bd: "#d4a843", bg: "rgba(212, 168, 67, 0.14)",
+      };
+    };
+    const featureCards = cards.map((card, index, all) => ({
+      name: card.name,
+      text: card.text,
+      eyebrow: card.eyebrow,
+      footer: "Siempre activa · " + (index + 1) + "/" + all.length,
+      isValor: false,
+      isSplendor: false,
+      isFeature: true,
+      actions: card.actions.map((label) => featureAction(label)),
+      states: card.states.map((label) => ({ label })),
+      hasControls: card.actions.length + card.states.length > 0,
+      hasUsage: false,
+      usageLabel: "",
+      usageAtMin: true,
+      usageAtMax: true,
+      usageDecLabel: "",
+      usageIncLabel: "",
+      usageDec: () => {},
+      usageInc: () => {},
+    }));
+    const showFeatures = s.sub === "features";
+
+    const itemCard = (item, index, all) => ({
+      name: item.name,
+      text: item.text,
+      eyebrow: item.eyebrow,
+      footer: item.place + " · " + (index + 1) + "/" + all.length,
+      isValor: false,
+      isSplendor: false,
+      isFeature: true,
+      actions: item.actions.map((label) => roll(label)),
+      states: [],
+      hasControls: item.actions.length > 0,
+      hasUsage: false,
+      usageLabel: "",
+      usageAtMin: true,
+      usageAtMax: true,
+      usageDecLabel: "",
+      usageIncLabel: "",
+      usageDec: () => {},
+      usageInc: () => {},
+    });
+    const equippedCards = [
+      { place: "Arma principal", eyebrow: "Arma mágica · Tier 1", name: "Hacha sagrada",
+        text: "Atributo: Fuerza\nRango: Cuerpo a cuerpo\nDaño: d8+1 mágico\nCarga: Una mano",
+        actions: ["Desequipar", "Ver detalle"] },
+      { place: "Arma secundaria", eyebrow: "Arma secundaria · Tier 1", name: "Escudo redondo",
+        text: "Atributo: Fuerza\nRango: Cuerpo a cuerpo\nDaño: d4 físico\nCarga: Una mano\n\nProtector: +1 a la Puntuación de Armadura",
+        actions: ["Desequipar", "Ver detalle"] },
+      { place: "Armadura", eyebrow: "Armadura · Tier 1", name: "Cota de malla",
+        text: "Umbrales base: 7 / 15\nPuntuación base: 4\n\nPesado: -1 a Evasión",
+        actions: ["Desequipar", "Ver detalle"] },
+    ].map(itemCard);
+    const bagCards = [
+      { place: "Inventario", eyebrow: "Suministro", name: "Antorcha", text: "", actions: ["Quitar suministro"] },
+      { place: "Inventario", eyebrow: "Suministro", name: "15 metros de cuerda (50 pies)", text: "", actions: ["Quitar suministro"] },
+      { place: "Inventario", eyebrow: "Suministro", name: "Suministros básicos", text: "", actions: ["Quitar suministro"] },
+      { place: "Inventario", eyebrow: "Consumible", name: "Poción de salud menor", text: "Limpia 1d4 PV.", actions: ["Ver detalle"] },
+      { place: "Inventario", eyebrow: "Objeto de clase", name: "Un símbolo de tu dios", text: "", actions: [] },
+    ].map(itemCard);
+    const vaultAll = [
+      { domain: "Splendor", type: "Spell", level: 4, cost: 1, name: "Life Ward",
+        text: "Spend 3 Hope and choose an ally within Close range. They are marked with a glowing sigil of protection. When this ally would make a death move, they clear a Hit Point instead.\n\nThis effect ends when it saves the target from a death move, you cast Life Ward on another target, or you take a long rest." },
+      { domain: "Splendor", type: "Spell", level: 5, cost: 2, name: "Smite",
+        text: "Once per rest, spend 3 Hope to charge your powerful smite. When you next successfully attack with a weapon, double the result of your damage roll. This attack deals magic damage regardless of the weapon’s damage type." },
+      { domain: "Splendor", type: "Spell", level: 6, cost: 2, name: "Restoration",
+        text: "After a long rest, place a number of tokens equal to your Spellcast trait on this card. Touch a creature and spend any number of tokens to clear 2 Hit Points or 2 Stress for each token spent.\n\nYou can also spend a token from this card when touching a creature to clear the Vulnerable condition or heal a physical or magical ailment (the GM might require additional tokens depending on the strength of the ailment).\n\nWhen you take a long rest, clear all unspent tokens." },
+      { domain: "Splendor", type: "Spell", level: 5, cost: 1, name: "Shape Material",
+        text: "Spend a Hope to shape a section of natural material you’re touching (such as stone, ice, or wood) to suit your purpose. The area of the material can be no larger than you. For example, you can form a rudimentary tool or create a door.\n\nYou can only affect the material within Close range of where you’re touching it." },
+      { domain: "Sage", type: "Spell", level: 2, cost: 1, name: "Conjure Swarm",
+        text: "Tekaira Armored Beetles: Mark a Stress to conjure armored beetles that encircle you. When you next take damage, reduce the severity by one threshold. You can spend a Hope to keep the beetles conjured after taking damage.\n\nFire Flies: Make a Spellcast Roll against all adversaries within Close range. Spend a Hope to deal 2d8+3 magic damage to targets you succeeded against." },
+      { domain: "Splendor", type: "Spell", level: 8, cost: 2, name: "Stunning Sunlight",
+        text: "Make a Spellcast Roll to unleash powerful rays of burning sunlight against all adversaries in front of you within Far range. On a success, spend any number of Hope and force that many targets you succeeded against to make a Reaction Roll (14).\n\nTargets who succeed take 3d20+3 magic damage. Targets who fail take 4d20+5 magic damage and are temporarily Stunned. While Stunned, they can’t use reactions and can’t take any other actions until they clear this condition." },
+      { domain: "Splendor", type: "Spell", level: 9, cost: 2, name: "Overwhelming Aura",
+        text: "Make a Spellcast Roll (15) to magically empower your aura. On a success, spend 2 Hope to make your Presence equal to your Spellcast trait until your next long rest.\n\nWhile this spell is active, an adversary must mark a Stress when they target you with an attack." },
+      { domain: "Valor", type: "Ability", level: 10, cost: 1, name: "Unyielding Armor",
+        text: "When you would mark an Armor Slot, roll a number of d6s equal to your Proficiency. If any roll a 6, reduce the severity by one threshold without marking an Armor Slot." },
+    ];
+    const vaultCards = vaultAll
+      .filter((card) => s.vaultDomain === "all" || card.domain === s.vaultDomain)
+      .filter((card) => s.vaultLevel === 0 || card.level === s.vaultLevel)
+      .map((card, index, all) => ({
+      name: card.name,
+      text: card.text,
+      eyebrow: card.domain + " · " + card.type,
+      footer: "Bóveda · Nivel " + card.level + " · Recuperación " + card.cost + " · " + (index + 1) + "/" + all.length,
+      isValor: card.domain === "Valor",
+      isSplendor: card.domain === "Splendor",
+      isSage: card.domain === "Sage",
+      isFeature: false,
+      actions: [],
+      states: [],
+      hasControls: false,
+      hasUsage: false,
+      usageLabel: "",
+      usageAtMin: true,
+      usageAtMax: true,
+      usageDecLabel: "",
+      usageIncLabel: "",
+      usageDec: () => {},
+      usageInc: () => {},
+    }));
+    const showVault = s.tab === "vault";
+    const filterOption = (key, value, label) => {
+      const selected = s[key] === value;
+      return {
+        label, selected,
+        bg: selected ? "#d4a843" : "transparent",
+        fg: selected ? "#11111f" : "#b9b5c6",
+        select: () => {
+          resetTrack();
+          this.setState({ [key]: value });
+        },
+      };
+    };
+    const vaultDomains = Array.from(new Set(vaultAll.map((card) => card.domain)));
+    const vaultLevels = Array.from(new Set(vaultAll.map((card) => card.level))).sort((a, b) => a - b);
+    const vaultFilters = [
+      { label: "Dominio", aria: "Filtrar por dominio",
+        options: [filterOption("vaultDomain", "all", "Todos")].concat(
+          vaultDomains.map((domain) => filterOption("vaultDomain", domain, domain)),
+        ) },
+      { label: "Nivel", aria: "Filtrar por nivel",
+        options: [filterOption("vaultLevel", 0, "Todos")].concat(
+          vaultLevels.map((level) => filterOption("vaultLevel", level, String(level))),
+        ) },
+    ];
+    const showInventory = s.tab === "inventory";
+    const showEquipped = s.invSub === "equipped";
+    const resetTrack = () => {
+      const el = this.track || document.getElementById("domain-track");
+      if (el) el.scrollLeft = 0;
+    };
+    const coin = (key) => ({
+      value: s[key],
+      atMin: s[key] <= 0,
+      dec: () => this.setState({ [key]: Math.max(0, s[key] - 1) }),
+      inc: () => this.setState({ [key]: s[key] + 1 }),
+    });
+
+    const tab = (id, label) => {
+      const selected = s.tab === id;
+      return {
+        label, selected,
+        bd: selected ? "#d4a843" : "#2a2a45",
+        bg: selected ? "rgba(212, 168, 67, 0.1)" : "transparent",
+        fg: selected ? "#f0d060" : "#8a8698",
+        select: () => {
+          resetTrack();
+          this.setState({ tab: id });
+        },
+      };
+    };
+    const sub = (key, id, label, count) => {
+      const selected = s[key] === id;
+      return {
+        label, count, selected,
+        bg: selected ? "#d4a843" : "transparent",
+        fg: selected ? "#11111f" : "#b9b5c6",
+        select: () => {
+          resetTrack();
+          this.setState({ [key]: id });
+        },
+      };
+    };
+    const isCards = s.tab === "cards";
+
+    return {
+      railCols: rail + "px minmax(0, 1fr)",
+      corners: [
+        { top: "-5px", left: "-5px", right: "auto", bottom: "auto" },
+        { top: "-5px", right: "-5px", left: "auto", bottom: "auto" },
+        { bottom: "-5px", left: "-5px", right: "auto", top: "auto" },
+        { bottom: "-5px", right: "-5px", left: "auto", top: "auto" },
+      ],
+      proficiency: [0, 1, 2, 3, 4, 5].map((i) =>
+        i < 5 ? { bg: "#d4a843", bd: "#d4a843" } : { bg: "transparent", bd: "#6c6888" },
+      ),
+      hopeVitals: [vital("hope", "Esperanza", "Esperanza", 6, "#d4a843", "Ganar", "Gastar")],
+      vitals: [
+        vital("hp", "Puntos de vida", "Punto de Vida", 11, "#e05060", "Marcar", "Limpiar"),
+        vital("stress", "Estrés", "Estrés", maxStress, "#7b68c8", "Marcar", "Limpiar"),
+        vital("armor", "Espacios de armadura", "Espacio de Armadura", 5, "#b9b5c6", "Marcar", "Limpiar"),
+      ],
+      traits: [
+        { label: "Agilidad", value: "+0", verbs: "Correr · Saltar · Maniobrar" },
+        { label: "Fuerza", value: "+5", verbs: "Levantar · Destrozar · Forcejear" },
+        { label: "Fineza", value: "+0", verbs: "Controlar · Ocultarse · Manipular" },
+        { label: "Instinto", value: "+4", verbs: "Percibir · Sentir · Orientarse" },
+        { label: "Presencia", value: "-1", verbs: "Encantar · Actuar · Engañar" },
+        { label: "Conocimiento", value: "+1", verbs: "Recordar · Analizar · Comprender" },
+      ].map((trait) => ({ ...trait, aria: "Tirar " + trait.label + " " + trait.value })),
+      weapons: [
+        { slot: "Principal", name: "Hacha sagrada", attack: "+6", trait: "Fuerza", damage: "6d8+1+1", damageType: "Mágico",
+          line: "Fuerza · Cuerpo a cuerpo · d8+1 · Mágico", hasFeature: false, feature: "",
+          attackAria: "Tirar ataque de Hacha sagrada, +6 Fuerza", damageAria: "Tirar daño de Hacha sagrada, 6d8+1+1 mágico" },
+        { slot: "Secundaria", name: "Escudo redondo", attack: "+6", trait: "Fuerza", damage: "6d4+1", damageType: "Físico",
+          line: "Fuerza · Cuerpo a cuerpo · d4 · Físico", hasFeature: true, feature: "Protector: +1 a la Puntuación de Armadura",
+          attackAria: "Tirar ataque de Escudo redondo, +6 Fuerza", damageAria: "Tirar daño de Escudo redondo, 6d4+1 físico" },
+      ],
+      experiences: [
+        { name: "I hate lies", mod: "+2" },
+        { name: "I shall free you", mod: "+2" },
+        { name: "Divine Strenght", mod: "+2" },
+        { name: "Swashbuckler", mod: "+2" },
+        { name: "I see evil", mod: "+2" },
+      ],
+      tabs: [
+        tab("cards", "Dominio & Características"),
+        tab("inventory", "Inventario"),
+        tab("details", "Detalles"),
+        tab("vault", "Bóveda"),
+      ],
+      subs: showVault
+        ? []
+        : showInventory
+          ? [sub("invSub", "equipped", "Equipado", 3), sub("invSub", "inventory", "Inventario", 5)]
+          : [sub("sub", "domain", "Dominio", 5), sub("sub", "features", "Características", 8)],
+      hasSubs: !showVault,
+      isCarousel: isCards || showInventory || showVault,
+      panelLabel: showVault ? "Bóveda" : showInventory ? "Inventario" : "Dominio y características",
+      showManage: isCards && s.sub === "domain",
+      vaultFilters,
+      noCards: showVault && vaultCards.length === 0,
+      isInventory: s.tab === "inventory",
+      isDetails: s.tab === "details",
+      isVault: s.tab === "vault",
+      carouselCards: showVault
+        ? vaultCards
+        : showInventory
+          ? (showEquipped ? equippedCards : bagCards)
+          : (showFeatures ? featureCards : domainCards),
+      trackLabel: showVault
+        ? "Cartas de dominio en la Bóveda"
+        : showInventory
+          ? (showEquipped ? "Objetos equipados" : "Objetos del inventario")
+          : (showFeatures ? "Características siempre activas" : "Cartas de dominio activas"),
+      setTrack: this.setTrack,
+      prev: () => this.scrollTrack(-1),
+      next: () => this.scrollTrack(1),
+      gold: { handfuls: coin("handfuls"), bags: coin("bags"), chests: coin("chests") },
+      identity: [
+        { label: "Herencia", value: "Infernal Elf · Seaborne" },
+        { label: "Clase y subclase", value: "Seraph · Winged Sentinel — Foundation" },
+        { label: "Pronombres", value: "Ella" },
+        { label: "Dominios", value: "Esplendor · Valor · Sabio" },
+      ],
+      description: [
+        { label: "Ropa", value: "Blanca, un vestido y de estilo paladin. Mallas negras y botas de combate." },
+        { label: "Ojos", value: "Onyx" },
+        { label: "Cuerpo", value: "Pequeño con extremidades equivalentes" },
+        { label: "Color", value: "Verde claro con cabello blanco" },
+        { label: "Actitud", value: "Una persona con aparente desinterés" },
+      ],
+      background: [
+        { question: "¿A qué dios consagraste tu vida? ¿Qué hazaña increíble realizó por ti en un momento desesperado?", answer: "A todos los dioses del mundo. Fui protegida de un cataclismo por poder divino." },
+        { question: "¿Cómo cambió tu apariencia después de prestar juramento?", answer: "Mi cabello de volvió blanco." },
+        { question: "¿De qué manera extraña o singular te comunicas con tu dios?", answer: "Meditando." },
+        { question: "Escritura libre", answer: "-" },
+      ],
+      connections: [
+        { question: "¿Qué promesa me hiciste aceptar para el caso de que mueras en el campo de batalla?", answer: "-" },
+        { question: "¿Por qué me haces tantas preguntas sobre mi dios?", answer: "-" },
+        { question: "Me dijiste que protegiera a un miembro de nuestro grupo por encima de todos, incluso de ti. ¿Quién es y por qué?", answer: "-" },
+        { question: "Escritura libre", answer: "-" },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

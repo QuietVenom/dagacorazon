@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 3,
+  "classes": {
+    "class.bard": {
+      "classItemOptionIds": [
+        "class-item.bard.romance-novel",
+        "class-item.bard.letter-never-opened"
+      ],
+      "traits": {
+        "agility": 0,
+        "strength": -1,
+        "finesse": 1,
+        "instinct": 0,
+        "presence": 2,
+        "knowledge": 1
+      },
+      "equipment": {
+        "primaryWeaponDefinitionId": "equipment.physical-weapons.rapier",
+        "secondaryWeaponDefinitionId": "equipment.secondary-weapons.small-dagger",
+        "armorDefinitionId": "equipment.armor.gambeson-armor"
+      }
+    },
+    "class.druid": {
+      "classItemOptionIds": [
+        "class-item.druid.rocks-and-bones",
+        "class-item.druid.strange-pendant"
+      ],
+      "traits": {
+        "agility": 1,
+        "strength": 0,
+        "finesse": 1,
+        "instinct": 2,
+        "presence": -1,
+        "knowledge": 0
+      },
+      "equipment": {
+        "primaryWeaponDefinitionId": "equipment.magic-weapons.shortstaff",
+        "secondaryWeaponDefinitionId": "equipment.secondary-weapons.round-shield",
+        "armorDefinitionId": "equipment.armor.leather-armor"
+      }
+    },
+    "class.guardian": {
+      "classItemOptionIds": [
+        "class-item.guardian.mentor-totem",
+        "class-item.guardian.secret-key"
+      ],
+      "traits": {
+        "agility": 1,
+        "strength": 2,
+        "finesse": -1,
+        "instinct": 0,
+        "presence": 1,
+        "knowledge": 0
+      },
+      "equipment": {
+        "primaryWeaponDefinitionId": "equipment.physical-weapons.battleaxe",
+        "secondaryWeaponDefinitionId": null,
+        "armorDefinitionId": "equipment.armor.chainmail-armor"
+      }
+    },
+    "class.ranger": {
+      "classItemOptionIds": [
+        "class-item.ranger.first-kill-trophy",
+        "class-item.ranger.broken-compass"
+      ],
+      "traits": {
+        "agility": 2,
+        "strength": 0,
+        "finesse": 1,
+        "instinct": 1,
+        "presence": -1,
+        "knowledge": 0
+      },
+      "equipment": {
+        "primaryWeaponDefinitionId": "equipment.physical-weapons.shortbow",
+        "secondaryWeaponDefinitionId": null,
+        "armorDefinitionId": "equipment.armor.leather-armor"
+      }
+    },
+    "class.rogue": {
+      "classItemOptionIds": [
+        "class-item.rogue.forgery-tools",
+        "class-item.rogue.grappling-hook"
+      ],
+      "traits": {
+        "agility": 1,
+        "strength": -1,
+        "finesse": 2,
+        "instinct": 0,
+        "presence": 1,
+        "knowledge": 0
+      },
+      "equipment": {
+        "primaryWeaponDefinitionId": "equipment.physical-weapons.dagger",
+        "secondaryWeaponDefinitionId": "equipment.secondary-weapons.small-dagger",
+        "armorDefinitionId": "equipment.armor.gambeson-armor"
+      }
+    },
+    "class.seraph": {
+      "classItemOptionIds": [
+        "class-item.seraph.bundle-of-offerings",
+        "class-item.seraph.divine-sigil"
+      ],
+      "traits": {
+        "agility": 0,
+        "strength": 2,
+        "finesse": 0,
+        "instinct": 1,
+        "presence": 1,
+        "knowledge": -1
+      },
+      "equipment": {
+        "primaryWeaponDefinitionId": "equipment.magic-weapons.hallowed-axe",
+        "secondaryWeaponDefinitionId": "equipment.secondary-weapons.round-shield",
+        "armorDefinitionId": "equipment.armor.chainmail-armor"
+      }
+    },
+    "class.sorcerer": {
+      "classItemOptionIds": [
+        "class-item.sorcerer.whispering-orb",
+        "class-item.sorcerer.family-heirloom"
+      ],
+      "traits": {
+        "agility": 0,
+        "strength": -1,
+        "finesse": 1,
+        "instinct": 2,
+        "presence": 1,
+        "knowledge": 0
+      },
+      "equipment": {
+        "primaryWeaponDefinitionId": "equipment.magic-weapons.dualstaff",
+        "secondaryWeaponDefinitionId": null,
+        "armorDefinitionId": "equipment.armor.gambeson-armor"
+      }
+    },
+    "class.warrior": {
+      "classItemOptionIds": [
+        "class-item.warrior.lovers-drawing",
+        "class-item.warrior.sharpening-stone"
+      ],
+      "traits": {
+        "agility": 2,
+        "strength": 1,
+        "finesse": 0,
+        "instinct": 1,
+        "presence": -1,
+        "knowledge": 0
+      },
+      "equipment": {
+        "primaryWeaponDefinitionId": "equipment.physical-weapons.longsword",
+        "secondaryWeaponDefinitionId": null,
+        "armorDefinitionId": "equipment.armor.chainmail-armor"
+      }
+    },
+    "class.wizard": {
+      "classItemOptionIds": [
+        "class-item.wizard.translation-book",
+        "class-item.wizard.elemental-pet"
+      ],
+      "traits": {
+        "agility": -1,
+        "strength": 0,
+        "finesse": 0,
+        "instinct": 1,
+        "presence": 1,
+        "knowledge": 2
+      },
+      "equipment": {
+        "primaryWeaponDefinitionId": "equipment.magic-weapons.greatstaff",
+        "secondaryWeaponDefinitionId": null,
+        "armorDefinitionId": "equipment.armor.leather-armor"
+      }
+    }
+  },
+  "startingPotionDefinitionIds": [
+    "equipment.consumables.minor-health-potion",
+    "equipment.consumables.minor-stamina-potion"
+  ],
+  "startingSupplyIds": [
+    "starting-supply.torch",
+    "starting-supply.rope-50-feet",
+    "starting-supply.basic-supplies"
+  ],
+  "startingGold": { "handfuls": 1, "bags": 0, "chests": 0 },
+  "spellCarrierClassIds": ["class.bard", "class.wizard"],
+  "tiers": [
+    { "tier": 1, "minimumLevel": 1, "maximumLevel": 1 },
+    { "tier": 2, "minimumLevel": 2, "maximumLevel": 4 },
+    { "tier": 3, "minimumLevel": 5, "maximumLevel": 7 },
+    { "tier": 4, "minimumLevel": 8, "maximumLevel": 10 }
+  ],
+  "tierAchievementLevels": [2, 5, 8],
+  "advancementSlotsPerLevel": 2,
+  "domainCardsPerLevel": 1,
+  "advancements": {
+    "traits": { "slotCost": 1, "marksBySourceTier": { "2": 3, "3": 3, "4": 3 } },
+    "hitPoints": { "slotCost": 1, "marksBySourceTier": { "2": 2, "3": 2, "4": 2 } },
+    "stress": { "slotCost": 1, "marksBySourceTier": { "2": 2, "3": 2, "4": 2 } },
+    "experiences": { "slotCost": 1, "marksBySourceTier": { "2": 1, "3": 1, "4": 1 } },
+    "domainCard": { "slotCost": 1, "marksBySourceTier": { "2": 1, "3": 1, "4": 1 }, "cardLevelCapBySourceTier": { "2": 4, "3": 7 } },
+    "evasion": { "slotCost": 1, "marksBySourceTier": { "2": 1, "3": 1, "4": 1 } },
+    "subclass": { "slotCost": 1, "marksBySourceTier": { "3": 1, "4": 1 } },
+    "proficiency": { "slotCost": 2, "marksBySourceTier": { "3": 1, "4": 1 } },
+    "multiclass": { "slotCost": 2, "marksBySourceTier": { "3": 1, "4": 1 } }
+  },
+  "mutualExclusions": [["subclass", "multiclass"]],
+  "oncePerCharacter": ["multiclass"]
+}

@@ -1,0 +1,153 @@
+{
+  "traits": {
+    "agility": {
+      "label": "Agilidad",
+      "actionExamples": ["Correr", "Saltar", "Maniobrar"],
+      "description": "Una Agilidad alta significa que eres rápido, ágil en terrenos difíciles y veloz al reaccionar ante el peligro. Harás una tirada de Agilidad para trepar por una cuerda, correr hasta una cobertura o saltar de un tejado a otro."
+    },
+    "strength": {
+      "label": "Fuerza",
+      "actionExamples": ["Levantar", "Destrozar", "Forcejear"],
+      "description": "Una Fuerza alta significa que destacas en las hazañas que ponen a prueba tu potencia física y resistencia. Harás una tirada de Fuerza para derribar una puerta, levantar objetos pesados o mantenerte firme ante un enemigo que te embiste."
+    },
+    "finesse": {
+      "label": "Fineza",
+      "actionExamples": ["Controlar", "Ocultarse", "Manipular"],
+      "description": "Una Fineza alta significa que dominas las tareas que requieren precisión, sigilo o un control excepcional. Harás una tirada de Fineza para usar herramientas delicadas, pasar inadvertido o atacar con precisión."
+    },
+    "instinct": {
+      "label": "Instinto",
+      "actionExamples": ["Percibir", "Sentir", "Orientarse"],
+      "description": "Un Instinto alto significa que percibes con agudeza tu entorno y posees una intuición natural. Harás una tirada de Instinto para detectar un peligro, advertir detalles a tu alrededor o rastrear a un enemigo escurridizo."
+    },
+    "presence": {
+      "label": "Presencia",
+      "actionExamples": ["Encantar", "Actuar", "Engañar"],
+      "description": "Una Presencia alta significa que tienes una personalidad intensa y facilidad para las situaciones sociales. Harás una tirada de Presencia para defender tu postura, intimidar a un enemigo o captar la atención de una multitud."
+    },
+    "knowledge": {
+      "label": "Conocimiento",
+      "actionExamples": ["Recordar", "Analizar", "Comprender"],
+      "description": "Un Conocimiento alto significa que sabes cosas que otros ignoran y entiendes cómo aplicar tu mente mediante la deducción y la inferencia. Harás una tirada de Conocimiento para interpretar hechos, reconocer patrones o recordar información importante."
+    }
+  },
+  "startingSupplies": {
+    "starting-supply.torch": "Antorcha",
+    "starting-supply.rope-50-feet": "15 metros de cuerda (50 pies)",
+    "starting-supply.basic-supplies": "Suministros básicos"
+  },
+  "classItems": {
+    "class-item.bard.romance-novel": "Una novela romántica",
+    "class-item.bard.letter-never-opened": "Una carta nunca abierta",
+    "class-item.druid.rocks-and-bones": "Una bolsa pequeña con piedras y huesos",
+    "class-item.druid.strange-pendant": "Un colgante extraño que encontraste en la tierra",
+    "class-item.guardian.mentor-totem": "Un tótem de tu mentor",
+    "class-item.guardian.secret-key": "Una llave secreta",
+    "class-item.ranger.first-kill-trophy": "Un trofeo de tu primera presa",
+    "class-item.ranger.broken-compass": "Una brújula que parece rota",
+    "class-item.rogue.forgery-tools": "Un juego de herramientas de falsificación",
+    "class-item.rogue.grappling-hook": "Un garfio de escalada",
+    "class-item.seraph.bundle-of-offerings": "Un conjunto de ofrendas",
+    "class-item.seraph.divine-sigil": "Un símbolo de tu dios",
+    "class-item.sorcerer.whispering-orb": "Un orbe susurrante",
+    "class-item.sorcerer.family-heirloom": "Una reliquia familiar",
+    "class-item.warrior.lovers-drawing": "El retrato de un amor",
+    "class-item.warrior.sharpening-stone": "Una piedra de afilar",
+    "class-item.wizard.translation-book": "Un libro que intentas traducir",
+    "class-item.wizard.elemental-pet": "Una mascota elemental diminuta e inofensiva"
+  },
+  "backgroundQuestions": {
+    "class.bard": [
+      "¿Quién de tu comunidad te enseñó a tener tanta confianza en ti?",
+      "Una vez te enamoraste. ¿A quién adorabas y cómo te hizo daño?",
+      "Siempre has admirado a otro bardo. ¿Quién es y por qué lo idolatras?"
+    ],
+    "class.druid": [
+      "¿Por qué la comunidad en la que creciste dependía tanto de la naturaleza y sus criaturas?",
+      "¿Cuál fue el primer animal salvaje con el que formaste un vínculo? ¿Por qué terminó ese vínculo?",
+      "¿Quién ha estado intentando darte caza? ¿Qué quiere de ti?"
+    ],
+    "class.guardian": [
+      "¿A quién de tu comunidad no lograste proteger y por qué sigues pensando en esa persona?",
+      "Te encargaron proteger algo importante y llevarlo a un lugar peligroso. ¿Qué es y adónde debe llegar?",
+      "Consideras que un aspecto de ti es una debilidad. ¿Cuál es y cómo te ha afectado?"
+    ],
+    "class.ranger": [
+      "Una criatura terrible hirió a tu comunidad y juraste darle caza. ¿Qué criatura es y qué rastro o señal particular deja tras de sí?",
+      "Tu primera presa también estuvo a punto de matarte. ¿Qué era y qué parte de ti nunca volvió a ser la misma después?",
+      "Has recorrido muchas tierras peligrosas, pero ¿cuál es el único lugar al que te niegas a ir?"
+    ],
+    "class.rogue": [
+      "¿Qué te descubrieron haciendo para que te expulsaran de tu comunidad natal?",
+      "Antes tenías otra vida, pero intentaste dejarla atrás. ¿Quién de tu pasado todavía te persigue?",
+      "¿De quién de tu pasado te entristeció más despedirte?"
+    ],
+    "class.seraph": [
+      "¿A qué dios consagraste tu vida? ¿Qué hazaña increíble realizó por ti en un momento desesperado?",
+      "¿Cómo cambió tu apariencia después de prestar juramento?",
+      "¿De qué manera extraña o singular te comunicas con tu dios?"
+    ],
+    "class.sorcerer": [
+      "¿Qué hiciste para que la gente de tu comunidad comenzara a desconfiar de ti?",
+      "¿Qué mentor te enseñó a controlar tu magia indómita y por qué ya no puede guiarte?",
+      "Ocultas un miedo profundo a todo el mundo. ¿Cuál es y por qué te asusta?"
+    ],
+    "class.warrior": [
+      "¿Quién te enseñó a luchar y por qué se quedó atrás cuando abandonaste tu hogar?",
+      "Alguien te derrotó en combate hace años y te dejó para que murieras. ¿Quién fue y cómo te traicionó?",
+      "¿Qué lugar legendario siempre has querido visitar y por qué es tan especial?"
+    ],
+    "class.wizard": [
+      "¿Qué responsabilidades solía confiarte tu comunidad? ¿Cómo les fallaste?",
+      "Has dedicado tu vida a buscar un libro u objeto de gran importancia. ¿Qué es y por qué significa tanto para ti?",
+      "Tienes un rival poderoso. ¿Quién es y por qué estás tan decidido a derrotarlo?"
+    ]
+  },
+  "connectionQuestions": {
+    "class.bard": [
+      "¿Qué te hizo darte cuenta de que seríamos tan buenos amigos?",
+      "¿Qué hago que te molesta?",
+      "¿Por qué tomas mi mano por la noche?"
+    ],
+    "class.druid": [
+      "¿Qué me confiaste que hace que siempre me lance al peligro por ti?",
+      "¿A qué animal digo que te pareces?",
+      "¿Qué apodo cariñoso me has puesto?"
+    ],
+    "class.guardian": [
+      "¿Cómo te salvé la vida la primera vez que nos conocimos?",
+      "¿Qué pequeño regalo me diste que notas que siempre llevo conmigo?",
+      "¿Qué mentira me contaste sobre ti que creo por completo?"
+    ],
+    "class.ranger": [
+      "¿Qué competencia amistosa tenemos?",
+      "¿Por qué actúas diferente cuando estamos a solas que cuando hay otras personas presentes?",
+      "¿Qué amenaza me pediste que vigilara y por qué te preocupa?"
+    ],
+    "class.rogue": [
+      "¿Qué te convencí de hacer recientemente que nos metió en problemas?",
+      "¿Qué descubrí sobre tu pasado que mantengo en secreto frente a los demás?",
+      "¿A quién conoces de mi pasado y cómo ha influido en lo que sientes por mí?"
+    ],
+    "class.seraph": [
+      "¿Qué promesa me hiciste aceptar para el caso de que mueras en el campo de batalla?",
+      "¿Por qué me haces tantas preguntas sobre mi dios?",
+      "Me dijiste que protegiera a un miembro de nuestro grupo por encima de todos, incluso de ti. ¿Quién es y por qué?"
+    ],
+    "class.sorcerer": [
+      "¿Por qué confías tan profundamente en mí?",
+      "¿Qué hice para que tengas cautela cuando estás cerca de mí?",
+      "¿Por qué mantenemos en secreto nuestro pasado compartido?"
+    ],
+    "class.warrior": [
+      "Nos conocíamos mucho antes de que se formara este grupo. ¿Cómo?",
+      "¿Con qué tarea cotidiana sueles ayudarme fuera del campo de batalla?",
+      "¿Qué miedo te estoy ayudando a superar?"
+    ],
+    "class.wizard": [
+      "¿Qué favor te pedí que no estás seguro de poder cumplir?",
+      "¿Qué afición peculiar o extraña fascinación compartimos?",
+      "¿Qué secreto sobre ti me confiaste solamente a mí?"
+    ]
+  }
+}

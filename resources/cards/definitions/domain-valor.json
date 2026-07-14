@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "domain.valor.bare-bones",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Bare Bones"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "armor-score",
+              "kind": "statModifier",
+              "stat": "armorScore",
+              "operation": "set",
+              "value": {
+                "kind": "sum",
+                "terms": [
+                  {
+                    "kind": "constant",
+                    "value": 3
+                  },
+                  {
+                    "kind": "reference",
+                    "source": "trait",
+                    "trait": "strength"
+                  }
+                ]
+              },
+              "condition": {
+                "kind": "armorUnequipped"
+              }
+            },
+            {
+              "id": "major-threshold",
+              "kind": "statModifier",
+              "stat": "majorThreshold",
+              "operation": "set",
+              "value": {
+                "kind": "table",
+                "source": "tier",
+                "values": {
+                  "1": 9,
+                  "2": 11,
+                  "3": 13,
+                  "4": 15
+                }
+              },
+              "condition": {
+                "kind": "armorUnequipped"
+              }
+            },
+            {
+              "id": "severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "set",
+              "value": {
+                "kind": "table",
+                "source": "tier",
+                "values": {
+                  "1": 19,
+                  "2": 24,
+                  "3": 31,
+                  "4": 38
+                }
+              },
+              "condition": {
+                "kind": "armorUnequipped"
+              }
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.forceful-push",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Forceful Push"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.i-am-your-shield",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "I Am Your Shield"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.body-basher",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Body Basher"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 2,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Its successful Melee weapon attack context and Strength damage bonus remain visible guidance handled by the shared weapon attack and damage controls."
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.bold-presence",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Bold Presence"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 2,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "avoid-condition-use",
+              "kind": "usage",
+              "label": "Avoid Condition",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "avoid-condition",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "avoid-condition-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.critical-inspiration",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Critical Inspiration"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "critical-inspiration-use",
+              "kind": "usage",
+              "label": "Critical Inspiration",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [],
+          "actions": [
+            {
+              "id": "use-critical-inspiration",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "critical-inspiration-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.lean-on-me",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Lean On Me"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "lean-on-me-use",
+              "kind": "usage",
+              "label": "Lean On Me",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "clear-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clear-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "clear-stress",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "lean-on-me-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.goad-them-on",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Goad Them On"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 4,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "The Presence Roll belongs to the shared Trait controls, while target choice, attacks, advantage, Vulnerable, and movement are adversary or table state."
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.support-tank",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Support Tank"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 4,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-two-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-two-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-two-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.armorer",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Armorer"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 5,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "armor-score",
+              "kind": "statModifier",
+              "stat": "armorScore",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "armorEquipped"
+              }
+            }
+          ],
+          "actions": [],
+          "downtime": {
+            "rest": "any",
+            "effect": "move-modifier",
+            "move": "repair-armor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.rousing-strike",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Rousing Strike"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 5,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "rousing-strike-use",
+              "kind": "usage",
+              "label": "Rousing Strike",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "clear-hit-point",
+              "kind": "resource",
+              "resource": "hp",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "rousing-strike",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "alternatives": [
+                {
+                  "id": "clear-hit-point",
+                  "label": "Clear 1 Hit Point",
+                  "steps": [
+                    {
+                      "mechanicId": "clear-hit-point",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "feature-roll",
+                  "label": "Roll 1d4",
+                  "steps": [
+                    {
+                      "mechanicId": "feature-roll",
+                      "role": "effect"
+                    }
+                  ]
+                }
+              ],
+              "usageStateId": "rousing-strike-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.inevitable",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Inevitable"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 6,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "The next-roll advantage is contextual guidance and changes no persistent player-owned state."
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.rise-up",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Rise Up"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 6,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "proficiency"
+              }
+            },
+            {
+              "id": "clear-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clear-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "clear-stress",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.shrug-it-off",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Shrug It Off"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "mark-stress-and-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.valor-touched",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Valor-Touched"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "armorscore-bonus",
+              "kind": "statModifier",
+              "stat": "armorScore",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Valor",
+                "operator": "gte",
+                "value": 4
+              }
+            },
+            {
+              "id": "clear-armor-slot",
+              "kind": "resource",
+              "resource": "armorSlots",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Valor",
+                "operator": "gte",
+                "value": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "recover-armor",
+              "trigger": {
+                "kind": "damage",
+                "timing": "completed",
+                "direction": "incoming"
+              },
+              "condition": {
+                "kind": "damageMarks",
+                "minimumHp": 1,
+                "armorSlots": 0
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "clear-armor-slot",
+                  "role": "effect"
+                }
+              ]
+            }
+          ],
+          "activation": {
+            "kind": "loadoutDomainCount",
+            "domain": "Valor",
+            "operator": "gte",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.full-surge",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Full Surge"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 8,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "full-surge-active",
+              "kind": "toggle",
+              "label": "Full Surge Active",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            },
+            {
+              "id": "full-surge-use",
+              "kind": "usage",
+              "label": "Full Surge",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-three-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "id": "activate-full-surge",
+              "kind": "state",
+              "stateId": "full-surge-active",
+              "operation": "set",
+              "value": true
+            },
+            {
+              "id": "agility-bonus",
+              "kind": "statModifier",
+              "stat": "agility",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "full-surge-active",
+                "value": true
+              }
+            },
+            {
+              "id": "strength-bonus",
+              "kind": "statModifier",
+              "stat": "strength",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "full-surge-active",
+                "value": true
+              }
+            },
+            {
+              "id": "finesse-bonus",
+              "kind": "statModifier",
+              "stat": "finesse",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "full-surge-active",
+                "value": true
+              }
+            },
+            {
+              "id": "instinct-bonus",
+              "kind": "statModifier",
+              "stat": "instinct",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "full-surge-active",
+                "value": true
+              }
+            },
+            {
+              "id": "presence-bonus",
+              "kind": "statModifier",
+              "stat": "presence",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "full-surge-active",
+                "value": true
+              }
+            },
+            {
+              "id": "knowledge-bonus",
+              "kind": "statModifier",
+              "stat": "knowledge",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "full-surge-active",
+                "value": true
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "activate-full-surge",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-three-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "activate-full-surge",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "full-surge-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.ground-pound",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Ground Pound"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 8,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-two-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "physical",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 4
+                },
+                "die": 10,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-two-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-two-hope",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.hold-the-line",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Hold The Line"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 9,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "holding-the-line",
+              "kind": "toggle",
+              "label": "Holding The Line",
+              "default": false
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "activate-hold",
+              "kind": "state",
+              "stateId": "holding-the-line",
+              "operation": "set",
+              "value": true
+            }
+          ],
+          "actions": [
+            {
+              "id": "activate-hold-the-line",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "activate-hold",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.lead-by-example",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Lead By Example"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 9,
+      "recallCost": 3,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.unbreakable",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Unbreakable"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 10,
+      "recallCost": 4,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "feature-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.unyielding-armor",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/valor.md",
+        "heading": "Unyielding Armor"
+      },
+      "domain": "Valor",
+      "cardType": "ability",
+      "level": 10,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "armor-check",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "armor-check",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "armor-check",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+# Components
+
+Paths are relative to `components/`. Read the file before using a primitive;
+its doc comment is the contract. Everything under `ui/` is screen-neutral and
+ready to import anywhere. A piece that still lives in a feature folder is
+moved to `ui/` before a second screen uses it (see the workflow in
+`SKILL.md`).
+
+## Frames and titles — `ui/primitives.tsx`
+
+| Primitive | What it is | Use it for |
+| --- | --- | --- |
+| `GoldFrame` (`goldFrameClass`, `FrameCorners`) | `ink` surface, 1 px `gold-dim` border, a second gold line 4 px inside (inset box-shadow), a 9 px gold diamond on each corner ringed with `abyss` | The few top-level modules of a screen. Not for nested boxes: a frame inside a frame is noise |
+| `SectionTitle` | 11 px gold display title centered between two rules that fade outwards | Titles inside a module or panel. Takes `as` for the right heading level |
+| `CollapsibleSection` (`ui/collapsible-section.tsx`) | A `details` with the same title look and a chevron | Long pages that scroll (Builder-like), not fixed shells |
+
+Frame recipe, if a non-`div` shell needs it: `relative` + `goldFrameClass`,
+then `<FrameCorners />` as the first child. The parent must not clip
+(`overflow-hidden`) or the corner diamonds are cut; put the scrolling region
+inside the frame.
+
+## Trackers and steppers — `ui/primitives.tsx`
+
+| Primitive | Contract |
+| --- | --- |
+| `Pip`, `PipRow` | Decorative 45° diamonds, `aria-hidden`. Tones: `gold` (Hope, Armor), `blood` (Hit Points), `fear` (Stress), `ash` (neutral). Sizes `xs` 7 px, `sm` 11 px, `md` 12 px |
+| `StepperButton` | 30 px gold-ringed circle with − or +; 44 px hit area on touch through an `after:` pseudo-element. `label` names operation and resource. `disabled` only at a bound |
+| `VitalRow` | − stepper, label with `marked/total` between fading rules, a pip per slot, + stepper. `dense` is the phone version. `unavailableText` replaces the count when the maximum cannot be resolved |
+
+Any bounded mark the user owns uses this shape: count as text, pips as
+decoration, both directions always available within bounds.
+
+## Selection — `ui/primitives.tsx`, `player-character-sheet/tabs.tsx`
+
+| Primitive | Contract |
+| --- | --- |
+| `PillGroup` | Segmented control in a `field` well. Selected pill is solid gold with `ink` text. `md` (40 px) for a sub-category; `sm` (36 px, 44 on touch) for filters. Optional mono `count` per option. `aria-pressed` in a labelled group |
+| `SheetTabBar` | Desktop tabs: 44 px bordered buttons, selected is `border-gold bg-gold/10 text-gold-bright`. Roving `tabindex`, arrows, Home, End, `aria-controls`. Has a slot at the right for an action of the open tab |
+| `SheetViewBar` | Phone bottom bar: icon over an 8.5 px label, 60 px tall, selected has a gold line on top. Same keyboard contract. Pads for the home indicator |
+| `useNarrowSheet()` | `true` at 900 px and below. Use it only when the two layouts differ in structure; prefer the CSS variants for styling |
+
+The tab key lives in the URL (`?tab=`) with stable English values and
+localized labels; unknown values fall back to the first available tab.
+
+## Cards — `character-cards/card-template.tsx`, `card-carousel.tsx`
+
+| Primitive | Contract |
+| --- | --- |
+| `SheetCard` | The one card: watermark, gold eyebrow, name, gold rule, a body that scrolls inside the card (focusable, labelled), a controls region that also scrolls when long, a footer. Fixed width `clamp(264px, 30%, 340px)`; 88% of the track on phone so the next card shows |
+| `CardActionButton` | `cost` (gold fill: marks or spends with one press) or `plain` (outline). 44 px, two per row. With `disabledReason` it is dimmed and `aria-disabled` but still fires `onClick`, so the caller reports the reason |
+| `CardStateBox` | Full-width `field` box: label left, correction controls right |
+| `CardStepperState` | A `CardStateBox` with − and + for a bounded use or counter |
+| `CardCarousel` | Control row (caller's selectors left, optional trailing control, previous and next right) over a native horizontal snap track. `resetKey` returns it to the start. `aside` puts a module beside the track. `emptyMessage` for no cards |
+| `CardWatermark` (`card-watermark.tsx`) | Faint drawing behind the card by kind |
+
+**Card tag (content that is not by the rules).** `SheetCard` takes a `tag`: a
+small display label in the card's top right corner (`rounded-bl-[10px]
+border-gold bg-gold/15`, 9 px, uppercase), with the card's border raised from
+`gold-dim` to `gold` plus a faint inner gold line. The tag joins the card's
+accessible name and the header gains top padding so it never sits over the
+eyebrow; the card's size does not change. It marks homebrew cards
+("Homebrew", the same word in the three languages). The same word as a pill
+(`rounded-full border border-gold`, 9 px display) marks homebrew in list rows
+and on a character's entry in the character list. Use this pattern, not a new
+color, for any later "outside the rules" content.
+
+**List and detail module.** A module that picks one item from many (the
+Loadout and Vault manager, `homebrew-card-picker.tsx`) is a `FloatingModule`
+of size `xl`: filters on top (`PillGroup` `sm`, a search box), a `field`
+panel with a list of 44 px rows using `aria-pressed`, and a detail panel with
+the item's complete text and one action. On a phone the detail goes above
+the list (`order-first`), so the chosen item is not under a long list. The
+module stays open after the action and the result is a toast.
+
+Use a card when the content is a unit with its own text and controls that the
+user flips through. Use a plain `rounded-[14px] border-edge bg-card` panel for
+read-only groups of facts.
+
+## Facts and identity — `ui/fact-row.tsx`, `player-character-sheet/identity-info.tsx`
+
+| Primitive | Contract |
+| --- | --- |
+| `FactRow` (`ui/fact-row.tsx`) | `dt` (10 px display label, 96 px wide) and `dd` (15 px body) on one line over a hairline. Inside a `dl` |
+| `IdentityFacts` | The identity `dl`; one source for the bubble and Details |
+| `IdentityInfo` | The "i" pattern: a 22 px gold-ringed italic serif "i" in a 32 px (44 on touch) button, opening a bubble positioned by the nearest `relative` ancestor (`absolute inset-x-0 top-full z-30`). Closes with the button, Escape, or an outside press |
+| `proseClass` (`ui/fact-row.tsx`) | For player-written text |
+
+Reuse the "i" pattern whenever secondary information would otherwise be
+truncated or would repeat under a title.
+
+## Header controls — `player-character-sheet/state-module.tsx`
+
+`stateControlClass.neutral` and `.accent`: 44 px, `rounded-[10px]`, 11 px
+display label with an optional 14 px stroke icon. Neutral is
+`border-edge bg-card text-bone`; accent is
+`border-gold bg-gold/10 text-gold-bright`. One accent per group: the action
+the user most likely wants.
+
+Button vocabulary across the app, from strongest to weakest:
+
+1. Solid gold (`bg-gold text-ink`): the single primary action of a page or a
+   selected pill.
+2. Gold tint (`border-gold bg-gold/10–14 text-gold-bright`): an action that
+   changes state now.
+3. Gold outline (`border-gold-dim text-gold`, hover `border-gold bg-gold/10`):
+   secondary actions, steppers, arrows, close.
+4. Neutral (`border-edge bg-card text-bone`): navigation and editing links.
+5. Text link (`text-gold underline underline-offset-2`): inline, phone-dense.
+
+## Floating UI
+
+| Primitive | Where | Contract |
+| --- | --- | --- |
+| `FloatingDialog` | `ui/floating-dialog.tsx` | Shared shell: portal to `body`, dim overlay, gold-framed panel (bottom sheet on phone, centered otherwise), focus in, Tab trapped, Escape and overlay click call `onClose`; nested dialogs stack. Sizes `md`, `xl` |
+| `FloatingModule` | `ui/floating-module.tsx` | `FloatingDialog` plus header (optional eyebrow, gold title, 44 px × close) and a scrolling body; returns focus to the opener. Use this for every new dialog |
+| `ToastRegion`, `Toast` | `ui/toast.tsx` | Fixed under the navigation, top-right on desktop, full width on phone, clicks pass through the region. `info` (gold border, `role="status"`, 5 s) and `error` (red, `role="alert"`, 8 s). Dismiss control on each |
+| Popover bubble | see `IdentityInfo`, the rest menu in `sheet.tsx` | `rounded-xl border-gold-dim bg-ink/95 backdrop-blur` with the floating shadow |
+
+Z-order in use: bubbles `z-30`–`z-40`, dialogs above the page chrome through
+the portal, toasts `z-[80]`. The global dice button floats above the page and
+must never cover a control: on phone it is lifted over the view bar by a rule
+in `globals.css`.
+
+## Empty, loading, error
+
+- Empty track or list: one centered line in `text-mist` (`emptyMessage`), or a
+  `border-dashed border-edge` box with a short sentence when the user must do
+  something first.
+- Loading: a short `text-mist` line; no spinners in the style so far.
+- A value that cannot be resolved shows why (`unavailableText`) instead of a
+  wrong number.
+- A failing card is contained by `card-error-boundary.tsx`; the rest of the
+  screen keeps working.
+- Rule conflicts are a notice with a link to fix them, never a blocked screen.

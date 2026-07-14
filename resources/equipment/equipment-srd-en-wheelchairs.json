@@ -1,5 +1,6 @@
 [
   {
+    "id": "equipment.wheelchairs.light-frame-wheelchair",
     "name": "Light-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 1,
@@ -10,9 +11,19 @@
     "burden": "One-Handed",
     "features": [
       "**Quick:** When you make an attack, you can mark a Stress to target another creature within range."
+    ],
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.wheelchairs.improved-light-frame-wheelchair",
     "name": "Improved Light-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 2,
@@ -23,9 +34,19 @@
     "burden": "One-Handed",
     "features": [
       "**Quick:** When you make an attack, you can mark a Stress to target another creature within range."
+    ],
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.wheelchairs.advanced-light-frame-wheelchair",
     "name": "Advanced Light-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 3,
@@ -36,9 +57,19 @@
     "burden": "One-Handed",
     "features": [
       "**Quick:** When you make an attack, you can mark a Stress to target another creature within range."
+    ],
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.wheelchairs.legendary-light-frame-wheelchair",
     "name": "Legendary Light-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 4,
@@ -49,9 +80,19 @@
     "burden": "One-Handed",
     "features": [
       "**Quick:** When you make an attack, you can mark a Stress to target another creature within range."
+    ],
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.wheelchairs.heavy-frame-wheelchair",
     "name": "Heavy-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 1,
@@ -62,9 +103,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.wheelchairs.improved-heavy-frame-wheelchair",
     "name": "Improved Heavy-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 2,
@@ -75,9 +127,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.wheelchairs.advanced-heavy-frame-wheelchair",
     "name": "Advanced Heavy-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 3,
@@ -88,9 +151,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.wheelchairs.legendary-heavy-frame-wheelchair",
     "name": "Legendary Heavy-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 4,
@@ -101,9 +175,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.wheelchairs.arcane-frame-wheelchair",
     "name": "Arcane-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 1,
@@ -114,9 +199,20 @@
     "burden": "One-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.wheelchairs.improved-arcane-frame-wheelchair",
     "name": "Improved Arcane-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 2,
@@ -127,9 +223,20 @@
     "burden": "One-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.wheelchairs.advanced-arcane-frame-wheelchair",
     "name": "Advanced Arcane-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 3,
@@ -140,9 +247,20 @@
     "burden": "One-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.wheelchairs.legendary-arcane-frame-wheelchair",
     "name": "Legendary Arcane-Frame Wheelchair",
     "category": "Wheelchair",
     "tier": 4,
@@ -153,6 +271,16 @@
     "burden": "One-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   }
 ]

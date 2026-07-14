@@ -1,5 +1,6 @@
 [
   {
+    "id": "equipment.physical-weapons.broadsword",
     "name": "Espada larga",
     "category": "Physical Weapon",
     "tier": 1,
@@ -9,11 +10,22 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Confiável:** +1 nas rolagens de ataque"
+      "**Confiável:** +1 nos testes de ataque"
     ],
-    "description": "Tier 1 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8 físico · Carga: Uma mão"
+    "description": "Tier 1 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.longsword",
     "name": "Espada longa",
     "category": "Physical Weapon",
     "tier": 1,
@@ -25,6 +37,7 @@
     "description": "Tier 1 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d10+3 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.battleaxe",
     "name": "Machado de batalha",
     "category": "Physical Weapon",
     "tier": 1,
@@ -36,6 +49,7 @@
     "description": "Tier 1 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+3 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.greatsword",
     "name": "Montante",
     "category": "Physical Weapon",
     "tier": 1,
@@ -47,9 +61,20 @@
     "features": [
       "**Massivo:** -1 na Evasão; com um ataque bem-sucedido, role um dado de dano adicional e descarte o menor resultado."
     ],
-    "description": "Tier 1 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+3 físico · Carga: Duas mãos"
+    "description": "Tier 1 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+3 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "massive-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.mace",
     "name": "Maça",
     "category": "Physical Weapon",
     "tier": 1,
@@ -61,6 +86,7 @@
     "description": "Tier 1 · Traço: Força · Alcance: Corpo a corpo · Dano: d8+1 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.warhammer",
     "name": "Martelo de guerra",
     "category": "Physical Weapon",
     "tier": 1,
@@ -70,11 +96,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 1 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+3 físico · Carga: Duas mãos"
+    "description": "Tier 1 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+3 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.dagger",
     "name": "Adaga",
     "category": "Physical Weapon",
     "tier": 1,
@@ -86,7 +123,8 @@
     "description": "Tier 1 · Traço: Finesse · Alcance: Corpo a corpo · Dano: d8+1 físico · Carga: Uma mão"
   },
   {
-    "name": "Bastão longo",
+    "id": "equipment.physical-weapons.quarterstaff",
+    "name": "Cajado longo",
     "category": "Physical Weapon",
     "tier": 1,
     "trait": "Instinct",
@@ -97,7 +135,8 @@
     "description": "Tier 1 · Traço: Instinto · Alcance: Corpo a corpo · Dano: d10+3 físico · Carga: Duas mãos"
   },
   {
-    "name": "Cutelo",
+    "id": "equipment.physical-weapons.cutlass",
+    "name": "Alfanje",
     "category": "Physical Weapon",
     "tier": 1,
     "trait": "Presence",
@@ -108,6 +147,7 @@
     "description": "Tier 1 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8+1 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.rapier",
     "name": "Rapieira",
     "category": "Physical Weapon",
     "tier": 1,
@@ -119,9 +159,19 @@
     "features": [
       "**Rápido:** Ao realizar um ataque, você pode marcar um Estresse para escolher outra criatura dentro do alcance como alvo."
     ],
-    "description": "Tier 1 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8 físico · Carga: Uma mão"
+    "description": "Tier 1 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.halberd",
     "name": "Alabarda",
     "category": "Physical Weapon",
     "tier": 1,
@@ -131,11 +181,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Finesse"
+      "**Desajeitado:** -1 na Finesse"
     ],
-    "description": "Tier 1 · Traço: Força · Alcance: Muito perto · Dano: d10+2 físico · Carga: Duas mãos"
+    "description": "Tier 1 · Traço: Força · Alcance: Muito perto · Dano: d10+2 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.spear",
     "name": "Lança",
     "category": "Physical Weapon",
     "tier": 1,
@@ -147,6 +208,7 @@
     "description": "Tier 1 · Traço: Finesse · Alcance: Muito perto · Dano: d8+3 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.shortbow",
     "name": "Arco curto",
     "category": "Physical Weapon",
     "tier": 1,
@@ -158,6 +220,7 @@
     "description": "Tier 1 · Traço: Agilidade · Alcance: Longe · Dano: d6+3 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.crossbow",
     "name": "Besta",
     "category": "Physical Weapon",
     "tier": 1,
@@ -169,6 +232,7 @@
     "description": "Tier 1 · Traço: Finesse · Alcance: Longe · Dano: d6+1 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.longbow",
     "name": "Arco longo",
     "category": "Physical Weapon",
     "tier": 1,
@@ -178,11 +242,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Finesse"
+      "**Desajeitado:** -1 na Finesse"
     ],
-    "description": "Tier 1 · Traço: Agilidade · Alcance: Muito longe · Dano: d8+3 físico · Carga: Duas mãos"
+    "description": "Tier 1 · Traço: Agilidade · Alcance: Muito longe · Dano: d8+3 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.improved-broadsword",
     "name": "Espada larga aprimorada",
     "category": "Physical Weapon",
     "tier": 2,
@@ -192,11 +267,22 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Confiável:** +1 nas rolagens de ataque"
+      "**Confiável:** +1 nos testes de ataque"
     ],
-    "description": "Tier 2 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+3 físico · Carga: Uma mão"
+    "description": "Tier 2 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+3 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.improved-longsword",
     "name": "Espada longa aprimorada",
     "category": "Physical Weapon",
     "tier": 2,
@@ -208,6 +294,7 @@
     "description": "Tier 2 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d10+6 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.improved-battleaxe",
     "name": "Machado de batalha aprimorado",
     "category": "Physical Weapon",
     "tier": 2,
@@ -219,6 +306,7 @@
     "description": "Tier 2 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+6 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.improved-greatsword",
     "name": "Montante aprimorado",
     "category": "Physical Weapon",
     "tier": 2,
@@ -230,9 +318,20 @@
     "features": [
       "**Massivo:** -1 na Evasão; com um ataque bem-sucedido, role um dado de dano adicional e descarte o menor resultado."
     ],
-    "description": "Tier 2 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+6 físico · Carga: Duas mãos"
+    "description": "Tier 2 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+6 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "massive-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.improved-mace",
     "name": "Maça aprimorada",
     "category": "Physical Weapon",
     "tier": 2,
@@ -244,6 +343,7 @@
     "description": "Tier 2 · Traço: Força · Alcance: Corpo a corpo · Dano: d8+4 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.improved-warhammer",
     "name": "Martelo de guerra aprimorado",
     "category": "Physical Weapon",
     "tier": 2,
@@ -253,11 +353,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 2 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+6 físico · Carga: Duas mãos"
+    "description": "Tier 2 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+6 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.improved-dagger",
     "name": "Adaga aprimorada",
     "category": "Physical Weapon",
     "tier": 2,
@@ -269,7 +380,8 @@
     "description": "Tier 2 · Traço: Finesse · Alcance: Corpo a corpo · Dano: d8+4 físico · Carga: Uma mão"
   },
   {
-    "name": "Bastão longo aprimorado",
+    "id": "equipment.physical-weapons.improved-quarterstaff",
+    "name": "Cajado longo aprimorado",
     "category": "Physical Weapon",
     "tier": 2,
     "trait": "Instinct",
@@ -280,7 +392,8 @@
     "description": "Tier 2 · Traço: Instinto · Alcance: Corpo a corpo · Dano: d10+6 físico · Carga: Duas mãos"
   },
   {
-    "name": "Cutelo aprimorado",
+    "id": "equipment.physical-weapons.improved-cutlass",
+    "name": "Alfanje aprimorado",
     "category": "Physical Weapon",
     "tier": 2,
     "trait": "Presence",
@@ -291,6 +404,7 @@
     "description": "Tier 2 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8+4 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.improved-rapier",
     "name": "Rapieira aprimorada",
     "category": "Physical Weapon",
     "tier": 2,
@@ -302,9 +416,19 @@
     "features": [
       "**Rápido:** Ao realizar um ataque, você pode marcar um Estresse para escolher outra criatura dentro do alcance como alvo."
     ],
-    "description": "Tier 2 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8+3 físico · Carga: Uma mão"
+    "description": "Tier 2 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8+3 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.improved-halberd",
     "name": "Alabarda aprimorada",
     "category": "Physical Weapon",
     "tier": 2,
@@ -314,11 +438,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Finesse"
+      "**Desajeitado:** -1 na Finesse"
     ],
-    "description": "Tier 2 · Traço: Força · Alcance: Muito perto · Dano: d10+5 físico · Carga: Duas mãos"
+    "description": "Tier 2 · Traço: Força · Alcance: Muito perto · Dano: d10+5 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.improved-spear",
     "name": "Lança aprimorada",
     "category": "Physical Weapon",
     "tier": 2,
@@ -330,6 +465,7 @@
     "description": "Tier 2 · Traço: Finesse · Alcance: Muito perto · Dano: d8+6 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.improved-shortbow",
     "name": "Arco curto aprimorado",
     "category": "Physical Weapon",
     "tier": 2,
@@ -341,6 +477,7 @@
     "description": "Tier 2 · Traço: Agilidade · Alcance: Longe · Dano: d6+6 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.improved-crossbow",
     "name": "Besta aprimorada",
     "category": "Physical Weapon",
     "tier": 2,
@@ -352,6 +489,7 @@
     "description": "Tier 2 · Traço: Finesse · Alcance: Longe · Dano: d6+4 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.improved-longbow",
     "name": "Arco longo aprimorado",
     "category": "Physical Weapon",
     "tier": 2,
@@ -361,11 +499,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Finesse"
+      "**Desajeitado:** -1 na Finesse"
     ],
-    "description": "Tier 2 · Traço: Agilidade · Alcance: Muito longe · Dano: d8+6 físico · Carga: Duas mãos"
+    "description": "Tier 2 · Traço: Agilidade · Alcance: Muito longe · Dano: d8+6 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-broadsword",
     "name": "Espada larga avançada",
     "category": "Physical Weapon",
     "tier": 3,
@@ -375,11 +524,22 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Confiável:** +1 nas rolagens de ataque"
+      "**Confiável:** +1 nos testes de ataque"
     ],
-    "description": "Tier 3 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+6 físico · Carga: Uma mão"
+    "description": "Tier 3 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+6 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-longsword",
     "name": "Espada longa avançada",
     "category": "Physical Weapon",
     "tier": 3,
@@ -391,6 +551,7 @@
     "description": "Tier 3 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d10+9 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.advanced-battleaxe",
     "name": "Machado de batalha avançado",
     "category": "Physical Weapon",
     "tier": 3,
@@ -402,6 +563,7 @@
     "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+9 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.advanced-greatsword",
     "name": "Montante avançado",
     "category": "Physical Weapon",
     "tier": 3,
@@ -413,9 +575,20 @@
     "features": [
       "**Massivo:** -1 na Evasão; com um ataque bem-sucedido, role um dado de dano adicional e descarte o menor resultado."
     ],
-    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+9 físico · Carga: Duas mãos"
+    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+9 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "massive-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-mace",
     "name": "Maça avançada",
     "category": "Physical Weapon",
     "tier": 3,
@@ -427,6 +600,7 @@
     "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d8+7 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.advanced-warhammer",
     "name": "Martelo de guerra avançado",
     "category": "Physical Weapon",
     "tier": 3,
@@ -436,11 +610,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+9 físico · Carga: Duas mãos"
+    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+9 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-dagger",
     "name": "Adaga avançada",
     "category": "Physical Weapon",
     "tier": 3,
@@ -452,7 +637,8 @@
     "description": "Tier 3 · Traço: Finesse · Alcance: Corpo a corpo · Dano: d8+7 físico · Carga: Uma mão"
   },
   {
-    "name": "Bastão longo avançado",
+    "id": "equipment.physical-weapons.advanced-quarterstaff",
+    "name": "Cajado longo avançado",
     "category": "Physical Weapon",
     "tier": 3,
     "trait": "Instinct",
@@ -463,7 +649,8 @@
     "description": "Tier 3 · Traço: Instinto · Alcance: Corpo a corpo · Dano: d10+9 físico · Carga: Duas mãos"
   },
   {
-    "name": "Cutelo avançado",
+    "id": "equipment.physical-weapons.advanced-cutlass",
+    "name": "Alfanje avançado",
     "category": "Physical Weapon",
     "tier": 3,
     "trait": "Presence",
@@ -474,6 +661,7 @@
     "description": "Tier 3 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8+7 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.advanced-rapier",
     "name": "Rapieira avançada",
     "category": "Physical Weapon",
     "tier": 3,
@@ -485,9 +673,19 @@
     "features": [
       "**Rápido:** Ao realizar um ataque, você pode marcar um Estresse para escolher outra criatura dentro do alcance como alvo."
     ],
-    "description": "Tier 3 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8+6 físico · Carga: Uma mão"
+    "description": "Tier 3 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8+6 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-halberd",
     "name": "Alabarda avançada",
     "category": "Physical Weapon",
     "tier": 3,
@@ -497,11 +695,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Finesse"
+      "**Desajeitado:** -1 na Finesse"
     ],
-    "description": "Tier 3 · Traço: Força · Alcance: Muito perto · Dano: d10+8 físico · Carga: Duas mãos"
+    "description": "Tier 3 · Traço: Força · Alcance: Muito perto · Dano: d10+8 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-spear",
     "name": "Lança avançada",
     "category": "Physical Weapon",
     "tier": 3,
@@ -513,6 +722,7 @@
     "description": "Tier 3 · Traço: Finesse · Alcance: Muito perto · Dano: d8+9 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.advanced-shortbow",
     "name": "Arco curto avançado",
     "category": "Physical Weapon",
     "tier": 3,
@@ -524,6 +734,7 @@
     "description": "Tier 3 · Traço: Agilidade · Alcance: Longe · Dano: d6+9 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.advanced-crossbow",
     "name": "Besta avançada",
     "category": "Physical Weapon",
     "tier": 3,
@@ -535,6 +746,7 @@
     "description": "Tier 3 · Traço: Finesse · Alcance: Longe · Dano: d6+7 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.advanced-longbow",
     "name": "Arco longo avançado",
     "category": "Physical Weapon",
     "tier": 3,
@@ -544,11 +756,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Finesse"
+      "**Desajeitado:** -1 na Finesse"
     ],
-    "description": "Tier 3 · Traço: Agilidade · Alcance: Muito longe · Dano: d8+9 físico · Carga: Duas mãos"
+    "description": "Tier 3 · Traço: Agilidade · Alcance: Muito longe · Dano: d8+9 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-broadsword",
     "name": "Espada larga lendária",
     "category": "Physical Weapon",
     "tier": 4,
@@ -558,11 +781,22 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Confiável:** +1 nas rolagens de ataque"
+      "**Confiável:** +1 nos testes de ataque"
     ],
-    "description": "Tier 4 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+9 físico · Carga: Uma mão"
+    "description": "Tier 4 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+9 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-longsword",
     "name": "Espada longa lendária",
     "category": "Physical Weapon",
     "tier": 4,
@@ -574,6 +808,7 @@
     "description": "Tier 4 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d10+12 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.legendary-battleaxe",
     "name": "Machado de batalha lendário",
     "category": "Physical Weapon",
     "tier": 4,
@@ -585,6 +820,7 @@
     "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+12 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.legendary-greatsword",
     "name": "Montante lendário",
     "category": "Physical Weapon",
     "tier": 4,
@@ -596,9 +832,20 @@
     "features": [
       "**Massivo:** -1 na Evasão; com um ataque bem-sucedido, role um dado de dano adicional e descarte o menor resultado."
     ],
-    "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+12 físico · Carga: Duas mãos"
+    "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+12 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "massive-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-mace",
     "name": "Maça lendária",
     "category": "Physical Weapon",
     "tier": 4,
@@ -610,6 +857,7 @@
     "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d8+10 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.legendary-warhammer",
     "name": "Martelo de guerra lendário",
     "category": "Physical Weapon",
     "tier": 4,
@@ -619,11 +867,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+12 físico · Carga: Duas mãos"
+    "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+12 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-dagger",
     "name": "Adaga lendária",
     "category": "Physical Weapon",
     "tier": 4,
@@ -635,7 +894,8 @@
     "description": "Tier 4 · Traço: Finesse · Alcance: Corpo a corpo · Dano: d8+10 físico · Carga: Uma mão"
   },
   {
-    "name": "Bastão longo lendário",
+    "id": "equipment.physical-weapons.legendary-quarterstaff",
+    "name": "Cajado longo lendário",
     "category": "Physical Weapon",
     "tier": 4,
     "trait": "Instinct",
@@ -646,7 +906,8 @@
     "description": "Tier 4 · Traço: Instinto · Alcance: Corpo a corpo · Dano: d10+12 físico · Carga: Duas mãos"
   },
   {
-    "name": "Cutelo lendário",
+    "id": "equipment.physical-weapons.legendary-cutlass",
+    "name": "Alfanje lendário",
     "category": "Physical Weapon",
     "tier": 4,
     "trait": "Presence",
@@ -657,6 +918,7 @@
     "description": "Tier 4 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8+10 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.legendary-rapier",
     "name": "Rapieira lendária",
     "category": "Physical Weapon",
     "tier": 4,
@@ -668,9 +930,19 @@
     "features": [
       "**Rápido:** Ao realizar um ataque, você pode marcar um Estresse para escolher outra criatura dentro do alcance como alvo."
     ],
-    "description": "Tier 4 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8+9 físico · Carga: Uma mão"
+    "description": "Tier 4 · Traço: Presença · Alcance: Corpo a corpo · Dano: d8+9 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-halberd",
     "name": "Alabarda lendária",
     "category": "Physical Weapon",
     "tier": 4,
@@ -680,11 +952,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Finesse"
+      "**Desajeitado:** -1 na Finesse"
     ],
-    "description": "Tier 4 · Traço: Força · Alcance: Muito perto · Dano: d10+11 físico · Carga: Duas mãos"
+    "description": "Tier 4 · Traço: Força · Alcance: Muito perto · Dano: d10+11 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-spear",
     "name": "Lança lendária",
     "category": "Physical Weapon",
     "tier": 4,
@@ -696,6 +979,7 @@
     "description": "Tier 4 · Traço: Finesse · Alcance: Muito perto · Dano: d8+12 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.legendary-shortbow",
     "name": "Arco curto lendário",
     "category": "Physical Weapon",
     "tier": 4,
@@ -707,6 +991,7 @@
     "description": "Tier 4 · Traço: Agilidade · Alcance: Longe · Dano: d6+12 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.legendary-crossbow",
     "name": "Besta lendária",
     "category": "Physical Weapon",
     "tier": 4,
@@ -718,6 +1003,7 @@
     "description": "Tier 4 · Traço: Finesse · Alcance: Longe · Dano: d6+10 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.legendary-longbow",
     "name": "Arco longo lendário",
     "category": "Physical Weapon",
     "tier": 4,
@@ -727,12 +1013,23 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Finesse"
+      "**Desajeitado:** -1 na Finesse"
     ],
-    "description": "Tier 4 · Traço: Agilidade · Alcance: Muito longe · Dano: d8+12 físico · Carga: Duas mãos"
+    "description": "Tier 4 · Traço: Agilidade · Alcance: Muito longe · Dano: d8+12 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Falchion Dourado",
+    "id": "equipment.physical-weapons.gilded-falchion",
+    "name": "Bracamarte dourado",
     "category": "Physical Weapon",
     "tier": 2,
     "trait": "Strength",
@@ -746,7 +1043,8 @@
     "description": "Tier 2 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+4 físico · Carga: Uma mão"
   },
   {
-    "name": "Lâminas articuladas",
+    "id": "equipment.physical-weapons.knuckle-blades",
+    "name": "Lâminas de soqueira",
     "category": "Physical Weapon",
     "tier": 2,
     "trait": "Strength",
@@ -755,12 +1053,13 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Brutal:** Quando você rolar o valor máximo em um dado de dano, jogue um dado de dano adicional."
+      "**Brutal:** Quando você rolar o valor máximo em um dado de dano, role um dado de dano adicional."
     ],
     "description": "Tier 2 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+6 físico · Carga: Duas mãos"
   },
   {
-    "name": "Espada Urok",
+    "id": "equipment.physical-weapons.urok-broadsword",
+    "name": "Espada larga Urok",
     "category": "Physical Weapon",
     "tier": 2,
     "trait": "Finesse",
@@ -769,12 +1068,13 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Mortal:** Quando você causa dano Severo, o alvo deve marcar um HP adicional."
+      "**Mortal:** Quando você causa dano severo, o alvo deve marcar um PV adicional."
     ],
     "description": "Tier 2 · Traço: Finesse · Alcance: Corpo a corpo · Dano: d8+3 físico · Carga: Uma mão"
   },
   {
-    "name": "Chicote Lâmina",
+    "id": "equipment.physical-weapons.bladed-whip",
+    "name": "Chicote de lâminas",
     "category": "Physical Weapon",
     "tier": 2,
     "trait": "Agility",
@@ -785,10 +1085,20 @@
     "features": [
       "**Rápido:** Ao realizar um ataque, você pode marcar um Estresse para escolher outra criatura dentro do alcance como alvo."
     ],
-    "description": "Tier 2 · Traço: Agilidade · Alcance: Muito perto · Dano: d8+3 físico · Carga: Uma mão"
+    "description": "Tier 2 · Traço: Agilidade · Alcance: Muito perto · Dano: d8+3 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
-    "name": "Alabarda Forjada em Aço",
+    "id": "equipment.physical-weapons.steelforged-halberd",
+    "name": "Alabarda forjada em aço",
     "category": "Physical Weapon",
     "tier": 2,
     "trait": "Strength",
@@ -797,12 +1107,13 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Assustador:** Em um ataque bem-sucedido, o alvo deve marcar um Estresse."
+      "**Assustador:** Com um ataque bem-sucedido, o alvo deve marcar um Estresse."
     ],
     "description": "Tier 2 · Traço: Força · Alcance: Muito perto · Dano: d8+4 físico · Carga: Duas mãos"
   },
   {
-    "name": "Foice de Guerra",
+    "id": "equipment.physical-weapons.war-scythe",
+    "name": "Foice de guerra",
     "category": "Physical Weapon",
     "tier": 2,
     "trait": "Finesse",
@@ -811,11 +1122,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Confiável:** +1 nas rolagens de ataque"
+      "**Confiável:** +1 nos testes de ataque"
     ],
-    "description": "Tier 2 · Traço: Finesse · Alcance: Muito perto · Dano: d8+5 físico · Carga: Duas mãos"
+    "description": "Tier 2 · Traço: Finesse · Alcance: Muito perto · Dano: d8+5 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.blunderbuss",
     "name": "Bacamarte",
     "category": "Physical Weapon",
     "tier": 2,
@@ -825,12 +1147,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Recarregando:** Depois de fazer um ataque, role um d6. Se o resultado for 1, você deve marcar um Estresse para recarregar esta arma antes de poder dispará-la novamente."
+      "**Recarga:** Depois de fazer um ataque, role um d6. Se o resultado for 1, você deve marcar um Estresse para recarregar esta arma antes de poder dispará-la novamente."
     ],
-    "description": "Tier 2 · Traço: Finesse · Alcance: Perto · Dano: d8+6 físico · Carga: Duas mãos"
+    "description": "Tier 2 · Traço: Finesse · Alcance: Perto · Dano: d8+6 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "reloading-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
-    "name": "Arco Grande",
+    "id": "equipment.physical-weapons.greatbow",
+    "name": "Arco grande",
     "category": "Physical Weapon",
     "tier": 2,
     "trait": "Strength",
@@ -844,6 +1176,7 @@
     "description": "Tier 2 · Traço: Força · Alcance: Longe · Dano: d6+6 físico · Carga: Duas mãos"
   },
   {
+    "id": "equipment.physical-weapons.finehair-bow",
     "name": "Arco de cabelo fino",
     "category": "Physical Weapon",
     "tier": 2,
@@ -853,12 +1186,23 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Confiável:** +1 nas rolagens de ataque"
+      "**Confiável:** +1 nos testes de ataque"
     ],
-    "description": "Tier 2 · Traço: Agilidade · Alcance: Muito longe · Dano: d6+5 físico · Carga: Duas mãos"
+    "description": "Tier 2 · Traço: Agilidade · Alcance: Muito longe · Dano: d6+5 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
-    "name": "Lâmina Cintilante",
+    "id": "equipment.physical-weapons.flickerfly-blade",
+    "name": "Lâmina cintilante",
     "category": "Physical Weapon",
     "tier": 3,
     "trait": "Agility",
@@ -872,7 +1216,8 @@
     "description": "Tier 3 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+5 físico · Carga: Uma mão"
   },
   {
-    "name": "Espada Valente",
+    "id": "equipment.physical-weapons.bravesword",
+    "name": "Espada valente",
     "category": "Physical Weapon",
     "tier": 3,
     "trait": "Strength",
@@ -881,12 +1226,31 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Corajoso:** -1 a Evasão; +3 ao limite de dano severo"
+      "**Corajoso:** -1 na Evasão; +3 no limiar de dano severo"
     ],
-    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+7 físico · Carga: Duas mãos"
+    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+7 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "brave-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "brave-severe-threshold",
+        "kind": "stat",
+        "stat": "severeThreshold",
+        "operation": "add",
+        "value": 3,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Martelo da Ira",
+    "id": "equipment.physical-weapons.hammer-of-wrath",
+    "name": "Martelo da ira",
     "category": "Physical Weapon",
     "tier": 3,
     "trait": "Strength",
@@ -895,11 +1259,21 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Devastador:** Antes de fazer uma jogada de ataque, você pode marcar um Estresse para usar um d20 como seu dado de dano."
+      "**Devastador:** Antes de fazer um teste de ataque, você pode marcar um Estresse para usar um d20 como seu dado de dano."
     ],
-    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+7 físico · Carga: Duas mãos"
+    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+7 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "devastating-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.labrys-axe",
     "name": "Machado de Labrys",
     "category": "Physical Weapon",
     "tier": 3,
@@ -909,12 +1283,23 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Protetor:** +1 para Pontuação de Armadura"
+      "**Protetor:** +1 na Pontuação de Armadura"
     ],
-    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+7 físico · Carga: Duas mãos"
+    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+7 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "protective-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Cutelo Meridiano",
+    "id": "equipment.physical-weapons.meridian-cutlass",
+    "name": "Alfanje meridiano",
     "category": "Physical Weapon",
     "tier": 3,
     "trait": "Presence",
@@ -923,11 +1308,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Duelo:** Quando não houver outras criaturas dentro de alcance Perto do alvo, ganhe vantagem em sua jogada de ataque contra elas."
+      "**Duelo:** Quando não houver outras criaturas a alcance Perto do alvo, ganhe vantagem no seu teste de ataque contra ele."
     ],
     "description": "Tier 3 · Traço: Presença · Alcance: Corpo a corpo · Dano: d10+5 físico · Carga: Uma mão"
   },
   {
+    "id": "equipment.physical-weapons.retractable-saber",
     "name": "Sabre retrátil",
     "category": "Physical Weapon",
     "tier": 3,
@@ -942,7 +1328,8 @@
     "description": "Tier 3 · Traço: Presença · Alcance: Corpo a corpo · Dano: d10+7 físico · Carga: Uma mão"
   },
   {
-    "name": "Mangual Duplo",
+    "id": "equipment.physical-weapons.double-flail",
+    "name": "Mangual duplo",
     "category": "Physical Weapon",
     "tier": 3,
     "trait": "Agility",
@@ -956,7 +1343,8 @@
     "description": "Tier 3 · Traço: Agilidade · Alcance: Muito perto · Dano: d10+8 físico · Carga: Duas mãos"
   },
   {
-    "name": "Lâminas de Garra",
+    "id": "equipment.physical-weapons.talon-blades",
+    "name": "Lâminas de garra",
     "category": "Physical Weapon",
     "tier": 3,
     "trait": "Finesse",
@@ -965,12 +1353,13 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Brutal:** Quando você rolar o valor máximo em um dado de dano, jogue um dado de dano adicional."
+      "**Brutal:** Quando você rolar o valor máximo em um dado de dano, role um dado de dano adicional."
     ],
     "description": "Tier 3 · Traço: Finesse · Alcance: Perto · Dano: d10+7 físico · Carga: Duas mãos"
   },
   {
-    "name": "Revólver de Pólvora Negra",
+    "id": "equipment.physical-weapons.black-powder-revolver",
+    "name": "Revólver de pólvora negra",
     "category": "Physical Weapon",
     "tier": 3,
     "trait": "Finesse",
@@ -979,12 +1368,22 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Recarregando:** Depois de fazer um ataque, role um d6. Se o resultado for 1, você deve marcar um Estresse para recarregar esta arma antes de poder dispará-la novamente."
+      "**Recarga:** Depois de fazer um ataque, role um d6. Se o resultado for 1, você deve marcar um Estresse para recarregar esta arma antes de poder dispará-la novamente."
     ],
-    "description": "Tier 3 · Traço: Finesse · Alcance: Longe · Dano: d6+8 físico · Carga: Uma mão"
+    "description": "Tier 3 · Traço: Finesse · Alcance: Longe · Dano: d6+8 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "reloading-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
-    "name": "Arco Cravado",
+    "id": "equipment.physical-weapons.spiked-bow",
+    "name": "Arco com cravos",
     "category": "Physical Weapon",
     "tier": 3,
     "trait": "Agility",
@@ -998,7 +1397,8 @@
     "description": "Tier 3 · Traço: Agilidade · Alcance: Muito longe · Dano: d6+7 físico · Carga: Duas mãos"
   },
   {
-    "name": "Espada de Ponta Dupla",
+    "id": "equipment.physical-weapons.dual-ended-sword",
+    "name": "Espada de ponta dupla",
     "category": "Physical Weapon",
     "tier": 4,
     "trait": "Agility",
@@ -1009,10 +1409,20 @@
     "features": [
       "**Rápido:** Ao realizar um ataque, você pode marcar um Estresse para escolher outra criatura dentro do alcance como alvo."
     ],
-    "description": "Tier 4 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d10+9 físico · Carga: Duas mãos"
+    "description": "Tier 4 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d10+9 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
-    "name": "Manopla de Impacto",
+    "id": "equipment.physical-weapons.impact-gauntlet",
+    "name": "Manopla de impacto",
     "category": "Physical Weapon",
     "tier": 4,
     "trait": "Strength",
@@ -1021,12 +1431,22 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Concussivo:** Em um ataque bem-sucedido, você pode gastar Esperança para empurrar o alvo de volta para alcance Longe."
+      "**Concussivo:** Com um ataque bem-sucedido, você pode gastar uma Esperança para empurrar o alvo para o alcance Longe."
     ],
-    "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+11 físico · Carga: Uma mão"
+    "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d10+11 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "concussive-hope",
+        "kind": "resource",
+        "resource": "hope",
+        "operation": "spend",
+        "amount": 1
+      }
+    ]
   },
   {
-    "name": "Machado de trenó",
+    "id": "equipment.physical-weapons.sledge-axe",
+    "name": "Machado-marreta",
     "category": "Physical Weapon",
     "tier": 4,
     "trait": "Strength",
@@ -1035,12 +1455,23 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Destrutivo:** -1 a Agilidade; em um ataque bem-sucedido, todos os adversários dentro de alcance Muito perto devem marcar Estresse."
+      "**Destrutivo:** -1 na Agilidade; com um ataque bem-sucedido, todos os adversários dentro do alcance Muito perto devem marcar um Estresse."
     ],
-    "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+13 físico · Carga: Duas mãos"
+    "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+13 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "destructive-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Adaga Curva",
+    "id": "equipment.physical-weapons.curved-dagger",
+    "name": "Adaga curva",
     "category": "Physical Weapon",
     "tier": 4,
     "trait": "Finesse",
@@ -1049,12 +1480,13 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Serrilhado:** Quando você obtém 1 em um dado de dano, ele causa 8 de dano."
+      "**Serrilhado:** Quando você obtém 1 em um dado de dano, ele causa 8 de dano em vez disso."
     ],
     "description": "Tier 4 · Traço: Finesse · Alcance: Corpo a corpo · Dano: d8+9 físico · Carga: Uma mão"
   },
   {
-    "name": "Arma Estendida",
+    "id": "equipment.physical-weapons.extended-polearm",
+    "name": "Arma de haste estendida",
     "category": "Physical Weapon",
     "tier": 4,
     "trait": "Finesse",
@@ -1068,7 +1500,8 @@
     "description": "Tier 4 · Traço: Finesse · Alcance: Muito perto · Dano: d8+10 físico · Carga: Duas mãos"
   },
   {
-    "name": "Lâmina Balançante",
+    "id": "equipment.physical-weapons.swinging-ropeblade",
+    "name": "Lâmina de corda oscilante",
     "category": "Physical Weapon",
     "tier": 4,
     "trait": "Presence",
@@ -1077,12 +1510,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Agarrar:** Em um ataque bem-sucedido, você pode gastar um Esperança para conter o alvo ou puxá-lo para alcance Corpo a corpo com você."
+      "**Agarrar:** Com um ataque bem-sucedido, você pode gastar uma Esperança para Imobilizar o alvo ou puxá-lo até alcance Corpo a corpo com você."
     ],
-    "description": "Tier 4 · Traço: Presença · Alcance: Perto · Dano: d8+9 físico · Carga: Duas mãos"
+    "description": "Tier 4 · Traço: Presença · Alcance: Perto · Dano: d8+9 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "grappling-hope",
+        "kind": "resource",
+        "resource": "hope",
+        "operation": "spend",
+        "amount": 1
+      }
+    ]
   },
   {
-    "name": "Machados de Ricochete",
+    "id": "equipment.physical-weapons.ricochet-axes",
+    "name": "Machados de ricochete",
     "category": "Physical Weapon",
     "tier": 4,
     "trait": "Agility",
@@ -1091,11 +1534,21 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Ricochete:** Marque 1 ou mais Estresse para atingir essa mesma quantidade de alvos ao alcance do ataque."
+      "**Ricochete:** Marque 1 ou mais Estresses para atingir essa mesma quantidade de alvos dentro do alcance do ataque."
     ],
-    "description": "Tier 4 · Traço: Agilidade · Alcance: Longe · Dano: d6+11 físico · Carga: Duas mãos"
+    "description": "Tier 4 · Traço: Agilidade · Alcance: Longe · Dano: d6+11 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "bouncing-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.aantari-bow",
     "name": "Arco Aantari",
     "category": "Physical Weapon",
     "tier": 4,
@@ -1105,11 +1558,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Confiável:** +1 nas rolagens de ataque"
+      "**Confiável:** +1 nos testes de ataque"
     ],
-    "description": "Tier 4 · Traço: Finesse · Alcance: Longe · Dano: d6+11 físico · Carga: Duas mãos"
+    "description": "Tier 4 · Traço: Finesse · Alcance: Longe · Dano: d6+11 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.physical-weapons.hand-cannon",
     "name": "Canhão de mão",
     "category": "Physical Weapon",
     "tier": 4,
@@ -1119,8 +1583,17 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Recarregando:** Depois de fazer um ataque, role um d6. Com 1, você deve marcar um Estresse para recarregar esta arma antes de poder dispará-la novamente."
+      "**Recarga:** Depois de fazer um ataque, role um d6. Se tirar 1, você deve marcar um Estresse para recarregar esta arma antes de poder dispará-la novamente."
     ],
-    "description": "Tier 4 · Traço: Finesse · Alcance: Muito longe · Dano: d6+12 físico · Carga: Uma mão"
+    "description": "Tier 4 · Traço: Finesse · Alcance: Muito longe · Dano: d6+12 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "reloading-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   }
 ]

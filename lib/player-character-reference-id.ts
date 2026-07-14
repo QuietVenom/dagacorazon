@@ -1,0 +1,2 @@
+export const PLAYER_CHARACTER_REFERENCE_ID =
+  "019fb0de-6b64-75d9-b1df-d4f22b4f467c";

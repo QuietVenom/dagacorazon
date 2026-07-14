@@ -1,0 +1,782 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "beastforms": [
+    {
+      "id": "beastform.agile-scout",
+      "name": "Agile Scout",
+      "examples": [
+        "Fox",
+        "Mouse",
+        "Weasel"
+      ],
+      "advantages": [
+        {
+          "id": "deceive",
+          "label": "deceive"
+        },
+        {
+          "id": "locate",
+          "label": "locate"
+        },
+        {
+          "id": "sneak",
+          "label": "sneak"
+        }
+      ],
+      "features": [
+        {
+          "id": "agile",
+          "name": "Agile",
+          "rulesText": "Your movement is silent, and you can spend a Hope to move up to Far\n  range without rolling."
+        },
+        {
+          "id": "fragile",
+          "name": "Fragile",
+          "rulesText": "When you take Major or greater damage, you drop out of Beastform."
+        }
+      ]
+    },
+    {
+      "id": "beastform.household-friend",
+      "name": "Household Friend",
+      "examples": [
+        "Cat",
+        "Dog",
+        "Rabbit"
+      ],
+      "advantages": [
+        {
+          "id": "climb",
+          "label": "climb"
+        },
+        {
+          "id": "locate",
+          "label": "locate"
+        },
+        {
+          "id": "protect",
+          "label": "protect"
+        }
+      ],
+      "features": [
+        {
+          "id": "companion",
+          "name": "Companion",
+          "rulesText": "When you Help an Ally, you can roll a d8 as your advantage die."
+        },
+        {
+          "id": "fragile",
+          "name": "Fragile",
+          "rulesText": "When you take Major or greater damage, you drop out of Beastform."
+        }
+      ]
+    },
+    {
+      "id": "beastform.nimble-grazer",
+      "name": "Nimble Grazer",
+      "examples": [
+        "Deer",
+        "Gazelle",
+        "Goat"
+      ],
+      "advantages": [
+        {
+          "id": "leap",
+          "label": "leap"
+        },
+        {
+          "id": "sneak",
+          "label": "sneak"
+        },
+        {
+          "id": "sprint",
+          "label": "sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "elusive-prey",
+          "name": "Elusive Prey",
+          "rulesText": "When an attack roll against you would succeed, you can mark a\n  Stress and roll a d4. Add the result to your Evasion against this attack."
+        },
+        {
+          "id": "fragile",
+          "name": "Fragile",
+          "rulesText": "When you take Major or greater damage, you drop out of Beastform."
+        }
+      ]
+    },
+    {
+      "id": "beastform.pack-predator",
+      "name": "Pack Predator",
+      "examples": [
+        "Coyote",
+        "Hyena",
+        "Wolf"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "attack"
+        },
+        {
+          "id": "sprint",
+          "label": "sprint"
+        },
+        {
+          "id": "track",
+          "label": "track"
+        }
+      ],
+      "features": [
+        {
+          "id": "hobbling-strike",
+          "name": "Hobbling Strike",
+          "rulesText": "When you succeed on an attack against a target within Melee\n  range, you can mark a Stress to make the target temporarily Vulnerable."
+        },
+        {
+          "id": "pack-hunting",
+          "name": "Pack Hunting",
+          "rulesText": "When you succeed on an attack against the same target as an\n  ally who acts immediately before you, add a d8 to your damage roll."
+        }
+      ]
+    },
+    {
+      "id": "beastform.aquatic-scout",
+      "name": "Aquatic Scout",
+      "examples": [
+        "Eel",
+        "Fish",
+        "Octopus"
+      ],
+      "advantages": [
+        {
+          "id": "navigate",
+          "label": "navigate"
+        },
+        {
+          "id": "sneak",
+          "label": "sneak"
+        },
+        {
+          "id": "swim",
+          "label": "swim"
+        }
+      ],
+      "features": [
+        {
+          "id": "aquatic",
+          "name": "Aquatic",
+          "rulesText": "You can breathe and move naturally underwater."
+        }
+      ]
+    },
+    {
+      "id": "beastform.stalking-arachnid",
+      "name": "Stalking Arachnid",
+      "examples": [
+        "Tarantula",
+        "Wolf Spider"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "attack"
+        },
+        {
+          "id": "climb",
+          "label": "climb"
+        },
+        {
+          "id": "sneak",
+          "label": "sneak"
+        }
+      ],
+      "features": [
+        {
+          "id": "venomous-bite",
+          "name": "Venomous Bite",
+          "rulesText": "When you succeed on an attack against a target within Melee\n  range, the target becomes temporarily Poisoned. A Poisoned creature takes 1d10\n  direct physical damage each time they act."
+        },
+        {
+          "id": "webslinger",
+          "name": "Webslinger",
+          "rulesText": "You can create a strong web material useful for both adventuring\n  and battle. The web is resilient enough to support one creature. You can\n  temporarily Restrain a target within Close range by succeeding on a Finesse Roll\n  against them."
+        }
+      ]
+    },
+    {
+      "id": "beastform.armored-sentry",
+      "name": "Armored Sentry",
+      "examples": [
+        "Armadillo",
+        "Pangolin",
+        "Turtle"
+      ],
+      "advantages": [
+        {
+          "id": "dig",
+          "label": "dig"
+        },
+        {
+          "id": "locate",
+          "label": "locate"
+        },
+        {
+          "id": "protect",
+          "label": "protect"
+        }
+      ],
+      "features": [
+        {
+          "id": "armored-shell",
+          "name": "Armored Shell",
+          "rulesText": "Your hardened exterior gives you resistance to physical\n  damage. Additionally, mark an Armor Slot to retract into your shell. While in\n  your shell, physical damage is reduced by a number equal to your Armor Score\n  (after applying resistance), but you can't perform other actions without leaving\n  this form."
+        },
+        {
+          "id": "cannonball",
+          "name": "Cannonball",
+          "rulesText": "Mark a Stress to allow an ally to throw or launch you at an\n  adversary. To do so, the ally makes an attack roll using Agility or Strength\n  (their choice) against a target within Close range. On a success, the adversary\n  takes d12+2 physical damage using the thrower's Proficiency. You can spend a\n  Hope to target an additional adversary within Very Close range of the first. The\n  second target takes half the damage dealt to the first target."
+        }
+      ]
+    },
+    {
+      "id": "beastform.powerful-beast",
+      "name": "Powerful Beast",
+      "examples": [
+        "Bear",
+        "Bull",
+        "Moose"
+      ],
+      "advantages": [
+        {
+          "id": "navigate",
+          "label": "navigate"
+        },
+        {
+          "id": "protect",
+          "label": "protect"
+        },
+        {
+          "id": "scare",
+          "label": "scare"
+        }
+      ],
+      "features": [
+        {
+          "id": "rampage",
+          "name": "Rampage",
+          "rulesText": "When you roll a 1 on a damage die, you can roll a d10 and add the\n  result to the damage roll. Additionally, before you make an attack roll, you can\n  mark a Stress to gain a +1 bonus to your Proficiency for that attack."
+        },
+        {
+          "id": "thick-hide",
+          "name": "Thick Hide",
+          "rulesText": "You gain a +2 bonus to your damage thresholds."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mighty-strider",
+      "name": "Mighty Strider",
+      "examples": [
+        "Camel",
+        "Horse",
+        "Zebra"
+      ],
+      "advantages": [
+        {
+          "id": "leap",
+          "label": "leap"
+        },
+        {
+          "id": "navigate",
+          "label": "navigate"
+        },
+        {
+          "id": "sprint",
+          "label": "sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Carrier",
+          "rulesText": "You can carry up to two willing allies with you when you move."
+        },
+        {
+          "id": "trample",
+          "name": "Trample",
+          "rulesText": "Mark a Stress to move up to Close range in a straight line and make\n  an attack against all targets within Melee range of the line. Targets you\n  succeed against take d8+1 physical damage using your Proficiency and are\n  temporarily Vulnerable."
+        }
+      ]
+    },
+    {
+      "id": "beastform.striking-serpent",
+      "name": "Striking Serpent",
+      "examples": [
+        "Cobra",
+        "Rattlesnake",
+        "Viper"
+      ],
+      "advantages": [
+        {
+          "id": "climb",
+          "label": "climb"
+        },
+        {
+          "id": "deceive",
+          "label": "deceive"
+        },
+        {
+          "id": "sprint",
+          "label": "sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "venomous-strike",
+          "name": "Venomous Strike",
+          "rulesText": "Make an attack against any number of targets within Very\n  Close range. On a success, a target is temporarily Poisoned. A Poisoned creature\n  takes 1d10 direct physical damage each time they act."
+        },
+        {
+          "id": "warning-hiss",
+          "name": "Warning Hiss",
+          "rulesText": "Mark a Stress to force any number of targets within Melee\n  range to move back to Very Close range."
+        }
+      ]
+    },
+    {
+      "id": "beastform.pouncing-predator",
+      "name": "Pouncing Predator",
+      "examples": [
+        "Cheetah",
+        "Lion",
+        "Panther"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "attack"
+        },
+        {
+          "id": "climb",
+          "label": "climb"
+        },
+        {
+          "id": "sneak",
+          "label": "sneak"
+        }
+      ],
+      "features": [
+        {
+          "id": "fleet",
+          "name": "Fleet",
+          "rulesText": "Spend a Hope to move up to Far range without rolling."
+        },
+        {
+          "id": "takedown",
+          "name": "Takedown",
+          "rulesText": "Mark a Stress to move into Melee range of a target and make an\n  attack roll against them. On a success, you gain a +2 bonus to your Proficiency\n  for this attack and the target must mark a Stress."
+        }
+      ]
+    },
+    {
+      "id": "beastform.winged-beast",
+      "name": "Winged Beast",
+      "examples": [
+        "Hawk",
+        "Owl",
+        "Raven"
+      ],
+      "advantages": [
+        {
+          "id": "deceive",
+          "label": "deceive"
+        },
+        {
+          "id": "locate",
+          "label": "locate"
+        },
+        {
+          "id": "scare",
+          "label": "scare"
+        }
+      ],
+      "features": [
+        {
+          "id": "birds-eye-view",
+          "name": "Bird's-Eye View",
+          "rulesText": "You can fly at will. Once per rest while you are airborne,\n  you can ask the GM a question about the scene below you without needing to roll.\n  The first time a character makes a roll to act on this information, they gain\n  advantage on the roll."
+        },
+        {
+          "id": "hollow-bones",
+          "name": "Hollow Bones",
+          "rulesText": "You gain a −2 penalty to your damage thresholds."
+        }
+      ]
+    },
+    {
+      "id": "beastform.great-predator",
+      "name": "Great Predator",
+      "examples": [
+        "Dire Wolf",
+        "Velociraptor",
+        "Sabertooth Tiger"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "attack"
+        },
+        {
+          "id": "sneak",
+          "label": "sneak"
+        },
+        {
+          "id": "sprint",
+          "label": "sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Carrier",
+          "rulesText": "You can carry up to two willing allies with you when you move."
+        },
+        {
+          "id": "vicious-maul",
+          "name": "Vicious Maul",
+          "rulesText": "When you succeed on an attack against a target, you can spend\n  a Hope to make them temporarily Vulnerable and gain a +1 bonus to your\n  Proficiency for this attack."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mighty-lizard",
+      "name": "Mighty Lizard",
+      "examples": [
+        "Alligator",
+        "Crocodile",
+        "Gila Monster"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "attack"
+        },
+        {
+          "id": "sneak",
+          "label": "sneak"
+        },
+        {
+          "id": "track",
+          "label": "track"
+        }
+      ],
+      "features": [
+        {
+          "id": "physical-defense",
+          "name": "Physical Defense",
+          "rulesText": "You gain a +3 bonus to your damage thresholds."
+        },
+        {
+          "id": "snapping-strike",
+          "name": "Snapping Strike",
+          "rulesText": "When you succeed on an attack against a target within Melee\n  range, you can spend a Hope to clamp that opponent in your jaws, making them\n  temporarily Restrained and Vulnerable."
+        }
+      ]
+    },
+    {
+      "id": "beastform.great-winged-beast",
+      "name": "Great Winged Beast",
+      "examples": [
+        "Giant Eagle",
+        "Falcon"
+      ],
+      "advantages": [
+        {
+          "id": "deceive",
+          "label": "deceive"
+        },
+        {
+          "id": "distract",
+          "label": "distract"
+        },
+        {
+          "id": "locate",
+          "label": "locate"
+        }
+      ],
+      "features": [
+        {
+          "id": "birds-eye-view",
+          "name": "Bird's-Eye View",
+          "rulesText": "You can fly at will. Once per rest while you are airborne,\n  you can ask the GM a question about the scene below you without needing to roll.\n  The first time a character makes a roll to act on this information, they gain\n  advantage on the roll."
+        },
+        {
+          "id": "carrier",
+          "name": "Carrier",
+          "rulesText": "You can carry up to two willing allies with you when you move."
+        }
+      ]
+    },
+    {
+      "id": "beastform.aquatic-predator",
+      "name": "Aquatic Predator",
+      "examples": [
+        "Dolphin",
+        "Orca",
+        "Shark"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "attack"
+        },
+        {
+          "id": "swim",
+          "label": "swim"
+        },
+        {
+          "id": "track",
+          "label": "track"
+        }
+      ],
+      "features": [
+        {
+          "id": "aquatic",
+          "name": "Aquatic",
+          "rulesText": "You can breathe and move naturally underwater."
+        },
+        {
+          "id": "vicious-maul",
+          "name": "Vicious Maul",
+          "rulesText": "When you succeed on an attack against a target, you can spend\n  a Hope to make them Vulnerable and gain a +1 bonus to your Proficiency for this\n  attack."
+        }
+      ]
+    },
+    {
+      "id": "beastform.legendary-beast",
+      "name": "Legendary Beast",
+      "examples": [
+        "Upgraded Tier 1 Options"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "evolved",
+          "name": "Evolved",
+          "rulesText": "Pick a Tier 1 Beastform option and become a larger, more powerful\n  version of that creature. While you're in this form, you retain all traits and\n  features from the original form and gain the following bonuses:\n  - A +6 bonus to damage rolls\n  - A +1 bonus to the trait used by this form\n  - A +2 bonus to Evasion"
+        }
+      ]
+    },
+    {
+      "id": "beastform.legendary-hybrid",
+      "name": "Legendary Hybrid",
+      "examples": [
+        "Griffon",
+        "Sphinx"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "hybrid-features",
+          "name": "Hybrid Features",
+          "rulesText": "To transform into this creature, mark an additional Stress.\n  Choose any two Beastform options from Tiers 1–2. Choose a total of four\n  advantages and two features from those options."
+        }
+      ]
+    },
+    {
+      "id": "beastform.massive-behemoth",
+      "name": "Massive Behemoth",
+      "examples": [
+        "Elephant",
+        "Mammoth",
+        "Rhinoceros"
+      ],
+      "advantages": [
+        {
+          "id": "locate",
+          "label": "locate"
+        },
+        {
+          "id": "protect",
+          "label": "protect"
+        },
+        {
+          "id": "scare",
+          "label": "scare"
+        },
+        {
+          "id": "sprint",
+          "label": "sprint"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Carrier",
+          "rulesText": "You can carry up to four willing allies with you when you move."
+        },
+        {
+          "id": "demolish",
+          "name": "Demolish",
+          "rulesText": "Spend a Hope to move up to Far range in a straight line and make\n  an attack against all targets within Melee range of the line. Targets you\n  succeed against take d8+10 physical damage using your Proficiency and are\n  temporarily Vulnerable."
+        },
+        {
+          "id": "undaunted",
+          "name": "Undaunted",
+          "rulesText": "You gain a +2 bonus to all your damage thresholds."
+        }
+      ]
+    },
+    {
+      "id": "beastform.terrible-lizard",
+      "name": "Terrible Lizard",
+      "examples": [
+        "Brachiosaurus",
+        "Tyrannosaurus"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "attack"
+        },
+        {
+          "id": "deceive",
+          "label": "deceive"
+        },
+        {
+          "id": "scare",
+          "label": "scare"
+        },
+        {
+          "id": "track",
+          "label": "track"
+        }
+      ],
+      "features": [
+        {
+          "id": "devastating-strikes",
+          "name": "Devastating Strikes",
+          "rulesText": "When you deal Severe damage to a target within Melee\n  range, you can mark a Stress to force them to mark an additional Hit Point."
+        },
+        {
+          "id": "massive-stride",
+          "name": "Massive Stride",
+          "rulesText": "You can move up to Far range without rolling. You ignore\n  rough terrain (at the GM's discretion) due to your size."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mythic-aerial-hunter",
+      "name": "Mythic Aerial Hunter",
+      "examples": [
+        "Dragon",
+        "Pterodactyl",
+        "Roc",
+        "Wyvern"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "attack"
+        },
+        {
+          "id": "deceive",
+          "label": "deceive"
+        },
+        {
+          "id": "locate",
+          "label": "locate"
+        },
+        {
+          "id": "navigate",
+          "label": "navigate"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Carrier",
+          "rulesText": "You can carry up to three willing allies with you when you move."
+        },
+        {
+          "id": "deadly-raptor",
+          "name": "Deadly Raptor",
+          "rulesText": "You can fly at will and move up to Far range as part of your\n  action. When you move in a straight line into Melee range of a target from at\n  least Close range and make an attack against that target in the same action, you\n  can reroll all damage dice that rolled a result lower than your Proficiency."
+        }
+      ]
+    },
+    {
+      "id": "beastform.epic-aquatic-beast",
+      "name": "Epic Aquatic Beast",
+      "examples": [
+        "Giant Squid",
+        "Whale"
+      ],
+      "advantages": [
+        {
+          "id": "locate",
+          "label": "locate"
+        },
+        {
+          "id": "protect",
+          "label": "protect"
+        },
+        {
+          "id": "scare",
+          "label": "scare"
+        },
+        {
+          "id": "track",
+          "label": "track"
+        }
+      ],
+      "features": [
+        {
+          "id": "ocean-master",
+          "name": "Ocean Master",
+          "rulesText": "You can breathe and move naturally underwater. When you\n  succeed on an attack against a target within Melee range, you can temporarily\n  Restrain them."
+        },
+        {
+          "id": "unyielding",
+          "name": "Unyielding",
+          "rulesText": "When you would mark an Armor Slot, roll a d6. On a result of 5\n  or higher, reduce the severity by one threshold without marking an Armor Slot."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mythic-beast",
+      "name": "Mythic Beast",
+      "examples": [
+        "Upgraded Tier 1 or Tier 2 Options"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "evolved",
+          "name": "Evolved",
+          "rulesText": "Pick a Tier 1 or Tier 2 Beastform option and become a larger, more\n  powerful version of that creature. While you're in this form, you retain all\n  traits and features from the original form and gain the following bonuses:\n  - A +9 bonus to damage rolls\n  - A +2 bonus to the trait used by this form\n  - A +3 bonus to Evasion\n  - Your damage die increases by one size (d6 becomes d8, d8 becomes d10, etc.)"
+        }
+      ]
+    },
+    {
+      "id": "beastform.mythic-hybrid",
+      "name": "Mythic Hybrid",
+      "examples": [
+        "Chimera",
+        "Cockatrice",
+        "Manticore"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "hybrid-features",
+          "name": "Hybrid Features",
+          "rulesText": "To transform into this creature, mark 2 additional Stress.\n  Choose any three Beastform options from Tiers 1–3. Choose a total of five\n  advantages and three features from those options."
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 [
   {
+    "id": "equipment.armor.gambeson-armor",
     "name": "Gambeson Armor",
     "category": "Armor",
     "tier": 1,
@@ -7,9 +8,20 @@
     "baseScore": "3",
     "features": [
       "**Flexible:** +1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.improved-gambeson-armor",
     "name": "Improved Gambeson Armor",
     "category": "Armor",
     "tier": 2,
@@ -17,9 +29,20 @@
     "baseScore": "4",
     "features": [
       "**Flexible:** +1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.advanced-gambeson-armor",
     "name": "Advanced Gambeson Armor",
     "category": "Armor",
     "tier": 3,
@@ -27,9 +50,20 @@
     "baseScore": "5",
     "features": [
       "**Flexible:** +1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.legendary-gambeson-armor",
     "name": "Legendary Gambeson Armor",
     "category": "Armor",
     "tier": 4,
@@ -37,9 +71,20 @@
     "baseScore": "6",
     "features": [
       "**Flexible:** +1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.leather-armor",
     "name": "Leather Armor",
     "category": "Armor",
     "tier": 1,
@@ -47,6 +92,7 @@
     "baseScore": "3"
   },
   {
+    "id": "equipment.armor.improved-leather-armor",
     "name": "Improved Leather Armor",
     "category": "Armor",
     "tier": 2,
@@ -54,6 +100,7 @@
     "baseScore": "4"
   },
   {
+    "id": "equipment.armor.advanced-leather-armor",
     "name": "Advanced Leather Armor",
     "category": "Armor",
     "tier": 3,
@@ -61,6 +108,7 @@
     "baseScore": "5"
   },
   {
+    "id": "equipment.armor.legendary-leather-armor",
     "name": "Legendary Leather Armor",
     "category": "Armor",
     "tier": 4,
@@ -68,6 +116,7 @@
     "baseScore": "6"
   },
   {
+    "id": "equipment.armor.chainmail-armor",
     "name": "Chainmail Armor",
     "category": "Armor",
     "tier": 1,
@@ -75,9 +124,20 @@
     "baseScore": "4",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.improved-chainmail-armor",
     "name": "Improved Chainmail Armor",
     "category": "Armor",
     "tier": 2,
@@ -85,9 +145,20 @@
     "baseScore": "5",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.advanced-chainmail-armor",
     "name": "Advanced Chainmail Armor",
     "category": "Armor",
     "tier": 3,
@@ -95,9 +166,20 @@
     "baseScore": "6",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.legendary-chainmail-armor",
     "name": "Legendary Chainmail Armor",
     "category": "Armor",
     "tier": 4,
@@ -105,9 +187,20 @@
     "baseScore": "7",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.full-plate-armor",
     "name": "Full Plate Armor",
     "category": "Armor",
     "tier": 1,
@@ -115,9 +208,28 @@
     "baseScore": "4",
     "features": [
       "**Very Heavy:** -2 to Evasion; -1 to Agility"
+    ],
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.improved-full-plate-armor",
     "name": "Improved Full Plate Armor",
     "category": "Armor",
     "tier": 2,
@@ -125,9 +237,28 @@
     "baseScore": "5",
     "features": [
       "**Very Heavy:** -2 to Evasion; -1 to Agility"
+    ],
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.advanced-full-plate-armor",
     "name": "Advanced Full Plate Armor",
     "category": "Armor",
     "tier": 3,
@@ -135,9 +266,28 @@
     "baseScore": "6",
     "features": [
       "**Very Heavy:** -2 to Evasion; -1 to Agility"
+    ],
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.legendary-full-plate-armor",
     "name": "Legendary Full Plate Armor",
     "category": "Armor",
     "tier": 4,
@@ -145,9 +295,28 @@
     "baseScore": "7",
     "features": [
       "**Very Heavy:** -2 to Evasion; -1 to Agility"
+    ],
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.elundrian-chain-armor",
     "name": "Elundrian Chain Armor",
     "category": "Armor",
     "tier": 2,
@@ -158,6 +327,7 @@
     ]
   },
   {
+    "id": "equipment.armor.harrowbone-armor",
     "name": "Harrowbone Armor",
     "category": "Armor",
     "tier": 2,
@@ -168,6 +338,7 @@
     ]
   },
   {
+    "id": "equipment.armor.irontree-breastplate-armor",
     "name": "Irontree Breastplate Armor",
     "category": "Armor",
     "tier": 2,
@@ -178,6 +349,7 @@
     ]
   },
   {
+    "id": "equipment.armor.runetan-floating-armor",
     "name": "Runetan Floating Armor",
     "category": "Armor",
     "tier": 2,
@@ -188,6 +360,7 @@
     ]
   },
   {
+    "id": "equipment.armor.tyris-soft-armor",
     "name": "Tyris Soft Armor",
     "category": "Armor",
     "tier": 2,
@@ -198,6 +371,7 @@
     ]
   },
   {
+    "id": "equipment.armor.rosewild-armor",
     "name": "Rosewild Armor",
     "category": "Armor",
     "tier": 2,
@@ -208,6 +382,7 @@
     ]
   },
   {
+    "id": "equipment.armor.bellamoi-fine-armor",
     "name": "Bellamoi Fine Armor",
     "category": "Armor",
     "tier": 3,
@@ -215,9 +390,20 @@
     "baseScore": "5",
     "features": [
       "**Gilded:** +1 to Presence"
+    ],
+    "effects": [
+      {
+        "id": "gilded-presence",
+        "kind": "stat",
+        "stat": "presence",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.dragonscale-armor",
     "name": "Dragonscale Armor",
     "category": "Armor",
     "tier": 3,
@@ -225,9 +411,19 @@
     "baseScore": "5",
     "features": [
       "**Impenetrable:** Once per short rest, when you would mark your last Hit Point, you can instead mark a Stress."
+    ],
+    "effects": [
+      {
+        "id": "impenetrable-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.armor.spiked-plate-armor",
     "name": "Spiked Plate Armor",
     "category": "Armor",
     "tier": 3,
@@ -238,6 +434,7 @@
     ]
   },
   {
+    "id": "equipment.armor.bladefare-armor",
     "name": "Bladefare Armor",
     "category": "Armor",
     "tier": 3,
@@ -248,6 +445,7 @@
     ]
   },
   {
+    "id": "equipment.armor.monetts-cloak",
     "name": "Monett's Cloak",
     "category": "Armor",
     "tier": 3,
@@ -258,6 +456,7 @@
     ]
   },
   {
+    "id": "equipment.armor.runes-of-fortification",
     "name": "Runes of Fortification",
     "category": "Armor",
     "tier": 3,
@@ -265,9 +464,19 @@
     "baseScore": "6",
     "features": [
       "**Painful:** Each time you mark an Armor Slot, you must mark a Stress."
+    ],
+    "effects": [
+      {
+        "id": "painful-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.armor.dunamis-silkchain",
     "name": "Dunamis Silkchain",
     "category": "Armor",
     "tier": 4,
@@ -278,6 +487,7 @@
     ]
   },
   {
+    "id": "equipment.armor.channeling-armor",
     "name": "Channeling Armor",
     "category": "Armor",
     "tier": 4,
@@ -285,9 +495,20 @@
     "baseScore": "5",
     "features": [
       "**Channeling:** +1 to Spellcast Rolls"
+    ],
+    "effects": [
+      {
+        "id": "channeling-spellcast",
+        "kind": "stat",
+        "stat": "spellcastRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.armor.emberwoven-armor",
     "name": "Emberwoven Armor",
     "category": "Armor",
     "tier": 4,
@@ -298,6 +519,7 @@
     ]
   },
   {
+    "id": "equipment.armor.full-fortified-armor",
     "name": "Full Fortified Armor",
     "category": "Armor",
     "tier": 4,
@@ -308,6 +530,7 @@
     ]
   },
   {
+    "id": "equipment.armor.veritas-opal-armor",
     "name": "Veritas Opal Armor",
     "category": "Armor",
     "tier": 4,
@@ -318,6 +541,7 @@
     ]
   },
   {
+    "id": "equipment.armor.savior-chainmail",
     "name": "Savior Chainmail",
     "category": "Armor",
     "tier": 4,
@@ -325,6 +549,64 @@
     "baseScore": "8",
     "features": [
       "**Difficult:** -1 to all character traits and Evasion"
+    ],
+    "effects": [
+      {
+        "id": "difficult-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-strength",
+        "kind": "stat",
+        "stat": "strength",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-instinct",
+        "kind": "stat",
+        "stat": "instinct",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-presence",
+        "kind": "stat",
+        "stat": "presence",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-knowledge",
+        "kind": "stat",
+        "stat": "knowledge",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   }
 ]

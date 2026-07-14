@@ -1,0 +1,2297 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "domain.codex.book-of-ava",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Ava"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 1,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "power-push",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 10,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 2
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ],
+          "attackProfiles": [
+            {
+              "id": "power-push",
+              "label": "Power Push",
+              "range": "Melee",
+              "trait": "spellcast",
+              "damage": {
+                "kind": "fixed",
+                "expression": "d10+2",
+                "damageType": "Magical"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tavas-armor",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ice-spike",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 12
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "physical",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ],
+          "attackProfiles": [
+            {
+              "id": "ice-spike",
+              "label": "Ice Spike",
+              "range": "Far",
+              "trait": "spellcast",
+              "damage": {
+                "kind": "fixed",
+                "expression": "d6",
+                "damageType": "Physical"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-illiat",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Illiat"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 1,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "slumber",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arcane-barrage",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "arcane-barrage-use",
+              "kind": "usage",
+              "label": "Arcane Barrage",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "hope"
+              }
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "actionInput",
+                  "inputId": "hope"
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope-and-damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "arcane-barrage-use",
+              "inputs": [
+                {
+                  "id": "hope",
+                  "kind": "number",
+                  "label": "Hope",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "resource",
+                    "resource": "hope",
+                    "resourceValue": "current"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "telepathy",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-tyfar",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Tyfar"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 1,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "wild-flame",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 2
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "magic-hand",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "The conjured hand, its position, and what it can manipulate are narrative table facts."
+        },
+        {
+          "id": "mysterious-mist",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 13
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-sitil",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Sitil"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 2,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "adjust-appearance",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Appearance, clothing, and recognition are narrative table facts."
+        },
+        {
+          "id": "parallela",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "illusion",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 14
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-vagras",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Vagras"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 2,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "runic-lock",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "runic-lock-use",
+              "kind": "usage",
+              "label": "Runic Lock",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 15
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arcane-door",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 13
+            },
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reveal",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-korvax",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Korvax"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 3,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "levitation",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "recant",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rune-circle",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 2
+                },
+                "die": 12,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 4
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-norai",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Norai"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 3,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "mystic-tether",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fireball",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 20,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 5
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-exota",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Exota"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 4,
+      "recallCost": 3,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "repudiate",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "repudiate-use",
+              "kind": "usage",
+              "label": "Repudiate",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "create-construct",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "physical",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 2
+                },
+                "die": 10,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 3
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-grynn",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Grynn"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 4,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "arcane-deflection",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "arcane-deflection-use",
+              "kind": "usage",
+              "label": "Arcane Deflection",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "arcane-deflection-use"
+            }
+          ]
+        },
+        {
+          "id": "time-lock",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wall-of-flame",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 15
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 4
+                },
+                "die": 10,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 3
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.manifest-wall",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Manifest Wall"
+      },
+      "domain": "Codex",
+      "cardType": "spell",
+      "level": 5,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "manifest-wall-use",
+              "kind": "usage",
+              "label": "Manifest Wall",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 15
+            },
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "confirm-wall",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "manifest-wall-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.teleport",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Teleport"
+      },
+      "domain": "Codex",
+      "cardType": "spell",
+      "level": 5,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "teleport-use",
+              "kind": "usage",
+              "label": "Teleport",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 16
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.banish",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Banish"
+      },
+      "domain": "Codex",
+      "cardType": "spell",
+      "level": 6,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "difficulty",
+              "kind": "counter",
+              "label": "Difficulty",
+              "initial": {
+                "kind": "constant",
+                "value": 0
+              },
+              "minimum": 0,
+              "maximum": {
+                "kind": "constant",
+                "value": 20
+              },
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            },
+            {
+              "id": "banished",
+              "kind": "toggle",
+              "label": "Banished Reminder",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            },
+            {
+              "id": "banish-use",
+              "kind": "usage",
+              "label": "Banish",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "summary": "highest",
+              "summaryStateId": "difficulty",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "spellcastTrait",
+                  "min": 1
+                },
+                "die": 20
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "feature-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.sigil-of-retribution",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Sigil of Retribution"
+      },
+      "domain": "Codex",
+      "cardType": "spell",
+      "level": 6,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "retribution-tokens",
+              "kind": "tokens",
+              "label": "Retribution Tokens (d8)",
+              "minimum": 0,
+              "maximum": {
+                "kind": "reference",
+                "source": "level",
+                "min": 0
+              }
+            }
+          ],
+          "mechanics": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-homet",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Homet"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 7,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "pass-through",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "pass-through-use",
+              "kind": "usage",
+              "label": "Pass Through",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 13
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "plane-gate",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "plane-gate-use",
+              "kind": "usage",
+              "label": "Plane Gate",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 14
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.codex-touched",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Codex-Touched"
+      },
+      "domain": "Codex",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "free-recall-use",
+              "kind": "usage",
+              "label": "Free Recall",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "empower-spellcast-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Codex",
+                "operator": "gte",
+                "value": 4
+              }
+            },
+            {
+              "id": "empower-spellcast-bonus",
+              "kind": "rollModifier",
+              "rollType": "spellcast",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "proficiency"
+              },
+              "appliesTo": "triggeringRoll",
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Codex",
+                "operator": "gte",
+                "value": 4
+              }
+            },
+            {
+              "id": "free-recall-swap",
+              "kind": "cardSwap",
+              "outgoing": "self",
+              "incomingSelectionId": "vault-card",
+              "recallCost": "ignore",
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Codex",
+                "operator": "gte",
+                "value": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "empower-spellcast",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "spellcast",
+                "timing": "unresolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "empower-spellcast-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "empower-spellcast-bonus",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "free-recall",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [
+                {
+                  "id": "vault-card",
+                  "kind": "card",
+                  "family": "domain",
+                  "zone": "vault",
+                  "count": 1
+                }
+              ],
+              "steps": [
+                {
+                  "mechanicId": "free-recall-swap",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "free-recall-use"
+            }
+          ],
+          "activation": {
+            "kind": "loadoutDomainCount",
+            "domain": "Codex",
+            "operator": "gte",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-vyola",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Vyola"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 8,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "memory-delve",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shared-clarity",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "shared-clarity-use",
+              "kind": "usage",
+              "label": "Shared Clarity",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "shared-clarity-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.safe-haven",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Safe Haven"
+      },
+      "domain": "Codex",
+      "cardType": "spell",
+      "level": 8,
+      "recallCost": 3,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "resting",
+              "kind": "toggle",
+              "label": "Resting Reminder",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "downtime": {
+            "rest": "any",
+            "effect": "extra-move",
+            "toggle": "resting"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-ronin",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Ronin"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 9,
+      "recallCost": 4,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "transform",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "transform-spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 15
+            }
+          ],
+          "actions": [
+            {
+              "id": "transform-spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "transform-spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "eternal-enervation",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "enervation-use",
+              "kind": "usage",
+              "label": "Eternal Enervation",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "enervation-spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "enervation-spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "enervation-spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.disintegration-wave",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Disintegration Wave"
+      },
+      "domain": "Codex",
+      "cardType": "spell",
+      "level": 9,
+      "recallCost": 4,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "disintegration-use",
+              "kind": "usage",
+              "label": "Disintegration Wave",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 18
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "targets"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "mark-target-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "disintegration-use",
+              "inputs": [
+                {
+                  "id": "targets",
+                  "kind": "number",
+                  "label": "Targets",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "resource",
+                    "resource": "stress",
+                    "resourceValue": "remainingCapacity"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-yarrow",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Book of Yarrow"
+      },
+      "domain": "Codex",
+      "cardType": "grimoire",
+      "level": 10,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "timejammer",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 18
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "magic-immunity",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "immune",
+              "kind": "toggle",
+              "label": "Magic Immunity",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 5
+              }
+            },
+            {
+              "id": "activate-immunity",
+              "kind": "state",
+              "stateId": "immune",
+              "operation": "set",
+              "value": true
+            },
+            {
+              "id": "magic-immunity",
+              "kind": "damageImmunity",
+              "damageType": "magic",
+              "condition": {
+                "kind": "toggle",
+                "stateId": "immune",
+                "value": true
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope-and-activate",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "activate-immunity",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.transcendent-union",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/codex.md",
+        "heading": "Transcendent Union"
+      },
+      "domain": "Codex",
+      "cardType": "spell",
+      "level": 10,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "union-use",
+              "kind": "usage",
+              "label": "Transcendent Union",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 5
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "union-use"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

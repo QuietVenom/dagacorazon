@@ -1,0 +1,1406 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "domain.grace.deft-deceiver",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Deft Deceiver"
+      },
+      "domain": "Grace",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.enrapture",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Enrapture"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 1,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "enrapture-use",
+              "kind": "usage",
+              "label": "Enrapture Stress",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "enrapture-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.inspirational-words",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Inspirational Words"
+      },
+      "domain": "Grace",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "inspiration-tokens",
+              "kind": "tokens",
+              "label": "Inspirational Words Tokens",
+              "minimum": 0,
+              "maximum": {
+                "kind": "reference",
+                "source": "trait",
+                "trait": "presence",
+                "min": 0
+              },
+              "transitions": [
+                {
+                  "event": "longRest",
+                  "operation": "set",
+                  "value": {
+                    "kind": "reference",
+                    "source": "trait",
+                    "trait": "presence",
+                    "min": 0
+                  }
+                }
+              ]
+            }
+          ],
+          "mechanics": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.tell-no-lies",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Tell No Lies"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 2,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.troublemaker",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Troublemaker"
+      },
+      "domain": "Grace",
+      "cardType": "ability",
+      "level": 2,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "troublemaker-use",
+              "kind": "usage",
+              "label": "Troublemaker",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "summary": "highest",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "feature-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.hypnotic-shimmer",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Hypnotic Shimmer"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "hypnotic-shimmer-use",
+              "kind": "usage",
+              "label": "Hypnotic Shimmer",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.invisibility",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Invisibility"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "invisibility-tokens",
+              "kind": "tokens",
+              "label": "Invisibility Tokens",
+              "minimum": 0,
+              "maximum": {
+                "kind": "reference",
+                "source": "spellcastTrait",
+                "min": 1
+              }
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 10
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "fill-tokens",
+              "kind": "state",
+              "stateId": "invisibility-tokens",
+              "operation": "set",
+              "amount": {
+                "kind": "reference",
+                "source": "spellcastTrait",
+                "min": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "confirm-invisibility",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "fill-tokens",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.soothing-speech",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Soothing Speech"
+      },
+      "domain": "Grace",
+      "cardType": "ability",
+      "level": 4,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "clear-hit-points",
+              "kind": "resource",
+              "resource": "hp",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "clear-hit-points",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "clear-hit-points",
+                  "role": "effect"
+                }
+              ]
+            }
+          ],
+          "downtime": {
+            "rest": "short",
+            "effect": "move-modifier",
+            "move": "tend-to-wounds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.through-your-eyes",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Through Your Eyes"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 4,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Remote senses, targets, distance, and spell duration are narrative table facts."
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.thought-delver",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Thought Delver"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 5,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.words-of-discord",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Words of Discord"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 5,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 13
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.never-upstaged",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Never Upstaged"
+      },
+      "domain": "Grace",
+      "cardType": "ability",
+      "level": 6,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "current-tokens",
+              "kind": "tokens",
+              "label": "Current Tokens",
+              "minimum": 0,
+              "maximum": {
+                "kind": "constant",
+                "value": 25
+              }
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "add-tokens",
+              "kind": "state",
+              "stateId": "current-tokens",
+              "operation": "increment",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "hit-points"
+              }
+            },
+            {
+              "id": "spend-tokens",
+              "kind": "state",
+              "stateId": "current-tokens",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "tokens"
+              }
+            },
+            {
+              "id": "damage-bonus",
+              "kind": "external",
+              "target": "table",
+              "effect": "damage-roll-bonus",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "tokens",
+                "multiplier": 5
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "mark-stress-and-add-tokens",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "add-tokens",
+                  "role": "effect"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "hit-points",
+                  "kind": "number",
+                  "label": "Hit Points Marked",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "tracker",
+                    "trackerId": "current-tokens",
+                    "multiplier": -1,
+                    "offset": 25
+                  },
+                  "default": 1
+                }
+              ]
+            },
+            {
+              "id": "spend-tokens",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-tokens",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "damage-bonus",
+                  "role": "effect"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "tokens",
+                  "kind": "number",
+                  "label": "Spend Tokens (+5 each)",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "tracker",
+                    "trackerId": "current-tokens"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.share-the-burden",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Share The Burden"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 6,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "share-burden-use",
+              "kind": "usage",
+              "label": "Share The Burden",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "stress"
+              }
+            },
+            {
+              "id": "gain-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "gain",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "stress"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "transfer-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "gain-hope",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "share-burden-use",
+              "inputs": [
+                {
+                  "id": "stress",
+                  "kind": "number",
+                  "label": "Stress Transferred",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "resource",
+                    "resource": "hope",
+                    "resourceValue": "remainingCapacity"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.endless-charisma",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Endless Charisma"
+      },
+      "domain": "Grace",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "reroll-die",
+              "kind": "rollTransform",
+              "operation": "rerollSelected",
+              "rollType": "duality"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope-and-reroll",
+              "trigger": {
+                "kind": "dualityRoll",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "reroll-die",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.grace-touched",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Grace-Touched"
+      },
+      "domain": "Grace",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "replace-stress-with-armor",
+              "kind": "triggerMutation",
+              "operation": "replaceResource",
+              "target": "self",
+              "from": {
+                "resource": "stress",
+                "operation": "mark"
+              },
+              "to": {
+                "resource": "armorSlots",
+                "operation": "mark"
+              },
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Grace",
+                "operator": "gte",
+                "value": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "mark-armor-instead-of-stress",
+              "trigger": {
+                "kind": "resourceChange",
+                "timing": "pending",
+                "resource": "stress",
+                "target": "self"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "replace-stress-with-armor",
+                  "role": "effect"
+                }
+              ]
+            }
+          ],
+          "activation": {
+            "kind": "loadoutDomainCount",
+            "domain": "Grace",
+            "operator": "gte",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.astral-projection",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Astral Projection"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 8,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "astral-projection-use",
+              "kind": "usage",
+              "label": "Astral Projection",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "astral-projection-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.mass-enrapture",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Mass Enrapture"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 8,
+      "recallCost": 3,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.copycat",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Copycat"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 9,
+      "recallCost": 3,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "copycat-use",
+              "kind": "usage",
+              "label": "Copycat",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            },
+            {
+              "id": "copied-feature",
+              "kind": "textNote",
+              "label": "Copied Card or Feature",
+              "maximumLength": 120,
+              "default": "",
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "level",
+                "multiplier": 0.5,
+                "round": "ceil"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "copy-feature",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "copycat-use",
+              "inputs": [
+                {
+                  "id": "level",
+                  "kind": "number",
+                  "label": "Copied Card Level",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "constant",
+                    "value": 8
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.master-of-the-craft",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Master of The Craft"
+      },
+      "domain": "Grace",
+      "cardType": "ability",
+      "level": 9,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true,
+        "vaultPermanent": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "TODO(character-sheet-advanced-experience-benefits): select one +3 or two +2 Experience bonuses from the permanent Vault card and project them through the advanced Character Sheet."
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.encore",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Encore"
+      },
+      "domain": "Grace",
+      "cardType": "spell",
+      "level": 10,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.notorious",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/grace.md",
+        "heading": "Notorious"
+      },
+      "domain": "Grace",
+      "cardType": "ability",
+      "level": 10,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": false,
+        "vaultable": false,
+        "presentation": "features"
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

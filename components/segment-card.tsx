@@ -1,6 +1,6 @@
 "use client";
 
-import { t, useLanguage, type LocalizedText } from "@/lib/i18n";
+import { t, useLanguage, type Language, type LocalizedText } from "@/lib/i18n";
 import { attackRangeOptions, attackTypeOptions } from "@/lib/adversary-attack";
 import {
   composeSegmentAttackParts,
@@ -13,17 +13,17 @@ import { Pips } from "@/components/statblock";
 import { DamageRollButton } from "@/components/damage-roll-button";
 
 const texts = {
-  adjacent: { es: "Segmentos adyacentes", pt: "Segmentos adjacentes" },
-  difficulty: { es: "Dificultad", pt: "Dificuldade" },
-  hp: { es: "PG", pt: "PV" },
-  each: { es: "c/u", pt: "cada" },
-  attack: { es: "Ataque estándar", pt: "Ataque padrão" },
+  adjacent: { en: "Adjacent segments", es: "Segmentos adyacentes", pt: "Segmentos adjacentes" },
+  difficulty: { en: "Difficulty", es: "Dificultad", pt: "Dificuldade" },
+  hp: { en: "HP", es: "PV", pt: "PV" },
+  each: { en: "each", es: "c/u", pt: "cada" },
+  attack: { en: "Standard Attack", es: "Ataque estándar", pt: "Ataque padrão" },
 } satisfies Record<string, LocalizedText>;
 
 function optionLabel(
   options: { value: string; label: LocalizedText }[],
   value: string,
-  language: "es" | "pt",
+  language: Language,
 ) {
   const option = options.find((o) => o.value === value);
   return option ? t(option.label, language) : value;

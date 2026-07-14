@@ -147,7 +147,9 @@ export async function deserializeCanvasSession(
       elements: importedElements,
     };
   } catch (error) {
-    await Promise.allSettled(savedImageIds.map(deleteCanvasImage));
+    await Promise.allSettled(
+      savedImageIds.map((imageId) => deleteCanvasImage(imageId)),
+    );
     throw error;
   }
 }

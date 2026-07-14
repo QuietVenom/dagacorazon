@@ -1,0 +1,1209 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "domain.bone.deft-maneuvers",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Deft Maneuvers"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "deft-use",
+              "kind": "usage",
+              "label": "Deft Maneuvers",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "deft-maneuvers",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "deft-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.i-see-it-coming",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "I See It Coming"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "i-see-it-coming",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.untouchable",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Untouchable"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "evasion-bonus",
+              "kind": "statModifier",
+              "stat": "evasion",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "trait",
+                "trait": "agility",
+                "multiplier": 0.5,
+                "round": "ceil"
+              }
+            }
+          ],
+          "actions": [],
+          "activation": {
+            "kind": "equipped"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.ferocity",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Ferocity"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 2,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-spend",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "ferocity",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-spend",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.strategic-approach",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Strategic Approach"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 2,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "strategy-tokens",
+              "kind": "tokens",
+              "label": "Strategy Tokens",
+              "minimum": 0,
+              "maximum": {
+                "kind": "reference",
+                "source": "trait",
+                "trait": "knowledge",
+                "min": 1
+              },
+              "transitions": [
+                {
+                  "event": "longRest",
+                  "operation": "set",
+                  "value": {
+                    "kind": "reference",
+                    "source": "trait",
+                    "trait": "knowledge",
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-token",
+              "kind": "state",
+              "stateId": "strategy-tokens",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-strategy-token",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-token",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.brace",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Brace"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "mark-armor",
+              "kind": "resource",
+              "resource": "armorSlots",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "brace",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "mark-armor",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.tactician",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Tactician"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Help an Ally Experiences and Tag Team d20 Hope Dice use the shared multiplayer and generic dice procedures; the card owns no persistent state."
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.boost",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Boost"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 4,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-mark",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "boost",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-mark",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.redirect",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Redirect"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 4,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 6
+              }
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "feature-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.know-thy-enemy",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Know Thy Enemy"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 5,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.signature-move",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Signature Move"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 5,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "signature-use",
+              "kind": "usage",
+              "label": "Signature Move",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [],
+          "actions": [
+            {
+              "id": "signature-move",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "signature-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.rapid-riposte",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Rapid Riposte"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 6,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-mark",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "rapid-riposte",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-mark",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.recovery",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Recovery"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 6,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-spend",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "recovery",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-spend",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "downtime": {
+            "rest": "short",
+            "effect": "long-move-on-short-rest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.bone-touched",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Bone-Touched"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "avoid-attack-use",
+              "kind": "usage",
+              "label": "Cause an attack to fail",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "agility-bonus",
+              "kind": "statModifier",
+              "stat": "agility",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Bone",
+                "operator": "gte",
+                "value": 4
+              }
+            },
+            {
+              "id": "avoid-attack-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Bone",
+                "operator": "gte",
+                "value": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "avoid-attack",
+              "trigger": {
+                "kind": "incomingAttack",
+                "timing": "succeeded"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "avoid-attack-hope",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "avoid-attack-use"
+            }
+          ],
+          "activation": {
+            "kind": "loadoutDomainCount",
+            "domain": "Bone",
+            "operator": "gte",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.cruel-precision",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Cruel Precision"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Choosing Finesse or Agility for each successful weapon hit is a contextual Damage Roll bonus and creates no persistent card state."
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.breaking-blow",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Breaking Blow"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 8,
+      "recallCost": 3,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-mark",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "breaking-blow",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-mark",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.wrangle",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Wrangle"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 8,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-spend",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "wrangle",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-spend",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.on-the-brink",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "On The Brink"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 9,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Suppressing Minor damage belongs to the future authoritative damage-resolution surface; this card currently preserves the complete rule text."
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.splintering-strike",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Splintering Strike"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 9,
+      "recallCost": 3,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "splintering-use",
+              "kind": "usage",
+              "label": "Splintering Strike",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "splintering-strike",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "splintering-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.deathrun",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Deathrun"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 10,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-spend",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "deathrun",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-spend",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.swift-step",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/bone.md",
+        "heading": "Swift Step"
+      },
+      "domain": "Bone",
+      "cardType": "ability",
+      "level": 10,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "clear-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "gain-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "gain",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "swift-step",
+              "trigger": {
+                "kind": "attack",
+                "timing": "failed"
+              },
+              "selections": [],
+              "steps": [],
+              "alternatives": [
+                {
+                  "id": "clear-stress",
+                  "label": "Clear 1 Stress",
+                  "condition": {
+                    "kind": "characterResource",
+                    "resource": "stress",
+                    "operator": "gte",
+                    "value": 1
+                  },
+                  "steps": [
+                    {
+                      "mechanicId": "clear-stress",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "gain-hope",
+                  "label": "Gain 1 Hope",
+                  "condition": {
+                    "kind": "characterResource",
+                    "resource": "stress",
+                    "operator": "eq",
+                    "value": 0
+                  },
+                  "steps": [
+                    {
+                      "mechanicId": "gain-hope",
+                      "role": "effect"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

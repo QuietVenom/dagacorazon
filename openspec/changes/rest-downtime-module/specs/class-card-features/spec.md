@@ -1,0 +1,74 @@
+## MODIFIED Requirements
+
+### Requirement: Guardian features automate self-owned defensive state
+Frontline Tank SHALL spend 3 Hope to clear up to 2 marked Armor Slots. Unstoppable SHALL activate once per Long Rest with its level-appropriate step die, add its current value to a linked owner damage roll or report it for the player when no roll is linked, reduce incoming physical damage severity for the owner, and end when the step would exceed its maximum, the scene ends, or any rest completes. The die SHALL advance only when the player invokes Advance Unstoppable; the Sheet SHALL NOT require a damage roll or ask what it marked; Restrained and Vulnerable immunity SHALL remain visible guidance until the sheet owns condition state.
+
+#### Scenario: Damage roll alone does not advance Unstoppable
+- **WHEN** the Guardian completes an outgoing damage roll but does not invoke Advance Unstoppable
+- **THEN** the Unstoppable Die and all card state remain unchanged
+
+#### Scenario: Unstoppable advances after damage
+- **WHEN** the Guardian invokes Advance Unstoppable with no damage roll recorded in the app and the die is below its maximum
+- **THEN** the Unstoppable Die advances by one without storing or mutating the target
+
+#### Scenario: Unstoppable exceeds its maximum
+- **WHEN** a qualifying advance would exceed the Unstoppable Die maximum
+- **THEN** Unstoppable ends and its step die and sourced effects are cleared
+
+#### Scenario: Unstoppable clears when a rest completes
+- **WHEN** a Short or Long Rest completes while Unstoppable is active
+- **THEN** the Unstoppable mode ends and its step die resets to its initial face
+
+### Requirement: Ranger features combine player automation with external targets
+Hold Them Off SHALL spend 3 Hope only when the player invokes it, without requiring a recorded attack, and SHALL leave additional adversary attacks to player and GM resolution. Ranger's Focus SHALL spend 1 Hope through an explicit feature workflow and store only the owner's active Focus mode when the player invokes it; the focused creature SHALL not be identified or persisted. The explicit reroll option SHALL end Focus when invoked; it SHALL transform a linked attack roll when one exists and otherwise report the reroll for the player to make.
+
+#### Scenario: Ranger activates Hold Them Off
+- **WHEN** the Ranger invokes Hold Them Off with no attack recorded in the app and spends 3 Hope
+- **THEN** no additional adversary target, attack, damage, or condition state is created
+
+#### Scenario: Successful roll does not automatically create Focus
+- **WHEN** a Ranger completes a successful attack without invoking Ranger's Focus
+- **THEN** Hope and Focus state remain unchanged
+
+#### Scenario: Ranger ends Focus to reroll
+- **WHEN** the Ranger chooses to end Focus to reroll and an attack roll made in the app is linked
+- **THEN** Focus clears and a sourced replacement Duality Roll is returned without a persisted target
+
+#### Scenario: Ranger ends Focus with physical dice
+- **WHEN** the Ranger chooses to end Focus to reroll and no roll is linked
+- **THEN** Focus clears and the reroll is reported for the player to make
+
+### Requirement: Wizard features separate external magic from owned triggers
+Not This Time SHALL spend 3 Hope after explicit confirmation and SHALL leave the adversary reroll to the GM without emitting or mutating an adversary result. Prestidigitation SHALL remain manual. Strange Patterns SHALL retain its player-owned selected number and explicitly confirmed Hope-gain or Stress-clear options.
+
+#### Scenario: Wizard uses Not This Time
+- **WHEN** the Wizard confirms the feature and can spend 3 Hope
+- **THEN** exactly 3 Hope is spent while the adversary attack or damage roll remains entirely GM-owned
+
+#### Scenario: Strange Patterns matches a Duality Die
+- **WHEN** the Wizard invokes Strange Patterns, with or without a roll made in the app
+- **THEN** exactly one chosen Hope-gain or Stress-clear result is applied within its bounds, and the Sheet does not check the dice
+
+#### Scenario: Strange Patterns number changes outside Long Rest
+- **WHEN** the player attempts to change the selected number without a Long Rest change window
+- **THEN** the runtime rejects the change and preserves the previous selection
+
+### Requirement: Seraph features manage Prayer Dice and partial ally effects
+Life Support SHALL spend 3 Hope after confirmation and SHALL leave the ally Hit Point clear as unresolved guidance. Prayer Dice SHALL generate and store session-start d4 results using the resolved Spellcast trait count and SHALL clear unspent results at session end. The stored dice SHALL be the feature's only control: the player removes the die they spend and adds or removes dice to correct the pool, within its resolved capacity. The feature SHALL declare no action: adding a spent die's value to a roll, reducing incoming damage, gaining Hope, and aiding an ally SHALL remain in the official text, and the player applies them by hand with the Sheet's ordinary controls.
+
+#### Scenario: Seraph spends a Prayer Die
+- **WHEN** the Seraph removes one stored Prayer Die
+- **THEN** that exact stored value leaves the pool and Hope, Stress, Hit Points, and every roll are unchanged
+
+#### Scenario: Seraph gains Hope from a Prayer Die
+- **WHEN** the Seraph spends a die to gain Hope
+- **THEN** the player removes the die and raises Hope by its value with the Hope control, within the Hope maximum
+
+#### Scenario: Seraph corrects the pool
+- **WHEN** a die was removed by mistake
+- **THEN** the player can add a die of that value back, up to the pool's resolved capacity
+
+#### Scenario: No Prayer Dice actions
+- **WHEN** the Seraph card is inspected
+- **THEN** it shows the official text and the stored dice, and no action to apply a die to a roll, to damage, to Hope, or to an ally
+

@@ -5,11 +5,12 @@ import type { Route } from "next";
 import { usePathname } from "next/navigation";
 import type { ComponentType } from "react";
 import { GiHammerDrop } from "react-icons/gi";
-import { t, ui, useLanguage, type Language } from "@/lib/i18n";
+import { languages, t, ui, useLanguage } from "@/lib/i18n";
 import {
   CommunityIcon,
   LogoIcon,
   MapIcon,
+  SwordIcon,
 } from "@/components/icons";
 
 const sections: {
@@ -19,6 +20,7 @@ const sections: {
 }[] = [
   { pathname: "/taller", label: ui.workshop, Icon: GiHammerDrop },
   { pathname: "/mesa", label: ui.table, Icon: MapIcon },
+  { pathname: "/personaje", label: ui.characters, Icon: SwordIcon },
   { pathname: "/comunidad", label: ui.community, Icon: CommunityIcon },
 ];
 
@@ -46,7 +48,7 @@ export function SiteNav() {
                 href={p}
                 aria-current={isActive ? "page" : undefined}
                 aria-label={t(label, language)}
-                className={`flex items-center gap-1.5 rounded-md px-2.5 py-2 font-display text-[11px] font-semibold tracking-wider uppercase transition-colors sm:px-3 sm:py-1.5 ${
+                className={`flex items-center gap-1.5 rounded-md px-1.5 py-2 font-display text-[11px] font-semibold tracking-wider uppercase transition-colors sm:px-3 sm:py-1.5 ${
                   isActive
                     ? "bg-gold text-abyss"
                     : "text-mist hover:bg-white/5 hover:text-bone active:bg-white/10"
@@ -63,14 +65,14 @@ export function SiteNav() {
           <div
             className="flex rounded-md border border-edge text-[11px] font-semibold"
             role="group"
-            aria-label="Language"
+            aria-label={t(ui.language, language)}
           >
-            {(["es", "pt"] as Language[]).map((i) => (
+            {languages.map((i) => (
               <button
                 key={i}
                 onClick={() => setLanguage(i)}
                 aria-pressed={language === i}
-                className={`px-2.5 py-1.5 uppercase transition-colors first:rounded-l-md last:rounded-r-md ${
+                  className={`px-1.5 py-1.5 uppercase transition-colors first:rounded-l-md last:rounded-r-md sm:px-2.5 ${
                   language === i
                     ? "bg-gold-dim/30 text-gold-bright"
                     : "text-haze hover:text-mist active:text-bone"
@@ -82,7 +84,7 @@ export function SiteNav() {
           </div>
           <Link
             href="/entrar"
-            className="shrink-0 rounded-md border border-gold-dim/60 px-2.5 py-2 font-display text-[11px] font-semibold tracking-wider text-gold uppercase transition-colors hover:bg-gold/10 active:bg-gold/15 sm:px-3 sm:py-1.5"
+            className="shrink-0 rounded-md border border-gold-dim/60 px-1.5 py-2 font-display text-[11px] font-semibold tracking-wider text-gold uppercase transition-colors hover:bg-gold/10 active:bg-gold/15 sm:px-3 sm:py-1.5"
           >
             {t(ui.signIn, language)}
           </Link>

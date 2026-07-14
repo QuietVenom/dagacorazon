@@ -1,0 +1,1851 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "domain.arcana.rune-ward",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Rune Ward"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 1,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "charged",
+              "kind": "toggle",
+              "label": "Charged",
+              "default": true,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "charge",
+              "kind": "state",
+              "stateId": "charged",
+              "operation": "set",
+              "value": true
+            },
+            {
+              "id": "ward-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 8
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "charge",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "charge",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "ward-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "ward-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.unleash-chaos",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Unleash Chaos"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 1,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "chaos-tokens",
+              "kind": "tokens",
+              "label": "Chaos Tokens",
+              "minimum": 0,
+              "maximum": {
+                "kind": "reference",
+                "source": "spellcastTrait",
+                "min": 0
+              },
+              "transitions": [
+                {
+                  "event": "sessionStart",
+                  "operation": "set",
+                  "value": {
+                    "kind": "reference",
+                    "source": "spellcastTrait",
+                    "min": 0
+                  }
+                },
+                {
+                  "event": "sessionEnd",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "spend-tokens",
+              "kind": "state",
+              "stateId": "chaos-tokens",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "tokens"
+              }
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "actionInput",
+                  "inputId": "tokens"
+                },
+                "die": 10
+              }
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "refill",
+              "kind": "state",
+              "stateId": "chaos-tokens",
+              "operation": "set",
+              "amount": {
+                "kind": "reference",
+                "source": "spellcastTrait",
+                "min": 0
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "spend-chaos",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-tokens",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "tokens",
+                  "kind": "number",
+                  "label": "Tokens",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "tracker",
+                    "trackerId": "chaos-tokens"
+                  },
+                  "default": 1
+                }
+              ]
+            },
+            {
+              "id": "refill-chaos",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "refill",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.wall-walk",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Wall Walk"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 1,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "wall-walk",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.cinder-grasp",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Cinder Grasp"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 2,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 20,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 3
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.floating-eye",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Floating Eye"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 2,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "create-floating-eye",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.counterspell",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Counterspell"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 3,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.flight",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Flight"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "flight-tokens",
+              "kind": "tokens",
+              "label": "Flight Tokens",
+              "minimum": 0,
+              "maximum": {
+                "kind": "reference",
+                "source": "trait",
+                "trait": "agility",
+                "min": 1
+              }
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 15
+            },
+            {
+              "id": "fill-tokens",
+              "kind": "state",
+              "stateId": "flight-tokens",
+              "operation": "set",
+              "amount": {
+                "kind": "reference",
+                "source": "trait",
+                "trait": "agility",
+                "min": 1
+              }
+            },
+            {
+              "id": "spend-token",
+              "kind": "state",
+              "stateId": "flight-tokens",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "confirm-flight",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "fill-tokens",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "spend-flight-token",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-token",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.blink-out",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Blink Out"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 4,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 12
+            },
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "hope"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "blink-out",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "hope",
+                  "kind": "number",
+                  "label": "Hope",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "constant",
+                    "value": 6
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.preservation-blast",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Preservation Blast"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 4,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "spellcastTrait"
+                },
+                "die": 8,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 3
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.chain-lightning",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Chain Lightning"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 5,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            },
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 2
+                },
+                "die": 8,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 4
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "cast-chain-lightning",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.premonition",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Premonition"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 5,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "premonition-use",
+              "kind": "usage",
+              "label": "Premonition",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [],
+          "actions": [
+            {
+              "id": "use-premonition",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "premonition-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.rift-walker",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Rift Walker"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 6,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "rift",
+              "kind": "mode",
+              "label": "Rift",
+              "options": [
+                "none",
+                "marked",
+                "rift-open"
+              ],
+              "default": "none"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 15
+            },
+            {
+              "id": "mark-location",
+              "kind": "state",
+              "stateId": "rift",
+              "operation": "set",
+              "value": "marked"
+            },
+            {
+              "id": "open-rift",
+              "kind": "state",
+              "stateId": "rift",
+              "operation": "set",
+              "value": "rift-open"
+            },
+            {
+              "id": "close-rift",
+              "kind": "state",
+              "stateId": "rift",
+              "operation": "set",
+              "value": "none"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "mark-location",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-location",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "open-rift",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "open-rift",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "close-rift",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "close-rift",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.telekinesis",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Telekinesis"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 6,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "movement-spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "move-object",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "movement-spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ],
+          "attackProfiles": [
+            {
+              "id": "telekinetic-throw",
+              "label": "Telekinetic Throw",
+              "range": "Far",
+              "trait": "spellcast",
+              "damage": {
+                "kind": "fixed",
+                "expression": "d12+4",
+                "damageType": "Physical"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.arcana-touched",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Arcana-Touched"
+      },
+      "domain": "Arcana",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "swap-dice-use",
+              "kind": "usage",
+              "label": "Switch Hope and Fear Dice",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcastrolls-bonus",
+              "kind": "statModifier",
+              "stat": "spellcastRolls",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Arcana",
+                "operator": "gte",
+                "value": 4
+              }
+            },
+            {
+              "id": "swap-duality-dice",
+              "kind": "triggerMutation",
+              "operation": "swapDualityDice",
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Arcana",
+                "operator": "gte",
+                "value": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "swap-duality-dice",
+              "trigger": {
+                "kind": "dualityRoll",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "swap-duality-dice",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "swap-dice-use"
+            }
+          ],
+          "activation": {
+            "kind": "loadoutDomainCount",
+            "domain": "Arcana",
+            "operator": "gte",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.cloaking-blast",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Cloaking Blast"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 7,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "cloaked",
+              "kind": "toggle",
+              "label": "Cloaked",
+              "default": false
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "cloak",
+              "kind": "state",
+              "stateId": "cloaked",
+              "operation": "set",
+              "value": true
+            }
+          ],
+          "actions": [
+            {
+              "id": "become-cloaked",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "cloak",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.arcane-reflection",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Arcane Reflection"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 8,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "hope"
+              }
+            },
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "actionInput",
+                  "inputId": "hope"
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "reflect",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "hope",
+                  "kind": "number",
+                  "label": "Hope",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "constant",
+                    "value": 6
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.confusing-aura",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Confusing Aura"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 8,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "active-layers",
+              "kind": "counter",
+              "label": "Active Layers",
+              "initial": {
+                "kind": "constant",
+                "value": 0
+              },
+              "minimum": 0
+            },
+            {
+              "id": "confusing-aura-use",
+              "kind": "usage",
+              "label": "Confusing Aura",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 14
+            },
+            {
+              "id": "activate-layer",
+              "kind": "state",
+              "stateId": "active-layers",
+              "operation": "set",
+              "value": 1
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "layers"
+              }
+            },
+            {
+              "id": "add-layers",
+              "kind": "state",
+              "stateId": "active-layers",
+              "operation": "increment",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "layers"
+              }
+            },
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "tracker",
+                  "trackerId": "active-layers",
+                  "min": 1
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "confirm-activation",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "activate-layer",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "confusing-aura-use"
+            },
+            {
+              "id": "add-layers",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "add-layers",
+                  "role": "effect"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "layers",
+                  "kind": "number",
+                  "label": "Layers",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "constant",
+                    "value": 20
+                  },
+                  "default": 1
+                }
+              ]
+            },
+            {
+              "id": "feature-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.earthquake",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Earthquake"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 9,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "earthquake-use",
+              "kind": "usage",
+              "label": "Earthquake",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 16
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "physical",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 3
+                },
+                "die": 10,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 8
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "confirm-earthquake",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "earthquake-use"
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.sensory-projection",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Sensory Projection"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 9,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "projection-use",
+              "kind": "usage",
+              "label": "Sensory Projection",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            },
+            {
+              "id": "projecting",
+              "kind": "toggle",
+              "label": "Projecting",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 15
+            },
+            {
+              "id": "activate",
+              "kind": "state",
+              "stateId": "projecting",
+              "operation": "set",
+              "value": true
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "start-projection",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "activate",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "projection-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.adjust-reality",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Adjust Reality"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 10,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 5
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "adjust-reality",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.falling-sky",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/arcana.md",
+        "heading": "Falling Sky"
+      },
+      "domain": "Arcana",
+      "cardType": "spell",
+      "level": 10,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "stress"
+              }
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "actionInput",
+                  "inputId": "stress"
+                },
+                "die": 20,
+                "modifier": {
+                  "kind": "reference",
+                  "source": "actionInput",
+                  "inputId": "stress",
+                  "multiplier": 2
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "falling-sky-damage",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "stress",
+                  "kind": "number",
+                  "label": "Stress",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "constant",
+                    "value": 12
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

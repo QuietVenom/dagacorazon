@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "community.highborne",
+      "family": "community",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/communities.md",
+        "heading": "Highborne"
+      },
+      "features": [
+        {
+          "id": "privilege",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Nobility, negotiation, reputation, and advantage are contextual table judgments."
+        }
+      ]
+    },
+    {
+      "id": "community.loreborne",
+      "family": "community",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/communities.md",
+        "heading": "Loreborne"
+      },
+      "features": [
+        {
+          "id": "well-read",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Historical, cultural, and political relevance is contextual table knowledge."
+        }
+      ]
+    },
+    {
+      "id": "community.orderborne",
+      "family": "community",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/communities.md",
+        "heading": "Orderborne"
+      },
+      "features": [
+        {
+          "id": "dedicated",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "dedicated-use",
+              "kind": "usage",
+              "label": "Dedicated",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [],
+          "actions": [
+            {
+              "id": "use-dedicated",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "dedicated-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "community.ridgeborne",
+      "family": "community",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/communities.md",
+        "heading": "Ridgeborne"
+      },
+      "features": [
+        {
+          "id": "steady",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Terrain, environment, survival knowledge, and advantage are contextual."
+        }
+      ]
+    },
+    {
+      "id": "community.seaborne",
+      "family": "community",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/communities.md",
+        "heading": "Seaborne"
+      },
+      "features": [
+        {
+          "id": "know-the-tide",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "tide-tokens",
+              "kind": "tokens",
+              "label": "Know the Tide tokens",
+              "minimum": 0,
+              "maximum": {
+                "kind": "reference",
+                "source": "level"
+              },
+              "transitions": [
+                {
+                  "event": "sessionEnd",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "community.slyborne",
+      "family": "community",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/communities.md",
+        "heading": "Slyborne"
+      },
+      "features": [
+        {
+          "id": "scoundrel",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Criminal context, lies, hiding, and advantage are narrative table facts."
+        }
+      ]
+    },
+    {
+      "id": "community.underborne",
+      "family": "community",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/communities.md",
+        "heading": "Underborne"
+      },
+      "features": [
+        {
+          "id": "low-light-living",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Lighting, shadow, activity, and advantage are table facts."
+        }
+      ]
+    },
+    {
+      "id": "community.wanderborne",
+      "family": "community",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/communities.md",
+        "heading": "Wanderborne"
+      },
+      "features": [
+        {
+          "id": "nomadic-pack",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "nomadic-pack-use",
+              "kind": "usage",
+              "label": "Nomadic Pack",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "session"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-nomadic-pack",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "nomadic-pack-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "community.wildborne",
+      "family": "community",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/communities.md",
+        "heading": "Wildborne"
+      },
+      "features": [
+        {
+          "id": "lightfoot",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Silent movement and any applicable advantage are narrative table facts."
+        }
+      ]
+    }
+  ]
+}

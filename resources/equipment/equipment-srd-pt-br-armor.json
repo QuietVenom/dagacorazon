@@ -1,49 +1,94 @@
 [
   {
+    "id": "equipment.armor.gambeson-armor",
     "name": "Gibão acolchoado",
     "category": "Armor",
     "tier": 1,
     "baseThresholds": "5 / 11",
     "baseScore": "3",
     "features": [
-      "**Flexível:** +1 para Evasão"
+      "**Flexível:** +1 na Evasão"
     ],
-    "description": "Tier 1 · Limiares base: 5 / 11 · Pontuação base: 3"
+    "description": "Tier 1 · Limiares base: 5 / 11 · Pontuação base: 3",
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.improved-gambeson-armor",
     "name": "Gibão acolchoado aprimorado",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "7 / 16",
     "baseScore": "4",
     "features": [
-      "**Flexível:** +1 para Evasão"
+      "**Flexível:** +1 na Evasão"
     ],
-    "description": "Tier 2 · Limiares base: 7 / 16 · Pontuação base: 4"
+    "description": "Tier 2 · Limiares base: 7 / 16 · Pontuação base: 4",
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.advanced-gambeson-armor",
     "name": "Gibão acolchoado avançado",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "9 / 23",
     "baseScore": "5",
     "features": [
-      "**Flexível:** +1 para Evasão"
+      "**Flexível:** +1 na Evasão"
     ],
-    "description": "Tier 3 · Limiares base: 9 / 23 · Pontuação base: 5"
+    "description": "Tier 3 · Limiares base: 9 / 23 · Pontuação base: 5",
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.legendary-gambeson-armor",
     "name": "Gibão acolchoado lendário",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "11 / 32",
     "baseScore": "6",
     "features": [
-      "**Flexível:** +1 para Evasão"
+      "**Flexível:** +1 na Evasão"
     ],
-    "description": "Tier 4 · Limiares base: 11 / 32 · Pontuação base: 6"
+    "description": "Tier 4 · Limiares base: 11 / 32 · Pontuação base: 6",
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.leather-armor",
     "name": "Armadura de couro",
     "category": "Armor",
     "tier": 1,
@@ -52,6 +97,7 @@
     "description": "Tier 1 · Limiares base: 6 / 13 · Pontuação base: 3"
   },
   {
+    "id": "equipment.armor.improved-leather-armor",
     "name": "Armadura de couro aprimorada",
     "category": "Armor",
     "tier": 2,
@@ -60,6 +106,7 @@
     "description": "Tier 2 · Limiares base: 9 / 20 · Pontuação base: 4"
   },
   {
+    "id": "equipment.armor.advanced-leather-armor",
     "name": "Armadura de couro avançada",
     "category": "Armor",
     "tier": 3,
@@ -68,6 +115,7 @@
     "description": "Tier 3 · Limiares base: 11 / 27 · Pontuação base: 5"
   },
   {
+    "id": "equipment.armor.legendary-leather-armor",
     "name": "Armadura de couro lendária",
     "category": "Armor",
     "tier": 4,
@@ -76,289 +124,523 @@
     "description": "Tier 4 · Limiares base: 13 / 36 · Pontuação base: 6"
   },
   {
+    "id": "equipment.armor.chainmail-armor",
     "name": "Cota de malha",
     "category": "Armor",
     "tier": 1,
     "baseThresholds": "7 / 15",
     "baseScore": "4",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 1 · Limiares base: 7 / 15 · Pontuação base: 4"
+    "description": "Tier 1 · Limiares base: 7 / 15 · Pontuação base: 4",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.improved-chainmail-armor",
     "name": "Cota de malha aprimorada",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "11 / 24",
     "baseScore": "5",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 2 · Limiares base: 11 / 24 · Pontuação base: 5"
+    "description": "Tier 2 · Limiares base: 11 / 24 · Pontuação base: 5",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.advanced-chainmail-armor",
     "name": "Cota de malha avançada",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "13 / 31",
     "baseScore": "6",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 3 · Limiares base: 13 / 31 · Pontuação base: 6"
+    "description": "Tier 3 · Limiares base: 13 / 31 · Pontuação base: 6",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.legendary-chainmail-armor",
     "name": "Cota de malha lendária",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "15 / 40",
     "baseScore": "7",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 4 · Limiares base: 15 / 40 · Pontuação base: 7"
+    "description": "Tier 4 · Limiares base: 15 / 40 · Pontuação base: 7",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.full-plate-armor",
     "name": "Armadura de placas completa",
     "category": "Armor",
     "tier": 1,
     "baseThresholds": "8 / 17",
     "baseScore": "4",
     "features": [
-      "**Muito Pesado:** -2 a Evasão; -1 a Agilidade"
+      "**Muito pesado:** -2 na Evasão; -1 na Agilidade"
     ],
-    "description": "Tier 1 · Limiares base: 8 / 17 · Pontuação base: 4"
+    "description": "Tier 1 · Limiares base: 8 / 17 · Pontuação base: 4",
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.improved-full-plate-armor",
     "name": "Armadura de placas completa aprimorada",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "13 / 28",
     "baseScore": "5",
     "features": [
-      "**Muito Pesado:** -2 a Evasão; -1 a Agilidade"
+      "**Muito pesado:** -2 na Evasão; -1 na Agilidade"
     ],
-    "description": "Tier 2 · Limiares base: 13 / 28 · Pontuação base: 5"
+    "description": "Tier 2 · Limiares base: 13 / 28 · Pontuação base: 5",
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.advanced-full-plate-armor",
     "name": "Armadura de placas completa avançada",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "15 / 35",
     "baseScore": "6",
     "features": [
-      "**Muito Pesado:** -2 a Evasão; -1 a Agilidade"
+      "**Muito pesado:** -2 na Evasão; -1 na Agilidade"
     ],
-    "description": "Tier 3 · Limiares base: 15 / 35 · Pontuação base: 6"
+    "description": "Tier 3 · Limiares base: 15 / 35 · Pontuação base: 6",
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.legendary-full-plate-armor",
     "name": "Armadura de placas completa lendária",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "17 / 44",
     "baseScore": "7",
     "features": [
-      "**Muito Pesado:** -2 a Evasão; -1 a Agilidade"
+      "**Muito pesado:** -2 na Evasão; -1 na Agilidade"
     ],
-    "description": "Tier 4 · Limiares base: 17 / 44 · Pontuação base: 7"
+    "description": "Tier 4 · Limiares base: 17 / 44 · Pontuação base: 7",
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Armadura de Corrente Elundriana",
+    "id": "equipment.armor.elundrian-chain-armor",
+    "name": "Armadura de corrente elundriana",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "9 / 21",
     "baseScore": "4",
     "features": [
-      "**Protegido:** Você reduz o dano mágico recebido em seu Pontuação de Armadura antes de aplicá-lo aos seus limites de dano."
+      "**Protegido:** Você reduz o dano mágico recebido em sua Pontuação de Armadura antes de aplicá-lo aos seus limiares de dano."
     ],
     "description": "Tier 2 · Limiares base: 9 / 21 · Pontuação base: 4"
   },
   {
-    "name": "Armadura de Osso Angular",
+    "id": "equipment.armor.harrowbone-armor",
+    "name": "Armadura de osso atormentado",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "9 / 21",
     "baseScore": "4",
     "features": [
-      "**Resiliente:** Antes de marcar seu último Espaço de Armadura, role um d6. Com um resultado 6, reduza a gravidade em um limite sem marcar um Espaço de Armadura."
+      "**Resiliente:** Antes de marcar seu último Espaço de armadura, role um d6. Com um resultado 6, reduza a gravidade em um limiar sem marcar um Espaço de armadura."
     ],
     "description": "Tier 2 · Limiares base: 9 / 21 · Pontuação base: 4"
   },
   {
-    "name": "Armadura Peitoral de Irontree",
+    "id": "equipment.armor.irontree-breastplate-armor",
+    "name": "Armadura peitoral de árvore de ferro",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "9 / 20",
     "baseScore": "4",
     "features": [
-      "**Reforçado:** Ao marcar seu último Espaço de Armadura, aumente seus limites de dano em +2 até eliminar pelo menos 1 Espaço de Armadura."
+      "**Reforçado:** Ao marcar seu último Espaço de armadura, aumente seus limiares de dano em +2 até limpar pelo menos 1 Espaço de armadura."
     ],
     "description": "Tier 2 · Limiares base: 9 / 20 · Pontuação base: 4"
   },
   {
-    "name": "Armadura Flutuante Runetana",
+    "id": "equipment.armor.runetan-floating-armor",
+    "name": "Armadura flutuante runetana",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "9 / 20",
     "baseScore": "4",
     "features": [
-      "**Cambiante:** Quando você é alvo de um ataque, pode marcar um Espaço de Armadura para impor desvantagem à rolagem de ataque contra você."
+      "**Cambiante:** Quando você é alvo de um ataque, pode marcar um Espaço de armadura para impor desvantagem ao teste de ataque contra você."
     ],
     "description": "Tier 2 · Limiares base: 9 / 20 · Pontuação base: 4"
   },
   {
-    "name": "Armadura Macia Tyris",
+    "id": "equipment.armor.tyris-soft-armor",
+    "name": "Armadura macia Tyris",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "8 / 18",
     "baseScore": "5",
     "features": [
-      "**Silenciosa:** Você ganha +2 nas rolagens feitas para se mover em silêncio."
+      "**Silenciosa:** Você ganha um bônus de +2 nos testes feitos para se mover em silêncio."
     ],
     "description": "Tier 2 · Limiares base: 8 / 18 · Pontuação base: 5"
   },
   {
-    "name": "Armadura da Rosa Selvagem",
+    "id": "equipment.armor.rosewild-armor",
+    "name": "Armadura da rosa selvagem",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "11 / 23",
     "baseScore": "5",
     "features": [
-      "**Esperançosa:** Quando você fosse gastar uma Esperança, pode marcar um Espaço de Armadura em vez disso."
+      "**Esperançosa:** Quando você for gastar uma Esperança, pode marcar um Espaço de armadura em vez disso."
     ],
     "description": "Tier 2 · Limiares base: 11 / 23 · Pontuação base: 5"
   },
   {
-    "name": "Armadura Fina Bellamoi",
+    "id": "equipment.armor.bellamoi-fine-armor",
+    "name": "Armadura fina Bellamoi",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "11 / 27",
     "baseScore": "5",
     "features": [
-      "**Dourado:** +1 para Presença"
+      "**Dourado:** +1 na Presença"
     ],
-    "description": "Tier 3 · Limiares base: 11 / 27 · Pontuação base: 5"
+    "description": "Tier 3 · Limiares base: 11 / 27 · Pontuação base: 5",
+    "effects": [
+      {
+        "id": "gilded-presence",
+        "kind": "stat",
+        "stat": "presence",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Armadura de Escama de Dragão",
+    "id": "equipment.armor.dragonscale-armor",
+    "name": "Armadura de escama de dragão",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "11 / 27",
     "baseScore": "5",
     "features": [
-      "**Impenetrável:** Uma vez por descanso curto, quando você marcaria seu último Ponto de Vida, você pode marcar um Estresse."
+      "**Impenetrável:** Uma vez por descanso curto, quando você marcaria seu último Ponto de Vida, você pode marcar um Estresse em vez disso."
     ],
-    "description": "Tier 3 · Limiares base: 11 / 27 · Pontuação base: 5"
+    "description": "Tier 3 · Limiares base: 11 / 27 · Pontuação base: 5",
+    "effects": [
+      {
+        "id": "impenetrable-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
-    "name": "Armadura de Placas Cravadas",
+    "id": "equipment.armor.spiked-plate-armor",
+    "name": "Armadura de placas com cravos",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "10 / 25",
     "baseScore": "5",
     "features": [
-      "**Afiado:** Em um ataque bem-sucedido contra um alvo dentro de alcance Corpo a corpo, adicione um d4 à jogada de dano."
+      "**Afiado:** Com um ataque bem-sucedido contra um alvo dentro do alcance Corpo a corpo, adicione um d4 à rolagem de dano."
     ],
     "description": "Tier 3 · Limiares base: 10 / 25 · Pontuação base: 5"
   },
   {
-    "name": "Armadura de Lâmina",
+    "id": "equipment.armor.bladefare-armor",
+    "name": "Armadura Bladefare",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "16 / 39",
     "baseScore": "6",
     "features": [
-      "**Físico:** Você não pode marcar um Espaço de Armadura para reduzir dano mágico."
+      "**Físico:** Você não pode marcar um Espaço de armadura para reduzir dano mágico."
     ],
     "description": "Tier 3 · Limiares base: 16 / 39 · Pontuação base: 6"
   },
   {
+    "id": "equipment.armor.monetts-cloak",
     "name": "Manto de Monett",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "16 / 39",
     "baseScore": "6",
     "features": [
-      "**Mágica:** Você não pode marcar um Espaço de Armadura para reduzir dano físico."
+      "**Mágica:** Você não pode marcar um Espaço de armadura para reduzir dano físico."
     ],
     "description": "Tier 3 · Limiares base: 16 / 39 · Pontuação base: 6"
   },
   {
-    "name": "Runas de Fortificação",
+    "id": "equipment.armor.runes-of-fortification",
+    "name": "Runas de fortificação",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "17 / 43",
     "baseScore": "6",
     "features": [
-      "**Doloroso:** Cada vez que você marca um Espaço de Armadura, você deve marcar um Estresse."
+      "**Doloroso:** Cada vez que você marca um Espaço de armadura, você deve marcar um Estresse."
     ],
-    "description": "Tier 3 · Limiares base: 17 / 43 · Pontuação base: 6"
+    "description": "Tier 3 · Limiares base: 17 / 43 · Pontuação base: 6",
+    "effects": [
+      {
+        "id": "painful-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
-    "name": "Corrente de Seda Dunamis",
+    "id": "equipment.armor.dunamis-silkchain",
+    "name": "Corrente de seda Dunamis",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "13 / 36",
     "baseScore": "7",
     "features": [
-      "**Retardo temporal:** Marque um Espaço de Armadura para rolar um d4 e somar o resultado à sua Evasão contra um ataque."
+      "**Retardo temporal:** Marque um Espaço de armadura para rolar um d4 e somar o resultado à sua Evasão contra um ataque."
     ],
     "description": "Tier 4 · Limiares base: 13 / 36 · Pontuação base: 7"
   },
   {
-    "name": "Canalizando Armadura",
+    "id": "equipment.armor.channeling-armor",
+    "name": "Armadura de canalização",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "13 / 36",
     "baseScore": "5",
     "features": [
-      "**Canalização:** +1 para testes de Conjuração"
+      "**Canalização:** +1 nos testes de Conjuração"
     ],
-    "description": "Tier 4 · Limiares base: 13 / 36 · Pontuação base: 5"
+    "description": "Tier 4 · Limiares base: 13 / 36 · Pontuação base: 5",
+    "effects": [
+      {
+        "id": "channeling-spellcast",
+        "kind": "stat",
+        "stat": "spellcastRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.emberwoven-armor",
     "name": "Armadura tecida em brasa",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "13 / 36",
     "baseScore": "6",
     "features": [
-      "**Queima:** Quando um adversário ataca você dentro de alcance Corpo a corpo, ele marca um Estresse."
+      "**Queima:** Quando um adversário ataca você dentro do alcance Corpo a corpo, ele marca um Estresse."
     ],
     "description": "Tier 4 · Limiares base: 13 / 36 · Pontuação base: 6"
   },
   {
-    "name": "Armadura Completamente Fortificada",
+    "id": "equipment.armor.full-fortified-armor",
+    "name": "Armadura completamente fortificada",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "15 / 40",
     "baseScore": "4",
     "features": [
-      "**Fortalecido:** Ao marcar um Espaço de Armadura, você reduz a gravidade de um ataque em dois limites em vez de um."
+      "**Fortificado:** Ao marcar um Espaço de armadura, você reduz a gravidade de um ataque em dois limiares em vez de um."
     ],
     "description": "Tier 4 · Limiares base: 15 / 40 · Pontuação base: 4"
   },
   {
-    "name": "Armadura de Opala Veritas",
+    "id": "equipment.armor.veritas-opal-armor",
+    "name": "Armadura de opala Veritas",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "13 / 36",
     "baseScore": "6",
     "features": [
-      "**Busca-verdades:** Esta armadura brilha quando outra criatura dentro de alcance Perto conta uma mentira."
+      "**Busca-verdades:** Esta armadura brilha quando outra criatura dentro do alcance Perto conta uma mentira."
     ],
     "description": "Tier 4 · Limiares base: 13 / 36 · Pontuação base: 6"
   },
   {
+    "id": "equipment.armor.savior-chainmail",
     "name": "Cota de malha salvadora",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "18 / 48",
     "baseScore": "8",
     "features": [
-      "**Difícil:** -1 para todos os traços de caráter e Evasão"
+      "**Difícil:** -1 em todos os traços do personagem e na Evasão"
     ],
-    "description": "Tier 4 · Limiares base: 18 / 48 · Pontuação base: 8"
+    "description": "Tier 4 · Limiares base: 18 / 48 · Pontuação base: 8",
+    "effects": [
+      {
+        "id": "difficult-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-strength",
+        "kind": "stat",
+        "stat": "strength",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-instinct",
+        "kind": "stat",
+        "stat": "instinct",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-presence",
+        "kind": "stat",
+        "stat": "presence",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-knowledge",
+        "kind": "stat",
+        "stat": "knowledge",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   }
 ]

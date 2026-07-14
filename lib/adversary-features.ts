@@ -72,7 +72,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     { en: "Momentum", es: "Impulso", "pt-br": "Ímpeto" },
     {
       en: "When {{name}} makes a successful attack against a PC, you gain a Fear.",
-      es: "Cuando {{name}} realiza un ataque exitoso contra un PJ, obtienes un Miedo.",
+      es: "Cuando {{name}} realiza un ataque exitoso contra un PJ, ganas un Miedo.",
       "pt-br": "Quando {{name}} faz um ataque bem-sucedido contra um PJ, você ganha um Medo.",
     },
   ),
@@ -83,7 +83,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     { en: "Ramp Up", es: "Aceleración", "pt-br": "Avanço" },
     {
       en: "You must spend a Fear to spotlight {{name}}. While spotlighted, they can make their standard attack against all targets within range.",
-      es: "Debes gastar un Miedo para poner en foco a {{name}}. Mientras esté en foco, puede realizar su ataque estándar contra todos los objetivos dentro del alcance.",
+      es: "Debes gastar un Miedo para poner el foco en {{name}}. Mientras esté en foco, puede realizar su ataque estándar contra todos los objetivos dentro del alcance.",
       "pt-br": "Você deve gastar um Medo para colocar {{name}} em foco. Enquanto estiver em foco, pode fazer seu ataque padrão contra todos os alvos dentro do alcance.",
     },
   ),
@@ -94,7 +94,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     { en: "Slow", es: "Lento", "pt-br": "Lento" },
     {
       en: "When you spotlight {{name}} and they don't have a token on their stat block, they can't act yet. Place a token on their stat block and describe what they're preparing to do. When you spotlight {{name}} and they have a token on their stat block, clear the token and they can act.",
-      es: "Cuando pones en foco a {{name}} y no tiene una ficha en su bloque de estadísticas, todavía no puede actuar. Coloca una ficha en su bloque y describe lo que se prepara para hacer. Cuando vuelvas a ponerlo en foco y tenga una ficha, retírala y podrá actuar.",
+      es: "Cuando pones el foco en {{name}} y no tiene una ficha en su bloque de estadísticas, todavía no puede actuar. Coloca una ficha en su bloque y describe lo que se prepara para hacer. Cuando vuelvas a poner el foco en él y tenga una ficha, retírala y podrá actuar.",
       "pt-br": "Quando você coloca {{name}} em foco e não há uma ficha em seu bloco de estatísticas, ele ainda não pode agir. Coloque uma ficha no bloco e descreva o que está preparando. Quando você o colocar em foco novamente e houver uma ficha, remova-a e ele poderá agir.",
     },
   ),
@@ -106,7 +106,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     {
       en: "When {{name}} makes a successful attack, all PCs within Far range lose a Hope and you gain a Fear.",
       es: "Cuando {{name}} realiza un ataque exitoso, todos los PJ dentro del alcance Lejos pierden una Esperanza y tú ganas un Miedo.",
-      "pt-br": "Quando {{name}} faz um ataque bem-sucedido, todos os PJs em alcance Longe perdem uma Esperança e você ganha um Medo.",
+      "pt-br": "Quando {{name}} faz um ataque bem-sucedido, todos os PJs dentro do alcance Longe perdem uma Esperança e você ganha um Medo.",
     },
   ),
   feature(
@@ -120,8 +120,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     },
     {
       en: "When {{name}} have marked half or more of their HP, their standard attack deals {{damage}} physical damage instead.",
-      es: "Cuando {{name}} haya marcado la mitad o más de sus HP, su ataque estándar inflige {{damage}} de daño físico en su lugar.",
-      "pt-br": "Quando {{name}} tiver marcado metade ou mais de seus HP, seu ataque padrão causa {{damage}} de dano físico em vez disso.",
+      es: "Cuando {{name}} haya marcado la mitad o más de sus PV, su ataque estándar inflige {{damage}} de daño físico en su lugar.",
+      "pt-br": "Quando {{name}} tiver marcado metade ou mais de seus PV, seu ataque padrão causa {{damage}} de dano físico em vez disso.",
     },
   ),
   feature(
@@ -132,7 +132,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     {
       en: "When {{name}} makes a successful attack, all PCs within Far range lose a Hope and you gain a Fear.",
       es: "Cuando {{name}} realiza un ataque exitoso, todos los PJ dentro del alcance Lejos pierden una Esperanza y tú ganas un Miedo.",
-      "pt-br": "Quando {{name}} faz um ataque bem-sucedido, todos os PJs em alcance Longe perdem uma Esperança e você ganha um Medo.",
+      "pt-br": "Quando {{name}} faz um ataque bem-sucedido, todos os PJs dentro do alcance Longe perdem uma Esperança e você ganha um Medo.",
     },
   ),
   feature(
@@ -142,7 +142,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     { en: "Relentless (X)", es: "Implacable (X)", "pt-br": "Implacável (X)" },
     {
       en: "{{name}} can be spotlighted up to X times per GM turn. Spend Fear as usual to spotlight them.",
-      es: "{{name}} puede ser puesto en foco hasta X veces por turno del MJ. Gasta Miedo como de costumbre para ponerlo en foco.",
+      es: "Se puede poner el foco en {{name}} hasta X veces por turno del MJ. Gasta Miedo como de costumbre para poner el foco en él.",
       "pt-br": "{{name}} pode ser colocado em foco até X vezes por turno do MJ. Gaste Medo normalmente para colocá-lo em foco.",
     },
   ),
@@ -153,8 +153,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     { en: "Activate Allies", es: "Activar aliados", "pt-br": "Ativar aliados" },
     {
       en: "Spend X Fear to spotlight 1d4 allies. Attacks they make while spotlighted in this way deal half damage.",
-      es: "Gasta X Miedo para poner en foco a 1d4 aliados. Los ataques que realicen mientras estén en foco de esta forma infligen la mitad del daño.",
-      "pt-br": "Gaste X Medo para colocar 1d4 aliados em foco. Os ataques que fizerem enquanto estiverem em foco dessa forma causam metade do dano.",
+      es: "Gasta X Miedos para poner el foco en 1d4 aliados. Los ataques que realicen mientras estén en foco de esta forma infligen la mitad del daño.",
+      "pt-br": "Gaste X Medos para colocar 1d4 aliados em foco. Os ataques que fizerem enquanto estiverem em foco dessa forma causam metade do dano.",
     },
   ),
   feature(
@@ -180,7 +180,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     {
       en: "Once per scene, mark a Stress to summon [a different adversary], which appears at [Range] range.",
       es: "Una vez por escena, marca un Estrés para invocar a [un adversario diferente], que aparece a alcance [Rango].",
-      "pt-br": "Uma vez por cena, marque um Estresse para invocar [um adversário diferente], que aparece em alcance [Alcance].",
+      "pt-br": "Uma vez por cena, marque um Estresse para invocar [um adversário diferente], que aparece a alcance [Alcance].",
     },
   ),
   feature(
@@ -190,7 +190,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     { en: "Merciless (1)", es: "Despiadado (1)", "pt-br": "Impiedoso (1)" },
     {
       en: "When {{name}} is spotlighted, spotlight one additional ally without requiring a Fear to be spent.",
-      es: "Cuando {{name}} sea puesto en foco, pon en foco a un aliado adicional sin tener que gastar Miedo.",
+      es: "Cuando se ponga el foco en {{name}}, pon el foco en un aliado adicional sin tener que gastar Miedo.",
       "pt-br": "Quando {{name}} for colocado em foco, coloque um aliado adicional em foco sem precisar gastar Medo.",
     },
   ),
@@ -201,8 +201,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     { en: "Tactician", es: "Táctico", "pt-br": "Estrategista" },
     {
       en: "When you spotlight {{name}}, mark a Stress to also spotlight two allies within Close range.",
-      es: "Cuando pongas en foco a {{name}}, marca un Estrés para poner también en foco a dos aliados dentro del alcance Cerca.",
-      "pt-br": "Quando você colocar {{name}} em foco, marque um Estresse para também colocar em foco dois aliados em alcance Perto.",
+      es: "Cuando pongas el foco en {{name}}, marca un Estrés para poner también el foco en dos aliados dentro del alcance Cerca.",
+      "pt-br": "Quando você colocar {{name}} em foco, marque um Estresse para também colocar em foco dois aliados dentro do alcance Perto.",
     },
   ),
   feature(
@@ -213,7 +213,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     {
       en: "{{name}} is defeated when they take any damage. For every X damage a PC deals to {{name}}, defeat an additional Minion within range the attack would succeed against.",
       es: "{{name}} es derrotado cuando recibe cualquier cantidad de daño. Por cada X de daño que un PJ inflija a {{name}}, derrota a un Esbirro adicional dentro del alcance contra el que el ataque tendría éxito.",
-      "pt-br": "{{name}} é derrotado quando sofre qualquer quantidade de dano. Para cada X de dano que um PJ causar a {{name}}, derrote um Lacaio adicional dentro do alcance em que o ataque teria sucesso.",
+      "pt-br": "{{name}} é derrotado quando sofre qualquer quantidade de dano. Para cada X de dano que um PJ causar a {{name}}, derrote um Lacaio adicional dentro do alcance contra o qual o ataque teria sucesso.",
     },
   ),
   feature(
@@ -223,8 +223,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     { en: "Group Attack", es: "Ataque grupal", "pt-br": "Ataque em grupo" },
     {
       en: "Spend a Fear to choose a target and spotlight all {{name}} within Close range of them. Those Minions move into Melee range of the target and make one shared attack roll. On a success, they deal {{standardDamage}} physical damage each. Combine this damage.",
-      es: "Gasta un Miedo para elegir un objetivo y poner en foco a todos los {{name}} dentro del alcance Cerca. Esos Esbirros se mueven a alcance Cuerpo a cuerpo del objetivo y realizan una tirada de ataque compartida. Si tienen éxito, infligen {{standardDamage}} de daño físico cada uno. Combina este daño.",
-      "pt-br": "Gaste um Medo para escolher um alvo e colocar em foco todos os {{name}} em alcance Perto dele. Esses Lacaios se movem para o alcance Corpo a corpo do alvo e fazem uma jogada de ataque compartilhada. Em caso de sucesso, causam {{standardDamage}} de dano físico cada um. Combine esse dano.",
+      es: "Gasta un Miedo para elegir un objetivo y poner el foco en todos los {{name}} dentro del alcance Cerca del objetivo. Esos Esbirros se mueven a alcance Cuerpo a cuerpo del objetivo y realizan una tirada de ataque compartida. Con un éxito, infligen {{standardDamage}} de daño físico cada uno. Combina este daño.",
+      "pt-br": "Gaste um Medo para escolher um alvo e colocar em foco todos os {{name}} dentro do alcance Perto dele. Esses Lacaios se movem para o alcance Corpo a corpo do alvo e fazem um teste de ataque compartilhado. Em caso de sucesso, causam {{standardDamage}} de dano físico cada um. Combine esse dano.",
     },
   ),
   feature(
@@ -239,7 +239,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     {
       en: "When another adversary deals damage to a target within Far range of {{name}}, you can mark a Stress to add [extra damage] to the damage roll.",
       es: "Cuando otro adversario inflija daño a un objetivo dentro del alcance Lejos de {{name}}, puedes marcar un Estrés para agregar [daño adicional] a la tirada de daño.",
-      "pt-br": "Quando outro adversário causar dano a um alvo em alcance Longe de {{name}}, você pode marcar um Estresse para adicionar [dano adicional] à jogada de dano.",
+      "pt-br": "Quando outro adversário causar dano a um alvo dentro do alcance Longe de {{name}}, você pode marcar um Estresse para adicionar [dano adicional] à rolagem de dano.",
     },
   ),
   feature(
@@ -250,7 +250,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     {
       en: "When two or more adversaries are within Very Close range of a creature, all damage {{name}} deals to that creature is doubled.",
       es: "Cuando dos o más adversarios estén dentro del alcance Muy cerca de una criatura, todo el daño que {{name}} inflija a esa criatura se duplica.",
-      "pt-br": "Quando dois ou mais adversários estiverem em alcance Muito perto de uma criatura, todo o dano que {{name}} causar a essa criatura é dobrado.",
+      "pt-br": "Quando dois ou mais adversários estiverem dentro do alcance Muito perto de uma criatura, todo o dano que {{name}} causar a essa criatura é dobrado.",
     },
   ),
   feature(
@@ -265,7 +265,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     {
       en: "Spend a Fear to make an attack against [number] targets within Far range. Targets {{name}} succeeds against take [reduced damage].",
       es: "Gasta un Miedo para realizar un ataque contra [número] objetivos dentro del alcance Lejos. Los objetivos contra los que {{name}} tenga éxito reciben [daño reducido].",
-      "pt-br": "Gaste um Medo para fazer um ataque contra [número] alvos em alcance Longe. Os alvos contra os quais {{name}} tiver sucesso sofrem [dano reduzido].",
+      "pt-br": "Gaste um Medo para fazer um ataque contra [número] alvos dentro do alcance Longe. Os alvos contra os quais {{name}} tiver sucesso sofrem [dano reduzido].",
     },
   ),
   feature(
@@ -275,8 +275,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     { en: "Ambush", es: "Emboscada", "pt-br": "Emboscada" },
     {
       en: "While Hidden, make an attack against a target within [Range] range. On a success, deal [increased damage] physical damage.",
-      es: "Mientras estés Oculto, realiza un ataque contra un objetivo dentro del alcance [Rango]. Si tienes éxito, inflige [daño aumentado] de daño físico.",
-      "pt-br": "Enquanto estiver Escondido, faça um ataque contra um alvo em alcance [Alcance]. Em caso de sucesso, cause [dano aumentado] de dano físico.",
+      es: "Mientras esté Oculto, realiza un ataque contra un objetivo dentro del alcance [Rango]. Con un éxito, inflige [daño aumentado] de daño físico.",
+      "pt-br": "Enquanto estiver Oculto, faça um ataque contra um alvo dentro do alcance [Alcance]. Em caso de sucesso, cause [dano aumentado] de dano físico.",
     },
   ),
   feature(
@@ -287,7 +287,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     {
       en: "Become Hidden until after {{name}}'s next attack. Attacks made while Hidden from this feature have advantage.",
       es: "Queda Oculto hasta después del próximo ataque de {{name}}. Los ataques realizados mientras esté Oculto por este rasgo tienen ventaja.",
-      "pt-br": "Fique Escondido até depois do próximo ataque de {{name}}. Ataques feitos enquanto estiver Escondido por esta característica têm vantagem.",
+      "pt-br": "Fique Oculto até depois do próximo ataque de {{name}}. Ataques feitos enquanto estiver Oculto por esta característica têm vantagem.",
     },
   ),
   feature(
@@ -297,7 +297,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     { en: "Relentless (X)", es: "Implacable (X)", "pt-br": "Implacável (X)" },
     {
       en: "{{name}} can be spotlighted up to two times per GM turn. Spend Fear as usual to spotlight them.",
-      es: "{{name}} puede ser puesto en foco hasta dos veces por turno del MJ. Gasta Miedo como de costumbre para ponerlo en foco.",
+      es: "Se puede poner el foco en {{name}} hasta dos veces por turno del MJ. Gasta Miedo como de costumbre para poner el foco en él.",
       "pt-br": "{{name}} pode ser colocado em foco até duas vezes por turno do MJ. Gaste Medo normalmente para colocá-lo em foco.",
     },
   ),
@@ -307,12 +307,12 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     "Reaction",
     {
       en: "Countdown to Something Bad",
-      es: "Cuenta atrás para algo malo",
+      es: "Cuenta regresiva para algo malo",
       "pt-br": "Contagem regressiva para algo ruim",
     },
     {
       en: "Countdown (Loop 1d6). When [the countdown activation condition], activate the countdown. When it triggers, {{name}} does something powerful ([make an attack or force a Reaction Roll]). All targets that [it succeeds against or that fail] suffer [a negative outcome].",
-      es: "Cuenta atrás (Bucle 1d6). Cuando [se cumpla la condición de activación], activa la cuenta atrás. Cuando se dispare, {{name}} hace algo poderoso ([realiza un ataque u obliga a una tirada de Reacción]). Todos los objetivos [contra los que tenga éxito o que fallen] sufren [un resultado negativo].",
+      es: "Cuenta regresiva (Bucle 1d6). Cuando [se cumpla la condición de activación], activa la cuenta regresiva. Cuando se dispare, {{name}} hace algo poderoso ([realiza un ataque u obliga a una tirada de Reacción]). Todos los objetivos [contra los que tenga éxito o que fallen] sufren [un resultado negativo].",
       "pt-br": "Contagem regressiva (Ciclo 1d6). Quando [a condição de ativação acontecer], ative a contagem. Quando ela disparar, {{name}} faz algo poderoso ([faz um ataque ou exige um teste de Reação]). Todos os alvos [contra os quais tiver sucesso ou que falharem] sofrem [um resultado negativo].",
     },
   ),
@@ -328,7 +328,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     {
       en: "When {{name}} is within Melee range of a creature and at least one other {{name}} is within Close range, all attacks against that creature have advantage.",
       es: "Cuando {{name}} esté a alcance Cuerpo a cuerpo de una criatura y al menos otro {{name}} esté dentro del alcance Cerca, todos los ataques contra esa criatura tienen ventaja.",
-      "pt-br": "Quando {{name}} estiver em alcance Corpo a corpo de uma criatura e pelo menos outro {{name}} estiver em alcance Perto, todos os ataques contra essa criatura têm vantagem.",
+      "pt-br": "Quando {{name}} estiver dentro do alcance Corpo a corpo de uma criatura e pelo menos outro {{name}} estiver dentro do alcance Perto, todos os ataques contra essa criatura têm vantagem.",
     },
   ),
   feature(
@@ -342,8 +342,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     },
     {
       en: "If {{name}} makes a successful standard attack and another {{name}} is within Melee range of the target, deal [extra damage] physical damage instead of their standard damage and you gain a Fear.",
-      es: "Si {{name}} realiza un ataque estándar exitoso y otro {{name}} está a alcance Cuerpo a cuerpo del objetivo, inflige [daño adicional] de daño físico en lugar de su daño estándar y obtienes un Miedo.",
-      "pt-br": "Se {{name}} fizer um ataque padrão bem-sucedido e outro {{name}} estiver em alcance Corpo a corpo do alvo, cause [dano adicional] de dano físico em vez do dano padrão e você ganha um Medo.",
+      es: "Si {{name}} realiza un ataque estándar exitoso y otro {{name}} está a alcance Cuerpo a cuerpo del objetivo, inflige [daño adicional] de daño físico en lugar de su daño estándar y ganas un Miedo.",
+      "pt-br": "Se {{name}} fizer um ataque padrão bem-sucedido e outro {{name}} estiver dentro do alcance Corpo a corpo do alvo, cause [dano adicional] de dano físico em vez do dano padrão e você ganha um Medo.",
     },
   ),
   feature(
@@ -357,8 +357,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     },
     {
       en: "Spend a Fear to make an attack against all targets within Very Close range. Targets {{name}} succeeds against become Restrained and Vulnerable [because of something that happened in the fiction]. A target can break free, ending both conditions, with a successful Trait Roll.",
-      es: "Gasta un Miedo para realizar un ataque contra todos los objetivos dentro del alcance Muy cerca. Los objetivos contra los que {{name}} tenga éxito quedan Inmovilizados y Vulnerables [por algo que ocurrió en la ficción]. Un objetivo puede liberarse y terminar ambas condiciones con una tirada de Rasgo exitosa.",
-      "pt-br": "Gaste um Medo para fazer um ataque contra todos os alvos em alcance Muito perto. Os alvos contra os quais {{name}} tiver sucesso ficam Imobilizados e Vulneráveis [por algo que aconteceu na ficção]. Um alvo pode se libertar e encerrar ambas as condições com um teste de Traço bem-sucedido.",
+      es: "Gasta un Miedo para realizar un ataque contra todos los objetivos dentro del alcance Muy cerca. Los objetivos contra los que {{name}} tenga éxito quedan Inmovilizados y Vulnerables [por algo que ocurrió en la ficción]. Un objetivo puede liberarse y terminar ambas condiciones con una tirada de Atributo exitosa.",
+      "pt-br": "Gaste um Medo para fazer um ataque contra todos os alvos dentro do alcance Muito perto. Os alvos contra os quais {{name}} tiver sucesso ficam Imobilizados e Vulneráveis [por algo que aconteceu na ficção]. Um alvo pode se libertar e encerrar ambas as condições com um teste de Traço bem-sucedido.",
     },
   ),
   feature(
@@ -372,8 +372,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     },
     {
       en: "Make a standard attack. On a success, the target must mark an Armor Slot without receiving its benefits (they can still use armor to reduce the damage). If they can't mark an Armor Slot, they must mark an additional HP.",
-      es: "Realiza un ataque estándar. Si tienes éxito, el objetivo debe marcar un Espacio de Armadura sin recibir sus beneficios (aún puede usar armadura para reducir el daño). Si no puede marcar un Espacio de Armadura, debe marcar un HP adicional.",
-      "pt-br": "Faça um ataque padrão. Em caso de sucesso, o alvo deve marcar um Espaço de Armadura sem receber seus benefícios (ainda pode usar armadura para reduzir o dano). Se não puder marcar um Espaço de Armadura, deve marcar um HP adicional.",
+      es: "Realiza un ataque estándar. Con un éxito, el objetivo debe marcar un Espacio de Armadura sin recibir sus beneficios (aún puede usar armadura para reducir el daño). Si no puede marcar un Espacio de Armadura, debe marcar un PV adicional.",
+      "pt-br": "Faça um ataque padrão. Em caso de sucesso, o alvo deve marcar um Espaço de Armadura sem receber seus benefícios (ainda pode usar armadura para reduzir o dano). Se não puder marcar um Espaço de Armadura, deve marcar um PV adicional.",
     },
   ),
   feature(
@@ -420,8 +420,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     { en: "Horrifying", es: "Horripilante", "pt-br": "Horripilante" },
     {
       en: "Targets who mark HP from {{name}}'s attacks must also mark a Stress.",
-      es: "Los objetivos que marquen HP por los ataques de {{name}} también deben marcar un Estrés.",
-      "pt-br": "Alvos que marcarem HP devido aos ataques de {{name}} também devem marcar um Estresse.",
+      es: "Los objetivos que marquen PV por los ataques de {{name}} también deben marcar un Estrés.",
+      "pt-br": "Alvos que marcarem PV devido aos ataques de {{name}} também devem marcar um Estresse.",
     },
   ),
   feature(
@@ -458,7 +458,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     {
       en: "{{name}} roars in anger, preparing for its next strike. The next time {{name}} attacks, it gains an additional 1d4 to its attack roll.",
       es: "{{name}} ruge de ira y se prepara para su próximo golpe. La próxima vez que ataque, obtiene 1d4 adicional en su tirada de ataque.",
-      "pt-br": "{{name}} ruge de raiva, preparando seu próximo golpe. Na próxima vez que atacar, recebe 1d4 adicional em sua jogada de ataque.",
+      "pt-br": "{{name}} ruge de raiva, preparando seu próximo golpe. Na próxima vez que atacar, recebe 1d4 adicional em sua teste de ataque.",
     },
   ),
   feature(
@@ -472,8 +472,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     },
     {
       en: "{{name}} rally together, gaining strength. They clear 1 HP or 1 Stress.",
-      es: "{{name}} se reagrupa y recupera fuerzas. Elimina 1 HP o 1 Estrés.",
-      "pt-br": "{{name}} se reúne e recupera forças. Remove 1 HP ou 1 Estresse.",
+      es: "{{name}} se reagrupa y recupera fuerzas. Limpia 1 PV o 1 Estrés.",
+      "pt-br": "{{name}} se reagrupa e recupera forças. Limpa 1 PV ou 1 Estresse.",
     },
   ),
   feature(
@@ -488,7 +488,7 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     {
       en: "{{name}} encourages one of their allies, giving them advantage on their next attack roll.",
       es: "{{name}} anima a uno de sus aliados y le da ventaja en su próxima tirada de ataque.",
-      "pt-br": "{{name}} encoraja um de seus aliados, concedendo vantagem em sua próxima jogada de ataque.",
+      "pt-br": "{{name}} encoraja um de seus aliados, concedendo vantagem em sua próxima teste de ataque.",
     },
   ),
   feature(
@@ -577,8 +577,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     },
     {
       en: "{{name}} clears a condition on themselves or someone else.",
-      es: "{{name}} elimina una condición propia o de otra persona.",
-      "pt-br": "{{name}} remove uma condição de si ou de outra pessoa.",
+      es: "{{name}} limpia una condición propia o de otra persona.",
+      "pt-br": "{{name}} limpa uma condição de si ou de outra pessoa.",
     },
   ),
 ];

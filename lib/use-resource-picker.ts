@@ -1,19 +1,16 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import type { CreatorField, CreatorSchema } from "@/lib/creators";
+import type { CreatorSchema } from "@/lib/creators";
 import type { ResourceLanguage } from "@/lib/resource-types";
-import type { Language } from "@/lib/i18n";
+import { resourceLanguage as toResourceLanguage, type Language } from "@/lib/i18n";
 import { useResources } from "@/lib/use-resources";
-
-function sortFacetValues(values: string[]) {
-  values.sort((a, b) => {
-    const na = Number(a);
-    const nb = Number(b);
-    return !isNaN(na) && !isNaN(nb) ? na - nb : a.localeCompare(b);
-  });
-  return values;
-}
+import {
+  buildFacetOptions,
+  filterResourcesByFacets,
+  resourceMatchesTab,
+  visibleFacetFields,
+} from "@/lib/resource-facets";
 
 export function useResourcePicker({
   schema,
@@ -31,7 +28,7 @@ export function useResourcePicker({
   const [selectedResource, setSelectedResource] = useState("");
   const [facets, setFacets] = useState<Record<string, string>>({});
   const [pickedLanguage, setPickedLanguage] = useState<ResourceLanguage | null>(null);
-  const preferredLanguage: ResourceLanguage = language === "pt" ? "pt-br" : "es";
+  const preferredLanguage: ResourceLanguage = toResourceLanguage(language);
   const requestedLanguage = pickedLanguage ?? preferredLanguage;
   const {
     resources: rawResources,
@@ -48,23 +45,12 @@ export function useResourcePicker({
 
   const inActiveTab = useCallback(
     (row: Record<string, string>) =>
-      activeTabValues.length === 0 || activeTabValues.includes(row[groupField] ?? ""),
+      resourceMatchesTab(row, groupField, activeTabValues),
     [activeTabValues, groupField],
   );
 
   const facetFields = useMemo(
-    () =>
-      schema.fields.filter((field: CreatorField) => {
-        if (!field.filterable) return false;
-        if (groupField && field.key === groupField) return false;
-        if (field.categories && field.categories.length > 0) {
-          return (
-            activeTabValues.length === 0 ||
-            field.categories.some((category) => activeTabValues.includes(category))
-          );
-        }
-        return true;
-      }),
+    () => visibleFacetFields(schema.fields, groupField, activeTabValues),
     [activeTabValues, groupField, schema.fields],
   );
 
@@ -73,21 +59,13 @@ export function useResourcePicker({
     [inActiveTab, resources],
   );
 
-  const facetOptions = useMemo(() => {
-    const map: Record<string, string[]> = {};
-    for (const field of facetFields) {
-      map[field.key] = sortFacetValues([
-        ...new Set(visibleResources.map((resource) => resource.data[field.key]).filter(Boolean)),
-      ]);
-    }
-    return map;
-  }, [facetFields, visibleResources]);
+  const facetOptions = useMemo(
+    () => buildFacetOptions(visibleResources, facetFields),
+    [facetFields, visibleResources],
+  );
 
   const filteredResources = useMemo(
-    () =>
-      visibleResources.filter((resource) =>
-        facetFields.every((field) => !facets[field.key] || resource.data[field.key] === facets[field.key]),
-      ),
+    () => filterResourcesByFacets(visibleResources, facetFields, facets),
     [facetFields, facets, visibleResources],
   );
 

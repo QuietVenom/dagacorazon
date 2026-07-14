@@ -1,0 +1,248 @@
+{
+  "description": "Renderings that must not appear in localized text. Mirrors the 'Wrong' column of the false-friends register plus superseded terms and accent-stripped words. `pattern` is a JavaScript regular expression; `allow` lists regular expressions for legitimate contexts.",
+  "resources": {
+    "es": [
+      {
+        "pattern": "\\bHP\\b",
+        "reason": "Hit Points is PV"
+      },
+      {
+        "pattern": "\\bPG\\b",
+        "reason": "Hit Points is PV"
+      },
+      {
+        "pattern": "[Pp]untos? de [Gg]olpe",
+        "reason": "Hit Points is Puntos de vida"
+      },
+      {
+        "pattern": "/CV\\)",
+        "reason": "Horde shorthand is (X/PV)"
+      },
+      {
+        "pattern": "\\bPersonal( corrupto)?:",
+        "reason": "Staff (weapon) is Bastón"
+      },
+      {
+        "pattern": "\\bClub:",
+        "reason": "Club (weapon) is Garrote"
+      },
+      {
+        "pattern": "\\b[Pp]erno de",
+        "reason": "Bolt (magic) is Rayo"
+      },
+      {
+        "pattern": "\\b[Vv]ole(a|ar)\\b",
+        "reason": "Volley is Andanada"
+      },
+      {
+        "pattern": "\\bcometa, beneficio",
+        "reason": "kite (tactic) is not a toy kite"
+      },
+      {
+        "pattern": "\\bharry\\b",
+        "reason": "harry (tactic) is hostigar",
+        "flags": "i"
+      },
+      {
+        "pattern": "\\bel rollo\\b",
+        "reason": "roll is tirada"
+      },
+      {
+        "pattern": "Conmoción cerebral",
+        "reason": "Concussive is De impacto"
+      },
+      {
+        "pattern": "\\b(para|cuando|puedes|puede) foco\\b",
+        "reason": "spotlight as a verb is poner el foco en",
+        "flags": "i"
+      },
+      {
+        "pattern": "\\bun Esperanza\\b",
+        "reason": "Esperanza is feminine"
+      },
+      {
+        "pattern": "\\bProficiencia\\b",
+        "reason": "Proficiency is Competencia"
+      },
+      {
+        "pattern": "tiradas? de Hechicería",
+        "reason": "Spellcast Roll is tirada de Conjuro"
+      },
+      {
+        "pattern": "\\b(Estres|Reaccion|Evasion|fisico|magico|accion)\\b",
+        "reason": "missing accent"
+      },
+      {
+        "pattern": "\\bdano\\b",
+        "reason": "missing ñ: daño"
+      },
+      {
+        "pattern": "\\b[Oo]btienes un Miedo",
+        "reason": "gain is ganar: ganas un Miedo"
+      },
+      {
+        "pattern": "[Cc]uenta atr[aá]s",
+        "reason": "countdown is cuenta regresiva"
+      },
+      {
+        "pattern": "dentro del? (alcance|rango) (de|del) (Cerca|Lejos|Muy|Cuerpo)",
+        "reason": "range in a sentence: dentro del alcance Lejos"
+      },
+      {
+        "pattern": "\\brango (de |del )?(Cerca|Lejos|Muy cerca|Muy lejos|Cuerpo a cuerpo)",
+        "reason": "use alcance inside sentences"
+      },
+      {
+        "pattern": "\\| .*\\b(phy|mag)$",
+        "reason": "write the damage type out in adversary weapon lines (phy/mag stays: the weapon-line parser reads one token)",
+        "allow": [
+          "phy/mag$"
+        ]
+      },
+      {
+        "pattern": "\\b(Gaste|Marque|Coloque|Active|Realice)\\b",
+        "reason": "address the reader as tú"
+      },
+      {
+        "pattern": "\\bda[ñn]o grave",
+        "reason": "Severe is severo"
+      },
+      {
+        "pattern": "\\b(DJ|GM)\\b",
+        "reason": "GM is MJ"
+      },
+      {
+        "pattern": "\\b(elimina|eliminar|eliminan|borra|borrar|borran) (un|1|\\d+) (Estr[eé]s|PV)",
+        "reason": "clear is limpiar"
+      },
+      {
+        "pattern": "Si tienes éxito|En caso de (éxito|fallo|falla)\\b",
+        "reason": "On a success / failure is impersonal: Con un éxito / Con un fallo"
+      },
+      {
+        "pattern": "\\b[Tt]arjetas?\\b",
+        "reason": "a game card is carta"
+      },
+      {
+        "pattern": "\\b[Ee]n un ataque exitoso",
+        "reason": "On a successful attack is Con un ataque exitoso"
+      }
+    ],
+    "pt-br": [
+      {
+        "pattern": "\\bHP\\b",
+        "reason": "Hit Points is PV"
+      },
+      {
+        "pattern": "/CV\\)",
+        "reason": "Horde shorthand is (X/PV)"
+      },
+      {
+        "pattern": "\\bEquipe( Corrompida)?:",
+        "reason": "Staff (weapon) is Cajado"
+      },
+      {
+        "pattern": "\\bClube:",
+        "reason": "Club (weapon) is Porrete"
+      },
+      {
+        "pattern": "\\b[Pp]arafuso de",
+        "reason": "Bolt (magic) is Raio"
+      },
+      {
+        "pattern": "\\b[Vv]oleio\\b",
+        "reason": "Volley is Saraivada"
+      },
+      {
+        "pattern": "\\bpipa, lucro",
+        "reason": "kite (tactic) is not a toy kite"
+      },
+      {
+        "pattern": "\\bharry\\b",
+        "reason": "harry (tactic) is fustigar",
+        "flags": "i"
+      },
+      {
+        "pattern": "AB[OÓ]BADA|[Aa]bóbada",
+        "reason": "Vault (chamber) is Cofre"
+      },
+      {
+        "pattern": "\\b(para|quando|pode|você) foco\\b",
+        "reason": "spotlight as a verb is colocar em foco",
+        "flags": "i"
+      },
+      {
+        "pattern": "\\b(seu|o|do|ao|um) Proficiência\\b",
+        "reason": "Proficiência is feminine"
+      },
+      {
+        "pattern": "\\bSpellcast\\b",
+        "reason": "Spellcast is Conjuração",
+        "allow": [
+          "^Spellcast$"
+        ]
+      },
+      {
+        "pattern": "\\bHobbling\\b",
+        "reason": "untranslated term"
+      },
+      {
+        "pattern": "\\b(Esperanca|Reacao|Evasao|fisico|magico|acao|voce|nao)\\b",
+        "reason": "missing accent"
+      },
+      {
+        "pattern": "jogada de (ataque|ação|reação|dano)",
+        "reason": "rolls are teste de …; damage roll is rolagem de dano"
+      },
+      {
+        "pattern": "\\bdistribu(a|i|ir|em|indo)\\b",
+        "reason": "deal damage is causar"
+      },
+      {
+        "pattern": "\\bnegoci(a|am)\\b",
+        "reason": "deal damage is causar"
+      },
+      {
+        "pattern": "\\bfaixa (de )?(Perto|Longe|Muito|Corpo)",
+        "reason": "range is alcance"
+      },
+      {
+        "pattern": "\\b(elimina|eliminar|libera|liberar) (um|1|\\d+) (Estresse|PV)",
+        "reason": "clear is limpar"
+      },
+      {
+        "pattern": "dentro d[eo] alcance (de|do) (Perto|Longe|Muito|Corpo)",
+        "reason": "range in a sentence: dentro do alcance Longe"
+      },
+      {
+        "pattern": "\\| .*\\b(phy|mag)$",
+        "reason": "write the damage type out in adversary weapon lines (phy/mag stays: the weapon-line parser reads one token)",
+        "allow": [
+          "phy/mag$"
+        ]
+      },
+      {
+        "pattern": "Em um sucesso|Se obtiver(em)? sucesso|\\bCom sucesso,",
+        "reason": "On a success is Em caso de sucesso"
+      },
+      {
+        "pattern": "\\b[Ee]m um ataque bem-sucedido",
+        "reason": "On a successful attack is Com um ataque bem-sucedido"
+      }
+    ]
+  },
+  "ui": [
+    {
+      "pattern": "\\bPG\\b",
+      "reason": "Hit Points is PV in Spanish"
+    },
+    {
+      "pattern": "[Pp]untos? de [Gg]olpe",
+      "reason": "Hit Points is Puntos de vida in Spanish"
+    },
+    {
+      "pattern": "\\b[Tt]arjetas?\\b",
+      "reason": "a game card is carta in Spanish"
+    }
+  ]
+}

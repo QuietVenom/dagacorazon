@@ -1,5 +1,6 @@
 [
   {
+    "id": "equipment.physical-weapons.broadsword",
     "name": "Broadsword",
     "category": "Physical Weapon",
     "tier": 1,
@@ -10,9 +11,20 @@
     "burden": "One-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.longsword",
     "name": "Longsword",
     "category": "Physical Weapon",
     "tier": 1,
@@ -23,6 +35,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.battleaxe",
     "name": "Battleaxe",
     "category": "Physical Weapon",
     "tier": 1,
@@ -33,6 +46,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.greatsword",
     "name": "Greatsword",
     "category": "Physical Weapon",
     "tier": 1,
@@ -43,9 +57,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Massive:** -1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result."
+    ],
+    "effects": [
+      {
+        "id": "massive-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.mace",
     "name": "Mace",
     "category": "Physical Weapon",
     "tier": 1,
@@ -56,6 +81,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.warhammer",
     "name": "Warhammer",
     "category": "Physical Weapon",
     "tier": 1,
@@ -66,9 +92,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.dagger",
     "name": "Dagger",
     "category": "Physical Weapon",
     "tier": 1,
@@ -79,6 +116,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.quarterstaff",
     "name": "Quarterstaff",
     "category": "Physical Weapon",
     "tier": 1,
@@ -89,6 +127,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.cutlass",
     "name": "Cutlass",
     "category": "Physical Weapon",
     "tier": 1,
@@ -99,6 +138,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.rapier",
     "name": "Rapier",
     "category": "Physical Weapon",
     "tier": 1,
@@ -109,9 +149,19 @@
     "burden": "One-Handed",
     "features": [
       "**Quick:** When you make an attack, you can mark a Stress to target another creature within range."
+    ],
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.halberd",
     "name": "Halberd",
     "category": "Physical Weapon",
     "tier": 1,
@@ -122,9 +172,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Cumbersome:** -1 to Finesse"
+    ],
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.spear",
     "name": "Spear",
     "category": "Physical Weapon",
     "tier": 1,
@@ -135,6 +196,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.shortbow",
     "name": "Shortbow",
     "category": "Physical Weapon",
     "tier": 1,
@@ -145,6 +207,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.crossbow",
     "name": "Crossbow",
     "category": "Physical Weapon",
     "tier": 1,
@@ -155,6 +218,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.longbow",
     "name": "Longbow",
     "category": "Physical Weapon",
     "tier": 1,
@@ -165,9 +229,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Cumbersome:** -1 to Finesse"
+    ],
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.improved-broadsword",
     "name": "Improved Broadsword",
     "category": "Physical Weapon",
     "tier": 2,
@@ -178,9 +253,20 @@
     "burden": "One-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.improved-longsword",
     "name": "Improved Longsword",
     "category": "Physical Weapon",
     "tier": 2,
@@ -191,6 +277,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.improved-battleaxe",
     "name": "Improved Battleaxe",
     "category": "Physical Weapon",
     "tier": 2,
@@ -201,6 +288,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.improved-greatsword",
     "name": "Improved Greatsword",
     "category": "Physical Weapon",
     "tier": 2,
@@ -211,9 +299,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Massive:** -1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result."
+    ],
+    "effects": [
+      {
+        "id": "massive-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.improved-mace",
     "name": "Improved Mace",
     "category": "Physical Weapon",
     "tier": 2,
@@ -224,6 +323,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.improved-warhammer",
     "name": "Improved Warhammer",
     "category": "Physical Weapon",
     "tier": 2,
@@ -234,9 +334,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.improved-dagger",
     "name": "Improved Dagger",
     "category": "Physical Weapon",
     "tier": 2,
@@ -247,6 +358,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.improved-quarterstaff",
     "name": "Improved Quarterstaff",
     "category": "Physical Weapon",
     "tier": 2,
@@ -257,6 +369,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.improved-cutlass",
     "name": "Improved Cutlass",
     "category": "Physical Weapon",
     "tier": 2,
@@ -267,6 +380,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.improved-rapier",
     "name": "Improved Rapier",
     "category": "Physical Weapon",
     "tier": 2,
@@ -277,9 +391,19 @@
     "burden": "One-Handed",
     "features": [
       "**Quick:** When you make an attack, you can mark a Stress to target another creature within range."
+    ],
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.improved-halberd",
     "name": "Improved Halberd",
     "category": "Physical Weapon",
     "tier": 2,
@@ -290,9 +414,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Cumbersome:** -1 to Finesse"
+    ],
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.improved-spear",
     "name": "Improved Spear",
     "category": "Physical Weapon",
     "tier": 2,
@@ -303,6 +438,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.improved-shortbow",
     "name": "Improved Shortbow",
     "category": "Physical Weapon",
     "tier": 2,
@@ -313,6 +449,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.improved-crossbow",
     "name": "Improved Crossbow",
     "category": "Physical Weapon",
     "tier": 2,
@@ -323,6 +460,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.improved-longbow",
     "name": "Improved Longbow",
     "category": "Physical Weapon",
     "tier": 2,
@@ -333,9 +471,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Cumbersome:** -1 to Finesse"
+    ],
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-broadsword",
     "name": "Advanced Broadsword",
     "category": "Physical Weapon",
     "tier": 3,
@@ -346,9 +495,20 @@
     "burden": "One-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-longsword",
     "name": "Advanced Longsword",
     "category": "Physical Weapon",
     "tier": 3,
@@ -359,6 +519,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.advanced-battleaxe",
     "name": "Advanced Battleaxe",
     "category": "Physical Weapon",
     "tier": 3,
@@ -369,6 +530,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.advanced-greatsword",
     "name": "Advanced Greatsword",
     "category": "Physical Weapon",
     "tier": 3,
@@ -379,9 +541,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Massive:** -1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result."
+    ],
+    "effects": [
+      {
+        "id": "massive-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-mace",
     "name": "Advanced Mace",
     "category": "Physical Weapon",
     "tier": 3,
@@ -392,6 +565,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.advanced-warhammer",
     "name": "Advanced Warhammer",
     "category": "Physical Weapon",
     "tier": 3,
@@ -402,9 +576,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-dagger",
     "name": "Advanced Dagger",
     "category": "Physical Weapon",
     "tier": 3,
@@ -415,6 +600,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.advanced-quarterstaff",
     "name": "Advanced Quarterstaff",
     "category": "Physical Weapon",
     "tier": 3,
@@ -425,6 +611,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.advanced-cutlass",
     "name": "Advanced Cutlass",
     "category": "Physical Weapon",
     "tier": 3,
@@ -435,6 +622,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.advanced-rapier",
     "name": "Advanced Rapier",
     "category": "Physical Weapon",
     "tier": 3,
@@ -445,9 +633,19 @@
     "burden": "One-Handed",
     "features": [
       "**Quick:** When you make an attack, you can mark a Stress to target another creature within range."
+    ],
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-halberd",
     "name": "Advanced Halberd",
     "category": "Physical Weapon",
     "tier": 3,
@@ -458,9 +656,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Cumbersome:** -1 to Finesse"
+    ],
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.advanced-spear",
     "name": "Advanced Spear",
     "category": "Physical Weapon",
     "tier": 3,
@@ -471,6 +680,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.advanced-shortbow",
     "name": "Advanced Shortbow",
     "category": "Physical Weapon",
     "tier": 3,
@@ -481,6 +691,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.advanced-crossbow",
     "name": "Advanced Crossbow",
     "category": "Physical Weapon",
     "tier": 3,
@@ -491,6 +702,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.advanced-longbow",
     "name": "Advanced Longbow",
     "category": "Physical Weapon",
     "tier": 3,
@@ -501,9 +713,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Cumbersome:** -1 to Finesse"
+    ],
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-broadsword",
     "name": "Legendary Broadsword",
     "category": "Physical Weapon",
     "tier": 4,
@@ -514,9 +737,20 @@
     "burden": "One-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-longsword",
     "name": "Legendary Longsword",
     "category": "Physical Weapon",
     "tier": 4,
@@ -527,6 +761,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.legendary-battleaxe",
     "name": "Legendary Battleaxe",
     "category": "Physical Weapon",
     "tier": 4,
@@ -537,6 +772,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.legendary-greatsword",
     "name": "Legendary Greatsword",
     "category": "Physical Weapon",
     "tier": 4,
@@ -547,9 +783,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Massive:** -1 to Evasion; on a successful attack, roll an additional damage die and discard the lowest result."
+    ],
+    "effects": [
+      {
+        "id": "massive-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-mace",
     "name": "Legendary Mace",
     "category": "Physical Weapon",
     "tier": 4,
@@ -560,6 +807,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.legendary-warhammer",
     "name": "Legendary Warhammer",
     "category": "Physical Weapon",
     "tier": 4,
@@ -570,9 +818,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Heavy:** -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-dagger",
     "name": "Legendary Dagger",
     "category": "Physical Weapon",
     "tier": 4,
@@ -583,6 +842,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.legendary-quarterstaff",
     "name": "Legendary Quarterstaff",
     "category": "Physical Weapon",
     "tier": 4,
@@ -593,6 +853,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.legendary-cutlass",
     "name": "Legendary Cutlass",
     "category": "Physical Weapon",
     "tier": 4,
@@ -603,6 +864,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.legendary-rapier",
     "name": "Legendary Rapier",
     "category": "Physical Weapon",
     "tier": 4,
@@ -613,9 +875,19 @@
     "burden": "One-Handed",
     "features": [
       "**Quick:** When you make an attack, you can mark a Stress to target another creature within range."
+    ],
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-halberd",
     "name": "Legendary Halberd",
     "category": "Physical Weapon",
     "tier": 4,
@@ -626,9 +898,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Cumbersome:** -1 to Finesse"
+    ],
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.legendary-spear",
     "name": "Legendary Spear",
     "category": "Physical Weapon",
     "tier": 4,
@@ -639,6 +922,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.legendary-shortbow",
     "name": "Legendary Shortbow",
     "category": "Physical Weapon",
     "tier": 4,
@@ -649,6 +933,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.physical-weapons.legendary-crossbow",
     "name": "Legendary Crossbow",
     "category": "Physical Weapon",
     "tier": 4,
@@ -659,6 +944,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.physical-weapons.legendary-longbow",
     "name": "Legendary Longbow",
     "category": "Physical Weapon",
     "tier": 4,
@@ -669,9 +955,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Cumbersome:** -1 to Finesse"
+    ],
+    "effects": [
+      {
+        "id": "cumbersome-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.gilded-falchion",
     "name": "Gilded Falchion",
     "category": "Physical Weapon",
     "tier": 2,
@@ -685,6 +982,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.knuckle-blades",
     "name": "Knuckle Blades",
     "category": "Physical Weapon",
     "tier": 2,
@@ -698,6 +996,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.urok-broadsword",
     "name": "Urok Broadsword",
     "category": "Physical Weapon",
     "tier": 2,
@@ -711,6 +1010,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.bladed-whip",
     "name": "Bladed Whip",
     "category": "Physical Weapon",
     "tier": 2,
@@ -721,9 +1021,19 @@
     "burden": "One-Handed",
     "features": [
       "**Quick:** When you make an attack, you can mark a Stress to target another creature within range."
+    ],
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.steelforged-halberd",
     "name": "Steelforged Halberd",
     "category": "Physical Weapon",
     "tier": 2,
@@ -737,6 +1047,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.war-scythe",
     "name": "War Scythe",
     "category": "Physical Weapon",
     "tier": 2,
@@ -747,9 +1058,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.blunderbuss",
     "name": "Blunderbuss",
     "category": "Physical Weapon",
     "tier": 2,
@@ -760,9 +1082,19 @@
     "burden": "Two-Handed",
     "features": [
       "**Reloading:** After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again."
+    ],
+    "effects": [
+      {
+        "id": "reloading-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.greatbow",
     "name": "Greatbow",
     "category": "Physical Weapon",
     "tier": 2,
@@ -776,6 +1108,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.finehair-bow",
     "name": "Finehair Bow",
     "category": "Physical Weapon",
     "tier": 2,
@@ -786,9 +1119,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.flickerfly-blade",
     "name": "Flickerfly Blade",
     "category": "Physical Weapon",
     "tier": 3,
@@ -802,6 +1146,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.bravesword",
     "name": "Bravesword",
     "category": "Physical Weapon",
     "tier": 3,
@@ -812,9 +1157,28 @@
     "burden": "Two-Handed",
     "features": [
       "**Brave:** -1 to Evasion; +3 to Severe damage threshold"
+    ],
+    "effects": [
+      {
+        "id": "brave-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "brave-severe-threshold",
+        "kind": "stat",
+        "stat": "severeThreshold",
+        "operation": "add",
+        "value": 3,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.hammer-of-wrath",
     "name": "Hammer of Wrath",
     "category": "Physical Weapon",
     "tier": 3,
@@ -825,9 +1189,19 @@
     "burden": "Two-Handed",
     "features": [
       "**Devastating:** Before you make an attack roll, you can mark a Stress to use a d20 as your damage die."
+    ],
+    "effects": [
+      {
+        "id": "devastating-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.labrys-axe",
     "name": "Labrys Axe",
     "category": "Physical Weapon",
     "tier": 3,
@@ -838,9 +1212,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Protective:** +1 to Armor Score"
+    ],
+    "effects": [
+      {
+        "id": "protective-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.meridian-cutlass",
     "name": "Meridian Cutlass",
     "category": "Physical Weapon",
     "tier": 3,
@@ -854,6 +1239,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.retractable-saber",
     "name": "Retractable Saber",
     "category": "Physical Weapon",
     "tier": 3,
@@ -867,6 +1253,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.double-flail",
     "name": "Double Flail",
     "category": "Physical Weapon",
     "tier": 3,
@@ -880,6 +1267,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.talon-blades",
     "name": "Talon Blades",
     "category": "Physical Weapon",
     "tier": 3,
@@ -893,6 +1281,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.black-powder-revolver",
     "name": "Black Powder Revolver",
     "category": "Physical Weapon",
     "tier": 3,
@@ -903,9 +1292,19 @@
     "burden": "One-Handed",
     "features": [
       "**Reloading:** After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again."
+    ],
+    "effects": [
+      {
+        "id": "reloading-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.spiked-bow",
     "name": "Spiked Bow",
     "category": "Physical Weapon",
     "tier": 3,
@@ -919,6 +1318,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.dual-ended-sword",
     "name": "Dual-Ended Sword",
     "category": "Physical Weapon",
     "tier": 4,
@@ -929,9 +1329,19 @@
     "burden": "Two-Handed",
     "features": [
       "**Quick:** When you make an attack, you can mark a Stress to target another creature within range."
+    ],
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.impact-gauntlet",
     "name": "Impact Gauntlet",
     "category": "Physical Weapon",
     "tier": 4,
@@ -942,9 +1352,19 @@
     "burden": "One-Handed",
     "features": [
       "**Concussive:** On a successful attack, you can spend a Hope to knock the target back to Far range."
+    ],
+    "effects": [
+      {
+        "id": "concussive-hope",
+        "kind": "resource",
+        "resource": "hope",
+        "operation": "spend",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.sledge-axe",
     "name": "Sledge Axe",
     "category": "Physical Weapon",
     "tier": 4,
@@ -955,9 +1375,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Destructive:** -1 to Agility; on a successful attack, all adversaries within Very Close range must mark a Stress."
+    ],
+    "effects": [
+      {
+        "id": "destructive-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.curved-dagger",
     "name": "Curved Dagger",
     "category": "Physical Weapon",
     "tier": 4,
@@ -971,6 +1402,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.extended-polearm",
     "name": "Extended Polearm",
     "category": "Physical Weapon",
     "tier": 4,
@@ -984,6 +1416,7 @@
     ]
   },
   {
+    "id": "equipment.physical-weapons.swinging-ropeblade",
     "name": "Swinging Ropeblade",
     "category": "Physical Weapon",
     "tier": 4,
@@ -994,9 +1427,19 @@
     "burden": "Two-Handed",
     "features": [
       "**Grappling:** On a successful attack, you can spend a Hope to Restrain the target or pull them into Melee range with you."
+    ],
+    "effects": [
+      {
+        "id": "grappling-hope",
+        "kind": "resource",
+        "resource": "hope",
+        "operation": "spend",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.ricochet-axes",
     "name": "Ricochet Axes",
     "category": "Physical Weapon",
     "tier": 4,
@@ -1007,9 +1450,19 @@
     "burden": "Two-Handed",
     "features": [
       "**Bouncing:** Mark 1 or more Stress to hit that many targets in range of the attack."
+    ],
+    "effects": [
+      {
+        "id": "bouncing-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.aantari-bow",
     "name": "Aantari Bow",
     "category": "Physical Weapon",
     "tier": 4,
@@ -1020,9 +1473,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.physical-weapons.hand-cannon",
     "name": "Hand Cannon",
     "category": "Physical Weapon",
     "tier": 4,
@@ -1033,6 +1497,15 @@
     "burden": "One-Handed",
     "features": [
       "**Reloading:** After you make an attack, roll a d6. On a 1, you must mark a Stress to reload this weapon before you can fire it again."
+    ],
+    "effects": [
+      {
+        "id": "reloading-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   }
 ]

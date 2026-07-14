@@ -1,0 +1,422 @@
+"use client";
+
+import { InventorySection } from "@/components/player-character-sheet/inventory-section";
+import { useEffect, useMemo, useState } from "react";
+import type { EquipmentEffect } from "@/lib/equipment-effects";
+import {
+  resolvePlayerCharacterStats,
+  type PlayerEquipmentItem,
+} from "@/lib/player-character";
+import {
+  getActiveBeastform,
+  resolvePlayerCharacterStatsWithCards,
+} from "@/lib/card-runtime";
+import { applyPlayerResourceChange } from "@/lib/player-resource";
+import { t } from "@/lib/i18n-core";
+import {
+  ActionModule,
+  TraitsModule,
+} from "@/components/player-character-sheet/action-modules";
+import { CharacterDetails } from "@/components/player-character-sheet/details-section";
+import { FeatureTextList } from "@/components/player-character-sheet/equipment-sections";
+import {
+  CompactStateModule,
+  ExperiencesBox,
+  StateModule,
+  stateControlClass,
+} from "@/components/player-character-sheet/state-module";
+import { equipmentSlot } from "@/components/player-character-sheet/presentation";
+import { copy } from "@/components/player-character-sheet/copy";
+import { copy as cardsCopy } from "@/components/character-cards/copy";
+import { BEASTBOUND_FOUNDATION_DEFINITION_ID } from "@/lib/ranger-companion";
+import {
+  Toast,
+  ToastRegion,
+} from "@/components/ui/toast";
+import { SHEET_VAULT_SLOT_ID } from "@/components/character-cards/slot-portal";
+import {
+  GoldFrame,
+  PillGroup,
+} from "@/components/ui/primitives";
+import type { PlayerCharacterSheetProps } from "@/components/player-character-sheet/types";
+import {
+  resolveSheetTab,
+  sheetPanelId,
+  sheetTabId,
+  SheetTabBar,
+  SheetViewBar,
+  useNarrowSheet,
+  type SheetTab,
+  type SheetView,
+} from "@/components/player-character-sheet/tabs";
+import type {
+  PlayerResource,
+  PlayerResourceOperation,
+} from "@/lib/player-resource";
+
+export function PlayerCharacterSheet({
+  language,
+  character,
+  cards = [],
+  cardsContent,
+  restControl,
+  subtitle,
+  assessment,
+  tab,
+  onTabChange,
+  editHref,
+  onCharacterChange,
+  onStartingSupplyRemove,
+  onGoldChange,
+}: PlayerCharacterSheetProps) {
+  const [localEquipment, setLocalEquipment] = useState(character.equipment);
+  const [localMarked, setLocalMarked] = useState(character.marked);
+  const [equipmentError, setEquipmentError] = useState<string | null>(null);
+  const controlled = onCharacterChange !== undefined;
+  const equipment = controlled ? character.equipment : localEquipment;
+  const marked = controlled ? character.marked : localMarked;
+  const currentCharacter = useMemo(
+    () => ({ ...character, equipment, marked }),
+    [character, equipment, marked],
+  );
+  const stats = useMemo(
+    () =>
+      cards.length > 0
+        ? resolvePlayerCharacterStatsWithCards(currentCharacter, cards)
+        : resolvePlayerCharacterStats(currentCharacter),
+    [cards, currentCharacter],
+  );
+  const activeWeapons = equipment.filter(
+    (item) =>
+      item.equippedSlot === "primary" || item.equippedSlot === "secondary",
+  );
+  const activeBeastform =
+    cards.length > 0 ? getActiveBeastform(cards, currentCharacter) : undefined;
+
+  const updateEquipment = (
+    update: (current: PlayerEquipmentItem[]) => PlayerEquipmentItem[],
+  ) => {
+    const next = update(equipment);
+    if (onCharacterChange) {
+      onCharacterChange({ ...character, equipment: next, marked });
+    } else {
+      setLocalEquipment(next);
+    }
+  };
+  const equip = (item: PlayerEquipmentItem) => {
+    const slot = equipmentSlot(item);
+    if (!slot) return;
+    const otherWeapon = equipment.find((candidate) =>
+      candidate.id !== item.id &&
+      candidate.equippedSlot === (slot === "primary" ? "secondary" : "primary"),
+    );
+    if (slot !== "armor" && otherWeapon &&
+      (item.burden === "Two-Handed" || otherWeapon.burden === "Two-Handed")) {
+      setEquipmentError(t(copy.handsOccupied, language));
+      return;
+    }
+    setEquipmentError(null);
+    updateEquipment((current) =>
+      current.map((candidate) => ({
+        ...candidate,
+        equippedSlot:
+          candidate.id === item.id
+            ? slot
+            : candidate.equippedSlot === slot
+              ? null
+              : candidate.equippedSlot,
+      })),
+    );
+  };
+  const unequip = (item: PlayerEquipmentItem) => {
+    setEquipmentError(null);
+    updateEquipment((current) =>
+      current.map((candidate) =>
+        candidate.id === item.id
+          ? { ...candidate, equippedSlot: null }
+          : candidate,
+      ),
+    );
+  };
+  const activateResource = (
+    effect: Extract<EquipmentEffect, { kind: "resource" }>,
+  ) => {
+    const next = applyPlayerResourceChange(
+      currentCharacter,
+      effect.resource,
+      effect.operation,
+      effect.amount,
+      stats,
+    );
+    if (onCharacterChange) onCharacterChange(next);
+    else setLocalMarked(next.marked);
+  };
+  const changeVital = (
+    resource: PlayerResource,
+    operation: PlayerResourceOperation,
+  ) => {
+    try {
+      const next = applyPlayerResourceChange(
+        currentCharacter,
+        resource,
+        operation,
+        1,
+        stats,
+      );
+      if (onCharacterChange) onCharacterChange(next);
+      else setLocalMarked(next.marked);
+    } catch {
+      // Out of bounds: the step controls are disabled at the limits.
+    }
+  };
+
+  const hasCompanion = cards.some(
+    (card) => card.definitionId === BEASTBOUND_FOUNDATION_DEFINITION_ID,
+  );
+  const narrow = useNarrowSheet();
+  // The phone layout adds a view for traits and attacks, and opens on it.
+  const availableTabs: SheetTab[] = [
+    ...(narrow ? (["action"] as const) : []),
+    "cards",
+    "inventory",
+    "details",
+    "vault",
+    ...(hasCompanion ? (["companion"] as const) : []),
+  ];
+  // A tab picked here wins until the URL names a different one.
+  const [picked, setPicked] = useState<{ from: string | null; tab: SheetTab } | null>(null);
+  const requested = tab ?? null;
+  const activeTab = resolveSheetTab(
+    picked && picked.from === requested ? picked.tab : requested,
+    availableTabs,
+  );
+  const selectTab = (next: SheetTab) => {
+    setPicked({ from: requested, tab: next });
+    onTabChange?.(next);
+  };
+  // Lets the page chrome (the site footer) step aside for the fixed shell.
+  useEffect(() => {
+    document.documentElement.dataset.sheetShell = "true";
+    return () => {
+      delete document.documentElement.dataset.sheetShell;
+    };
+  }, []);
+
+  const panelProps = (candidate: SheetTab) => ({
+    role: "tabpanel" as const,
+    id: sheetPanelId(candidate),
+    "aria-labelledby": sheetTabId(candidate),
+    "data-active": activeTab === candidate,
+  });
+  const panelClass = (candidate: SheetTab, base: string) =>
+    activeTab === candidate ? base : `${base} hidden`;
+  // A carousel fills the Cards area; other tabs scroll inside it.
+  const carouselPanel = "flex min-h-0 min-w-0 flex-1 flex-col";
+  const scrollPanel = "min-h-0 min-w-0 flex-1 sheet-fixed:overflow-y-auto";
+
+  const rest = restControl ?? (
+    <details className="group/rest relative flex-1">
+      <summary
+        className={`${stateControlClass.accent} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}
+      >
+        {t(copy.rest, language)}
+      </summary>
+      <div
+        id="sheet-rest-slot"
+        className="absolute right-0 top-full z-40 mt-2 flex w-[min(18rem,calc(100vw-2rem))] flex-col gap-2 rounded-card border border-gold-dim bg-ink p-3 shadow-xl empty:hidden"
+      />
+    </details>
+  );
+  const traits = (
+    <TraitsModule language={language} stats={stats} compact={narrow} />
+  );
+  const action = (
+    <ActionModule
+      language={language}
+      character={currentCharacter}
+      cards={cards}
+      stats={stats}
+      activeWeapons={activeWeapons}
+      activeBeastform={activeBeastform}
+      onActivateResource={activateResource}
+      onUnavailable={setEquipmentError}
+      compact={narrow}
+    />
+  );
+  // The tab panels are the same in both layouts.
+  const panels = (
+    <>
+      <section {...panelProps("cards")} className={panelClass("cards", carouselPanel)}>
+        {cardsContent ?? (
+          <div className="min-h-0 overflow-y-auto">
+            <FeatureTextList language={language} character={currentCharacter} />
+          </div>
+        )}
+      </section>
+      <section {...panelProps("inventory")} className={panelClass("inventory", `${carouselPanel} gap-2.5`)}>
+        <InventorySection
+          language={language}
+          character={currentCharacter}
+          equipment={equipment}
+          onEquip={equip}
+          onUnequip={unequip}
+          onStartingSupplyRemove={onStartingSupplyRemove}
+          onGoldChange={onGoldChange}
+          narrow={narrow}
+        />
+      </section>
+      <section {...panelProps("details")} className={panelClass("details", carouselPanel)}>
+        <CharacterDetails language={language} character={currentCharacter} />
+        {narrow ? (
+          <p className="flex-none pt-2 text-xs text-mist">
+            {subtitle ?? t(copy.localCharacter, language)}
+          </p>
+        ) : null}
+      </section>
+      <section {...panelProps("vault")} className={panelClass("vault", carouselPanel)}>
+        {/* The card workspace portals the Vault carousel in here. */}
+        <div id={SHEET_VAULT_SLOT_ID} className="flex min-h-0 flex-1 flex-col" />
+      </section>
+      {hasCompanion ? (
+        <section
+          {...panelProps("companion")}
+          className={panelClass("companion", narrow ? scrollPanel : carouselPanel)}
+        >
+          <div
+            id="sheet-companion-slot"
+            className="flex min-h-0 flex-1 flex-col"
+          />
+        </section>
+      ) : null}
+    </>
+  );
+  const toasts = (
+    <ToastRegion>
+      {equipmentError ? (
+        <Toast
+          key={equipmentError}
+          tone="error"
+          dismissLabel={t(cardsCopy.noticeDismiss, language)}
+          onDismiss={() => setEquipmentError(null)}
+        >
+          <p>{equipmentError}</p>
+        </Toast>
+      ) : null}
+    </ToastRegion>
+  );
+  const shellClass =
+    "flex flex-col bg-abyss text-bone sheet-fixed:h-[calc(100dvh-var(--spacing-site-nav))] sheet-fixed:overflow-hidden";
+
+  if (narrow) {
+    // Phone layout: the State block on top, one view at a time, and the bar
+    // of views at the bottom. Details and the Companion share the last view.
+    const view: SheetView =
+      activeTab === "details" || activeTab === "companion" ? "more" : activeTab;
+    const views = (
+      [
+        { view: "action", tab: "action" },
+        { view: "cards", tab: "cards" },
+        { view: "inventory", tab: "inventory" },
+        { view: "vault", tab: "vault" },
+        { view: "more", tab: activeTab === "companion" ? "companion" : "details" },
+      ] as const
+    ).map((item) => ({ ...item }));
+    return (
+      <div id="sheet" data-layout="phone" className={shellClass}>
+        <div className="flex-none px-2.5 pt-2.5">
+          <CompactStateModule
+            language={language}
+            character={currentCharacter}
+            stats={stats}
+            marked={marked}
+            editHref={editHref}
+            assessment={assessment}
+            onVitalChange={changeVital}
+            restControl={rest}
+          />
+        </div>
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col px-2.5 pb-2.5 pt-5">
+          <GoldFrame
+            as="section"
+            aria-label={t(cardsCopy.cardsArea, language)}
+            className="flex min-h-0 flex-1 flex-col gap-2 p-2.5"
+          >
+            <section
+              {...panelProps("action")}
+              className={panelClass(
+                "action",
+                "flex min-h-0 min-w-0 flex-1 flex-col gap-1.5 sheet-fixed:overflow-y-auto",
+              )}
+            >
+              {traits}
+              {action}
+              <ExperiencesBox language={language} character={currentCharacter} />
+            </section>
+            {view === "more" && hasCompanion ? (
+              <div className="flex-none">
+                <PillGroup
+                  label={t(copy.moreKind, language)}
+                  value={activeTab === "companion" ? "companion" : "details"}
+                  onChange={selectTab}
+                  options={[
+                    { value: "details", label: t(copy.tabDetails, language) },
+                    { value: "companion", label: t(copy.tabCompanion, language) },
+                  ]}
+                />
+              </div>
+            ) : null}
+            {panels}
+          </GoldFrame>
+        </main>
+        <SheetViewBar
+          language={language}
+          views={views}
+          active={view}
+          onSelect={selectTab}
+        />
+        {toasts}
+      </div>
+    );
+  }
+
+  return (
+    <div id="sheet" data-layout="desktop" className={shellClass}>
+      {/* 20 px between frames: their corner diamonds reach 6 px past each
+          edge, so a smaller gap makes neighbours touch. */}
+      <div className="grid min-h-0 flex-1 grid-cols-[364px_minmax(0,1fr)]">
+        <aside className="flex min-h-0 flex-col pb-4 pl-3.5 pt-3.5">
+          <StateModule
+            language={language}
+            character={currentCharacter}
+            stats={stats}
+            marked={marked}
+            subtitle={subtitle}
+            editHref={editHref}
+            assessment={assessment}
+            onVitalChange={changeVital}
+            restControl={rest}
+          />
+        </aside>
+
+        <main className="flex min-h-0 min-w-0 flex-col gap-5 pb-4 pl-5 pr-4 pt-3.5">
+          {traits}
+          {action}
+          <GoldFrame
+            as="section"
+            aria-label={t(cardsCopy.cardsArea, language)}
+            className="flex min-h-0 flex-1 flex-col gap-2.5 p-3"
+          >
+            <SheetTabBar
+              language={language}
+              tabs={availableTabs}
+              active={activeTab}
+              onSelect={selectTab}
+            />
+            {panels}
+          </GoldFrame>
+        </main>
+      </div>
+      {toasts}
+    </div>
+  );
+}

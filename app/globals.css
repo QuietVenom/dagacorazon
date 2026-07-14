@@ -28,6 +28,16 @@
   --color-bone: #e8e4dc;
   --color-mist: #8a8698;
   --color-haze: #5a5670;
+  /* Character Sheet (layout prototype): quieter body text and card faces */
+  --color-ash: #b9b5c6;
+  --color-vellum: #c9c5d6;
+
+  /* Character Sheet surfaces and marks */
+  --color-card-face: #1a1830;
+  --color-band: #3a3270;
+  --color-band-note: #cfcae6;
+  --color-pip-empty: #6c6888;
+  --color-gold-shadow: #3d3423;
 
   /* Daggerheart statblock card (cream parchment, dark ink) */
   --color-parchment: #f3eee1;
@@ -43,6 +53,9 @@
   --font-mono: var(--font-geist-mono), monospace;
 
   --radius-card: 14px;
+
+  /* Height of the sticky site navigation: 3.5rem plus its 1px border. */
+  --spacing-site-nav: calc(3.5rem + 1px);
 
   --animate-fade-in: fade-in 0.35s ease-out;
 
@@ -94,12 +107,13 @@ body {
   scrollbar-color: var(--color-edge) transparent;
 }
 
-/* Markdown rendering for the Workshop info dialogs (react-markdown output). */
+/* Shared Markdown rendering for react-markdown content. */
 .info-prose {
   color: var(--color-bone);
   font-size: 14px;
   line-height: 1.65;
 }
+.info-prose h1,
 .info-prose h2 {
   font-family: var(--font-display);
   font-size: 14px;
@@ -109,6 +123,7 @@ body {
   color: var(--color-gold);
   margin: 1.25rem 0 0.5rem;
 }
+.info-prose h1:first-child,
 .info-prose h2:first-child {
   margin-top: 0;
 }
@@ -131,6 +146,11 @@ body {
 }
 .info-prose li {
   margin: 0.25rem 0;
+}
+.info-prose hr {
+  margin: 1.5rem 0 1.25rem;
+  border: 0;
+  border-top: 1px solid var(--color-edge);
 }
 .info-prose code {
   font-family: var(--font-mono);
@@ -174,4 +194,62 @@ body {
 }
 .info-prose td {
   color: var(--color-mist);
+}
+
+/*
+  Tailwind v4 leaves buttons with the default arrow. Every enabled control
+  shows the pointer so it reads as clickable. Kept in the base layer so cursor
+  utilities (cursor-not-allowed, cursor-grab…) still win.
+*/
+@layer base {
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label:has(input:is([type="checkbox"], [type="radio"], [type="file"]):not(:disabled)),
+  input:is([type="checkbox"], [type="radio"], [type="file"], [type="range"]):not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="option"]:not([aria-disabled="true"]),
+  [role="menuitem"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]),
+  [role="checkbox"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  button[aria-disabled="true"],
+  select:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/*
+  Character Sheet shell. In a window at least 620px tall the Sheet fills the
+  space under the site navigation and the page does not scroll; the footer
+  would force a scroll, so it is not shown there. `sheet-fixed` is that state
+  at any width; `sheet-wide` is the two-column desktop layout (from 901px).
+  At 900px and below the Sheet uses its phone layout, with a view bar at the
+  bottom that the floating dice button must clear.
+*/
+@custom-variant sheet-fixed {
+  @media (min-height: 620px) {
+    @slot;
+  }
+}
+@custom-variant sheet-wide {
+  @media (min-width: 901px) and (min-height: 620px) {
+    @slot;
+  }
+}
+
+@media (min-height: 620px) {
+  html[data-sheet-shell] [data-site-footer] {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  html[data-sheet-shell] [data-dice-roller] {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
 }

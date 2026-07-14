@@ -14,16 +14,18 @@ import {
   type CanvasRangeMeasurement,
 } from "@/lib/canvas-range";
 import { t, useLanguage } from "@/lib/i18n";
+import { htmlLang } from "@/lib/i18n-core";
 
 const texts = {
-  title: { es: "Regla de alcance", pt: "Régua de alcance" },
+  title: { en: "Range ruler", es: "Regla de alcance", pt: "Régua de alcance" },
   instruction: {
+    en: "Drag across the canvas to measure.",
     es: "Arrastra sobre el lienzo para medir.",
     pt: "Arraste sobre a tela para medir.",
   },
-  clear: { es: "Limpiar", pt: "Limpar" },
-  close: { es: "Cerrar regla", pt: "Fechar régua" },
-  squares: { es: "cuadros", pt: "quadrados" },
+  clear: { en: "Clear", es: "Limpiar", pt: "Limpar" },
+  close: { en: "Close ruler", es: "Cerrar regla", pt: "Fechar régua" },
+  squares: { en: "squares", es: "cuadros", pt: "quadrados" },
 };
 
 const rangeIcons = {
@@ -54,10 +56,9 @@ export function CanvasRangeRuler({
   const { language } = useLanguage();
   const squares = measurement ? canvasDistanceInSquares(measurement) : 0;
   const currentRange = daggerheartRangeForSquares(squares);
-  const formatter = new Intl.NumberFormat(
-    language === "pt" ? "pt-BR" : "es-MX",
-    { maximumFractionDigits: 1 },
-  );
+  const formatter = new Intl.NumberFormat(htmlLang(language), {
+    maximumFractionDigits: 1,
+  });
 
   const start = measurement
     ? {

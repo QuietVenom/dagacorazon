@@ -1,5 +1,6 @@
 [
   {
+    "id": "equipment.wheelchairs.light-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura leve",
     "category": "Wheelchair",
     "tier": 1,
@@ -11,9 +12,19 @@
     "features": [
       "**Rápido:** Ao realizar um ataque, você pode marcar um Estresse para escolher outra criatura dentro do alcance como alvo."
     ],
-    "description": "Tier 1 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8 físico · Carga: Uma mão"
+    "description": "Tier 1 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.improved-light-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura leve aprimorada",
     "category": "Wheelchair",
     "tier": 2,
@@ -25,9 +36,19 @@
     "features": [
       "**Rápido:** Ao realizar um ataque, você pode marcar um Estresse para escolher outra criatura dentro do alcance como alvo."
     ],
-    "description": "Tier 2 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+3 físico · Carga: Uma mão"
+    "description": "Tier 2 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+3 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.advanced-light-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura leve avançada",
     "category": "Wheelchair",
     "tier": 3,
@@ -39,9 +60,19 @@
     "features": [
       "**Rápido:** Ao realizar um ataque, você pode marcar um Estresse para escolher outra criatura dentro do alcance como alvo."
     ],
-    "description": "Tier 3 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+6 físico · Carga: Uma mão"
+    "description": "Tier 3 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+6 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.legendary-light-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura leve lendária",
     "category": "Wheelchair",
     "tier": 4,
@@ -53,9 +84,19 @@
     "features": [
       "**Rápido:** Ao realizar um ataque, você pode marcar um Estresse para escolher outra criatura dentro do alcance como alvo."
     ],
-    "description": "Tier 4 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+9 físico · Carga: Uma mão"
+    "description": "Tier 4 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+9 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.heavy-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura pesada",
     "category": "Wheelchair",
     "tier": 1,
@@ -65,11 +106,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 1 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+3 físico · Carga: Duas mãos"
+    "description": "Tier 1 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+3 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.improved-heavy-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura pesada aprimorada",
     "category": "Wheelchair",
     "tier": 2,
@@ -79,11 +131,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 2 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+6 físico · Carga: Duas mãos"
+    "description": "Tier 2 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+6 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.advanced-heavy-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura pesada avançada",
     "category": "Wheelchair",
     "tier": 3,
@@ -93,11 +156,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+9 físico · Carga: Duas mãos"
+    "description": "Tier 3 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+9 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.legendary-heavy-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura pesada lendária",
     "category": "Wheelchair",
     "tier": 4,
@@ -107,11 +181,22 @@
     "damageType": "phy",
     "burden": "Two-Handed",
     "features": [
-      "**Pesado:** -1 a Evasão"
+      "**Pesado:** -1 na Evasão"
     ],
-    "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+12 físico · Carga: Duas mãos"
+    "description": "Tier 4 · Traço: Força · Alcance: Corpo a corpo · Dano: d12+12 físico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.arcane-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura arcana",
     "category": "Wheelchair",
     "tier": 1,
@@ -121,11 +206,22 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Confiável:** +1 nas rolagens de ataque"
+      "**Confiável:** +1 nos testes de ataque"
     ],
-    "description": "Tier 1 · Traço: Conjuração · Alcance: Longe · Dano: d6 mágico · Carga: Uma mão"
+    "description": "Tier 1 · Traço: Conjuração · Alcance: Longe · Dano: d6 mágico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.improved-arcane-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura arcana aprimorada",
     "category": "Wheelchair",
     "tier": 2,
@@ -135,11 +231,22 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Confiável:** +1 nas rolagens de ataque"
+      "**Confiável:** +1 nos testes de ataque"
     ],
-    "description": "Tier 2 · Traço: Conjuração · Alcance: Longe · Dano: d6+3 mágico · Carga: Uma mão"
+    "description": "Tier 2 · Traço: Conjuração · Alcance: Longe · Dano: d6+3 mágico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.advanced-arcane-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura arcana avançada",
     "category": "Wheelchair",
     "tier": 3,
@@ -149,11 +256,22 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Confiável:** +1 nas rolagens de ataque"
+      "**Confiável:** +1 nos testes de ataque"
     ],
-    "description": "Tier 3 · Traço: Conjuração · Alcance: Longe · Dano: d6+6 mágico · Carga: Uma mão"
+    "description": "Tier 3 · Traço: Conjuração · Alcance: Longe · Dano: d6+6 mágico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.legendary-arcane-frame-wheelchair",
     "name": "Cadeira de rodas de estrutura arcana lendária",
     "category": "Wheelchair",
     "tier": 4,
@@ -163,8 +281,18 @@
     "damageType": "mag",
     "burden": "One-Handed",
     "features": [
-      "**Confiável:** +1 nas rolagens de ataque"
+      "**Confiável:** +1 nos testes de ataque"
     ],
-    "description": "Tier 4 · Traço: Conjuração · Alcance: Longe · Dano: d6+9 mágico · Carga: Uma mão"
+    "description": "Tier 4 · Traço: Conjuração · Alcance: Longe · Dano: d6+9 mágico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   }
 ]

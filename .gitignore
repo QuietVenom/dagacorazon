@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local refactor planning
+/docs/refactors/codebase-refactor-roadmap.md
+
+# Official class sheets: temporary audit source and working files, never committed
+/content/daggerheart-character-sheets/
+
+# Local development helpers: generated test characters and their loader page.
+/public/_test-characters.json
+/public/_load-test-characters.html

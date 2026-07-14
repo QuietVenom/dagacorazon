@@ -1,16 +1,16 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import {
-  DEFAULT_LANGUAGE,
   LANGUAGE_COOKIE_KEY,
   htmlLang,
-  isLanguage,
+  resolveLanguage,
   type Language,
 } from "@/lib/i18n-core";
 
 export async function getCurrentLanguage(): Promise<Language> {
   const cookieStore = await cookies();
   const value = cookieStore.get(LANGUAGE_COOKIE_KEY)?.value;
-  return isLanguage(value) ? value : DEFAULT_LANGUAGE;
+  const headerStore = await headers();
+  return resolveLanguage(value, headerStore.get("accept-language"));
 }
 
 export async function getCurrentHtmlLang() {

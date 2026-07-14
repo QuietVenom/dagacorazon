@@ -1,0 +1,1402 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "domain.blade.get-back-up",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Get Back Up"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-mark",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "get-back-up",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-mark",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.not-good-enough",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Not Good Enough"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "reroll-ones-twos",
+              "kind": "rollTransform",
+              "operation": "rerollSelected",
+              "rollType": "damage",
+              "eligibleFaces": [
+                1,
+                2
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "id": "reroll-ones-twos",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "damage",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "reroll-ones-twos",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.whirlwind",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Whirlwind"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-spend",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "whirlwind",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-spend",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.a-soldiers-bond",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "A Soldier’s Bond"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 2,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "bond-use",
+              "kind": "usage",
+              "label": "A Soldier's Bond",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "gain-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "gain",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "id": "ally-guidance",
+              "kind": "external",
+              "target": "ally",
+              "effect": "allies-gain-hope"
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-bond",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "gain-hope",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "ally-guidance",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "bond-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.reckless",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Reckless"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 2,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-mark",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "reckless",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-mark",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.scramble",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Scramble"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "scramble-use",
+              "kind": "usage",
+              "label": "Scramble",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [],
+          "actions": [
+            {
+              "id": "scramble",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "scramble-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.versatile-fighter",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Versatile Fighter"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-mark",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "versatile-fighter",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-mark",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.deadly-focus",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Deadly Focus"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 4,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "focus-use",
+              "kind": "usage",
+              "label": "Deadly Focus",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            },
+            {
+              "id": "focused",
+              "kind": "toggle",
+              "label": "Focused target reminder",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "focus",
+              "kind": "state",
+              "stateId": "focused",
+              "operation": "set",
+              "value": true
+            }
+          ],
+          "actions": [
+            {
+              "id": "focus-target",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "focus",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "focus-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.fortified-armor",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Fortified Armor"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 4,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "major-threshold",
+              "kind": "statModifier",
+              "stat": "majorThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "armorEquipped"
+              }
+            },
+            {
+              "id": "severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "armorEquipped"
+              }
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.champions-edge",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Champion’s Edge"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 5,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "clear-hp",
+              "kind": "resource",
+              "resource": "hp",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "clear-armor",
+              "kind": "resource",
+              "resource": "armorSlots",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "target-guidance",
+              "kind": "external",
+              "target": "gm",
+              "effect": "target-marks-hit-point"
+            }
+          ],
+          "actions": [
+            {
+              "id": "champions-edge",
+              "trigger": {
+                "kind": "dualityRoll",
+                "timing": "resolved"
+              },
+              "condition": {
+                "kind": "dualityOutcome",
+                "value": "critical"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ],
+              "alternatives": [
+                {
+                  "id": "clear-hp",
+                  "label": "Clear 1 Hit Point",
+                  "steps": [
+                    {
+                      "mechanicId": "clear-hp",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "clear-armor",
+                  "label": "Clear 1 Armor Slot",
+                  "steps": [
+                    {
+                      "mechanicId": "clear-armor",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "target",
+                  "label": "Target marks 1 Hit Point",
+                  "steps": [
+                    {
+                      "mechanicId": "target-guidance",
+                      "role": "effect"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.vitality",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Vitality"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 5,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true,
+        "vaultPermanent": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "benefits",
+              "kind": "multiSelect",
+              "label": "Permanent Benefits",
+              "options": [
+                "stress-slot",
+                "hit-point-slot",
+                "damage-thresholds"
+              ],
+              "exact": 2
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "stress-slot",
+              "kind": "statModifier",
+              "stat": "maxStress",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "scope": "owned",
+              "condition": {
+                "kind": "selectionIncludes",
+                "stateId": "benefits",
+                "optionId": "stress-slot"
+              }
+            },
+            {
+              "id": "hit-point-slot",
+              "kind": "statModifier",
+              "stat": "maxHp",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "scope": "owned",
+              "condition": {
+                "kind": "selectionIncludes",
+                "stateId": "benefits",
+                "optionId": "hit-point-slot"
+              }
+            },
+            {
+              "id": "major-threshold",
+              "kind": "statModifier",
+              "stat": "majorThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "scope": "owned",
+              "condition": {
+                "kind": "selectionIncludes",
+                "stateId": "benefits",
+                "optionId": "damage-thresholds"
+              }
+            },
+            {
+              "id": "severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "scope": "owned",
+              "condition": {
+                "kind": "selectionIncludes",
+                "stateId": "benefits",
+                "optionId": "damage-thresholds"
+              }
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.battle-hardened",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Battle-Hardened"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 6,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "battle-hardened-use",
+              "kind": "usage",
+              "label": "Battle-Hardened",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "clear-hp",
+              "kind": "resource",
+              "resource": "hp",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "battle-hardened",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "clear-hp",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "battle-hardened-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.rage-up",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Rage Up"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 6,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-mark",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "rage-up",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-mark",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.blade-touched",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Blade-Touched"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "attackrolls-bonus",
+              "kind": "statModifier",
+              "stat": "attackRolls",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Blade",
+                "operator": "gte",
+                "value": 4
+              }
+            },
+            {
+              "id": "severethreshold-bonus",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 4
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Blade",
+                "operator": "gte",
+                "value": 4
+              }
+            }
+          ],
+          "actions": [],
+          "activation": {
+            "kind": "loadoutDomainCount",
+            "domain": "Blade",
+            "operator": "gte",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.glancing-blow",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Glancing Blow"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-mark",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "glancing-blow",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-mark",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.battle-cry",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Battle Cry"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 8,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "battle-cry-use",
+              "kind": "usage",
+              "label": "Battle Cry",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "ally-guidance",
+              "kind": "external",
+              "target": "ally",
+              "effect": "battle-cry-benefits"
+            }
+          ],
+          "actions": [
+            {
+              "id": "battle-cry",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "ally-guidance",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "battle-cry-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.frenzy",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Frenzy"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 8,
+      "recallCost": 3,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "frenzied",
+              "kind": "toggle",
+              "label": "Frenzied",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "longRest",
+                  "operation": "clear"
+                }
+              ]
+            },
+            {
+              "id": "frenzy-use",
+              "kind": "usage",
+              "label": "Frenzy",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "activate",
+              "kind": "state",
+              "stateId": "frenzied",
+              "operation": "set",
+              "value": true
+            },
+            {
+              "id": "damage-bonus",
+              "kind": "statModifier",
+              "stat": "damageRolls",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 10
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "frenzied",
+                "value": true
+              }
+            },
+            {
+              "id": "severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 8
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "frenzied",
+                "value": true
+              }
+            },
+            {
+              "id": "armor-restriction",
+              "kind": "resourceRestriction",
+              "resource": "armorSlots",
+              "operation": "mark",
+              "condition": {
+                "kind": "toggle",
+                "stateId": "frenzied",
+                "value": true
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "enter-frenzy",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "activate",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "frenzy-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.gore-and-glory",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Gore and Glory"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 9,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "gain-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "gain",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "clear-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "gore-and-glory",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "alternatives": [
+                {
+                  "id": "hope",
+                  "label": "Gain 1 Hope",
+                  "steps": [
+                    {
+                      "mechanicId": "gain-hope",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "stress",
+                  "label": "Clear 1 Stress",
+                  "steps": [
+                    {
+                      "mechanicId": "clear-stress",
+                      "role": "effect"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.reapers-strike",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Reaper’s Strike"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 9,
+      "recallCost": 3,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "reapers-strike-use",
+              "kind": "usage",
+              "label": "Reaper's Strike",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "gm-guidance",
+              "kind": "external",
+              "target": "gm",
+              "effect": "reapers-strike-resolution"
+            }
+          ],
+          "actions": [
+            {
+              "id": "reapers-strike",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "gm-guidance",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "reapers-strike-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.battle-monster",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Battle Monster"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 10,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-mark",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "battle-monster",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-mark",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.onslaught",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/blade.md",
+        "heading": "Onslaught"
+      },
+      "domain": "Blade",
+      "cardType": "ability",
+      "level": 10,
+      "recallCost": 3,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-mark",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "onslaught",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-mark",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,31 +1,31 @@
 {
-  "BOSQUE SAGRADO ABANDONADO": {
-    "name": "BOSQUE SAGRADO ABANDONADO",
+  "BOSQUE ABANDONADO": {
+    "name": "BOSQUE ABANDONADO",
     "tier": "Tier 1 Exploração",
-    "description": "Um antigo bosque druida em pousio e totalmente recuperado pela natureza.",
-    "impulses": "Atraia os curiosos, ecoe o passado",
+    "description": "Um antigo bosque druídico em pousio e totalmente recuperado pela natureza.",
+    "impulses": "Atrair os curiosos, ecoar o passado",
     "difficulty": 11,
     "potentialadversaries": "Bestas (Urso, Lobo terrível, Serpente de vidro), Guardiões do bosque (Treant menor, Soldado silvano, Jovem dríade)",
     "features": [
       {
         "title": "Campo de batalha coberto de vegetação",
         "type": "Passive",
-        "description": "Houve uma batalha aqui. Um PJ pode fazer um teste de Instinto para identificar evidências dessa luta. Em um sucesso com Esperança, aprenda todas as três informações abaixo. Em um sucesso com Medo, aprenda dois. Em caso de falha, um PJ pode marcar um Estresse para aprender um e ganhar vantagem na próxima jogada de ação para investigar este ambiente. Um PJ com histórico ou experiência apropriado pode aprender detalhes adicionais e fazer uma pergunta complementar sobre a cena e obter uma resposta verdadeira, embora nem sempre completa. Detalhes: vestígios de uma batalha cobrem o chão, um tronco de árvore coberto de musgo é na verdade o cadáver de um ente, e as árvores ainda em pé são retorcidas de maneiras estranhas, como se por uma magia poderosa. Perguntas: Por que esses grupos entraram em conflito? Por que o bosque não é usado agora?"
+        "description": "Houve uma batalha aqui. Um PJ pode fazer um teste de Instinto para identificar evidências dessa luta. Em caso de sucesso com Esperança, aprenda todas as três informações abaixo. Em caso de sucesso com Medo, aprenda duas. Em caso de falha, um PJ pode marcar um Estresse para aprender um e ganhar vantagem no próximo teste de ação para investigar este ambiente. Um PJ com histórico ou Experiência apropriados pode aprender um detalhe adicional e fazer uma pergunta complementar sobre a cena e obter uma resposta verdadeira, embora nem sempre completa. Detalhes: vestígios de uma batalha cobrem o chão, um tronco de árvore coberto de musgo é na verdade o cadáver de um ente, e as árvores ainda em pé são retorcidas de maneiras estranhas, como se por uma magia poderosa. Perguntas: Por que esses grupos entraram em conflito? Por que o bosque não é usado agora?"
       },
       {
         "title": "Vinhas farpadas",
         "type": "Action",
-        "description": "Escolha um ponto dentro do bosque. Todos os alvos dentro do alcance de Muito perto desse ponto devem ter sucesso em um teste de Reação de Agilidade ou sofrer 1d8+3 de dano físico e se tornarem Imobilizado por vinhas farpadas. Imobilizado dura até serem libertados com um teste de Finesse ou de Força bem-sucedido ou causando pelo menos 6 de dano às vinhas. Perguntas: Quantas vinhas existem? Onde eles te pegam? Eles te puxam para baixo ou te levantam do chão?"
+        "description": "Escolha um ponto dentro do bosque. Todos os alvos dentro do alcance Muito perto desse ponto devem ter sucesso em um teste de Reação de Agilidade ou sofrer 1d8+3 de dano físico e ficar Imobilizados por vinhas farpadas. Imobilizado dura até serem libertados com um teste de Finesse ou de Força bem-sucedido ou causando pelo menos 6 de dano às vinhas. Perguntas: Quantas vinhas existem? Onde elas pegam você? Elas puxam você para baixo ou levantam você do chão?"
       },
       {
         "title": "Você não é bem-vindo aqui",
         "type": "Action",
-        "description": "Um Jovem Dríade, dois Soldados Silvestres e um número de treants menores igual ao número de PJ aparecem para confrontar o grupo por sua intrusão. Perguntas: O que os guardiões do bosque estão escondendo? Que ameaça à floresta o grupo poderia enfrentar para apaziguar a Dríade?"
+        "description": "Uma Jovem dríade, dois Soldados silvanos e um número de Treants menores igual ao número de PJ aparecem para confrontar o grupo por sua intrusão. Perguntas: O que os guardiões do bosque estão escondendo? Que ameaça à floresta o grupo poderia enfrentar para apaziguar a Dríade?"
       },
       {
         "title": "Profanador",
         "type": "Action",
-        "description": "Gaste um Medo para invocar um Elemental do Caos Menor atraído pelos ecos da violência e da discórdia. Eles aparecem na faixa Longe de um PJ escolhido e imediatamente levam o foco. Perguntas: De que cor a grama fica quando o elemental aparece? Como o caos deforma os insetos e pequenos animais selvagens dentro do bosque?"
+        "description": "Gaste um Medo para invocar um Elemental do Caos Menor atraído pelos ecos da violência e da discórdia. Ele aparece dentro do alcance Longe de um PJ escolhido e é imediatamente colocado em foco. Perguntas: De que cor a grama fica quando o elemental aparece? Como o caos deforma os insetos e pequenos animais selvagens dentro do bosque?"
       }
     ]
   },
@@ -33,39 +33,39 @@
     "name": "EMBOSCADOS",
     "tier": "Tier 1 Evento",
     "description": "Uma emboscada está preparada para pegar um grupo desprevenido.",
-    "impulses": "Sobrecarregar, dispersar, cercar",
+    "impulses": "Sobrepujar, dispersar, cercar",
     "difficulty": "Especial (veja Força relativa)",
     "potentialadversaries": "Qualquer",
     "features": [
       {
-        "title": "Força Relativa",
+        "title": "Força relativa",
         "type": "Passive",
         "description": "A Dificuldade deste ambiente é igual à do adversário com maior Dificuldade. Perguntas: Quem indica a emboscada? O que deixa claro que eles estão no comando?"
       },
       {
         "title": "Surpresa!",
         "type": "Action",
-        "description": "Os emboscadores se revelam ao grupo, você ganha 2 Medo e o foco imediatamente muda para um dos adversários emboscados. Perguntas: O que os emboscadores querem da festa? Como suas táticas na emboscada refletem isso?"
+        "description": "Os emboscadores se revelam ao grupo, você ganha 2 Medos e o foco passa imediatamente para um dos adversários emboscadores. Perguntas: O que os emboscadores querem do grupo? Como suas táticas na emboscada refletem isso?"
       }
     ]
   },
   "EMBOSCADORES": {
     "name": "EMBOSCADORES",
     "tier": "Tier 1 Evento",
-    "description": "Uma emboscada é armada pelo PJ para pegar adversários desavisados desprevenidos.",
-    "impulses": "Fuja, agrupe-se, proteja os mais vulneráveis",
+    "description": "Uma emboscada é armada pelos PJ para pegar adversários desprevenidos.",
+    "impulses": "Fugir, agrupar-se, proteger os mais vulneráveis",
     "difficulty": "Especial (veja Força relativa)",
     "potentialadversaries": "Qualquer",
     "features": [
       {
-        "title": "Força Relativa",
+        "title": "Força relativa",
         "type": "Passive",
-        "description": "A Dificuldade deste ambiente é igual à do adversário com maior Dificuldade. Perguntas: Qual adversário está menos preparado? Qual é o mais?"
+        "description": "A Dificuldade deste ambiente é igual à do adversário com maior Dificuldade. Perguntas: Qual adversário está menos preparado? Qual está mais?"
       },
       {
         "title": "De onde eles vieram?",
         "type": "Reaction",
-        "description": "Quando um PJ inicia a emboscada contra adversários desavisados, você perde 2 Medo e a primeira jogada de ataque que um PJ faz tem vantagem. Perguntas: O que os adversários estão fazendo quando a emboscada começa? Como isso afeta sua abordagem à luta?"
+        "description": "Quando um PJ inicia a emboscada contra adversários desavisados, você perde 2 Medos e o primeiro teste de ataque que um PJ faz tem vantagem. Perguntas: O que os adversários estão fazendo quando a emboscada começa? Como isso afeta sua abordagem à luta?"
       }
     ]
   },
@@ -73,7 +73,7 @@
     "name": "MERCADO MOVIMENTADO",
     "tier": "Tier 1 Social",
     "description": "O coração econômico do assentamento, com artesãos locais, comerciantes viajantes e clientes de todas as classes sociais.",
-    "impulses": "Compre na baixa e venda na alta, tente e seduza com produtos de perto e de longe",
+    "impulses": "Comprar na baixa e vender na alta, tentar e seduzir com produtos de perto e de longe",
     "difficulty": 10,
     "potentialadversaries": "Guardas (Guarda espadachim, Guarda-chefe), Ladrão mascarado, Comerciante",
     "features": [
@@ -83,19 +83,19 @@
         "description": "Um PJ pode ganhar vantagem em um teste de Presença oferecendo um punhado de ouro como parte da interação. Perguntas: Será aceita qualquer moeda ou somente moeda local? Quão abertos são os PJ ao oferecer este suborno?"
       },
       {
-        "title": "Descoberta Inesperada",
+        "title": "Descoberta inesperada",
         "type": "Action",
-        "description": "Revele ao PJ que um dos comerciantes tem algo que deseja ou precisa, como comida de sua casa, um livro raro, componentes mágicos, um mapa do tesouro duvidoso ou uma chave mágica. Perguntas: Que custo além do ouro o comerciante pedirá em troca desta raridade?"
+        "description": "Revele aos PJ que um dos comerciantes tem algo que eles desejam ou de que precisam, como comida de sua casa, um livro raro, componentes mágicos, um mapa do tesouro duvidoso ou uma chave mágica. Perguntas: Que custo além do ouro o comerciante pedirá em troca desta raridade?"
       },
       {
         "title": "Dedos leves",
         "type": "Action",
-        "description": "Um ladrão tenta roubar algo de um PJ. O PJ deve ter sucesso em um teste de Instinto para perceber o ladrão ou perder um item à escolha do Mestre enquanto o ladrão escapa para uma distância Perto. Para recuperar o item roubado, o PJ deve completar um Contagem regressiva de progresso (6) para perseguir o ladrão antes que o ladrão complete um Contagem regressiva de consequência (4) e escape para seu esconderijo. Perguntas: O que levou esta pessoa a furtar carteiras? Onde fica o esconderijo do ladrão e como ele evitou ser notado?"
+        "description": "Um ladrão tenta roubar algo de um PJ. O PJ deve ter sucesso em um teste de Instinto para perceber o ladrão ou perder um item à escolha do MJ enquanto o ladrão escapa para uma distância Perto. Para recuperar o item roubado, os PJ devem completar uma Contagem regressiva de progresso (6) para perseguir o ladrão antes que o ladrão complete uma Contagem regressiva de consequência (4) e escape para seu esconderijo. Perguntas: O que levou esta pessoa a furtar carteiras? Onde fica o esconderijo do ladrão e como ele evitou ser notado?"
       },
       {
         "title": "A multidão se fecha",
         "type": "Reaction",
-        "description": "Quando um dos PJ se separa do grupo, a multidão muda e os isola da festa. Perguntas: Para onde o movimento da multidão os leva? Como eles se sentem por estarem sozinhos, mas cercados?"
+        "description": "Quando um dos PJ se separa do grupo, a multidão se desloca e o isola do grupo. Perguntas: Para onde o movimento da multidão o leva? Como ele se sente por estar sozinho, mas cercado?"
       }
     ]
   },
@@ -103,49 +103,49 @@
     "name": "SUBIDA PELO PENHASCO",
     "tier": "Tier 1 Travessia",
     "description": "Um penhasco íngreme e rochoso, alto o suficiente para tornar a travessia perigosa.",
-    "impulses": "Lance os despreparados para uma desgraça rochosa, atraia as pessoas com a promessa do que está no topo",
+    "impulses": "Lançar os despreparados para uma desgraça rochosa, atrair as pessoas com a promessa do que está no topo",
     "difficulty": 12,
-    "potentialadversaries": "Constructo, Defensor da Raiz Profunda, Escorpião Gigante, Cobra de Vidro",
+    "potentialadversaries": "Construto, Defensor de raiz profunda, Escorpião gigante, Serpente de vidro",
     "features": [
       {
         "title": "A subida",
         "type": "Passive",
-        "description": "Subir o penhasco usa um Contagem regressiva de progresso (12). Ele desce de acordo com os seguintes critérios quando o PJ faz uma jogada de ação para subir: Sucesso crítico, marca para baixo 3; Sucesso com Esperança, marque 2; Sucesso com Medo, marque 1; Falha com Esperança, sem avanço; Falha com Medo, marque 1. Quando a contagem regressiva começar, o grupo chegou ao topo do penhasco. Perguntas: Em que formações estranhas as pedras estão dispostas? Que avisos sinistros os aventureiros anteriores deixaram?"
+        "description": "Subir o penhasco usa uma Contagem regressiva de progresso (12). Ela diminui de acordo com os seguintes critérios quando os PJ fazem um teste de ação para escalar: Sucesso crítico, diminua 3; Sucesso com Esperança, diminua 2; Sucesso com Medo, diminua 1; Falha com Esperança, sem avanço; Falha com Medo, aumente 1. Quando a contagem regressiva for ativada, o grupo chegou ao topo do penhasco. Perguntas: Em que formações estranhas as pedras estão dispostas? Que avisos sinistros os aventureiros anteriores deixaram?"
       },
       {
         "title": "Pitons deixados para trás",
         "type": "Passive",
-        "description": "Os escaladores anteriores deixaram para trás grandes hastes de metal que os escaladores podem usar para auxiliar na subida. Se um PJ usando os pitons falhar em um teste de ação para escalar, ele poderá marcar um Estresse em vez de marcar a contagem regressiva. Perguntas: O que a forma e o material desses pitons dizem sobre os escaladores anteriores? A que distância eles estão um do outro?"
+        "description": "Os escaladores anteriores deixaram para trás grandes hastes de metal que os escaladores podem usar para auxiliar na subida. Se um PJ usando os pitons falhar em um teste de ação para escalar, ele poderá marcar um Estresse em vez de aumentar a contagem regressiva. Perguntas: O que a forma e o material desses pitons dizem sobre os escaladores anteriores? A que distância eles estão um do outro?"
       },
       {
         "title": "Queda",
         "type": "Action",
-        "description": "Gaste um Medo para fazer com que o apoio de mão de um PJ falhe, caindo em direção ao chão. Se eles não forem salvos na próxima ação, eles atingem o solo e aumentam a contagem regressiva em 2. O PJ leva 1d12 dano físico se a contagem regressiva estiver entre 8 e 12, 2d12 entre 4 e 7 e 3d12 em 3 ou menos. Perguntas: Como você pode saber que muitos outros já caíram aqui antes? O que vive nessas paredes que pode tentar assustar os aventureiros e fazê-los cair em uma refeição fácil?"
+        "description": "Gaste um Medo para fazer com que o apoio de mão de um PJ falhe, fazendo-o despencar em direção ao chão. Se ele não for salvo na próxima ação, atinge o chão e a contagem regressiva aumenta em 2. O PJ recebe 1d12 de dano físico se a contagem regressiva estiver entre 8 e 12, 2d12 entre 4 e 7 e 3d12 em 3 ou menos. Perguntas: Como você pode saber que muitos outros já caíram aqui antes? O que vive nessas paredes que pode tentar assustar os aventureiros para que caiam e virem uma refeição fácil?"
       }
     ]
   },
   "TAVERNA LOCAL": {
     "name": "TAVERNA LOCAL",
     "tier": "Tier 1 Social",
-    "description": "Uma animada taberna que serve de centro social para a sua cidade.",
+    "description": "Uma animada taverna que serve de centro social para a sua cidade.",
     "impulses": "Oferecer oportunidades para aventureiros, nutrir a comunidade",
     "difficulty": 10,
-    "potentialadversaries": "Guardas (Guarda espadachim, Guarda-chefe), Mercenários (Hostigador, Mercenário, Lâmina arcana, Mestre de armas), Comerciante",
+    "potentialadversaries": "Guardas (Guarda espadachim, Guarda-chefe), Mercenários (Fustigador, Mercenário, Lâmina arcana, Mestre de armas), Comerciante",
     "features": [
       {
         "title": "Qual é o assunto da cidade?",
         "type": "Passive",
-        "description": "Um PJ pode perguntar ao barman, à equipe ou aos clientes sobre eventos locais, rumores e trabalho potencial com um teste de Presença. Em caso de sucesso, eles podem escolher dois dos detalhes abaixo para aprender, ou três se tiverem sucesso crítico. Em caso de falha, eles podem escolher um e marcar um Estresse enquanto o local continua falando sobre algo irrelevante. Detalhes: um boato fascinante com uma conexão com o passado de PJ, um trabalho promissor para o grupo envolvendo uma ameaça ou situação próxima, folclore local relacionado a algo que eles viram ou fofocas da cidade que sugerem um problema comunitário. Perguntas: Quem tem que tipo de informação? Que fofocas os moradores locais começam a espalhar sobre o PJ?"
+        "description": "Um PJ pode perguntar ao barman, à equipe ou aos clientes sobre eventos locais, rumores e trabalho potencial com um teste de Presença. Em caso de sucesso, ele pode escolher dois dos detalhes abaixo para aprender, ou três se tiver sucesso crítico. Em caso de falha, ele pode escolher um e marcar um Estresse enquanto o morador local continua falando sobre algo irrelevante. Detalhes: um boato fascinante com uma conexão com o passado de um PJ, um trabalho promissor para o grupo envolvendo uma ameaça ou situação próxima, folclore local relacionado a algo que eles viram ou fofocas da cidade que sugerem um problema comunitário. Perguntas: Quem tem que tipo de informação? Que fofocas os moradores locais começam a espalhar sobre os PJ?"
       },
       {
         "title": "Cante por sua ceia",
         "type": "Passive",
-        "description": "Um PJ pode se apresentar uma vez para os convidados fazendo um teste de Presença. Em caso de sucesso, eles ganham 1d4 punhados de ouro, ou 2d4 se obtiverem sucesso crítico. Em caso de falha, eles marcam Estresse. Perguntas: Que peça você toca? O que essa peça significa para você? Quando foi a última vez que você tocou para uma multidão?"
+        "description": "Um PJ pode se apresentar uma vez para os convidados fazendo um teste de Presença. Em caso de sucesso, ele ganha 1d4 punhados de ouro, ou 2d4 se obtiver sucesso crítico. Em caso de falha, ele marca um Estresse. Perguntas: Que peça você toca? O que essa peça significa para você? Quando foi a última vez que você tocou para uma multidão?"
       },
       {
-        "title": "Estranho Misterioso",
+        "title": "Estranho misterioso",
         "type": "Action",
-        "description": "Revele um estranho escondendo sua identidade, escondido em uma cabine sombreada. Perguntas: O que eles querem? Qual é a impressão deles sobre o PJ? Que maneirismos ou acessórios eles têm?"
+        "description": "Revele um estranho escondendo sua identidade, à espreita em uma mesa reservada na penumbra. Perguntas: O que eles querem? Qual é a impressão deles sobre os PJ? Que maneirismos ou acessórios eles têm?"
       },
       {
         "title": "Alguém vem à cidade",
@@ -155,7 +155,7 @@
       {
         "title": "Luta de bar!",
         "type": "Action",
-        "description": "Gaste um Medo para que uma briga de bar comece na taverna. Quando um PJ tenta se mover pela taverna enquanto a luta persiste, ele deve ter sucesso em Agilidade ou teste de Presença ou receber 1d6+2 dano físico de um golpe selvagem ou objeto arremessado. Um PJ pode tentar ativar esse recurso obtendo sucesso em uma jogada de ação que provocaria os clientes da taverna. Perguntas: Quem começou a luta? O que será necessário para pará-lo?"
+        "description": "Gaste um Medo para que uma briga de bar comece na taverna. Quando um PJ tenta se mover pela taverna enquanto a luta persiste, ele deve ter sucesso em um teste de Agilidade ou de Presença ou receber 1d6+2 de dano físico de um golpe selvagem ou objeto arremessado. Um PJ pode tentar ativar esse recurso obtendo sucesso em um teste de ação que provocaria os clientes da taverna. Perguntas: Quem começou a luta? O que será necessário para pará-la?"
       }
     ]
   },
@@ -163,14 +163,14 @@
     "name": "VILA DE FRONTEIRA",
     "tier": "Tier 1 Social",
     "description": "Uma pequena cidade nos arredores de uma nação ou região, perto de masmorras, tumbas ou outros destinos de aventura.",
-    "impulses": "Conduza os desesperados à destruição certa, lucre com a esperança irregular",
+    "impulses": "Conduzir os desesperados à destruição certa, lucrar com a esperança esfarrapada",
     "difficulty": 12,
-    "potentialadversaries": "Bandidos da Faca Serrilhada (Bruxo, Quebra-joelhos, Lacaio, Tenente, Sombra, Atirador de elite), Ladrão mascarado, Comerciante",
+    "potentialadversaries": "Bandidos da Faca Serrilhada (Bruxo, Quebra-joelhos, Capanga, Tenente, Sombra, Atirador de elite), Ladrão mascarado, Comerciante",
     "features": [
       {
         "title": "Abundam os rumores",
         "type": "Passive",
-        "description": "A fofoca é a moeda que viaja mais rápido no reino. Um PJ pode perguntar sobre eventos importantes fazendo um teste de Presença. O que eles aprendem depende do resultado do seu teste. Sucesso crítico: aprenda sobre dois eventos importantes e faça uma pergunta complementar sobre um dos rumores para obter uma resposta verdadeira, embora nem sempre completa. Sucesso com Esperança: aprenda sobre dois eventos, pelo menos um dos quais é relevante para a história do personagem. Sucesso com Medo: aprenda um boato alarmante relacionado à origem do personagem. Qualquer falha: os habitantes locais respondem mal às suas perguntas; o PJ deve marcar um Estresse para saber um boato relevante. Perguntas: Que novidades o PJ traz que poderiam repassar aos viajantes curiosos? O que os moradores locais pensam sobre esses eventos?"
+        "description": "A fofoca é a moeda que viaja mais rápido no reino. Um PJ pode perguntar sobre eventos importantes fazendo um teste de Presença. O que eles aprendem depende do resultado do seu teste. Sucesso crítico: aprenda sobre dois eventos importantes e faça uma pergunta complementar sobre um dos rumores para obter uma resposta verdadeira, embora nem sempre completa. Sucesso com Esperança: aprenda sobre dois eventos, pelo menos um dos quais é relevante para a história do personagem. Sucesso com Medo: aprenda um boato alarmante relacionado à origem do personagem. Qualquer falha: os habitantes locais respondem mal às suas perguntas; o PJ deve marcar um Estresse para saber um boato relevante. Perguntas: Que novidades os PJ trazem que poderiam repassar aos viajantes curiosos? O que os moradores locais pensam sobre esses eventos?"
       },
       {
         "title": "Sociedade da Bússola Quebrada",
@@ -178,19 +178,19 @@
         "description": "Uma sociedade de aventureiros mantém uma sede aqui, onde os heróis trocam ostentações e rumores, bebem por seus sucessos imaginados e planejam minar seus rivais. Perguntas: Quais são as ostentações dos aventureiros daqui e quais você acha que são verdadeiras?"
       },
       {
-        "title": "Grupo Rival",
+        "title": "Grupo rival",
         "type": "Passive",
-        "description": "Outro grupo de aventureiros está aqui, buscando o mesmo tesouro ou pistas que o PJ. Perguntas: Qual PJ tem conexão com um dos membros do grupo rival? Eles se aproximam do PJ primeiro ou esperam que o PJ se mova?"
+        "description": "Outro grupo de aventureiros está aqui, buscando o mesmo tesouro ou pistas que os PJ. Perguntas: Qual PJ tem conexão com um dos membros do grupo rival? Eles se aproximam do PJ primeiro ou esperam que o PJ aja?"
       },
       {
         "title": "Seria uma pena se algo acontecesse com sua loja",
         "type": "Action",
-        "description": "O PJ testemunha agentes de um chefe do crime local saqueando uma loja de produtos em geral. Perguntas: Que problemas causará se o PJ intervir?"
+        "description": "Os PJ testemunham agentes de um chefe do crime local extorquindo uma loja de produtos em geral. Perguntas: Que problemas causará se os PJ intervierem?"
       },
       {
-        "title": "Lugar Errado, Hora Errada",
+        "title": "Lugar errado, hora errada",
         "type": "Reaction",
-        "description": "À noite, ou quando o grupo estiver sozinho em um beco, você pode gastar um Medo para apresentar um grupo de ladrões que tentam roubá-los. Os ladrões aparecem na faixa Perto de um PJ escolhido e incluem um Quebra-joelhos da Faca Serrilhada, tantos Lacaios quantos PJ e um Tenente. Para um grupo maior, adicione um Bruxo ou Atirador de elite. Perguntas: Que detalhes mostram ao grupo que essas pessoas são ex-aventureiros desesperados?"
+        "description": "À noite, ou quando o grupo estiver sozinho em um beco, você pode gastar um Medo para apresentar um grupo de ladrões que tentam roubá-los. Os ladrões aparecem a alcance Perto de um PJ escolhido e incluem um Quebra-joelhos da Faca Serrilhada, tantos Capangas quantos forem os PJ e um Tenente. Para um grupo maior, adicione um Bruxo ou Atirador de elite. Perguntas: Que detalhes mostram ao grupo que essas pessoas são ex-aventureiros desesperados?"
       }
     ]
   },
@@ -200,52 +200,52 @@
     "description": "Um rio rápido, sem ponte, profundo o suficiente para arrastar a maioria das pessoas.",
     "impulses": "Barrar a travessia, levar embora os despreparados, dividir a terra",
     "difficulty": 10,
-    "potentialadversaries": "Bestas (Urso, Serpente de vidro), Bandidos da Faca Serrilhada (Bruxo, Quebra-joelhos, Lacaio, Tenente, Sombra, Atirador de elite)",
+    "potentialadversaries": "Bestas (Urso, Serpente de vidro), Bandidos da Faca Serrilhada (Bruxo, Quebra-joelhos, Capanga, Tenente, Sombra, Atirador de elite)",
     "features": [
       {
-        "title": "Travessia Perigosa",
+        "title": "Travessia perigosa",
         "type": "Passive",
-        "description": "Cruzar o rio exige que o grupo complete um Contagem regressiva de progresso (4). Um PJ que falha com Medo é imediatamente alvo da ação Correnteza sem exigir que um Medo seja gasto no recurso. Perguntas: Algum dos PJ já vadeou rios como este antes? Algum deles tem medo de se afogar?"
+        "description": "Cruzar o rio exige que o grupo complete uma Contagem regressiva de progresso (4). Um PJ que falha com Medo é imediatamente alvo da ação Correnteza sem exigir que um Medo seja gasto no recurso. Perguntas: Algum dos PJ já vadeou rios como este antes? Algum deles tem medo de se afogar?"
       },
       {
-        "title": "Ressaca",
+        "title": "Correnteza",
         "type": "Action",
-        "description": "Gaste um Medo para pegar um PJ na ressaca. Eles devem fazer um teste de Reação de Agilidade. Em caso de falha, eles sofrem 1d6+1 de dano físico e são movidos uma distância Perto rio abaixo, tornando-se Vulnerável até saírem do rio. Em caso de sucesso, eles devem marcar um Estresse. Perguntas: Que bugigangas e bugigangas estão no fundo do leito do rio? Os predadores nadam nesses rios?"
+        "description": "Gaste um Medo para pegar um PJ na correnteza. Ele deve fazer um teste de Reação de Agilidade. Em caso de falha, ele sofre 1d6+1 de dano físico e é movido uma distância Perto rio abaixo, ficando Vulnerável até sair do rio. Em caso de sucesso, ele deve marcar um Estresse. Perguntas: Que bugigangas e quinquilharias estão no fundo do leito do rio? Os predadores nadam nesses rios?"
       },
       {
-        "title": "Caçador de Pacientes",
+        "title": "Caçador paciente",
         "type": "Action",
-        "description": "Gaste um Medo para invocar uma Cobra de Vidro dentro do alcance Perto de um PJ escolhido. A Cobra aparece dentro ou perto do rio e imediatamente toma o foco para usar sua ação Serpente giratória. Perguntas: Que tesouros a fera tem em sua toca? Quais viajantes já foram vítimas desse predador?"
+        "description": "Gaste um Medo para invocar uma Serpente de vidro dentro do alcance Perto de um PJ escolhido. A Serpente aparece dentro ou perto do rio e é imediatamente colocada em foco para usar sua ação Serpente giratória. Perguntas: Que tesouros a fera tem em sua toca? Quais viajantes já foram vítimas desse predador?"
       }
     ]
   },
   "RITUAL DO CULTO": {
     "name": "RITUAL DO CULTO",
     "tier": "Tier 2 Evento",
-    "description": "Um culto Decaído se reúne em torno de um sigilo dos deuses derrotados e de uma fogueira que queima em um tom doentio de verde.",
-    "impulses": "Profane a terra, una o Reino Mortal com os Círculos Abaixo",
+    "description": "Um culto dos Caídos se reúne em torno de um selo dos deuses derrotados e de uma fogueira que queima em um tom doentio de verde.",
+    "impulses": "Profanar a terra, unir o Reino Mortal com os Círculos Abaixo",
     "difficulty": 14,
-    "potentialadversaries": "Culto dos Caídos (Adepto do culto, Presa do culto, Iniciado do culto, Guardião de segredos)",
+    "potentialadversaries": "Culto dos Caídos (Adepto do culto, Presa do culto, Iniciado de culto, Guardião de segredos)",
     "features": [
       {
-        "title": "Terreno Profanado",
+        "title": "Terreno profanado",
         "type": "Passive",
-        "description": "Cultistas dedicaram este lugar aos Deuses Caídos, e sua influência nefasta se infiltra nele. Reduza o Dado de Esperança dos PJ para d10 enquanto estiver neste ambiente. A profanação pode ser removida com um Contagem regressiva de progresso (6). Perguntas: Como o PJ percebe pela primeira vez que algo está errado neste lugar? Que medos ressurgem enquanto a esperança é mantida sob controle?"
+        "description": "Cultistas dedicaram este lugar aos Deuses Caídos, e sua influência nefasta se infiltra nele. Reduza o Dado de Esperança dos PJ para d10 enquanto estiverem neste ambiente. A profanação pode ser removida com uma Contagem regressiva de progresso (6). Perguntas: Como os PJ percebem pela primeira vez que algo está errado neste lugar? Que medos ressurgem enquanto a esperança é mantida sob controle?"
       },
       {
-        "title": "Poder Blasfemo",
+        "title": "Poder blasfemo",
         "type": "Action",
-        "description": "Uma parte do poder do ritual é desviada para um membro do culto para combater intrusos. Escolha um adversário para ficar imbuído de magia terrível até que a cena termine ou eles sejam derrotados. Um adversário Imbuído imediatamente toma o foco e ganha um dos seguintes benefícios, ou todos os três se você gastar um Medo: vantagem em todos os ataques, 1d10 de dano extra em um ataque bem-sucedido e Implacável (2) – Passiva: este adversário pode ser colocado em foco até duas vezes por turno do MJ e Medo é gasto normalmente parpara ponerlo en foco. Perguntas: Como a aparência do inimigo muda? Que medos seus golpes trazem à tona?"
+        "description": "Uma parte do poder do ritual é desviada para um membro do culto para combater intrusos. Escolha um adversário para ficar imbuído de magia terrível até que a cena termine ou ele seja derrotado. Um adversário Imbuído é imediatamente colocado em foco e ganha um dos seguintes benefícios, ou todos os três se você gastar um Medo: vantagem em todos os ataques, 1d10 de dano extra com um ataque bem-sucedido e Implacável (2) – Passiva: este adversário pode ser colocado em foco até duas vezes por turno do MJ e Medo é gasto normalmente para colocá-lo em foco. Perguntas: Como a aparência do inimigo muda? Que medos seus golpes trazem à tona?"
       },
       {
-        "title": "A Invocação",
+        "title": "A invocação",
         "type": "Reaction",
-        "description": "Contagem regressiva (6). Quando o PJ entrar em cena ou o culto iniciar o ritual de convocação de um demônio, ative a contagem regressiva. Designe um adversário para liderar o ritual. A contagem regressiva diminui quando um PJ rola com Medo. Quando for ativado, convoque um Demônio Menor dentro do alcance Muito perto do líder do ritual. Se o líder for derrotado, a contagem regressiva termina sem efeito, pois o ritual falha. Perguntas: O que o culto fará com esse demônio controlado se tiver sucesso? O que eles tentarão convocar a seguir?"
+        "description": "Contagem regressiva (6). Quando os PJ entrarem em cena ou o culto iniciar o ritual de convocação de um demônio, ative a contagem regressiva. Designe um adversário para liderar o ritual. A contagem regressiva diminui quando um PJ rola com Medo. Quando for ativada, convoque um Demônio menor dentro do alcance Muito perto do líder do ritual. Se o líder for derrotado, a contagem regressiva termina sem efeito, pois o ritual falha. Perguntas: O que o culto fará com esse demônio controlado se tiver sucesso? O que eles tentarão convocar a seguir?"
       },
       {
-        "title": "Complete o Ritual",
+        "title": "Complete o ritual",
         "type": "Reaction",
-        "description": "Se o líder do ritual for alvo de um ataque ou feitiço, um aliado dentro do alcance Muito perto dele pode marcar um Estresse para ser alvo desse ataque ou feitiço. Perguntas: Qual é a sensação de ver tal devoção voltada para a busca do medo e da dominação?"
+        "description": "Se o líder do ritual for alvo de um ataque ou feitiço, um aliado dentro do alcance Muito perto dele pode marcar um Estresse para ser alvo desse ataque ou feitiço em seu lugar. Perguntas: Qual é a sensação de ver tal devoção voltada para a busca do medo e da dominação?"
       }
     ]
   },
@@ -253,29 +253,29 @@
     "name": "TEMPLO SAGRADO",
     "tier": "Tier 2 Social",
     "description": "Um templo movimentado, mas bem cuidado, que oferece cura e realiza serviços regulares, supervisionados por um sacerdote ou serafim.",
-    "impulses": "Conecte o Reino Mortal com as Relíquias Acima, exiba o poder do divino, forneça ajuda e socorro aos fiéis",
+    "impulses": "Conectar o Reino Mortal com os Santuários Superiores, exibir o poder do divino, fornecer ajuda e socorro aos fiéis",
     "difficulty": 13,
     "potentialadversaries": "Guardas (Guarda arqueiro, Guarda espadachim, Guarda-chefe)",
     "features": [
       {
-        "title": "Um Lugar de Cura",
+        "title": "Um lugar de cura",
         "type": "Passive",
-        "description": "Um PJ que descansa no Templo Sagrado limpa automaticamente todo o HP. Perguntas: Qual é o cheiro do incenso? Que tipos de músicas os acólitos cantam?"
+        "description": "Um PJ que descansa no Templo Sagrado limpa automaticamente todos os PV. Perguntas: Qual é o cheiro do incenso? Que tipos de músicas os acólitos cantam?"
       },
       {
-        "title": "Orientação Divina",
+        "title": "Orientação divina",
         "type": "Passive",
-        "description": "Um PJ que ora a uma divindade enquanto está no Templo Sagrado pode fazer um teste de Instinto para receber respostas. Se o deus que eles imploram não for bem-vindo neste templo, a rolagem é feita com desvantagem. Sucesso crítico: o PJ ganha informações claras e 1d4 Esperança, que pode ser distribuída entre o grupo se eles compartilharem a visão e orientação que receberam. Sucesso com Esperança: o PJ recebe informações claras. Sucesso com Medo: o PJ recebe breves lampejos de percepção e uma impressão emocional que transmite uma resposta. Qualquer falha: o PJ recebe apenas flashes vagos, mas pode marcar um Estresse para receber uma imagem nítida sem contexto. Perguntas: Qual é a sensação ao ser tocado por esta visão? Que sentimento permanece depois que as imagens passam?"
+        "description": "Um PJ que ora a uma divindade enquanto está no Templo Sagrado pode fazer um teste de Instinto para receber respostas. Se o deus a quem ele implora não for bem-vindo neste templo, o teste é feito com desvantagem. Sucesso crítico: o PJ ganha informações claras e 1d4 Esperanças, que podem ser distribuídas entre o grupo se ele compartilhar a visão e a orientação que recebeu. Sucesso com Esperança: o PJ recebe informações claras. Sucesso com Medo: o PJ recebe breves lampejos de percepção e uma impressão emocional que transmite uma resposta. Qualquer falha: o PJ recebe apenas lampejos vagos, mas pode marcar um Estresse para receber uma imagem nítida sem contexto. Perguntas: Qual é a sensação ao ser tocado por esta visão? Que sentimento permanece depois que as imagens passam?"
       },
       {
-        "title": "Esperança Implacável",
+        "title": "Esperança implacável",
         "type": "Reaction",
         "description": "Uma vez por cena, cada PJ pode marcar um Estresse para transformar um resultado com Medo em um resultado com Esperança. Perguntas: Com quais emoções ou memórias você se conecta quando o medo surge?"
       },
       {
-        "title": "Censura Divina",
+        "title": "Censura divina",
         "type": "Reaction",
-        "description": "Quando os PJ invadiram, blasfemaram ou ofenderam o clero, você pode gastar um Medo para convocar um Alto Serafim e 1d4 Guardas espadachins dentro do alcance Perto do sacerdote sênior para reforçar sua vontade. Perguntas: Que símbolos ou ícones eles carregam que sinalizam que são agentes ungidos da divindade? Quem lidera o grupo e o que os levou a esse chamado?"
+        "description": "Quando os PJ tiverem invadido, blasfemado ou ofendido o clero, você pode gastar um Medo para convocar um Alto Serafim e 1d4 Guardas espadachins dentro do alcance Perto do sacerdote sênior para reforçar sua vontade. Perguntas: Que símbolos ou ícones eles carregam que sinalizam que são agentes ungidos da divindade? Quem lidera o grupo e o que os levou a esse chamado?"
       }
     ]
   },
@@ -283,94 +283,94 @@
     "name": "CIDADE ASSOMBRADA",
     "tier": "Tier 2 Exploração",
     "description": "Uma cidade abandonada povoada pelos espíritos inquietos de épocas passadas.",
-    "impulses": "Desorientar e desorientar, repetir apocalipses públicos e pessoais",
+    "impulses": "Despistar e desorientar, repetir apocalipses públicos e pessoais",
     "difficulty": 14,
     "potentialadversaries": "Fantasmas (Arqueiro espectral, Capitão espectral, Guardião espectral), versões fantasmagóricas de outros adversários (ver Forma fantasmagórica)",
     "features": [
       {
-        "title": "Conhecimento Enterrado",
+        "title": "Conhecimento enterrado",
         "type": "Passive",
-        "description": "A cidade tem inúmeros mistérios para desvendar. Um PJ que busca conhecimento sobre a cidade caída pode fazer um Instinto ou teste de Conhecimento para aprender sobre este lugar e descobrir itens potencialmente assombrados. Sucesso crítico: obtenha informações valiosas e um item útil relacionado. Sucesso com Esperança: obtenha informações valiosas. Sucesso com Medo: descubra informações vagas ou incompletas. Qualquer falha: marque um Estresse para encontrar uma pista após uma pesquisa exaustiva. Perguntas: Que maiores segredos a cidade contém? Por que tantos fantasmas permaneceram aqui? Que aventureiros condenados já tiveram um destino ruim aqui?"
+        "description": "A cidade tem inúmeros mistérios para desvendar. Um PJ que busca conhecimento sobre a cidade caída pode fazer um teste de Instinto ou de Conhecimento para aprender sobre este lugar e descobrir itens potencialmente assombrados. Sucesso crítico: obtenha informações valiosas e um item útil relacionado. Sucesso com Esperança: obtenha informações valiosas. Sucesso com Medo: descubra informações vagas ou incompletas. Qualquer falha: marque um Estresse para encontrar uma pista após uma pesquisa exaustiva. Perguntas: Que maiores segredos a cidade contém? Por que tantos fantasmas permaneceram aqui? Que aventureiros condenados já tiveram um destino ruim aqui?"
       },
       {
-        "title": "Forma Fantasmagórica",
+        "title": "Forma fantasmagórica",
         "type": "Passive",
-        "description": "Os adversários que aparecem aqui têm uma forma fantasmagórica. Eles têm resistência a dano físico e podem marcar um Estresse para mover-se até o alcance Perto através de objetos sólidos. Perguntas: Que lesões em sua forma física influenciam a causa da morte? Que propósito não cumprido os mantém no Plano Mortal?"
+        "description": "Os adversários que aparecem aqui têm uma forma fantasmagórica. Eles têm resistência a dano físico e podem marcar um Estresse para mover-se até o alcance Perto através de objetos sólidos. Perguntas: Que lesões em sua forma física revelam a causa de sua morte? Que propósito não cumprido os mantém no Plano Mortal?"
       },
       {
         "title": "Becos sem saída",
         "type": "Action",
-        "description": "Os fantasmas de uma era anterior manifestam cenas de uma época passada, como um festival de rua, uma revolução ou um assalto. Essas assombrações mudam o traçado da cidade ao redor do PJ, bloqueando o caminho atrás deles, forçando um desvio ou apresentando-lhes um desafio, como confundi-los com ladrões rivais durante o assalto. Perguntas: O que os fantasmas querem de você? O que você precisa deles?"
+        "description": "Os fantasmas de uma era anterior manifestam cenas de uma época passada, como um festival de rua, uma revolução ou um assalto. Essas assombrações mudam o traçado da cidade ao redor dos PJs, bloqueando o caminho atrás deles, forçando um desvio ou apresentando-lhes um desafio, como confundi-los com ladrões rivais durante o assalto. Perguntas: O que os fantasmas querem de você? O que você precisa deles?"
       },
       {
         "title": "Apocalipse de outrora",
         "type": "Action",
-        "description": "Gaste um Medo para manifestar o eco de um desastre passado que devastou a cidade. Ative um Contagem regressiva de progresso (5) enquanto o desastre se repete em torno do PJ. Para completar a contagem regressiva e escapar da catástrofe, o PJ deve superar ameaças como incêndios violentos, debandada de civis, desabamento de edifícios ou ruas em ruínas, enquanto relembra a história e encontra pistas para escapar do inevitável. Perguntas: Foi este o desastre que levou ao abandono da cidade? O que se sabe sobre esse desastre e como isso poderia ajudar o PJ a escapar?"
+        "description": "Gaste um Medo para manifestar o eco de um desastre passado que devastou a cidade. Ative uma Contagem regressiva de progresso (5) enquanto o desastre se repete em torno dos PJs. Para completar a contagem regressiva e escapar da catástrofe, os PJs devem superar ameaças como incêndios violentos, debandada de civis, desabamento de edifícios ou ruas em ruínas, enquanto relembram a história e encontram pistas para escapar do inevitável. Perguntas: Foi este o desastre que levou ao abandono da cidade? O que se sabe sobre esse desastre e como isso poderia ajudar os PJs a escapar?"
       }
     ]
   },
   "PASSAGEM MONTANHOSA": {
     "name": "PASSAGEM MONTANHOSA",
     "tier": "Tier 2 Travessia",
-    "description": "Picos rochosos que perfuram as nuvens, com um caminho sinuoso subindo e subindo através de muitos ziguezagues.",
-    "impulses": "Exerça um preço arrepiante em suprimentos e resistência, revele adulterações mágicas, desacelere as viagens",
+    "description": "Picos rochosos que perfuram as nuvens, com um caminho sinuoso subindo e atravessando a montanha em muitos ziguezagues.",
+    "impulses": "Cobrar um preço arrepiante em suprimentos e resistência, revelar adulterações mágicas, desacelerar as viagens",
     "difficulty": 15,
-    "potentialadversaries": "Bestas (Urso, Águia gigante, Serpente de vidro), Crânio do caos, Minotauro demolidor, Caçador mortal",
+    "potentialadversaries": "Bestas (Urso, Águia gigante, Serpente de vidro), Crânio do caos, Minotauro destruidor, Caçador de mortais",
     "features": [
       {
-        "title": "Sigilos Gravados",
+        "title": "Sigilos gravados",
         "type": "Passive",
-        "description": "Grandes marcas e gravuras foram feitas na encosta da montanha. Um PJ com experiência ou experiência relevante os identifica como magia climática, aumentando a força dos ventos gelados. Um PJ que tenha sucesso em um teste de Conhecimento pode recuperar informações sobre os sigilos, informações potenciais sobre seus criadores e o conhecimento de como dissipá-los. Se um PJ obtiver sucesso crítico, ele reconhece que os sigilos são de um estilo criado por encantadores montanhosos e ganha vantagem em um teste para dissipar os sigilos. Perguntas: Quem lançou esse encantamento? Eles estão por perto? Por que eles queriam que o tempo fosse mais assustador?"
+        "description": "Grandes marcas e gravuras foram feitas na encosta da montanha. Um PJ com antecedentes ou Experiência relevantes os identifica como magia climática, aumentando a força dos ventos gelados. Um PJ que tenha sucesso em um teste de Conhecimento pode recordar informações sobre os sigilos, informações potenciais sobre seus criadores e o conhecimento de como dissipá-los. Se um PJ obtiver sucesso crítico, ele reconhece que os sigilos são de um estilo criado por encantadores das cordilheiras e ganha vantagem em um teste para dissipar os sigilos. Perguntas: Quem lançou esse encantamento? Eles estão por perto? Por que eles queriam que o tempo fosse mais assustador?"
       },
       {
         "title": "Avalanche",
         "type": "Action",
-        "description": "Gaste um Medo para esculpir a montanha com uma torrente gelada, causando uma avalanche. Todos os PJ em seu caminho devem ter sucesso em um Agility ou teste de Reação de Força ou serão derrubados e carregados montanha abaixo. Um PJ usando corda, pitons ou outro equipamento de escalada ganha vantagem neste teste. Os alvos que falham são derrubados montanha abaixo até o alcance Longe, recebem 2d20 dano físico e devem marcar um Estresse. Os alvos bem-sucedidos devem marcar um Estresse. Perguntas: Como o PJ tenta resistir à avalanche? Que abordagem os personagens adotam para se encontrarem quando seus companheiros descem a montanha?"
+        "description": "Gaste um Medo para esculpir a montanha com uma torrente gelada, causando uma avalanche. Todos os PJ em seu caminho devem ter sucesso em um teste de Reação de Agilidade ou de Força ou serão derrubados e carregados montanha abaixo. Um PJ usando corda, pitons ou outro equipamento de escalada ganha vantagem neste teste. Os alvos que falham são derrubados montanha abaixo até o alcance Longe, recebem 2d20 de dano físico e devem marcar um Estresse. Os alvos bem-sucedidos devem marcar um Estresse. Perguntas: Como os PJs tentam resistir à avalanche? Que abordagem os personagens adotam para se encontrarem quando seus companheiros despencam montanha abaixo?"
       },
       {
-        "title": "Ninho de Raptores",
+        "title": "Ninho de raptores",
         "type": "Reaction",
-        "description": "Quando o PJ entra nos campos de caça dos raptores, duas Águias Gigantes aparecem no alcance Muito longe de um PJ escolhido, identificando o PJ como provável presa. Perguntas: Quanto tempo se passou desde a última vez que as águias encontraram uma presa? Eles têm ovos no ninho ou filhotes ainda jovens?"
+        "description": "Quando os PJs entram nos campos de caça dos raptores, duas Águias gigantes aparecem a alcance Muito longe de um PJ escolhido, identificando os PJs como prováveis presas. Perguntas: Quanto tempo se passou desde a última vez que as águias encontraram uma presa? Elas têm ovos no ninho ou filhotes ainda jovens?"
       },
       {
-        "title": "Ventos Gelados",
+        "title": "Ventos gelados",
         "type": "Reaction",
-        "description": "Contagem regressiva (Loop 4). Quando o PJ entrar na passagem da montanha, ative a contagem regressiva. Quando é acionado, todos os personagens que viajam pela passagem devem ter sucesso em um teste de Reação de Força ou marcar um Estresse. Um PJ vestindo roupas apropriadas para frio extremo ganha vantagem nesses testes. Perguntas: Quais partes do corpo do PJ ficam dormentes primeiro? Como eles tentam se manter aquecidos enquanto avançam?"
+        "description": "Contagem regressiva (ciclo 4). Quando os PJs entrarem na passagem da montanha, ative a contagem regressiva. Quando ela for acionada, todos os personagens que viajam pela passagem devem ter sucesso em um teste de Reação de Força ou marcar um Estresse. Um PJ vestindo roupas apropriadas para frio extremo ganha vantagem nesses testes. Perguntas: Quais partes do corpo dos PJs ficam dormentes primeiro? Como eles tentam se manter aquecidos enquanto avançam?"
       }
     ]
   },
-  "CORACAO ARDENTE DA FLORESTA": {
-    "name": "CORACAO ARDENTE DA FLORESTA",
+  "CORAÇÃO ARDENTE DA FLORESTA": {
+    "name": "CORAÇÃO ARDENTE DA FLORESTA",
     "tier": "Tier 3 Exploração",
     "description": "Cinza índigo espessa enche o ar ao redor de uma árvore imponente coberta de musgo que queima eternamente com chamas em um tom doentio de azul.",
-    "impulses": "Bata um ritmo estranho para todos seguirem, corrompa a floresta",
+    "impulses": "Marcar um ritmo estranho para todos seguirem, corromper a floresta",
     "difficulty": 16,
-    "potentialadversaries": "Bestas (Urso, Serpente de vidro), Elementais (Faísca elemental), Defensores verdejantes (Dríade, Treant de carvalho, Cavaleiro-cervo)",
+    "potentialadversaries": "Bestas (Urso, Serpente de vidro), Elementais (Faísca elemental), Defensores verdejantes (Dríade, Treant de carvalho, Cavaleiro cervo)",
     "features": [
       {
-        "title": "Locus Mágico do Caos",
+        "title": "Locus mágico do caos",
         "type": "Passive",
-        "description": "Quando um PJ faz um teste de Conjuração, ele deve lançar dois Dados Medo e obter o resultado mais alto. Perguntas: Qual é a sensação de fazer mágica neste lugar cheio de caos? O que você teme que aconteça se perder o controle do feitiço?"
+        "description": "Quando um PJ faz um teste de Conjuração, ele deve rolar dois Dados de Medo e usar o resultado mais alto. Perguntas: Qual é a sensação de fazer magia neste lugar cheio de caos? O que você teme que aconteça se perder o controle do feitiço?"
       },
       {
-        "title": "A Chama Índigo",
+        "title": "A chama índigo",
         "type": "Passive",
-        "description": "PJ quem se aproximar da árvore central pode fazer um teste de Conhecimento para tentar identificar a magia que consumiu este ambiente. Se obtiverem sucesso, eles aprendem três dos seguintes detalhes; com sucesso com Medo, eles aprendem dois. Em caso de falha, eles podem marcar um Estresse para aprender um e ganhar vantagem na próxima jogada de ação para investigar este ambiente. Detalhes: isso é resultado da magia dos Decaídos; a corrupção se espalha pelo musgo cinzento; ele pode ser limpo apenas por um ritual de magia da natureza com um Contagem regressiva de progresso (8). Perguntas: Que culto Decaído corrompeu essas florestas? O que eles já fizeram com a madeira amaldiçoada e a seiva desta árvore?"
+        "description": "Os PJs que se aproximarem da árvore central podem fazer um teste de Conhecimento para tentar identificar a magia que consumiu este ambiente. Em caso de sucesso, eles aprendem três dos seguintes detalhes; em caso de sucesso com Medo, eles aprendem dois. Em caso de falha, eles podem marcar um Estresse para aprender um e ganhar vantagem no próximo teste de ação para investigar este ambiente. Detalhes: isso é resultado da magia dos Caídos; a corrupção se espalha pelo musgo cinzento; ela só pode ser purificada por um ritual de magia da natureza com uma Contagem regressiva de progresso (8). Perguntas: Que culto dos Caídos corrompeu essas florestas? O que eles já fizeram com a madeira amaldiçoada e a seiva desta árvore?"
       },
       {
-        "title": "Vinhas Agarradas",
+        "title": "Vinhas agarradoras",
         "type": "Action",
-        "description": "Vinhas animadas cheias de espinhos saem da vegetação rasteira para enredar o PJ. Um alvo deve ter sucesso em um teste de Reação de Agilidade ou se tornar Imobilizado e Vulnerável até se libertar, eliminando ambas as condições, com um sucesso de Finesse ou teste de Força ou causando 10 de dano às vinhas. Quando o alvo faz uma jogada para escapar, ele sofre 1d8+4 de dano físico e perde um Esperança. Perguntas: Que lembranças dolorosas as vinhas trazem à tona ao perfurar a carne?"
+        "description": "Vinhas animadas cheias de espinhos saem da vegetação rasteira para enredar os PJs. Um alvo deve ter sucesso em um teste de Reação de Agilidade ou se tornar Imobilizado e Vulnerável até se libertar, limpando ambas as condições, com um teste de Finesse ou de Força bem-sucedido ou causando 10 de dano às vinhas. Quando o alvo faz um teste para escapar, ele sofre 1d8+4 de dano físico e perde uma Esperança. Perguntas: Que lembranças dolorosas as vinhas trazem à tona ao perfurar a carne?"
       },
       {
-        "title": "Construções de Carvão",
+        "title": "Construtos de carvão",
         "type": "Action",
-        "description": "Animais deformados envoltos em chamas índigo pisam em um ponto de sua escolha. Todos os alvos dentro do alcance Perto desse ponto devem fazer um teste de Reação de Agilidade. Os alvos que falham recebem 3d12+3 dano físico. Os alvos bem-sucedidos sofrem metade do dano. Perguntas: Esses animais reais são consumidos pelas chamas ou são apenas construções da magia corruptora?"
+        "description": "Animais deformados envoltos em chamas índigo pisam em um ponto de sua escolha. Todos os alvos dentro do alcance Perto desse ponto devem fazer um teste de Reação de Agilidade. Os alvos que falham recebem 3d12+3 de dano físico. Os alvos bem-sucedidos sofrem metade do dano. Perguntas: São animais reais consumidos pelas chamas ou apenas construtos da magia corruptora?"
       },
       {
         "title": "Cinza sufocante",
         "type": "Reaction",
-        "description": "Contagem regressiva (Loop 6). Quando o PJ entrar no Burning Heart of the Woods, ative a contagem regressiva. Quando é desencadeado, todos os personagens devem fazer uma Força ou teste de Reação de Instinto. Os alvos que falham recebem 4d6+5 dano físico direto. Os alvos bem-sucedidos sofrem metade do dano. Máscaras ou roupas protetoras fornecem vantagem no teste de reação. Perguntas: Que alucinações as cinzas induzem? Que sabor incongruente ele possui?"
+        "description": "Contagem regressiva (ciclo 6). Quando os PJs entrarem no Coração Ardente da Floresta, ative a contagem regressiva. Quando ela for acionada, todos os personagens devem fazer um teste de Reação de Força ou de Instinto. Os alvos que falham recebem 4d6+5 de dano físico direto. Os alvos bem-sucedidos sofrem metade do dano. Máscaras ou roupas protetoras fornecem vantagem no teste de reação. Perguntas: Que alucinações as cinzas induzem? Que sabor incongruente elas possuem?"
       }
     ]
   },
@@ -378,29 +378,29 @@
     "name": "CERCO AO CASTELO",
     "tier": "Tier 3 Evento",
     "description": "Um cerco ativo com uma força de ataque lutando para entrar em um castelo fortificado.",
-    "impulses": "Sangre a vontade de lutar, rompa as paredes, crie tensão",
+    "impulses": "Sangrar a vontade de lutar, romper as muralhas, criar tensão",
     "difficulty": 17,
-    "potentialadversaries": "Mercenários (Hostigador, Mercenário, Lâmina arcana, Mestre de armas), Forças nobres (Esquadrão de arqueiros, Conscrito, Soldado de elite, Cavaleiro do reino)",
+    "potentialadversaries": "Mercenários (Fustigador, Mercenário, Lâmina arcana, Mestre de armas), Forças nobres (Esquadrão de arqueiros, Conscrito, Soldado de elite, Cavaleiro do reino)",
     "features": [
       {
-        "title": "Entrada Secreta",
+        "title": "Entrada secreta",
         "type": "Passive",
-        "description": "Um PJ pode encontrar ou recuperar um caminho secreto para o castelo com um Instinto ou teste de Conhecimento bem-sucedido. Perguntas: Como eles entram sem revelar o caminho aos invasores? Algum dos defensores está monitorando esse caminho?"
+        "description": "Um PJ pode encontrar ou recordar um caminho secreto para o castelo com um teste de Instinto ou de Conhecimento bem-sucedido. Perguntas: Como eles entram sem revelar o caminho aos invasores? Algum dos defensores está monitorando esse caminho?"
       },
       {
-        "title": "Armas de cerco (mudança ambiental)",
+        "title": "Armas de cerco (mudança de ambiente)",
         "type": "Action",
-        "description": "Contagem regressiva de consequência (6). A força atacante utiliza armas de cerco para tentar arrasar as fortificações dos defensores. Ative a contagem regressiva quando o cerco começar ou faça uma contagem regressiva de longo prazo para um cerco prolongado. Quando é acionado, as fortificações dos defensores foram violadas e os atacantes inundam o interior. Você ganha 2 Medo, depois muda para o ambiente Pitched Battle e foco. Perguntas: Que armas de cerco estão sendo utilizadas? Eles são mágicos, mundanos ou uma mistura de ambos? Que defesas os personagens devem superar para invadir o castelo?"
+        "description": "Contagem regressiva de consequência (6). A força atacante utiliza armas de cerco para tentar arrasar as fortificações dos defensores. Ative a contagem regressiva quando o cerco começar ou torne-a uma contagem regressiva de longo prazo para um cerco prolongado. Quando ela for acionada, as fortificações dos defensores foram violadas e os atacantes inundam o interior. Você ganha 2 Medos, depois muda para o ambiente Batalha Campal e o coloca em foco. Perguntas: Que armas de cerco estão sendo utilizadas? Elas são mágicas, mundanas ou uma mistura de ambas? Que defesas os personagens devem superar para invadir o castelo?"
       },
       {
         "title": "Reforços!",
         "type": "Action",
-        "description": "Convoque um Cavaleiro do Reino, um número de Minions Tier 3 igual ao número de PJ e dois adversários de sua escolha dentro do alcance Longe de um PJ escolhido como reforços. O Cavaleiro do Reino imediatamente leva o foco. Perguntas: Quem eles visam primeiro? Que formação eles adotam?"
+        "description": "Convoque um Cavaleiro do reino, um número de Lacaios de Tier 3 igual ao número de PJs e dois adversários de sua escolha dentro do alcance Longe de um PJ escolhido como reforços. O Cavaleiro do reino é colocado em foco imediatamente. Perguntas: Quem eles visam primeiro? Que formação eles adotam?"
       },
       {
-        "title": "Dano Colateral",
+        "title": "Dano colateral",
         "type": "Reaction",
-        "description": "Quando um adversário é derrotado, você pode gastar um Medo para que um ataque perdido de uma arma de cerco atinja um ponto no campo de batalha. Todos os alvos dentro do alcance Muito perto desse ponto devem fazer um teste de Reação de Agilidade. Os alvos que falharem recebem 3d8+3 físicos ou dano mágico e devem marcar um Estresse. Os alvos bem-sucedidos devem marcar um Estresse. Perguntas: Que destroços foram espalhados pelo ataque? O que foi quebrado pela greve que não pode ser facilmente reparado?"
+        "description": "Quando um adversário é derrotado, você pode gastar um Medo para que um ataque perdido de uma arma de cerco atinja um ponto no campo de batalha. Todos os alvos dentro do alcance Muito perto desse ponto devem fazer um teste de Reação de Agilidade. Os alvos que falharem recebem 3d8+3 de dano físico ou mágico e devem marcar um Estresse. Os alvos bem-sucedidos devem marcar um Estresse. Perguntas: Que destroços foram espalhados pelo ataque? O que foi quebrado pelo impacto que não pode ser facilmente reparado?"
       }
     ]
   },
@@ -408,14 +408,14 @@
     "name": "BATALHA CAMPAL",
     "tier": "Tier 3 Evento",
     "description": "Um combate massivo entre dois grandes grupos de combatentes armados.",
-    "impulses": "Aproveitar pessoas, terras e riquezas, derramar sangue pela ganância e pela glória",
+    "impulses": "Tomar pessoas, terras e riquezas, derramar sangue pela ganância e pela glória",
     "difficulty": 17,
-    "potentialadversaries": "Mercenários (Mercenário, Hostigador, Lâmina arcana, Mestre de armas), Forças nobres (Esquadrão de arqueiros, Conscrito, Soldado de elite, Cavaleiro do reino)",
+    "potentialadversaries": "Mercenários (Mercenário, Fustigador, Lâmina arcana, Mestre de armas), Forças nobres (Esquadrão de arqueiros, Conscrito, Soldado de elite, Cavaleiro do reino)",
     "features": [
       {
         "title": "À deriva em um mar de aço",
         "type": "Passive",
-        "description": "Atravessar um campo de batalha durante um combate ativo é extremamente perigoso. Um PJ deve ter sucesso em um teste de Agilidade para se mover, e só pode subir até o alcance de Perto com sucesso. Se um adversário estiver dentro do alcance Corpo a corpo deles, ele deverá marcar um Estresse para fazer um teste de Agilidade se mover. Perguntas: Os combatentes confundem você com o inimigo ou consideram vocês intrusos? Você consegue dizer a diferença entre amigo e inimigo na briga?"
+        "description": "Atravessar um campo de batalha durante um combate ativo é extremamente perigoso. Um PJ deve ter sucesso em um teste de Agilidade para se mover, e, em caso de sucesso, só pode ir até o alcance Perto. Se um adversário estiver dentro do alcance Corpo a corpo dele, ele deverá marcar um Estresse para fazer um teste de Agilidade para se mover. Perguntas: Os combatentes confundem você com o inimigo ou consideram vocês intrusos? Você consegue dizer a diferença entre amigo e inimigo na briga?"
       },
       {
         "title": "Arrasar e pilhar",
@@ -423,14 +423,14 @@
         "description": "A força de ataque aumenta os riscos acendendo um incêndio, roubando um bem valioso, sequestrando uma pessoa importante ou matando a população. Perguntas: O que é valioso aqui? Quem é mais vulnerável?"
       },
       {
-        "title": "Magia de Guerra",
+        "title": "Magia de guerra",
         "type": "Action",
-        "description": "Gaste um Medo enquanto um mago de um lado usa magia destrutiva em grande escala. Escolha um ponto no campo de batalha dentro do alcance Muito longe do mago. Todos os alvos dentro do alcance Perto desse ponto devem fazer um teste de Reação de Agilidade. Os alvos que falharem recebem 3d12+8 dano mágico e devem marcar um Estresse. Perguntas: Qual é a forma do ataque: bola de fogo, chuva de ácido, tempestade de lâminas? Que objetivo tático esse ataque pretende atingir e o que vem a seguir?"
+        "description": "Gaste um Medo enquanto um mago de um lado usa magia destrutiva em grande escala. Escolha um ponto no campo de batalha dentro do alcance Muito longe do mago. Todos os alvos dentro do alcance Perto desse ponto devem fazer um teste de Reação de Agilidade. Os alvos que falharem recebem 3d12+8 de dano mágico e devem marcar um Estresse. Perguntas: Qual é a forma do ataque: bola de fogo, chuva de ácido, tempestade de lâminas? Que objetivo tático esse ataque pretende atingir e o que vem a seguir?"
       },
       {
         "title": "Reforços!",
         "type": "Action",
-        "description": "Convoque um Cavaleiro do Reino, um número de Minions Tier 3 igual ao número de PJ e dois adversários de sua escolha dentro do alcance Longe de um PJ escolhido como reforços. O Cavaleiro do Reino imediatamente leva o foco. Perguntas: Quem eles visam primeiro? Que formação eles adotam?"
+        "description": "Convoque um Cavaleiro do reino, um número de Lacaios de Tier 3 igual ao número de PJs e dois adversários de sua escolha dentro do alcance Longe de um PJ escolhido como reforços. O Cavaleiro do reino é colocado em foco imediatamente. Perguntas: Quem eles visam primeiro? Que formação eles adotam?"
       }
     ]
   },
@@ -438,74 +438,74 @@
     "name": "REINO DO CAOS",
     "tier": "Tier 4 Travessia",
     "description": "Um espaço sobrenatural onde as leis da realidade são instáveis e perigosas.",
-    "impulses": "Aniquile a certeza, consuma poder, desafie a lógica",
+    "impulses": "Aniquilar a certeza, consumir poder, desafiar a lógica",
     "difficulty": 20,
     "potentialadversaries": "Monstruosidades dos Reinos Exteriores (Abominação, Corruptor, Servo)",
     "features": [
       {
-        "title": "Arquitetura Impossível",
+        "title": "Arquitetura impossível",
         "type": "Passive",
-        "description": "Cima é baixo, baixo é certo, certo é em direção às estrelas. A gravidade e a direcionalidade estão em fluxo, e qualquer tentativa de se mover através deste reino é uma odisséia em si, exigindo um Contagem regressiva de progresso (8). Em caso de falha, um PJ deve marcar um Estresse além das outras consequências do teste. Perguntas: Qual é a sensação de se mover em um espaço tão estranho ao Reino Mortal? Em que marco ou ponto você se fixa para manter o equilíbrio? Que marcos bizarros você atravessa em sua jornada?"
+        "description": "Cima é baixo, baixo é direita, direita é em direção às estrelas. A gravidade e a direcionalidade estão em fluxo, e qualquer tentativa de se mover através deste reino é uma odisséia em si, exigindo uma Contagem regressiva de progresso (8). Em caso de falha, um PJ deve marcar um Estresse além das outras consequências do teste. Perguntas: Qual é a sensação de se mover em um espaço tão estranho ao Reino Mortal? Em que marco ou ponto você se fixa para manter o equilíbrio? Que marcos bizarros você atravessa em sua jornada?"
       },
       {
         "title": "Tudo o que você é, este lugar tirará de você",
         "type": "Action",
-        "description": "Contagem regressiva (Loop 1d4). Ative a contagem regressiva. Quando ativado, todos os PJ devem ter sucesso em um teste de Reação de Presença ou sua característica mais alta será temporariamente reduzida em 1d4, a menos que marquem um número de Estresse igual ao seu valor. Quaisquer pontos de característica perdidos serão recuperados se o PJ obtiver sucesso crítico ou escapar do Reino do Caos. Perguntas: Como este lugar tenta roubar de você aquilo que o torna lendário? Qual é a sensação de ter esse poder tirado de você?"
+        "description": "Contagem regressiva (ciclo 1d4). Ative a contagem regressiva. Quando ela for acionada, todos os PJ devem ter sucesso em um teste de Reação de Presença ou seu traço mais alto será temporariamente reduzido em 1d4, a menos que marquem um número de Estresses igual ao seu valor. Quaisquer pontos de traço perdidos serão recuperados se o PJ obtiver sucesso crítico ou escapar do Reino do Caos. Perguntas: Como este lugar tenta roubar de você aquilo que o torna lendário? Qual é a sensação de ter esse poder tirado de você?"
       },
       {
-        "title": "Desfazendo",
+        "title": "Desfazer",
         "type": "Action",
-        "description": "Gaste um Medo para forçar um PJ a fazer um teste de Reação de Força. Em caso de falha, eles recebem 4d10 dano mágico direto. Em caso de sucesso, eles devem marcar um Estresse. Perguntas: Que vislumbre de outros mundos você tem enquanto este lugar tenta desfazer você? Que faceta central da sua personalidade a desconstrução tenta apagar?"
+        "description": "Gaste um Medo para forçar um PJ a fazer um teste de Reação de Força. Em caso de falha, ele recebe 4d10 de dano mágico direto. Em caso de sucesso, ele deve marcar um Estresse. Perguntas: Que vislumbre de outros mundos você tem enquanto este lugar tenta desfazer você? Que faceta central da sua personalidade a desconstrução tenta apagar?"
       },
       {
-        "title": "Predadores dos Reinos Externos",
+        "title": "Predadores dos Reinos Exteriores",
         "type": "Action",
-        "description": "Gaste um Medo para invocar uma Abominação dos Reinos Externos, um Corruptor dos Reinos Externos e 2d6 Escravos dos Reinos Externos, que aparecem no alcance Perto de um PJ escolhido, desafiando a lógica e a causalidade. Imediatamente foco um desses adversários, e você pode gastar um Medo adicional para ter sucesso automaticamente no ataque padrão desse adversário. Perguntas: Que restos semiconsumidos do mundo despedaçado essas monstruosidades deixam de lado em busca de carne viva? Que reflexões irregulares de sua antiga personalidade você capta entre momentos de malícia inquestionável?"
+        "description": "Gaste um Medo para invocar uma Abominação dos Reinos Exteriores, um Corruptor dos Reinos Exteriores e 2d6 Servos dos Reinos Exteriores, que aparecem a alcance Perto de um PJ escolhido, desafiando a lógica e a causalidade. Imediatamente coloque em foco um desses adversários, e você pode gastar um Medo adicional para ter sucesso automaticamente no ataque padrão desse adversário. Perguntas: Que restos semiconsumidos do mundo despedaçado essas monstruosidades deixam de lado em busca de carne viva? Que reflexos irregulares de sua antiga personalidade você capta entre momentos de malícia inquestionável?"
       },
       {
-        "title": "Realidade Desorientadora",
+        "title": "Realidade desorientadora",
         "type": "Reaction",
-        "description": "Em um resultado com Medo, você pode pedir ao PJ para descrever quais de seus medos o Reino do Caos evoca como uma visão da realidade que se desfaz e se reconstitui no PJ. O PJ perde um Esperança. Se for o último Esperança, você ganha um Medo. Perguntas: Que momento eles veem? Se for uma memória, como é distorcida por este lugar? Quão difícil será manter a memória real?"
+        "description": "Em um resultado com Medo, você pode pedir ao PJ para descrever quais de seus medos o Reino do Caos evoca enquanto uma visão da realidade se desfaz e se reconstitui diante do PJ. O PJ perde uma Esperança. Se for sua última Esperança, você ganha um Medo. Perguntas: Que momento eles veem? Se for uma memória, como é distorcida por este lugar? Quão difícil será manter a memória real?"
       }
     ]
   },
-  "USURPACAO DIVINA": {
-    "name": "USURPACAO DIVINA",
+  "USURPAÇÃO DIVINA": {
+    "name": "USURPAÇÃO DIVINA",
     "tier": "Tier 4 Evento",
-    "description": "Um enorme ritual projetado para romper os portões das Relíquias Acima e destituir os próprios Novos Deuses.",
+    "description": "Um enorme ritual projetado para romper os portões dos Santuários Superiores e destituir os próprios Novos Deuses.",
     "impulses": "Coletar poder, intimidar, silenciar a dissidência",
     "difficulty": 20,
-    "potentialadversaries": "Arquinecromante, Tropas de choque caídas, Caçador mortal, Oráculo da perdição, Zumbi aperfeiçoado",
+    "potentialadversaries": "Arquinecromante, Tropas de choque caídas, Caçador de mortais, Oráculo da perdição, Zumbi aperfeiçoado",
     "features": [
       {
-        "title": "Preparativos Finais",
+        "title": "Preparativos finais",
         "type": "Passive",
-        "description": "Quando o ambiente tomar o foco pela primeira vez, designe um adversário como o Usurpador que busca derrubar os deuses. Ative um Contagem regressiva de longo prazo (8) enquanto o Usurpador reúne o que precisa para conduzir o ritual. Quando acionado, coloque este ambiente em foco para usar o recurso Início do Fim. Enquanto este ambiente permanecer em jogo, você pode conter até 15 Medo. Perguntas: O que o Usurpador ainda exige: o coração de um Alto Serafim, a pedra magnética de um antigo portal, a lealdade de dois arquiinimigos ou as lágrimas de coração partido de uma alma pura?"
+        "description": "Quando o ambiente for colocado em foco pela primeira vez, designe um adversário como o Usurpador que busca derrubar os deuses. Ative uma Contagem regressiva de longo prazo (8) enquanto o Usurpador reúne o que precisa para conduzir o ritual. Quando ela for acionada, coloque este ambiente em foco para usar o recurso Início do Fim. Enquanto este ambiente permanecer em jogo, você pode manter até 15 Medos. Perguntas: O que o Usurpador ainda exige: o coração de um Alto Serafim, a pedra magnética de um antigo portal, a lealdade de dois arqui-inimigos ou as lágrimas de coração partido de uma alma pura?"
       },
       {
-        "title": "Bênção Divina",
+        "title": "Bênção divina",
         "type": "Passive",
-        "description": "Quando um PJ obtém sucesso crítico, ele pode gastar 2 Esperança para atualizar uma habilidade normalmente limitada por usos, como uma vez por descanso ou uma vez por sessão. Perguntas: Que deus o favorece enquanto você luta contra essa usurpação? Como o seu poder renovado reflete a influência deles?"
+        "description": "Quando um PJ obtém sucesso crítico, ele pode gastar 2 Esperanças para renovar uma habilidade normalmente limitada por usos, como uma vez por descanso ou uma vez por sessão. Perguntas: Que deus o favorece enquanto você luta contra essa usurpação? Como o seu poder renovado reflete a influência deles?"
       },
       {
-        "title": "Abundam os Profanadores",
+        "title": "Abundam os profanadores",
         "type": "Action",
-        "description": "Gaste 2 Medo para convocar 1d4+2 Tropas de Choque Caídas que aparecem dentro do alcance de Perto do Usurpador para ajudar em seu cerco divino. Imediatamente foco as Tropas de Choque para usar uma ação de Ataque em Grupo. Perguntas: A quais Altos Caídos essas tropas servem? Qual carne de deus eles desejam festejar?"
+        "description": "Gaste 2 Medos para convocar 1d4+2 Tropas de choque caídas que aparecem dentro do alcance Perto do Usurpador para ajudar em seu cerco divino. Imediatamente coloque as Tropas de choque em foco para usar uma ação de Ataque em Grupo. Perguntas: A quais Altos Caídos essas tropas servem? De qual deus eles desejam devorar a carne?"
       },
       {
-        "title": "Matador de Deuses",
+        "title": "Matador de deuses",
         "type": "Action",
-        "description": "Se a Contagem Regressiva do Cerco Divino tiver sido acionada, você pode gastar 3 Medo para descrever o Usurpador matando um dos deuses das Relíquias Acima, banqueteando-se com seu poder e ficando mais forte. O Usurpador libera 2 HP. Aumente sua dificuldade, dano, modificador de ataque ou dê a eles um novo recurso do deus morto. Perguntas: Qual deus encontra o fim deles? Quais são suas últimas palavras? Como se manifesta o novo poder roubado do Usurpador?"
+        "description": "Se a Contagem Regressiva do Cerco Divino tiver sido acionada, você pode gastar 3 Medos para descrever o Usurpador matando um dos deuses dos Santuários Superiores, banqueteando-se com seu poder e ficando mais forte. O Usurpador limpa 2 PV. Aumente sua Dificuldade, dano, modificador de ataque ou dê a eles um novo recurso do deus morto. Perguntas: Qual deus encontra seu fim? Quais são suas últimas palavras? Como se manifesta o novo poder roubado do Usurpador?"
       },
       {
-        "title": "Início do Fim",
+        "title": "Início do fim",
         "type": "Reaction",
-        "description": "Quando a contagem regressiva de longo prazo dos Preparativos Finais é acionada, o Usurpador começa a martelar os portões das próprias Relíquias. Ative uma contagem regressiva do Cerco Divino (10). Destaque o Usurpador para descrever o ataque e marque esta contagem regressiva em 1. Se o Usurpador sofrer dano Maior ou maior, marque a contagem regressiva em 1. Quando ela é acionada, o Usurpador quebra a barreira entre o Reino Mortal e as Relíquias Acima para matar os deuses e tomar seu lugar. Você ganha um Medo para cada HP não marcado que o Usurpador possui. Você pode usar imediatamente o recurso Godslayer sem gastar Medo para fazer um movimento do MJ adicional. Perguntas: Como o Reino Mortal se contorce quando a ordem natural é violada? Que mortais testemunham esta blasfêmia de longe?"
+        "description": "Quando a contagem regressiva de longo prazo dos Preparativos Finais é acionada, o Usurpador começa a martelar os portões dos próprios Santuários. Ative uma contagem regressiva do Cerco Divino (10). Coloque o Usurpador em foco para descrever o ataque e reduza esta contagem regressiva em 1. Se o Usurpador sofrer dano maior ou superior, aumente a contagem regressiva em 1. Quando ela é acionada, o Usurpador quebra a barreira entre o Reino Mortal e os Santuários Superiores para matar os deuses e tomar seu lugar. Você ganha um Medo para cada PV não marcado que o Usurpador possui. Você pode usar imediatamente o recurso Matador de Deuses sem gastar Medo para fazer um movimento de MJ adicional. Perguntas: Como o Reino Mortal se contorce quando a ordem natural é violada? Que mortais testemunham esta blasfêmia de longe?"
       },
       {
         "title": "Nexo ritual",
         "type": "Reaction",
-        "description": "Em qualquer falha com Medo contra o Usurpador, o PJ deve marcar 1d4 Estresse da reação do poder mágico. Perguntas: Que visões de fracassos passados ​​o atormentam à medida que seus esforços fracassam? Como essas memórias são distorcidas pelo Usurpador?"
+        "description": "Em qualquer falha com Medo contra o Usurpador, o PJ deve marcar 1d4 Estresses pelo contragolpe do poder mágico. Perguntas: Que visões de fracassos passados o atormentam à medida que seus esforços fracassam? Como essas memórias são distorcidas pelo Usurpador?"
       }
     ]
   },
@@ -520,62 +520,62 @@
       {
         "title": "Todos os caminhos levam aqui",
         "type": "Passive",
-        "description": "Enquanto estava na Corte Imperial, um PJ tem desvantagem em teste de Presenças feitos para realizar ações que não se enquadram no estilo de vida imperial ou apoiam o domínio do império. Perguntas: Como a forma como a linguagem é usada dificulta até mesmo a discussão de formas alternativas de vida? Que benefícios óbvios para a lealdade criam atrito quando você tenta discutir alternativas?"
+        "description": "Enquanto estiver na Corte Imperial, um PJ tem desvantagem em testes de Presença feitos para realizar ações que não se enquadram no estilo de vida imperial nem apoiam o domínio do império. Perguntas: Como a forma como a linguagem é usada dificulta até mesmo a discussão de formas alternativas de vida? Que benefícios óbvios para a lealdade criam atrito quando você tenta discutir alternativas?"
       },
       {
-        "title": "Vassalos Rivais",
+        "title": "Vassalos rivais",
         "type": "Passive",
-        "description": "O PJ pode encontrar súditos imperiais, vassalos e suplicantes na corte, cada um competindo por favores, buscando proximidade com o poder, trocando favores por lealdade e elevando seu status acima dos outros. Alguns podem estar desesperados para minar os seus rivais, enquanto outros podem até estar abertos a discussões que beiram a sedição. Perguntas: Como eles se beneficiam da vassalagem e quanto isso lhes custou? Que exploração os leva a considerar a oposição ao imparável?"
+        "description": "Os PJs podem encontrar súditos imperiais, vassalos e suplicantes na corte, cada um competindo por favores, buscando proximidade com o poder, trocando favores por lealdade e elevando seu status acima dos outros. Alguns podem estar desesperados para minar os seus rivais, enquanto outros podem até estar abertos a discussões que beiram a sedição. Perguntas: Como eles se beneficiam da vassalagem e quanto isso lhes custou? Que exploração os leva a considerar a oposição ao imparável?"
       },
       {
-        "title": "A Gravidade do Império",
+        "title": "A gravidade do império",
         "type": "Action",
-        "description": "Gaste um Medo para apresentar a um PJ uma oportunidade de ouro ou uma oferta para satisfazer um objetivo importante em troca de obedecer ou apoiar o império. O alvo deve fazer um teste de Reação de Presença. Em caso de falha, eles devem marcar todos os seus Estresse ou aceitar a oferta. Se já marcaram todos os seus Estresse, devem aceitar a oferta ou exilar-se do império. Em caso de sucesso, eles devem marcar 1d4 Estresse, pois são sobrecarregados pela tentação. Perguntas: O que o PJ deseja tão desesperadamente que poderia considerar adicionar esse poder implacável? Como os agentes imperiais aprenderam os maiores desejos do PJ?"
+        "description": "Gaste um Medo para apresentar a um PJ uma oportunidade de ouro ou uma oferta para satisfazer um objetivo importante em troca de obedecer ou apoiar o império. O alvo deve fazer um teste de Reação de Presença. Em caso de falha, ele deve marcar todo o seu Estresse ou aceitar a oferta. Se já marcou todo o seu Estresse, deve aceitar a oferta ou exilar-se do império. Em caso de sucesso, ele deve marcar 1d4 Estresses, pois é sobrecarregado pela tentação. Perguntas: O que os PJs desejam tão desesperadamente que poderiam considerar aliar-se a esse poder implacável? Como os agentes imperiais aprenderam os maiores desejos do PJ?"
       },
       {
-        "title": "Decreto Imperial",
+        "title": "Decreto imperial",
         "type": "Action",
-        "description": "Gaste um Medo para marcar uma contagem regressiva de longo prazo relacionada à agenda do império em 1d4. Se isso desencadear a contagem regressiva, uma proclamação relacionada à agenda será anunciada no tribunal à medida que o plano for executado. Perguntas: Que demonstração de poder ou transferência de riqueza foi necessária para acelerar este plano? Quais vidas foram interrompidas ou alteradas para que isso acontecesse?"
+        "description": "Gaste um Medo para reduzir em 1d4 uma contagem regressiva de longo prazo relacionada à agenda do império. Se isso desencadear a contagem regressiva, uma proclamação relacionada à agenda será anunciada na corte à medida que o plano for executado. Perguntas: Que demonstração de poder ou transferência de riqueza foi necessária para acelerar este plano? Quais vidas foram interrompidas ou alteradas para que isso acontecesse?"
       },
       {
         "title": "Olhos por toda parte",
         "type": "Reaction",
-        "description": "Em um resultado com Medo, você pode gastar um Medo para que alguém leal ao império ouça conversas sediciosas dentro da corte. Um PJ deve ter sucesso em um teste de Reação de Instinto para perceber que o grupo foi ouvido para que possam tentar interceptar a testemunha antes que o PJ seja exposto. Perguntas: Como o império comprometeu esta testemunha? Por que o seu primeiro impulso é proteger o império, mesmo que não os trate bem?"
+        "description": "Em um resultado com Medo, você pode gastar um Medo para que alguém leal ao império ouça conversas sediciosas dentro da corte. Um PJ deve ter sucesso em um teste de Reação de Instinto para perceber que o grupo foi ouvido para que possam tentar interceptar a testemunha antes que os PJs sejam expostos. Perguntas: Como o império comprometeu esta testemunha? Por que o seu primeiro impulso é proteger o império, mesmo que ele não a trate bem?"
       }
     ]
   },
-  "OSSUARIO DO NECROMANTE": {
-    "name": "OSSUARIO DO NECROMANTE",
+  "OSSUÁRIO DO NECROMANTE": {
+    "name": "OSSUÁRIO DO NECROMANTE",
     "tier": "Tier 4 Exploração",
     "description": "Uma cripta empoeirada com uma biblioteca, corredores tortuosos e sarcófagos abundantes, salpicados com o sangue de invasores malfadados.",
-    "impulses": "Confunda intrusos, mergulhe em segredos que é melhor deixar enterrados, manifeste a não-vida, libere uma onda de mortos-vivos",
+    "impulses": "Confundir intrusos, mergulhar em segredos que é melhor deixar enterrados, manifestar a não-vida, liberar uma onda de mortos-vivos",
     "difficulty": 19,
     "potentialadversaries": "Hoste do Arquinecromante (Zumbi aperfeiçoado, Legião zumbi)",
     "features": [
       {
-        "title": "Não há lugar para morar",
+        "title": "Nenhum lugar para os vivos",
         "type": "Passive",
-        "description": "Um recurso ou ação que libera HP requer o gasto de um Esperança para ser usado. Se já custa Esperança, um PJ deverá gastar um Esperança adicional. Perguntas: Qual é a sensação de tentar curar em um lugar tão antitético à vida?"
+        "description": "Um recurso ou ação que limpa PV requer o gasto de uma Esperança para ser usado. Se já custa Esperança, um PJ deverá gastar uma Esperança adicional. Perguntas: Qual é a sensação de tentar curar em um lugar tão antitético à vida?"
       },
       {
-        "title": "Séculos de Conhecimento",
+        "title": "Séculos de conhecimento",
         "type": "Passive",
         "description": "Um PJ pode investigar a biblioteca e o laboratório e fazer um teste de Conhecimento para aprender informações relacionadas a arcanos, história local e os planos do Necromante. Perguntas: Quais são os nomes dos tomos? Em qual projeto o necromante está trabalhando e o que ele comunica sobre seus planos?"
       },
       {
-        "title": "Explosão Esquelética",
+        "title": "Explosão esquelética",
         "type": "Action",
-        "description": "Todos os alvos dentro do alcance Perto de um ponto que você escolher neste ambiente devem ter sucesso em um teste de Reação de Agilidade ou receber 4d8+8 dano físico de estilhaços esqueléticos enquanto parte do ossuário detona ao redor deles. Perguntas: Que arquitetura esquelética antiga foi destruída? Que ossos ficam na sua armadura?"
+        "description": "Todos os alvos dentro do alcance Perto de um ponto que você escolher neste ambiente devem ter sucesso em um teste de Reação de Agilidade ou receber 4d8+8 de dano físico de estilhaços esqueléticos enquanto parte do ossuário detona ao redor deles. Perguntas: Que arquitetura esquelética antiga foi destruída? Que ossos ficam cravados na sua armadura?"
       },
       {
-        "title": "Aura da Morte",
+        "title": "Aura da morte",
         "type": "Action",
-        "description": "Uma vez por cena, role um d4. Cada morto-vivo dentro do alcance de Longe do Necromante pode limpar HP e Estresse igual ao resultado obtido. Os mortos-vivos podem escolher como esse número será dividido entre HP e Estresse. Perguntas: Como se manifesta seu vigor renovado? Eles parecem mais vivos ou, paradoxalmente, são mais deteriorados, mas vigorosos?"
+        "description": "Uma vez por cena, role um d4. Cada morto-vivo dentro do alcance Longe do Necromante pode limpar PV e Estresse igual ao resultado obtido. Os mortos-vivos podem escolher como esse número será dividido entre PV e Estresse. Perguntas: Como se manifesta seu vigor renovado? Eles parecem mais vivos ou, paradoxalmente, são mais deteriorados, mas vigorosos?"
       },
       {
         "title": "Eles continuam vindo!",
         "type": "Action",
-        "description": "Gaste um Medo para invocar 1d6 Zumbis Apodrecidos, dois Zumbis Aperfeiçoados ou uma Legião de Zumbis, que aparecem no alcance Perto de um PJ escolhido. Perguntas: Quem eram essas pessoas antes de se tornarem peões do necromante? Que vestígios dessas vidas permanecem para os heróis verem?"
+        "description": "Gaste um Medo para invocar 1d6 Zumbis podres, dois Zumbis aperfeiçoados ou uma Legião zumbi, que aparecem a alcance Perto de um PJ escolhido. Perguntas: Quem eram essas pessoas antes de se tornarem peões do necromante? Que vestígios dessas vidas permanecem para os heróis verem?"
       }
     ]
   }

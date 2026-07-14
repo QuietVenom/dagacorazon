@@ -17,12 +17,12 @@
       {
         "title": "Rolar",
         "type": "Action",
-        "description": "Gaste um medo. Mora'ag se joga ao chão e rola. Todos os PJs sobre ele ou dentro do alcance Perto devem ter sucesso em um teste de Reação de Instinto (14) ou sofrem 2d20+5 de dano físico. Com sucesso ou falha, os PJs são arremessados de Mora'ag ao chão, dentro do alcance Corpo a corpo do colosso."
+        "description": "Gaste um Medo. Mora'ag se joga ao chão e rola. Todos os PJs sobre ele ou dentro do alcance Perto devem ter sucesso em um teste de Reação de Instinto (14) ou sofrem 2d20+5 de dano físico. Com sucesso ou falha, os PJs são arremessados de Mora'ag ao chão, dentro do alcance Corpo a corpo do colosso."
       },
       {
         "title": "A ameaça da morte",
         "type": "Passive",
-        "description": "Quando Mora'ag falha um ataque, ganhe um medo."
+        "description": "Quando Mora'ag falha um ataque, você ganha um Medo."
       }
     ],
     "segments": [
@@ -42,12 +42,12 @@
           {
             "title": "Primeiro, os dentes",
             "type": "Reaction",
-            "description": "Se a Cabeça for alvo de um ataque, marque um estresse. Mora'ag fará primeiro um ataque de mordida e, se tiver sucesso, o PJ não pode atacar."
+            "description": "Se a Cabeça for alvo de um ataque, marque um Estresse. Mora'ag fará primeiro um ataque de mordida e, se tiver sucesso, o PJ não pode atacar."
           },
           {
             "title": "Devorar",
             "type": "Action",
-            "description": "Marque um estresse e faça um ataque padrão de mordida. Se o ataque tiver sucesso, o alvo deve fazer um teste de Reação de Força ou Agilidade (15) ou será Engolido. Enquanto engolido, fica Imobilizado e cada vez que Mora'ag realiza uma ação sofre 1 PV de dano direto. O PJ Engolido pode fazer testes adicionais para escapar como uma ação em seu turno, ou como Reação quando Mora'ag recebe dano Maior ou Severo."
+            "description": "Marque um Estresse e faça um ataque padrão de mordida. Se o ataque tiver sucesso, o alvo deve fazer um teste de Reação de Força ou Agilidade (15) ou será Engolido. Enquanto engolido, fica Imobilizado e, cada vez que Mora'ag realiza uma ação, o alvo sofre 1 PV de dano direto. O PJ Engolido pode fazer testes adicionais para escapar como uma ação em seu turno, ou como Reação quando Mora'ag recebe dano maior ou severo."
           },
           {
             "title": "Corrupção",
@@ -96,7 +96,7 @@
           {
             "title": "Pata varredora",
             "type": "Action",
-            "description": "Gaste um medo. Ataque todos os PJs dentro do alcance Perto da Pata dianteira. O dano deste ataque é 2d10+4."
+            "description": "Gaste um Medo. Ataque todos os PJs dentro do alcance Perto da Pata dianteira. O dano deste ataque é 2d10+4."
           },
           {
             "title": "Corrupção",
@@ -116,12 +116,12 @@
           {
             "title": "Bote",
             "type": "Action",
-            "description": "Gaste um estresse. Mora'ag salta no ar e cai dentro do alcance Longe. Ao fim deste salto pode fazer um ataque de mordida ou de garras."
+            "description": "Gaste um Estresse. Mora'ag salta no ar e cai dentro do alcance Longe. Ao fim deste salto pode fazer um ataque de mordida ou de garras."
           },
           {
             "title": "Corrupção",
             "type": "Passive",
-            "description": "Quando o membro é destruído, inicie um temporizador. Quando os PJs realizam uma ação, avance um tic. Quando o temporizador chega a 3, o membro se regenera. O Membro Corrompido tem 2 PV e perde o traço Bote."
+            "description": "Quando o membro é destruído, inicie um temporizador. Quando os PJs realizam uma ação, avance um tic. Quando o temporizador chega a 3, o membro se regenera. O Membro Corrompido tem 2 PV e perde a característica Bote."
           }
         ]
       }
@@ -145,7 +145,7 @@
       {
         "title": "Esmagar pragas",
         "type": "Reaction",
-        "description": "Quando um alvo voador ataca Ikeri dentro do alcance Longe, você pode fazer um ataque padrão de Bicada (Cabeça) ou Soco (Braço) contra o atacante. Com sucesso, adicione um d20 à rolagem de dano e o alvo é derrubado ao chão aos pés do colosso."
+        "description": "Quando um alvo voador ataca Ikeri dentro do alcance Longe, você pode fazer um ataque padrão de Bicada (Cabeça) ou Soco (Braço) contra o atacante. Em caso de sucesso, adicione um d20 à rolagem de dano e o alvo é derrubado ao chão aos pés do colosso."
       }
     ],
     "segments": [
@@ -175,7 +175,7 @@
           {
             "title": "Acompanhamento",
             "type": "Reaction",
-            "description": "Quando a Cabeça tem sucesso em um ataque contra um alvo, pode fazer imediatamente um ataque contra outro alvo que não tenha atacado durante este turno do Mestre."
+            "description": "Quando a Cabeça tem sucesso em um ataque contra um alvo, pode fazer imediatamente um ataque contra outro alvo que não tenha atacado durante este turno do MJ."
           }
         ]
       },
@@ -220,7 +220,7 @@
           {
             "title": "Triturar",
             "type": "Action",
-            "description": "Gaste um Medo para fazer um ataque contra um alvo em outro segmento de Ikeri. Com sucesso, Ikeri agarra e esmaga o alvo, causando 1d20+4 de dano físico e o Imobilizando até que este Braço receba dano Maior ou superior. Quando este Braço entra em destaque enquanto o alvo ainda está na mão de Ikeri, o alvo sofre 1d20 de dano físico."
+            "description": "Gaste um Medo para fazer um ataque contra um alvo em outro segmento de Ikeri. Em caso de sucesso, Ikeri agarra e esmaga o alvo, causando 1d20+4 de dano físico e o Imobilizando até que este Braço receba dano maior ou superior. Quando este Braço é colocado em foco enquanto o alvo ainda está na mão de Ikeri, o alvo sofre 1d20 de dano físico."
           }
         ]
       },

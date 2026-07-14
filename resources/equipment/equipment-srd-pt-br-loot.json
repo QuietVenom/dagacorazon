@@ -1,362 +1,482 @@
 [
   {
+    "id": "equipment.loot.premium-bedroll",
     "name": "Saco de dormir premium",
     "category": "Loot",
     "roll": "01",
-    "description": "Durante tempo de inatividade, você limpa automaticamente um Estresse."
+    "description": "Durante o descanso, você limpa automaticamente um Estresse."
   },
   {
+    "id": "equipment.loot.piper-whistle",
     "name": "Apito de flautista",
     "category": "Loot",
     "roll": "02",
     "description": "Este apito artesanal tem um som distinto. Quando você apita, seu tom penetrante pode ser ouvido em um raio de 1,6 km."
   },
   {
-    "name": "Aljava de Carregamento",
+    "id": "equipment.loot.charging-quiver",
+    "name": "Aljava de carregamento",
     "category": "Loot",
     "roll": "03",
-    "description": "Quando você tiver sucesso em um ataque com uma flecha armazenada nesta aljava, ganhe um bônus na jogada de dano igual ao seu nível atual."
+    "description": "Quando você tiver sucesso em um ataque com uma flecha armazenada nesta aljava, ganhe um bônus na rolagem de dano igual ao seu Tier atual."
   },
   {
+    "id": "equipment.loot.alistairs-torch",
     "name": "Tocha de Alistair",
     "category": "Loot",
     "roll": "04",
     "description": "Você pode acender esta tocha mágica à vontade. A luz da chama preenche um espaço muito maior do que deveria, o suficiente para iluminar uma caverna brilhante como o dia."
   },
   {
-    "name": "Orbes Falantes",
+    "id": "equipment.loot.speaking-orbs",
+    "name": "Orbes falantes",
     "category": "Loot",
     "roll": "05",
-    "description": "Este par de orbes permite que qualquer criatura que os possua se comunique entre si a qualquer distância."
+    "description": "Este par de orbes permite que qualquer criatura que os segure se comunique entre si a qualquer distância."
   },
   {
+    "id": "equipment.loot.manacles",
     "name": "Algemas",
     "category": "Loot",
     "roll": "06",
     "description": "Este par de algemas com trava vem com uma chave."
   },
   {
-    "name": "Manto Arcano",
+    "id": "equipment.loot.arcane-cloak",
+    "name": "Manto arcano",
     "category": "Loot",
     "roll": "07",
-    "description": "Uma criatura com característica Conjuração usando esta capa pode ajustar sua cor, textura e tamanho à vontade."
+    "description": "Uma criatura com um Traço de Conjuração usando este manto pode ajustar sua cor, textura e tamanho à vontade."
   },
   {
+    "id": "equipment.loot.woven-net",
     "name": "Rede tecida",
     "category": "Loot",
     "roll": "08",
     "description": "Você pode fazer um teste de Finesse usando esta rede para capturar uma pequena criatura. Um alvo preso pode se libertar com um teste de Ataque (16) bem-sucedido."
   },
   {
-    "name": "Jarra de Fogo",
+    "id": "equipment.loot.fire-jar",
+    "name": "Jarra de fogo",
     "category": "Loot",
     "roll": "09",
-    "description": "Você pode derramar o estranho conteúdo líquido desta jarra para produzir fogo instantaneamente. O conteúdo é regenerado quando você pega um descanso longo."
+    "description": "Você pode derramar o estranho conteúdo líquido desta jarra para produzir fogo instantaneamente. O conteúdo é regenerado quando você faz um descanso longo."
   },
   {
-    "name": "Haste Suspensa",
+    "id": "equipment.loot.suspended-rod",
+    "name": "Haste suspensa",
     "category": "Loot",
     "roll": "10",
     "description": "Esta haste plana está inscrita com runas. Quando você ativa a haste, ela fica imediatamente suspensa no lugar. Até que a haste seja desativada, ela não poderá se mover, não obedecerá às regras da gravidade e permanecerá no lugar."
   },
   {
-    "name": "Pedra Glamour",
+    "id": "equipment.loot.glamour-stone",
+    "name": "Pedra de glamour",
     "category": "Loot",
     "roll": "11",
-    "description": "Ative esta pedra do tamanho de uma pedra para memorizar a aparência de alguém que você pode ver. Gaste um Esperança para recriar magicamente esse disfarce em você mesmo como uma ilusão."
+    "description": "Ative esta pedra do tamanho de um seixo para memorizar a aparência de alguém que você pode ver. Gaste uma Esperança para recriar magicamente esse disfarce em você mesmo como uma ilusão."
   },
   {
-    "name": "Baú Vazio",
+    "id": "equipment.loot.empty-chest",
+    "name": "Baú vazio",
     "category": "Loot",
     "roll": "12",
-    "description": "Este baú mágico parece vazio. Quando você fala uma palavra ou ação específica e abre o baú, você pode ver os itens armazenados nele."
+    "description": "Este baú mágico parece vazio. Quando você fala uma palavra ou ação de ativação específica e abre o baú, você pode ver os itens armazenados nele."
   },
   {
-    "name": "Caso complementar",
+    "id": "equipment.loot.companion-case",
+    "name": "Estojo de companheiro",
     "category": "Loot",
     "roll": "13",
-    "description": "Este estojo pode acomodar um pequeno companheiro animal. Enquanto o companheiro estiver dentro, o animal e a caixa ficam imunes a todos os danos e efeitos nocivos."
+    "description": "Este estojo pode acomodar um pequeno companheiro animal. Enquanto o companheiro estiver dentro, o animal e o estojo ficam imunes a todos os danos e efeitos nocivos."
   },
   {
-    "name": "Flechas Perfurantes",
+    "id": "equipment.loot.piercing-arrows",
+    "name": "Flechas perfurantes",
     "category": "Loot",
     "roll": "14",
-    "description": "Três vezes por descanso, quando você tiver sucesso em um ataque com uma dessas flechas, você pode adicionar seu Proficiência à jogada de dano."
+    "description": "Três vezes por descanso, quando você tiver sucesso em um ataque com uma dessas flechas, você pode adicionar sua Proficiência à rolagem de dano."
   },
   {
-    "name": "Pedra Valor",
+    "id": "equipment.loot.valorstone",
+    "name": "Pedra do valor",
     "category": "Loot",
     "roll": "15",
-    "description": "Você pode anexar esta pedra a uma armadura que ainda não possui um recurso. A armadura ganha o seguinte recurso. Resiliente: Antes de marcar seu último Espaço de Armadura, role um d6. Com um resultado 6, reduza a gravidade em um limite sem marcar um Espaço de Armadura."
+    "description": "Você pode anexar esta pedra a uma armadura que ainda não possui uma característica. A armadura ganha a seguinte característica. Resiliente: Antes de marcar seu último Espaço de armadura, role um d6. Com um resultado 6, reduza a gravidade em um limiar sem marcar um Espaço de armadura."
   },
   {
-    "name": "Chave Mestra",
+    "id": "equipment.loot.skeleton-key",
+    "name": "Chave mestra",
     "category": "Loot",
     "roll": "16",
     "description": "Ao usar esta chave para abrir uma porta trancada, você ganha vantagem no teste de Finesse."
   },
   {
-    "name": "Prisma Arcano",
+    "id": "equipment.loot.arcane-prism",
+    "name": "Prisma arcano",
     "category": "Loot",
     "roll": "17",
-    "description": "Posicione este prisma em um local de sua escolha e ative-o. Todos os aliados dentro de alcance Perto ganham um bônus de +1 em seu testes de Conjuração. Enquanto ativado, o prisma não pode ser movido. Uma vez desativado o prisma, ele não poderá ser ativado novamente até seu próximo descanso longo."
+    "description": "Posicione este prisma em um local de sua escolha e ative-o. Todos os aliados dentro do alcance Perto dele ganham um bônus de +1 em seus testes de Conjuração. Enquanto ativado, o prisma não pode ser movido. Uma vez desativado o prisma, ele não poderá ser ativado novamente até seu próximo descanso longo."
   },
   {
-    "name": "Receita de Poção de Vigor Menor",
+    "id": "equipment.loot.minor-stamina-potion-recipe",
+    "name": "Receita de poção de vigor menor",
     "category": "Loot",
     "roll": "18",
-    "description": "Como um movimento tempo de inatividade, você pode usar o osso de uma criatura para criar uma Poção de Vigor Menor."
+    "description": "Como um movimento de descanso, você pode usar o osso de uma criatura para criar uma Poção de Vigor Menor."
   },
   {
-    "name": "Receita de Poção Menor de Saúde",
+    "id": "equipment.loot.minor-health-potion-recipe",
+    "name": "Receita de poção de saúde menor",
     "category": "Loot",
     "roll": "19",
-    "description": "Como um movimento tempo de inatividade, você pode usar um frasco de sangue para criar uma Poção de Saúde Menor."
+    "description": "Como um movimento de descanso, você pode usar um frasco de sangue para criar uma Poção de Saúde Menor."
   },
   {
+    "id": "equipment.loot.homing-compasses",
     "name": "Bússolas de retorno",
     "category": "Loot",
     "roll": "20",
     "description": "Essas duas bússolas apontam uma para a outra, não importa quão distantes estejam."
   },
   {
-    "name": "Sprite Corretor",
+    "id": "equipment.loot.corrector-sprite",
+    "name": "Duende corretor",
     "category": "Loot",
     "roll": "21",
-    "description": "Este pequeno sprite fica na curva do seu canal auditivo e sussurra conselhos úteis durante o combate. Uma vez por descanso curto, você pode ganhar vantagem em uma jogada de ataque."
+    "description": "Este pequeno duende fica na curva do seu canal auditivo e sussurra conselhos úteis durante o combate. Uma vez por descanso curto, você pode ganhar vantagem em um teste de ataque."
   },
   {
+    "id": "equipment.loot.gecko-gloves",
     "name": "Luvas de lagartixa",
     "category": "Loot",
     "roll": "22",
     "description": "Você pode escalar superfícies verticais e tetos."
   },
   {
-    "name": "Guardião do Conhecimento",
+    "id": "equipment.loot.lorekeeper",
+    "name": "Guardião do conhecimento",
     "category": "Loot",
     "roll": "23",
-    "description": "Você pode armazenar o nome e os detalhes de até três criaturas hostis neste livro. Você ganha um bônus de +1 nas jogadas de ação contra essas criaturas."
+    "description": "Você pode armazenar o nome e os detalhes de até três criaturas hostis neste livro. Você ganha um bônus de +1 nos testes de ação contra essas criaturas."
   },
   {
-    "name": "Receita do frasco de Darksmoke",
+    "id": "equipment.loot.vial-of-darksmoke-recipe",
+    "name": "Receita do frasco de fumaça escura",
     "category": "Loot",
     "roll": "24",
-    "description": "Como um movimento tempo de inatividade, você pode marcar um Estresse para criar um Vial of Darksmoke."
+    "description": "Como um movimento de descanso, você pode marcar um Estresse para criar um Frasco de Fumaça Escura."
   },
   {
-    "name": "Pedra de Sangue",
+    "id": "equipment.loot.bloodstone",
+    "name": "Pedra de sangue",
     "category": "Loot",
     "roll": "25",
-    "description": "Você pode anexar esta pedra a uma arma que ainda não possui um recurso. A arma ganha o seguinte recurso. Brutal: Quando você rolar o valor máximo em um dado de dano, jogue um dado de dano adicional."
+    "description": "Você pode anexar esta pedra a uma arma que ainda não possui uma característica. A arma ganha a seguinte característica. Brutal: Quando você rolar o valor máximo em um dado de dano, role um dado de dano adicional."
   },
   {
-    "name": "Pedra Grande",
+    "id": "equipment.loot.greatstone",
+    "name": "Pedra grande",
     "category": "Loot",
     "roll": "26",
-    "description": "Você pode anexar esta pedra a uma arma que ainda não possui um recurso. A arma ganha o seguinte recurso. Poderoso: Em um ataque bem-sucedido, jogue um dado de dano adicional e descarte o resultado mais baixo."
+    "description": "Você pode anexar esta pedra a uma arma que ainda não possui uma característica. A arma ganha a seguinte característica. Poderoso: Com um ataque bem-sucedido, role um dado de dano adicional e descarte o menor resultado."
   },
   {
+    "id": "equipment.loot.glider",
     "name": "Planador",
     "category": "Loot",
     "roll": "27",
-    "description": "Ao cair, você pode marcar um Estresse para abrir este pequeno pára-quedas e deslizar com segurança até o solo."
+    "description": "Ao cair, você pode marcar um Estresse para abrir este pequeno paraquedas e deslizar com segurança até o solo."
   },
   {
-    "name": "Anel do Silêncio",
+    "id": "equipment.loot.ring-of-silence",
+    "name": "Anel do silêncio",
     "category": "Loot",
     "roll": "28",
-    "description": "Gaste um Esperança para ativar este anel. Seus passos ficam em silêncio até o próximo descanso."
+    "description": "Gaste uma Esperança para ativar este anel. Seus passos ficam em silêncio até o próximo descanso."
   },
   {
-    "name": "Pingente Calmante",
+    "id": "equipment.loot.calming-pendant",
+    "name": "Pingente calmante",
     "category": "Loot",
     "roll": "29",
-    "description": "Quando você marcar seu último Estresse, role um d6. Com um resultado de 5 ou superior, não marque."
+    "description": "Quando você for marcar seu último Estresse, role um d6. Com um resultado de 5 ou superior, não o marque."
   },
   {
+    "id": "equipment.loot.dual-flask",
     "name": "Frasco duplo",
     "category": "Loot",
     "roll": "30",
     "description": "Este frasco pode conter dois líquidos diferentes. Você pode alternar entre eles apertando um pequeno botão na lateral do frasco."
   },
   {
+    "id": "equipment.loot.bag-of-ficklesand",
     "name": "Saco de areia inconstante",
     "category": "Loot",
     "roll": "31",
-    "description": "Você pode convencer este pequeno saco de areia a ser muito mais pesado ou mais leve com um teste de Presença (10) de sucesso. Além disso, com um teste de Finesse (10) bem-sucedido, você pode soprar um pouco de areia no rosto do alvo para torná-lo temporariamente Vulnerável."
+    "description": "Você pode convencer este pequeno saco de areia a ser muito mais pesado ou mais leve com um teste de Presença (10) bem-sucedido. Além disso, com um teste de Finesse (10) bem-sucedido, você pode soprar um pouco de areia no rosto do alvo para torná-lo temporariamente Vulnerável."
   },
   {
-    "name": "Anel de Resistência",
+    "id": "equipment.loot.ring-of-resistance",
+    "name": "Anel de resistência",
     "category": "Loot",
     "roll": "32",
     "description": "Uma vez por descanso longo, você pode ativar este anel após um ataque bem-sucedido contra você para reduzir o dano pela metade."
   },
   {
-    "name": "Pena de Fênix",
+    "id": "equipment.loot.phoenix-feather",
+    "name": "Pena de fênix",
     "category": "Loot",
     "roll": "33",
     "description": "Se você tiver pelo menos uma Pena de Fênix com você quando cair inconsciente, você ganha um bônus de +1 no teste que fizer para determinar se ganhará uma cicatriz."
   },
   {
+    "id": "equipment.loot.box-of-many-goods",
     "name": "Caixa de muitos produtos",
     "category": "Loot",
     "roll": "34",
-    "description": "Uma vez por descanso longo, você pode abrir esta pequena caixa e rolar um d12. Com um resultado de 1 a 6, está vazio. Com um resultado de 7 a 10, ele contém um consumível comum aleatório. Com um resultado de 11 a 12, ele contém dois consumíveis comuns aleatórios."
+    "description": "Uma vez por descanso longo, você pode abrir esta pequena caixa e rolar um d12. Com um resultado de 1 a 6, está vazia. Com um resultado de 7 a 10, ela contém um consumível comum aleatório. Com um resultado de 11 a 12, ela contém dois consumíveis comuns aleatórios."
   },
   {
-    "name": "Amuleto de Lâmina Aérea",
+    "id": "equipment.loot.airblade-charm",
+    "name": "Amuleto de lâmina aérea",
     "category": "Loot",
     "roll": "35",
-    "description": "Você pode anexar este amuleto a uma arma com um alcance Corpo a corpo. Três vezes por descanso, você pode ativar o feitiço e atacar um alvo dentro de alcance Perto."
+    "description": "Você pode anexar este amuleto a uma arma com um alcance Corpo a corpo. Três vezes por descanso, você pode ativar o amuleto e atacar um alvo dentro do alcance Perto."
   },
   {
-    "name": "Semente do Portal",
+    "id": "equipment.loot.portal-seed",
+    "name": "Semente do portal",
     "category": "Loot",
     "roll": "36",
-    "description": "Você pode plantar esta semente no solo para fazer crescer um portal naquele local. O portal está pronto para uso em 24 horas. Você pode usar este portal para viajar para qualquer outro local onde plantou uma semente de portal. Um portal pode ser destruído distribuindo qualquer quantidade de dano mágico nele."
+    "description": "Você pode plantar esta semente no solo para fazer crescer um portal naquele local. O portal está pronto para uso em 24 horas. Você pode usar este portal para viajar para qualquer outro local onde plantou uma semente de portal. Um portal pode ser destruído causando-lhe qualquer quantidade de dano mágico."
   },
   {
-    "name": "Corrente do Paragon",
+    "id": "equipment.loot.paragons-chain",
+    "name": "Corrente do paradigma",
     "category": "Loot",
     "roll": "37",
-    "description": "Como um movimento tempo de inatividade, você pode meditar sobre um ideal ou princípio que lhe é caro e concentrar sua vontade nesta cadeia. Uma vez por descanso longo, você pode gastar um Esperança para rolar um d20 como seu Dado Esperança para jogadas que se alinhem diretamente com esse princípio."
+    "description": "Como um movimento de descanso, você pode meditar sobre um ideal ou princípio que lhe é caro e concentrar sua vontade nesta corrente. Uma vez por descanso longo, você pode gastar uma Esperança para rolar um d20 como seu Dado de Esperança para testes que se alinhem diretamente com esse princípio."
   },
   {
-    "name": "Amuleto Elusivo",
+    "id": "equipment.loot.elusive-amulet",
+    "name": "Amuleto elusivo",
     "category": "Loot",
     "roll": "38",
-    "description": "Uma vez por descanso longo, você pode ativar este amuleto para ficar Oculto até você se mover. Enquanto estiver oculto dessa forma, você permanecerá invisível mesmo que um adversário se mova para onde normalmente o veria."
+    "description": "Uma vez por descanso longo, você pode ativar este amuleto para ficar Oculto até você se mover. Enquanto estiver Oculto dessa forma, você permanecerá invisível mesmo que um adversário se mova para onde normalmente o veria."
   },
   {
-    "name": "EsperançaMedalhão de Guarda",
+    "id": "equipment.loot.hopekeeper-locket",
+    "name": "Medalhão guardião da Esperança",
     "category": "Loot",
     "roll": "39",
-    "description": "Durante um descanso longo, se você tiver 6 Esperança, poderá gastar um Esperança para imbuir este medalhão com sua determinação generosa. Quando você tiver 0 Esperança, poderá usar o medalhão para ganhar imediatamente um Esperança. O medalhão deve ser imbuído novamente antes de poder ser usado desta forma novamente."
+    "description": "Durante um descanso longo, se você tiver 6 Esperanças, poderá gastar uma Esperança para imbuir este medalhão com sua determinação generosa. Quando você tiver 0 Esperanças, poderá usar o medalhão para ganhar imediatamente uma Esperança. O medalhão deve ser imbuído novamente antes de poder ser usado desta forma novamente."
   },
   {
-    "name": "Bolsa Infinita",
+    "id": "equipment.loot.infinite-bag",
+    "name": "Bolsa infinita",
     "category": "Loot",
     "roll": "40",
-    "description": "Quando você armazena itens nesta bolsa, eles são mantidos em um bolso que nunca fica sem espaço. Você pode recuperar um item a qualquer momento."
+    "description": "Quando você armazena itens nesta bolsa, eles são mantidos em uma dimensão de bolso que nunca fica sem espaço. Você pode recuperar um item a qualquer momento."
   },
   {
-    "name": "Relíquia do Passo",
+    "id": "equipment.loot.stride-relic",
+    "name": "Relíquia de passo",
     "category": "Loot",
     "roll": "41",
-    "description": "Você ganha um bônus de +1 em seu Agilidade. Você só pode carregar uma relíquia."
+    "description": "Você ganha um bônus de +1 em sua Agilidade. Você só pode carregar uma relíquia.",
+    "effects": [
+      {
+        "id": "stride-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Reforçar Relíquia",
+    "id": "equipment.loot.bolster-relic",
+    "name": "Relíquia de reforço",
     "category": "Loot",
     "roll": "42",
-    "description": "Você ganha um bônus de +1 em seu Força. Você só pode carregar uma relíquia."
+    "description": "Você ganha um bônus de +1 em sua Força. Você só pode carregar uma relíquia.",
+    "effects": [
+      {
+        "id": "bolster-strength",
+        "kind": "stat",
+        "stat": "strength",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Relíquia de Controle",
+    "id": "equipment.loot.control-relic",
+    "name": "Relíquia de controle",
     "category": "Loot",
     "roll": "43",
-    "description": "Você ganha um bônus de +1 em seu Finesse. Você só pode carregar uma relíquia."
+    "description": "Você ganha um bônus de +1 em sua Finesse. Você só pode carregar uma relíquia.",
+    "effects": [
+      {
+        "id": "control-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Sintonizar Relíquia",
+    "id": "equipment.loot.attune-relic",
+    "name": "Relíquia de sintonia",
     "category": "Loot",
     "roll": "44",
-    "description": "Você ganha um bônus de +1 em seu Instinto. Você só pode carregar uma relíquia."
+    "description": "Você ganha um bônus de +1 em seu Instinto. Você só pode carregar uma relíquia.",
+    "effects": [
+      {
+        "id": "attune-instinct",
+        "kind": "stat",
+        "stat": "instinct",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Relíquia de Charme",
+    "id": "equipment.loot.charm-relic",
+    "name": "Relíquia de encanto",
     "category": "Loot",
     "roll": "45",
-    "description": "Você ganha um bônus de +1 em seu Presença. Você só pode carregar uma relíquia."
+    "description": "Você ganha um bônus de +1 em sua Presença. Você só pode carregar uma relíquia.",
+    "effects": [
+      {
+        "id": "charm-presence",
+        "kind": "stat",
+        "stat": "presence",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Relíquia Iluminada",
+    "id": "equipment.loot.enlighten-relic",
+    "name": "Relíquia de iluminação",
     "category": "Loot",
     "roll": "46",
-    "description": "Você ganha um bônus de +1 em seu Conhecimento. Você só pode carregar uma relíquia."
+    "description": "Você ganha um bônus de +1 em seu Conhecimento. Você só pode carregar uma relíquia.",
+    "effects": [
+      {
+        "id": "enlighten-knowledge",
+        "kind": "stat",
+        "stat": "knowledge",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
-    "name": "Aprimorando Relíquia",
+    "id": "equipment.loot.honing-relic",
+    "name": "Relíquia de aprimoramento",
     "category": "Loot",
     "roll": "47",
     "description": "Você ganha um bônus de +1 em uma Experiência de sua escolha. Você só pode carregar uma relíquia."
   },
   {
-    "name": "Pingente Flickerfly",
+    "id": "equipment.loot.flickerfly-pendant",
+    "name": "Pingente de mosca cintilante",
     "category": "Loot",
     "roll": "48",
-    "description": "Enquanto você carrega este pingente, suas armas com um alcance Corpo a corpo que lida com dano físico têm um brilho transparente e podem atacar alvos dentro de alcance Muito perto."
+    "description": "Enquanto você carrega este pingente, suas armas com um alcance Corpo a corpo que causam dano físico têm um brilho transparente e podem atacar alvos dentro do alcance Muito perto."
   },
   {
-    "name": "Botas Lakestrider",
+    "id": "equipment.loot.lakestrider-boots",
+    "name": "Botas de andarilho do lago",
     "category": "Loot",
     "roll": "49",
     "description": "Você pode andar na superfície da água como se fosse um solo macio."
   },
   {
-    "name": "Companheiro de Argila",
+    "id": "equipment.loot.clay-companion",
+    "name": "Companheiro de argila",
     "category": "Loot",
     "roll": "50",
     "description": "Quando você esculpe esta bola de argila em um companheiro animal de argila, ela se comporta como esse animal. Por exemplo, uma aranha de argila pode tecer teias de argila, enquanto um pássaro de argila pode voar. O companheiro de argila mantém memória e identidade em diferentes formas, mas pode adotar novos maneirismos a cada forma."
   },
   {
-    "name": "Receita de Pó Mítico",
+    "id": "equipment.loot.mythic-dust-recipe",
+    "name": "Receita de pó mítico",
     "category": "Loot",
     "roll": "51",
-    "description": "Como um movimento tempo de inatividade, você pode usar um punhado de pó de ouro fino para criar Pó Mítico."
+    "description": "Como um movimento de descanso, você pode usar um punhado de pó de ouro fino para criar Pó Mítico."
   },
   {
-    "name": "Fragmento de Memória",
+    "id": "equipment.loot.shard-of-memory",
+    "name": "Fragmento de memória",
     "category": "Loot",
     "roll": "52",
-    "description": "Uma vez por descanso longo, você pode gastar 2 Esperança para retirar um cartão de domínio de seu cofre em vez de pagar seu custo de recall."
+    "description": "Uma vez por descanso longo, você pode gastar 2 Esperanças para recuperar uma carta de domínio do seu cofre em vez de pagar seu Custo de recuperação."
   },
   {
-    "name": "Gema da Alacridade",
+    "id": "equipment.loot.gem-of-alacrity",
+    "name": "Gema da alacridade",
     "category": "Loot",
     "roll": "53",
-    "description": "Você pode anexar esta joia a uma arma, permitindo usar seu Agilidade ao fazer um ataque com aquela arma."
+    "description": "Você pode anexar esta gema a uma arma, permitindo usar sua Agilidade ao fazer um ataque com aquela arma."
   },
   {
-    "name": "Gema do Poder",
+    "id": "equipment.loot.gem-of-might",
+    "name": "Gema do poder",
     "category": "Loot",
     "roll": "54",
-    "description": "Você pode anexar esta gema a uma arma, permitindo usar seu Força ao fazer um ataque com aquela arma."
+    "description": "Você pode anexar esta gema a uma arma, permitindo usar sua Força ao fazer um ataque com aquela arma."
   },
   {
-    "name": "Gema de Precisão",
+    "id": "equipment.loot.gem-of-precision",
+    "name": "Gema de precisão",
     "category": "Loot",
     "roll": "55",
-    "description": "Você pode anexar esta gema a uma arma, permitindo usar seu Finesse ao fazer um ataque com aquela arma."
+    "description": "Você pode anexar esta gema a uma arma, permitindo usar sua Finesse ao fazer um ataque com aquela arma."
   },
   {
-    "name": "Gema do Insight",
+    "id": "equipment.loot.gem-of-insight",
+    "name": "Gema da perspicácia",
     "category": "Loot",
     "roll": "56",
-    "description": "Você pode anexar esta joia a uma arma, permitindo usar seu Instinto ao fazer um ataque com aquela arma."
+    "description": "Você pode anexar esta gema a uma arma, permitindo usar seu Instinto ao fazer um ataque com aquela arma."
   },
   {
-    "name": "Gema da Audácia",
+    "id": "equipment.loot.gem-of-audacity",
+    "name": "Gema da audácia",
     "category": "Loot",
     "roll": "57",
-    "description": "Você pode anexar esta gema a uma arma, permitindo usar seu Presença ao fazer um ataque com aquela arma."
+    "description": "Você pode anexar esta gema a uma arma, permitindo usar sua Presença ao fazer um ataque com aquela arma."
   },
   {
-    "name": "Gema da Sagacidade",
+    "id": "equipment.loot.gem-of-sagacity",
+    "name": "Gema da sagacidade",
     "category": "Loot",
     "roll": "58",
     "description": "Você pode anexar esta gema a uma arma, permitindo usar seu Conhecimento ao fazer um ataque com aquela arma."
   },
   {
-    "name": "Anel da Determinação Inquebrável",
+    "id": "equipment.loot.ring-of-unbreakable-resolve",
+    "name": "Anel da determinação inquebrável",
     "category": "Loot",
     "roll": "59",
-    "description": "Uma vez por sessão, quando o GM gasta um Medo, você pode gastar 4 Esperança para cancelar os efeitos daquele Medo gasto."
+    "description": "Uma vez por sessão, quando o MJ gasta um Medo, você pode gastar 4 Esperanças para cancelar os efeitos daquele Medo gasto."
   },
   {
-    "name": "Cinto da Unidade",
+    "id": "equipment.loot.belt-of-unity",
+    "name": "Cinto da unidade",
     "category": "Loot",
     "roll": "60",
-    "description": "Uma vez por sessão, você pode gastar 5 Esperança para liderar um Tag Team Roll com três PCs em vez de dois."
+    "description": "Uma vez por sessão, você pode gastar 5 Esperanças para liderar um teste em equipe com três PJs em vez de dois."
   }
 ]

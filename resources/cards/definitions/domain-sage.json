@@ -1,0 +1,2037 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "domain.sage.gifted-tracker",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Gifted Tracker"
+      },
+      "domain": "Sage",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "hope"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "hope",
+                  "kind": "number",
+                  "label": "Hope",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "resource",
+                    "resource": "hope",
+                    "resourceValue": "current"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.natures-tongue",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Nature’s Tongue"
+      },
+      "domain": "Sage",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.vicious-entangle",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Vicious Entangle"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 1,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 8,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 1
+                }
+              },
+              "damageType": "physical"
+            },
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.conjure-swarm",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Conjure Swarm"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 2,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "beetles-active",
+              "kind": "toggle",
+              "label": "Armored Beetles Active",
+              "default": false
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "fire-flies-damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 2
+                },
+                "die": 8,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 3
+                }
+              },
+              "damageType": "magic"
+            }
+          ],
+          "actions": [
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "fire-flies-damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "fire-flies-damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.natural-familiar",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Natural Familiar"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 2,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.corrosive-projectile",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Corrosive Projectile"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 6,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 4
+                }
+              },
+              "damageType": "magic"
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "stress"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "stress",
+                  "kind": "number",
+                  "label": "Stress",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 2
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "resource",
+                    "resource": "stress",
+                    "resourceValue": "remainingCapacity"
+                  },
+                  "default": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.towering-stalk",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Towering Stalk"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "conjure-use",
+              "kind": "usage",
+              "label": "Conjure Towering Stalk",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 8
+              },
+              "damageType": "physical"
+            }
+          ],
+          "actions": [
+            {
+              "id": "conjure-stalk",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "conjure-use"
+            },
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.death-grip",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Death Grip"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 4,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 3
+                },
+                "die": 6,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 2
+                }
+              },
+              "damageType": "physical"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.healing-field",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Healing Field"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 4,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "healing-field-use",
+              "kind": "usage",
+              "label": "Healing Field",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "clear-one-hp",
+              "kind": "resource",
+              "resource": "hp",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "spend-two-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            },
+            {
+              "id": "clear-two-hp",
+              "kind": "resource",
+              "resource": "hp",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "healing-field",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "alternatives": [
+                {
+                  "id": "clear-one-hp",
+                  "label": "Clear 1 Hit Point",
+                  "steps": [
+                    {
+                      "mechanicId": "clear-one-hp",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "spend-hope-and-clear-two-hp",
+                  "label": "Spend 2 Hope & Clear 2 Hit Points",
+                  "steps": [
+                    {
+                      "mechanicId": "spend-two-hope",
+                      "role": "cost"
+                    },
+                    {
+                      "mechanicId": "clear-two-hp",
+                      "role": "effect"
+                    }
+                  ]
+                }
+              ],
+              "usageStateId": "healing-field-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.thorn-skin",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Thorn Skin"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 5,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "current-tokens",
+              "kind": "tokens",
+              "label": "Current Tokens",
+              "minimum": 0,
+              "maximum": {
+                "kind": "reference",
+                "source": "spellcastTrait",
+                "min": 1
+              },
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            },
+            {
+              "id": "thorn-skin-use",
+              "kind": "usage",
+              "label": "Thorn Skin",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "fill-tokens",
+              "kind": "state",
+              "stateId": "current-tokens",
+              "operation": "set",
+              "amount": {
+                "kind": "reference",
+                "source": "spellcastTrait",
+                "min": 1
+              }
+            },
+            {
+              "id": "spend-tokens",
+              "kind": "state",
+              "stateId": "current-tokens",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "tokens"
+              }
+            },
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "actionInput",
+                  "inputId": "tokens"
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "activate-thorn-skin",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "fill-tokens",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "thorn-skin-use"
+            },
+            {
+              "id": "spend-tokens-and-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-tokens",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "tokens",
+                  "kind": "number",
+                  "label": "Tokens Spent",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "tracker",
+                    "trackerId": "current-tokens"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.wild-fortress",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Wild Fortress"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 5,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "dome-hit-points",
+              "kind": "counter",
+              "label": "Dome Hit Points",
+              "initial": {
+                "kind": "constant",
+                "value": 0
+              },
+              "minimum": 0,
+              "maximum": {
+                "kind": "constant",
+                "value": 3
+              }
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 13
+            },
+            {
+              "id": "spend-two-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "spend-two-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-two-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.conjured-steeds",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Conjured Steeds"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 6,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "hope"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "hope",
+                  "kind": "number",
+                  "label": "Hope",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "resource",
+                    "resource": "hope",
+                    "resourceValue": "current"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.forager",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Forager"
+      },
+      "domain": "Sage",
+      "cardType": "ability",
+      "level": 6,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "feature-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ],
+          "downtime": {
+            "rest": "any",
+            "effect": "move-option"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.sage-touched",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Sage-Touched"
+      },
+      "domain": "Sage",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "natural-environment",
+              "kind": "toggle",
+              "label": "Natural Environment",
+              "default": false
+            },
+            {
+              "id": "double-trait-use",
+              "kind": "usage",
+              "label": "Double Agility or Instinct",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "natural-spellcast-bonus",
+              "kind": "statModifier",
+              "stat": "spellcastRolls",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "loadoutDomainCount",
+                    "domain": "Sage",
+                    "operator": "gte",
+                    "value": 4
+                  },
+                  {
+                    "kind": "toggle",
+                    "stateId": "natural-environment",
+                    "value": true
+                  }
+                ]
+              }
+            },
+            {
+              "id": "double-agility",
+              "kind": "roll",
+              "rollType": "trait",
+              "trait": "agility",
+              "modifier": {
+                "kind": "reference",
+                "source": "trait",
+                "trait": "agility",
+                "multiplier": 2
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Sage",
+                "operator": "gte",
+                "value": 4
+              }
+            },
+            {
+              "id": "double-instinct",
+              "kind": "roll",
+              "rollType": "trait",
+              "trait": "instinct",
+              "modifier": {
+                "kind": "reference",
+                "source": "trait",
+                "trait": "instinct",
+                "multiplier": 2
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Sage",
+                "operator": "gte",
+                "value": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "double-trait",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "alternatives": [
+                {
+                  "id": "agility",
+                  "label": "Agility",
+                  "steps": [
+                    {
+                      "mechanicId": "double-agility",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "instinct",
+                  "label": "Instinct",
+                  "steps": [
+                    {
+                      "mechanicId": "double-instinct",
+                      "role": "effect"
+                    }
+                  ]
+                }
+              ],
+              "usageStateId": "double-trait-use"
+            }
+          ],
+          "activation": {
+            "kind": "loadoutDomainCount",
+            "domain": "Sage",
+            "operator": "gte",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.wild-surge",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Wild Surge"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 7,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "wild-surge",
+              "kind": "counter",
+              "label": "Wild Surge",
+              "initial": {
+                "kind": "constant",
+                "value": 0
+              },
+              "minimum": 0,
+              "maximum": {
+                "kind": "constant",
+                "value": 6
+              },
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            },
+            {
+              "id": "wild-surge-use",
+              "kind": "usage",
+              "label": "Wild Surge",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "activate-wild-surge",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "wild-surge-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.forest-sprites",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Forest Sprites"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 8,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 13
+            },
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "hope"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "hope",
+                  "kind": "number",
+                  "label": "Hope",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "resource",
+                    "resource": "hope",
+                    "resourceValue": "current"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.rejuvenation-barrier",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Rejuvenation Barrier"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 8,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "barrier-use",
+              "kind": "usage",
+              "label": "Rejuvenation Barrier",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 15
+            },
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "feature-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.fane-of-the-wilds",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Fane of The Wilds"
+      },
+      "domain": "Sage",
+      "cardType": "ability",
+      "level": 9,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "current-tokens",
+              "kind": "tokens",
+              "label": "Current Tokens",
+              "minimum": 0,
+              "transitions": [
+                {
+                  "event": "longRest",
+                  "operation": "set",
+                  "value": {
+                    "kind": "reference",
+                    "source": "ownedDomainCount",
+                    "domain": "Sage"
+                  }
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-tokens",
+              "kind": "state",
+              "stateId": "current-tokens",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "tokens"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-tokens",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-tokens",
+                  "role": "cost"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "tokens",
+                  "kind": "number",
+                  "label": "Tokens",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "tracker",
+                    "trackerId": "current-tokens"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.plant-dominion",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Plant Dominion"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 9,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "plant-dominion-use",
+              "kind": "usage",
+              "label": "Plant Dominion",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 18
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.force-of-nature",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Force of Nature"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 10,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "transformed",
+              "kind": "toggle",
+              "label": "Transformed",
+              "default": false
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "clear-armor-slot",
+              "kind": "resource",
+              "resource": "armorSlots",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ],
+              "condition": {
+                "kind": "toggle",
+                "stateId": "transformed",
+                "value": true
+              }
+            },
+            {
+              "id": "clear-armor-slot",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "clear-armor-slot",
+                  "role": "effect"
+                }
+              ],
+              "condition": {
+                "kind": "toggle",
+                "stateId": "transformed",
+                "value": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.tempest",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/sage.md",
+        "heading": "Tempest"
+      },
+      "domain": "Sage",
+      "cardType": "spell",
+      "level": 10,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "blizzard-damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 2
+                },
+                "die": 20,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 8
+                }
+              },
+              "damageType": "magic"
+            },
+            {
+              "id": "hurricane-damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 3
+                },
+                "die": 10,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 10
+                }
+              },
+              "damageType": "magic"
+            },
+            {
+              "id": "sandstorm-damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 5
+                },
+                "die": 6,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 9
+                }
+              },
+              "damageType": "magic"
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "blizzard-damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "blizzard-damage-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "hurricane-damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hurricane-damage-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "sandstorm-damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "sandstorm-damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

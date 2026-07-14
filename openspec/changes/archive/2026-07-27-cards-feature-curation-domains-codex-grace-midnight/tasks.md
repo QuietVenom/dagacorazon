@@ -1,0 +1,41 @@
+## 1. Shared Runtime and UI Primitives
+
+- [x] 1.1 Extend card contracts with resource-aware numeric bounds, safe nonnegative optional-cap trackers, selected-token dynamic Damage Rolls, generic ownership-active feature presentation, and typed immunity declarations; do not add Teleport-specific choices or provisional Experience-target state.
+- [x] 1.2 Extend catalog validation to reject invalid resource bounds, unsafe integers, tracker underflow, selected token amounts beyond the current pool, unsupported immunity types, duplicated controls for one feature operation, and card-name-specific presentation or roll substitutes.
+- [x] 1.3 Implement runtime execution for resource-bounded inputs, no-rule-cap tracker correction, the reviewed Never Upstaged cap of 25, selected token spend plus `Nd6`/`Nd12` Damage Rolls, derived ownership-active presentation, and correctable immunity declarations without typed-damage enforcement.
+- [x] 1.4 Preserve new tracker and immunity state through the existing persistence boundary, initialize newly declared states safely for old records, keep dynamic spend selections transient, and verify rejected commands never partially change resources, usage, trackers, modes, or rolls.
+- [x] 1.5 Read the installed Next.js Client Component, accessibility, Tailwind/CSS, and Vitest guidance before changing shared TSX controls, then render resource-bounded amounts, current/spend token controls, dynamic roll previews, ownership-active Features, immunity warnings, disabled reasons, and correction paths.
+- [x] 1.6 Add focused validator, runtime, persistence, and component tests for resource overflow, tracker integer/underflow/clear/spend behavior, selection reset, dynamic roll provenance, ownership presentation without copied data, immunity on/off/lifecycle warnings, and inactive ordinary Vault state.
+
+## 2. Codex Manifest and Regression Coverage
+
+- [x] 2.1 Curate Book of Ava, Book of Illiat, Book of Tyfar, and Book of Sitil from the canonical SRD with feature-scoped Spellcast/Damage Rolls, variable Hope damage, explicit costs, and intentional manual rationales for purely narrative features.
+- [x] 2.2 Curate Book of Vagras, Book of Korvax, Book of Norai, Book of Exota, and Book of Grynn with separate post-success windows, correctable usages, Create Construct's approved controls, and no objects, portals, constructs, targets, Reaction Rolls, or conditions.
+- [x] 2.3 Curate Manifest Wall, Teleport, Banish, Sigil of Retribution, Book of Homet, and Codex-Touched, leaving Teleport's familiarity modifier manual while reusing the reviewed Spellcast/use, Banish, Sigil, and Touched contracts.
+- [x] 2.4 Curate Book of Vyola, Safe Haven, Book of Ronin, Disintegration Wave, Book of Yarrow, and Transcendent Union with two independently sourced Book of Ronin Spellcast controls, resource-bounded Stress selection, result-neutral rolls, correctable reminders, and a warning-only magic-immunity declaration.
+- [x] 2.5 Give all 41 Codex features exact manifest entries and every intentional manual feature a nonempty rationale, assert parsed identifier equality, add `codex` to `AUDITED_DOMAIN_KEYS`, and regenerate `domain-codex.json`.
+- [x] 2.6 Add Codex catalog/runtime/persistence/UI regressions for independent Grimoire spell provenance without duplicated controls, Proficiency-scaled damage, variable Hope damage, normal separate resource controls, Teleport Spellcast/use only, both Book of Ronin spells, Repudiate's single Spellcast purpose, Banish/Sigil boundaries, Safe Haven, Disintegration Wave, Magic Immunity warnings, and absence of fabricated external state.
+
+## 3. Grace Manifest and Regression Coverage
+
+- [x] 3.1 Curate Deft Deceiver through Soothing Speech with explicit current-character costs/recovery, Presence-reset tokens, Spellcast/Feature Rolls, usages, and no duplicate Presence Roll or ally mutation.
+- [x] 3.2 Curate Through Your Eyes through Grace-Touched with intentional manual rationale where appropriate, separate Thought Delver/Words of Discord controls, Never Upstaged `currentTokens` capped at 25 plus bounded `spendTokens` and `+5` preview, atomic Share The Burden owner resources, Endless Charisma roll provenance, and the existing Grace-Touched boundary.
+- [x] 3.3 Curate Astral Projection, Mass Enrapture, Copycat, Master of The Craft, Encore, and Notorious, reusing `vaultPermanent` for Master while documenting `TODO(character-sheet-advanced-experience-benefits)`, the bounded Copycat note, ownership-active Notorious presentation, and result-neutral Vault movement.
+- [x] 3.4 Give all 21 Grace features exact manifest entries and every intentional manual feature a nonempty rationale, assert parsed identifier equality, add `grace` to `AUDITED_DOMAIN_KEYS`, and regenerate `domain-grace.json`.
+- [x] 3.5 Add Grace catalog/runtime/persistence/UI regressions for Presence token lifecycle, Troublemaker's result-neutral Feature Roll, Invisibility capacity/correction, owner-only healing/resources, Never Upstaged cap/spend/reset, Share The Burden bounds, Endless Charisma rerolls, Master of The Craft permanent-Vault deferral, Encore, ownership-active Notorious, and absence of cross-character state.
+
+## 4. Midnight Manifest and Regression Coverage
+
+- [x] 4.1 Curate Pick and Pull through Veil of Night with explicit Hope/Stress, `max(1, highest Spellcast trait)` Midnight Spirit damage, Chokehold's independent `2d6` Damage Roll, correctable Uncanny Disguise tokens, and no scene advantage, targets, spirit entity, position, or external conditions.
+- [x] 4.2 Curate Stealth Expertise through Vanishing Dodge with separate self/ally actions, source-bound Duality transformation, normal independent Glyph/Hush Hope and Spellcast controls, correctable Phantom Retreat charge, separate normal Dark Whispers Stress/Spellcast controls, simplified Midnight-Touched Mark Stress, and no ally roll mutation or GM Countdown.
+- [x] 4.3 Curate Shadowhunter through Specter of The Dark with an intentional contextual rationale for Shadowhunter, `max(1, highest Spellcast trait)` Spellcharge tokens and `Nd6` spend-and-roll, Night Terror Long Rest use plus selected `1..12` `Nd6` Damage Roll, no-rule-cap Twilight Toll with `Nd12` spend-and-roll, result-neutral Eclipse, and warning-only correctable Spectral physical immunity.
+- [x] 4.4 Give all 21 Midnight features exact manifest entries and every intentional manual feature a nonempty rationale, assert parsed identifier equality, add `midnight` to `AUDITED_DOMAIN_KEYS`, and regenerate `domain-midnight.json`.
+- [x] 4.5 Add Midnight catalog/runtime/persistence/UI regressions for Spellcast-derived damage, Chokehold damage, self versus ally Stealth Expertise, normal independent cost/roll controls, charged reminders, simplified Touched behavior, Spellcharge bounds/spend/reset/roll, Night Terror's selected Damage Roll and GM boundary, Twilight Toll correction/spend/reset/roll/clear, Eclipse usage, Spectral warning/correction, and absence of lighting, targets, conditions, GM Fear, or external damage state.
+
+## 5. Documentation and Full Verification
+
+- [x] 5.1 Update `resources/cards/README.md` to replace the grouped TODO with `DONE(cards-feature-curation-domains-codex-grace-midnight)` and preserve the remaining Sage/Splendor/Valor increment plus final mechanics regression responsibility.
+- [x] 5.2 Verify all three generated definition files are fresh and the audited manifests exactly match the 83 canonical SRD feature identifiers with no legacy fallback counted as reviewed coverage.
+- [x] 5.3 Run focused and full catalog/runtime/persistence/component tests, `pnpm cards:check`, TypeScript, lint, and the production build; resolve every regression.
+- [x] 5.4 Run responsive mobile and desktop review using representative Codex Grimoire/Teleport/immunity, Grace Never Upstaged/Notorious/permanent-Vault deferral, and Midnight charged/dynamic-damage/unbounded-token/Spectral cards; fix accessibility, overflow, disabled-reason, and correction defects.
+- [x] 5.5 Review the final diff for duplicated mechanics, card-name runtime branches, invented gameplay caps, speculative narrative automation, incomplete manual rationales, incorrect rule windows, and unrelated worktree changes before marking the change complete.

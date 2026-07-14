@@ -1,5 +1,6 @@
 [
   {
+    "id": "equipment.secondary-weapons.shortsword",
     "name": "Shortsword",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -13,6 +14,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.round-shield",
     "name": "Round Shield",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -23,9 +25,20 @@
     "burden": "One-Handed",
     "features": [
       "**Protective:** +1 to Armor Score"
+    ],
+    "effects": [
+      {
+        "id": "protective-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.tower-shield",
     "name": "Tower Shield",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -36,9 +49,28 @@
     "burden": "One-Handed",
     "features": [
       "**Barrier:** +2 to Armor Score; -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "barrier-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 2,
+        "scope": "character"
+      },
+      {
+        "id": "barrier-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.small-dagger",
     "name": "Small Dagger",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -52,6 +84,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.whip",
     "name": "Whip",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -62,9 +95,19 @@
     "burden": "One-Handed",
     "features": [
       "**Startling:** Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range."
+    ],
+    "effects": [
+      {
+        "id": "startling-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.grappler",
     "name": "Grappler",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -78,6 +121,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.hand-crossbow",
     "name": "Hand Crossbow",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -88,6 +132,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.secondary-weapons.improved-shortsword",
     "name": "Improved Shortsword",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -101,6 +146,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.improved-round-shield",
     "name": "Improved Round Shield",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -111,9 +157,20 @@
     "burden": "One-Handed",
     "features": [
       "**Protective:** +2 to Armor Score"
+    ],
+    "effects": [
+      {
+        "id": "protective-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 2,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.improved-tower-shield",
     "name": "Improved Tower Shield",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -124,9 +181,28 @@
     "burden": "One-Handed",
     "features": [
       "**Barrier:** +3 to Armor Score; -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "barrier-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 3,
+        "scope": "character"
+      },
+      {
+        "id": "barrier-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.improved-small-dagger",
     "name": "Improved Small Dagger",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -140,6 +216,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.improved-whip",
     "name": "Improved Whip",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -150,9 +227,19 @@
     "burden": "One-Handed",
     "features": [
       "**Startling:** Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range."
+    ],
+    "effects": [
+      {
+        "id": "startling-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.improved-grappler",
     "name": "Improved Grappler",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -166,6 +253,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.improved-hand-crossbow",
     "name": "Improved Hand Crossbow",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -176,6 +264,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.secondary-weapons.advanced-shortsword",
     "name": "Advanced Shortsword",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -189,6 +278,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.advanced-round-shield",
     "name": "Advanced Round Shield",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -199,9 +289,20 @@
     "burden": "One-Handed",
     "features": [
       "**Protective:** +3 to Armor Score"
+    ],
+    "effects": [
+      {
+        "id": "protective-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 3,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.advanced-tower-shield",
     "name": "Advanced Tower Shield",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -212,9 +313,28 @@
     "burden": "One-Handed",
     "features": [
       "**Barrier:** +4 to Armor Score; -1 to Evasion"
+    ],
+    "effects": [
+      {
+        "id": "barrier-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 4,
+        "scope": "character"
+      },
+      {
+        "id": "barrier-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.advanced-small-dagger",
     "name": "Advanced Small Dagger",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -228,6 +348,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.advanced-whip",
     "name": "Advanced Whip",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -238,9 +359,19 @@
     "burden": "One-Handed",
     "features": [
       "**Startling:** Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range."
+    ],
+    "effects": [
+      {
+        "id": "startling-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.advanced-grappler",
     "name": "Advanced Grappler",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -254,6 +385,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.advanced-hand-crossbow",
     "name": "Advanced Hand Crossbow",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -264,6 +396,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.secondary-weapons.legendary-shortsword",
     "name": "Legendary Shortsword",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -277,6 +410,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.legendary-round-shield",
     "name": "Legendary Round Shield",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -287,9 +421,20 @@
     "burden": "One-Handed",
     "features": [
       "**Protective:** +4 to Armor Score"
+    ],
+    "effects": [
+      {
+        "id": "protective-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 4,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.legendary-tower-shield",
     "name": "Legendary Tower Shield",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -300,9 +445,28 @@
     "burden": "One-Handed",
     "features": [
       "**Barrier:** +5 to Armor Score; -1 to Evasion."
+    ],
+    "effects": [
+      {
+        "id": "barrier-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 5,
+        "scope": "character"
+      },
+      {
+        "id": "barrier-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.legendary-small-dagger",
     "name": "Legendary Small Dagger",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -316,6 +480,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.legendary-whip",
     "name": "Legendary Whip",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -326,9 +491,19 @@
     "burden": "One-Handed",
     "features": [
       "**Startling:** Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range."
+    ],
+    "effects": [
+      {
+        "id": "startling-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.legendary-grappler",
     "name": "Legendary Grappler",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -342,6 +517,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.legendary-hand-crossbow",
     "name": "Legendary Hand Crossbow",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -352,6 +528,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.secondary-weapons.spiked-shield",
     "name": "Spiked Shield",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -362,9 +539,20 @@
     "burden": "One-Handed",
     "features": [
       "**Double Duty:** +1 to Armor Score; +1 to primary weapon damage within Melee range"
+    ],
+    "effects": [
+      {
+        "id": "double-duty-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.parrying-dagger",
     "name": "Parrying Dagger",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -378,6 +566,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.returning-axe",
     "name": "Returning Axe",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -391,6 +580,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.buckler",
     "name": "Buckler",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -404,6 +594,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.powered-gauntlet",
     "name": "Powered Gauntlet",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -414,9 +605,19 @@
     "burden": "One-Handed",
     "features": [
       "**Charged:** Mark a Stress to gain a +1 bonus to your Proficiency on a primary weapon attack."
+    ],
+    "effects": [
+      {
+        "id": "charged-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.secondary-weapons.hand-sling",
     "name": "Hand Sling",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -430,6 +631,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.braveshield",
     "name": "Braveshield",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -443,6 +645,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.knuckle-claws",
     "name": "Knuckle Claws",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -456,6 +659,7 @@
     ]
   },
   {
+    "id": "equipment.secondary-weapons.primer-shard",
     "name": "Primer Shard",
     "category": "Secondary Weapon",
     "tier": 4,

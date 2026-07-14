@@ -1,5 +1,6 @@
 [
   {
+    "id": "equipment.armor.gambeson-armor",
     "name": "Gambesón",
     "category": "Armor",
     "tier": 1,
@@ -8,9 +9,20 @@
     "features": [
       "**Flexible:** +1 a Evasión"
     ],
-    "description": "Tier 1 · Umbrales base: 5 / 11 · Puntuación base: 3"
+    "description": "Tier 1 · Umbrales base: 5 / 11 · Puntuación base: 3",
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.improved-gambeson-armor",
     "name": "Gambesón mejorado",
     "category": "Armor",
     "tier": 2,
@@ -19,9 +31,20 @@
     "features": [
       "**Flexible:** +1 a Evasión"
     ],
-    "description": "Tier 2 · Umbrales base: 7 / 16 · Puntuación base: 4"
+    "description": "Tier 2 · Umbrales base: 7 / 16 · Puntuación base: 4",
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.advanced-gambeson-armor",
     "name": "Gambesón avanzado",
     "category": "Armor",
     "tier": 3,
@@ -30,9 +53,20 @@
     "features": [
       "**Flexible:** +1 a Evasión"
     ],
-    "description": "Tier 3 · Umbrales base: 9 / 23 · Puntuación base: 5"
+    "description": "Tier 3 · Umbrales base: 9 / 23 · Puntuación base: 5",
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.legendary-gambeson-armor",
     "name": "Gambesón legendario",
     "category": "Armor",
     "tier": 4,
@@ -41,9 +75,20 @@
     "features": [
       "**Flexible:** +1 a Evasión"
     ],
-    "description": "Tier 4 · Umbrales base: 11 / 32 · Puntuación base: 6"
+    "description": "Tier 4 · Umbrales base: 11 / 32 · Puntuación base: 6",
+    "effects": [
+      {
+        "id": "flexible-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.leather-armor",
     "name": "Armadura de cuero",
     "category": "Armor",
     "tier": 1,
@@ -52,6 +97,7 @@
     "description": "Tier 1 · Umbrales base: 6 / 13 · Puntuación base: 3"
   },
   {
+    "id": "equipment.armor.improved-leather-armor",
     "name": "Armadura de cuero mejorada",
     "category": "Armor",
     "tier": 2,
@@ -60,6 +106,7 @@
     "description": "Tier 2 · Umbrales base: 9 / 20 · Puntuación base: 4"
   },
   {
+    "id": "equipment.armor.advanced-leather-armor",
     "name": "Armadura de cuero avanzada",
     "category": "Armor",
     "tier": 3,
@@ -68,6 +115,7 @@
     "description": "Tier 3 · Umbrales base: 11 / 27 · Puntuación base: 5"
   },
   {
+    "id": "equipment.armor.legendary-leather-armor",
     "name": "Armadura de cuero legendaria",
     "category": "Armor",
     "tier": 4,
@@ -76,6 +124,7 @@
     "description": "Tier 4 · Umbrales base: 13 / 36 · Puntuación base: 6"
   },
   {
+    "id": "equipment.armor.chainmail-armor",
     "name": "Cota de malla",
     "category": "Armor",
     "tier": 1,
@@ -84,9 +133,20 @@
     "features": [
       "**Pesado:** -1 a Evasión"
     ],
-    "description": "Tier 1 · Umbrales base: 7 / 15 · Puntuación base: 4"
+    "description": "Tier 1 · Umbrales base: 7 / 15 · Puntuación base: 4",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.improved-chainmail-armor",
     "name": "Cota de malla mejorada",
     "category": "Armor",
     "tier": 2,
@@ -95,9 +155,20 @@
     "features": [
       "**Pesado:** -1 a Evasión"
     ],
-    "description": "Tier 2 · Umbrales base: 11 / 24 · Puntuación base: 5"
+    "description": "Tier 2 · Umbrales base: 11 / 24 · Puntuación base: 5",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.advanced-chainmail-armor",
     "name": "Cota de malla avanzada",
     "category": "Armor",
     "tier": 3,
@@ -106,9 +177,20 @@
     "features": [
       "**Pesado:** -1 a Evasión"
     ],
-    "description": "Tier 3 · Umbrales base: 13 / 31 · Puntuación base: 6"
+    "description": "Tier 3 · Umbrales base: 13 / 31 · Puntuación base: 6",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.legendary-chainmail-armor",
     "name": "Cota de malla legendaria",
     "category": "Armor",
     "tier": 4,
@@ -117,9 +199,20 @@
     "features": [
       "**Pesado:** -1 a Evasión"
     ],
-    "description": "Tier 4 · Umbrales base: 15 / 40 · Puntuación base: 7"
+    "description": "Tier 4 · Umbrales base: 15 / 40 · Puntuación base: 7",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.full-plate-armor",
     "name": "Armadura de placas completa",
     "category": "Armor",
     "tier": 1,
@@ -128,9 +221,28 @@
     "features": [
       "**Muy pesado:** -2 a Evasión; -1 a Agilidad"
     ],
-    "description": "Tier 1 · Umbrales base: 8 / 17 · Puntuación base: 4"
+    "description": "Tier 1 · Umbrales base: 8 / 17 · Puntuación base: 4",
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.improved-full-plate-armor",
     "name": "Armadura de placas completa mejorada",
     "category": "Armor",
     "tier": 2,
@@ -139,9 +251,28 @@
     "features": [
       "**Muy pesado:** -2 a Evasión; -1 a Agilidad"
     ],
-    "description": "Tier 2 · Umbrales base: 13 / 28 · Puntuación base: 5"
+    "description": "Tier 2 · Umbrales base: 13 / 28 · Puntuación base: 5",
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.advanced-full-plate-armor",
     "name": "Armadura de placas completa avanzada",
     "category": "Armor",
     "tier": 3,
@@ -150,9 +281,28 @@
     "features": [
       "**Muy pesado:** -2 a Evasión; -1 a Agilidad"
     ],
-    "description": "Tier 3 · Umbrales base: 15 / 35 · Puntuación base: 6"
+    "description": "Tier 3 · Umbrales base: 15 / 35 · Puntuación base: 6",
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.legendary-full-plate-armor",
     "name": "Armadura de placas completa legendaria",
     "category": "Armor",
     "tier": 4,
@@ -161,9 +311,28 @@
     "features": [
       "**Muy pesado:** -2 a Evasión; -1 a Agilidad"
     ],
-    "description": "Tier 4 · Umbrales base: 17 / 44 · Puntuación base: 7"
+    "description": "Tier 4 · Umbrales base: 17 / 44 · Puntuación base: 7",
+    "effects": [
+      {
+        "id": "very-heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -2,
+        "scope": "character"
+      },
+      {
+        "id": "very-heavy-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.elundrian-chain-armor",
     "name": "Armadura de cadenas elundriana",
     "category": "Armor",
     "tier": 2,
@@ -175,39 +344,43 @@
     "description": "Tier 2 · Umbrales base: 9 / 21 · Puntuación base: 4"
   },
   {
-    "name": "Armadura de hueso rasgado",
+    "id": "equipment.armor.harrowbone-armor",
+    "name": "Armadura de hueso atormentado",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "9 / 21",
     "baseScore": "4",
     "features": [
-      "**Resiliente:** Antes de marcar tu último Espacio de Armadura, tira un d6. Con un resultado de 6, reduzca la gravedad en un umbral sin marcar un Espacio de Armadura."
+      "**Resiliente:** Antes de marcar tu último Espacio de armadura, tira un d6. Con un resultado de 6, reduce la gravedad en un umbral sin marcar un Espacio de armadura."
     ],
     "description": "Tier 2 · Umbrales base: 9 / 21 · Puntuación base: 4"
   },
   {
-    "name": "Armadura de coraza de Árbol de Hierro",
+    "id": "equipment.armor.irontree-breastplate-armor",
+    "name": "Armadura de coraza de árbol de hierro",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "9 / 20",
     "baseScore": "4",
     "features": [
-      "**Reforzado:** Cuando marques tu último Espacio de Armadura, aumenta tus umbrales de daño en +2 hasta que elimines al menos 1 Espacio de Armadura."
+      "**Reforzado:** Cuando marques tu último Espacio de armadura, aumenta tus umbrales de daño en +2 hasta que limpies al menos 1 Espacio de armadura."
     ],
     "description": "Tier 2 · Umbrales base: 9 / 20 · Puntuación base: 4"
   },
   {
+    "id": "equipment.armor.runetan-floating-armor",
     "name": "Armadura flotante runetana",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "9 / 20",
     "baseScore": "4",
     "features": [
-      "**Cambio:** Cuando eres el objetivo de un ataque, puedes marcar un Espacio de Armadura para que la tirada de ataque te dé desventaja."
+      "**Cambio:** Cuando eres el objetivo de un ataque, puedes marcar un Espacio de armadura para que la tirada de ataque contra ti tenga desventaja."
     ],
     "description": "Tier 2 · Umbrales base: 9 / 20 · Puntuación base: 4"
   },
   {
+    "id": "equipment.armor.tyris-soft-armor",
     "name": "Armadura blanda de Tyris",
     "category": "Armor",
     "tier": 2,
@@ -219,17 +392,19 @@
     "description": "Tier 2 · Umbrales base: 8 / 18 · Puntuación base: 5"
   },
   {
+    "id": "equipment.armor.rosewild-armor",
     "name": "Armadura de rosa silvestre",
     "category": "Armor",
     "tier": 2,
     "baseThresholds": "11 / 23",
     "baseScore": "5",
     "features": [
-      "**Esperanzadora:** Cuando fueras a gastar una Esperanza, puedes marcar un Espacio de Armadura en su lugar."
+      "**Esperanzadora:** Cuando fueras a gastar una Esperanza, puedes marcar un Espacio de armadura en su lugar."
     ],
     "description": "Tier 2 · Umbrales base: 11 / 23 · Puntuación base: 5"
   },
   {
+    "id": "equipment.armor.bellamoi-fine-armor",
     "name": "Armadura fina Bellamoi",
     "category": "Armor",
     "tier": 3,
@@ -238,127 +413,234 @@
     "features": [
       "**Dorado:** +1 a Presencia"
     ],
-    "description": "Tier 3 · Umbrales base: 11 / 27 · Puntuación base: 5"
+    "description": "Tier 3 · Umbrales base: 11 / 27 · Puntuación base: 5",
+    "effects": [
+      {
+        "id": "gilded-presence",
+        "kind": "stat",
+        "stat": "presence",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.dragonscale-armor",
     "name": "Armadura de escamas de dragón",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "11 / 27",
     "baseScore": "5",
     "features": [
-      "**Impenetrable:** Una vez por descanso corto, cuando marcarías tu último Punto de Golpe, puedes marcar un Estrés."
+      "**Impenetrable:** Una vez por descanso corto, cuando marcarías tu último Punto de vida, puedes marcar un Estrés en su lugar."
     ],
-    "description": "Tier 3 · Umbrales base: 11 / 27 · Puntuación base: 5"
+    "description": "Tier 3 · Umbrales base: 11 / 27 · Puntuación base: 5",
+    "effects": [
+      {
+        "id": "impenetrable-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.armor.spiked-plate-armor",
     "name": "Armadura de placas con púas",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "10 / 25",
     "baseScore": "5",
     "features": [
-      "**Afilado:** En un ataque exitoso contra un objetivo dentro de alcance de Cuerpo a cuerpo, agrega un d4 a la tirada de daño."
+      "**Afilado:** Con un ataque exitoso contra un objetivo dentro del alcance Cuerpo a cuerpo, agrega un d4 a la tirada de daño."
     ],
     "description": "Tier 3 · Umbrales base: 10 / 25 · Puntuación base: 5"
   },
   {
-    "name": "Armadura de espada",
+    "id": "equipment.armor.bladefare-armor",
+    "name": "Armadura Bladefare",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "16 / 39",
     "baseScore": "6",
     "features": [
-      "**Físico:** No puedes marcar un Espacio de Armadura para reducir daño mágico."
+      "**Físico:** No puedes marcar un Espacio de armadura para reducir daño mágico."
     ],
     "description": "Tier 3 · Umbrales base: 16 / 39 · Puntuación base: 6"
   },
   {
+    "id": "equipment.armor.monetts-cloak",
     "name": "La capa de Monett",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "16 / 39",
     "baseScore": "6",
     "features": [
-      "**Magia:** No puedes marcar un Espacio de Armadura para reducir daño físico."
+      "**Magia:** No puedes marcar un Espacio de armadura para reducir daño físico."
     ],
     "description": "Tier 3 · Umbrales base: 16 / 39 · Puntuación base: 6"
   },
   {
+    "id": "equipment.armor.runes-of-fortification",
     "name": "Runas de fortificación",
     "category": "Armor",
     "tier": 3,
     "baseThresholds": "17 / 43",
     "baseScore": "6",
     "features": [
-      "**Doloroso:** Cada vez que marcas un Espacio de Armadura, debes marcar un Estrés."
+      "**Doloroso:** Cada vez que marcas un Espacio de armadura, debes marcar un Estrés."
     ],
-    "description": "Tier 3 · Umbrales base: 17 / 43 · Puntuación base: 6"
+    "description": "Tier 3 · Umbrales base: 17 / 43 · Puntuación base: 6",
+    "effects": [
+      {
+        "id": "painful-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.armor.dunamis-silkchain",
     "name": "Cadena de seda Dunamis",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "13 / 36",
     "baseScore": "7",
     "features": [
-      "**Disminución del tiempo:** Marca un Espacio de Armadura para tirar un d4 y agregar su resultado como bonificación a tu Evasión contra un ataque entrante."
+      "**Disminución del tiempo:** Marca un Espacio de armadura para tirar un d4 y agregar su resultado como bonificación a tu Evasión contra un ataque entrante."
     ],
     "description": "Tier 4 · Umbrales base: 13 / 36 · Puntuación base: 7"
   },
   {
+    "id": "equipment.armor.channeling-armor",
     "name": "Armadura de canalización",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "13 / 36",
     "baseScore": "5",
     "features": [
-      "**Canalización:** +1 a tiradas de Hechicería"
+      "**Canalización:** +1 a tiradas de Conjuro"
     ],
-    "description": "Tier 4 · Umbrales base: 13 / 36 · Puntuación base: 5"
+    "description": "Tier 4 · Umbrales base: 13 / 36 · Puntuación base: 5",
+    "effects": [
+      {
+        "id": "channeling-spellcast",
+        "kind": "stat",
+        "stat": "spellcastRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.armor.emberwoven-armor",
     "name": "Armadura tejida con ascuas",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "13 / 36",
     "baseScore": "6",
     "features": [
-      "**Quema:** Cuando un adversario te ataca dentro de alcance de Cuerpo a cuerpo, marca un Estrés."
+      "**Quema:** Cuando un adversario te ataca dentro del alcance Cuerpo a cuerpo, ese adversario marca un Estrés."
     ],
     "description": "Tier 4 · Umbrales base: 13 / 36 · Puntuación base: 6"
   },
   {
+    "id": "equipment.armor.full-fortified-armor",
     "name": "Armadura fortificada completa",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "15 / 40",
     "baseScore": "4",
     "features": [
-      "**Fortificado:** Cuando marcas un Espacio de Armadura, reduces la gravedad de un ataque en dos umbrales en lugar de uno."
+      "**Fortificado:** Cuando marcas un Espacio de armadura, reduces la gravedad de un ataque en dos umbrales en lugar de uno."
     ],
     "description": "Tier 4 · Umbrales base: 15 / 40 · Puntuación base: 4"
   },
   {
+    "id": "equipment.armor.veritas-opal-armor",
     "name": "Armadura de ópalo Veritas",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "13 / 36",
     "baseScore": "6",
     "features": [
-      "**Buscador de la verdad:** Esta armadura brilla cuando otra criatura dentro de alcance de Cerca dice una mentira."
+      "**Buscador de la verdad:** Esta armadura brilla cuando otra criatura dentro del alcance Cerca dice una mentira."
     ],
     "description": "Tier 4 · Umbrales base: 13 / 36 · Puntuación base: 6"
   },
   {
+    "id": "equipment.armor.savior-chainmail",
     "name": "Cota de malla del salvador",
     "category": "Armor",
     "tier": 4,
     "baseThresholds": "18 / 48",
     "baseScore": "8",
     "features": [
-      "**Difícil:** -1 a todos los rasgos del personaje y Evasión"
+      "**Difícil:** -1 a todos los atributos del personaje y Evasión"
     ],
-    "description": "Tier 4 · Umbrales base: 18 / 48 · Puntuación base: 8"
+    "description": "Tier 4 · Umbrales base: 18 / 48 · Puntuación base: 8",
+    "effects": [
+      {
+        "id": "difficult-agility",
+        "kind": "stat",
+        "stat": "agility",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-strength",
+        "kind": "stat",
+        "stat": "strength",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-finesse",
+        "kind": "stat",
+        "stat": "finesse",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-instinct",
+        "kind": "stat",
+        "stat": "instinct",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-presence",
+        "kind": "stat",
+        "stat": "presence",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-knowledge",
+        "kind": "stat",
+        "stat": "knowledge",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      },
+      {
+        "id": "difficult-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   }
 ]

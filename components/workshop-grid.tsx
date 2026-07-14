@@ -17,14 +17,15 @@ const icons = {
 };
 
 const texts = {
-  items: { es: "elementos", pt: "itens" },
-  item: { es: "elemento", pt: "item" },
-  resourcesTitle: { es: "Recursos", pt: "Recursos" },
+  items: { en: "items", es: "elementos", pt: "itens" },
+  item: { en: "element", es: "elemento", pt: "item" },
+  resourcesTitle: { en: "Resources", es: "Recursos", pt: "Recursos" },
   resourcesDesc: {
+    en: "Import and export your creations and canvases, or download empty templates.",
     es: "Importa y exporta tus creaciones y lienzos, o descarga plantillas vacías.",
     pt: "Importe e exporte suas criações e lienzos, ou baixe modelos vazios.",
   },
-  resourcesTag: { es: "importar / exportar", pt: "importar / exportar" },
+  resourcesTag: { en: "import/export", es: "importar / exportar", pt: "importar / exportar" },
 };
 
 export function WorkshopGrid({ language }: { language: Language }) {

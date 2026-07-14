@@ -1,5 +1,6 @@
 [
   {
+    "id": "equipment.magic-weapons.arcane-gauntlets",
     "name": "Arcane Gauntlets",
     "category": "Magic Weapon",
     "tier": 1,
@@ -10,6 +11,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.hallowed-axe",
     "name": "Hallowed Axe",
     "category": "Magic Weapon",
     "tier": 1,
@@ -20,6 +22,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.glowing-rings",
     "name": "Glowing Rings",
     "category": "Magic Weapon",
     "tier": 1,
@@ -30,6 +33,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.hand-runes",
     "name": "Hand Runes",
     "category": "Magic Weapon",
     "tier": 1,
@@ -40,6 +44,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.returning-blade",
     "name": "Returning Blade",
     "category": "Magic Weapon",
     "tier": 1,
@@ -53,6 +58,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.shortstaff",
     "name": "Shortstaff",
     "category": "Magic Weapon",
     "tier": 1,
@@ -63,6 +69,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.dualstaff",
     "name": "Dualstaff",
     "category": "Magic Weapon",
     "tier": 1,
@@ -73,6 +80,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.scepter",
     "name": "Scepter",
     "category": "Magic Weapon",
     "tier": 1,
@@ -86,6 +94,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.wand",
     "name": "Wand",
     "category": "Magic Weapon",
     "tier": 1,
@@ -96,6 +105,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.greatstaff",
     "name": "Greatstaff",
     "category": "Magic Weapon",
     "tier": 1,
@@ -109,6 +119,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.improved-arcane-gauntlets",
     "name": "Improved Arcane Gauntlets",
     "category": "Magic Weapon",
     "tier": 2,
@@ -119,6 +130,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.improved-hallowed-axe",
     "name": "Improved Hallowed Axe",
     "category": "Magic Weapon",
     "tier": 2,
@@ -129,6 +141,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.improved-glowing-rings",
     "name": "Improved Glowing Rings",
     "category": "Magic Weapon",
     "tier": 2,
@@ -139,6 +152,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.improved-hand-runes",
     "name": "Improved Hand Runes",
     "category": "Magic Weapon",
     "tier": 2,
@@ -149,6 +163,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.improved-returning-blade",
     "name": "Improved Returning Blade",
     "category": "Magic Weapon",
     "tier": 2,
@@ -162,6 +177,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.improved-shortstaff",
     "name": "Improved Shortstaff",
     "category": "Magic Weapon",
     "tier": 2,
@@ -172,6 +188,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.improved-dualstaff",
     "name": "Improved Dualstaff",
     "category": "Magic Weapon",
     "tier": 2,
@@ -182,6 +199,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.improved-scepter",
     "name": "Improved Scepter",
     "category": "Magic Weapon",
     "tier": 2,
@@ -195,6 +213,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.improved-wand",
     "name": "Improved Wand",
     "category": "Magic Weapon",
     "tier": 2,
@@ -205,6 +224,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.improved-greatstaff",
     "name": "Improved Greatstaff",
     "category": "Magic Weapon",
     "tier": 2,
@@ -218,6 +238,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.advanced-arcane-gauntlets",
     "name": "Advanced Arcane Gauntlets",
     "category": "Magic Weapon",
     "tier": 3,
@@ -228,6 +249,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.advanced-hallowed-axe",
     "name": "Advanced Hallowed Axe",
     "category": "Magic Weapon",
     "tier": 3,
@@ -238,6 +260,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.advanced-glowing-rings",
     "name": "Advanced Glowing Rings",
     "category": "Magic Weapon",
     "tier": 3,
@@ -248,6 +271,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.advanced-hand-runes",
     "name": "Advanced Hand Runes",
     "category": "Magic Weapon",
     "tier": 3,
@@ -258,6 +282,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.advanced-returning-blade",
     "name": "Advanced Returning Blade",
     "category": "Magic Weapon",
     "tier": 3,
@@ -271,6 +296,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.advanced-shortstaff",
     "name": "Advanced Shortstaff",
     "category": "Magic Weapon",
     "tier": 3,
@@ -281,6 +307,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.advanced-dualstaff",
     "name": "Advanced Dualstaff",
     "category": "Magic Weapon",
     "tier": 3,
@@ -291,6 +318,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.advanced-scepter",
     "name": "Advanced Scepter",
     "category": "Magic Weapon",
     "tier": 3,
@@ -304,6 +332,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.advanced-wand",
     "name": "Advanced Wand",
     "category": "Magic Weapon",
     "tier": 3,
@@ -314,6 +343,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.advanced-greatstaff",
     "name": "Advanced Greatstaff",
     "category": "Magic Weapon",
     "tier": 3,
@@ -327,6 +357,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.legendary-arcane-gauntlets",
     "name": "Legendary Arcane Gauntlets",
     "category": "Magic Weapon",
     "tier": 4,
@@ -337,6 +368,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.legendary-hallowed-axe",
     "name": "Legendary Hallowed Axe",
     "category": "Magic Weapon",
     "tier": 4,
@@ -347,6 +379,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.legendary-glowing-rings",
     "name": "Legendary Glowing Rings",
     "category": "Magic Weapon",
     "tier": 4,
@@ -357,6 +390,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.legendary-hand-runes",
     "name": "Legendary Hand Runes",
     "category": "Magic Weapon",
     "tier": 4,
@@ -367,6 +401,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.legendary-returning-blade",
     "name": "Legendary Returning Blade",
     "category": "Magic Weapon",
     "tier": 4,
@@ -380,6 +415,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.legendary-shortstaff",
     "name": "Legendary Shortstaff",
     "category": "Magic Weapon",
     "tier": 4,
@@ -390,6 +426,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.legendary-dualstaff",
     "name": "Legendary Dualstaff",
     "category": "Magic Weapon",
     "tier": 4,
@@ -400,6 +437,7 @@
     "burden": "Two-Handed"
   },
   {
+    "id": "equipment.magic-weapons.legendary-scepter",
     "name": "Legendary Scepter",
     "category": "Magic Weapon",
     "tier": 4,
@@ -413,6 +451,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.legendary-wand",
     "name": "Legendary Wand",
     "category": "Magic Weapon",
     "tier": 4,
@@ -423,6 +462,7 @@
     "burden": "One-Handed"
   },
   {
+    "id": "equipment.magic-weapons.legendary-greatstaff",
     "name": "Legendary Greatstaff",
     "category": "Magic Weapon",
     "tier": 4,
@@ -436,6 +476,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.ego-blade",
     "name": "Ego Blade",
     "category": "Magic Weapon",
     "tier": 2,
@@ -449,6 +490,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.casting-sword",
     "name": "Casting Sword",
     "category": "Magic Weapon",
     "tier": 2,
@@ -462,6 +504,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.devouring-dagger",
     "name": "Devouring Dagger",
     "category": "Magic Weapon",
     "tier": 2,
@@ -475,6 +518,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.hammer-of-exota",
     "name": "Hammer of Exota",
     "category": "Magic Weapon",
     "tier": 2,
@@ -488,6 +532,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.yutari-bloodbow",
     "name": "Yutari Bloodbow",
     "category": "Magic Weapon",
     "tier": 2,
@@ -501,6 +546,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.elder-bow",
     "name": "Elder Bow",
     "category": "Magic Weapon",
     "tier": 2,
@@ -514,6 +560,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.scepter-of-elias",
     "name": "Scepter of Elias",
     "category": "Magic Weapon",
     "tier": 2,
@@ -527,6 +574,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.wand-of-enthrallment",
     "name": "Wand of Enthrallment",
     "category": "Magic Weapon",
     "tier": 2,
@@ -537,9 +585,19 @@
     "burden": "One-Handed",
     "features": [
       "**Persuasive:** Before you make a Presence Roll, you can mark a Stress to gain a +2 bonus to the result."
+    ],
+    "effects": [
+      {
+        "id": "persuasive-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.magic-weapons.keepers-staff",
     "name": "Keeper's Staff",
     "category": "Magic Weapon",
     "tier": 2,
@@ -550,9 +608,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.magic-weapons.axe-of-fortunis",
     "name": "Axe of Fortunis",
     "category": "Magic Weapon",
     "tier": 3,
@@ -563,9 +632,19 @@
     "burden": "Two-Handed",
     "features": [
       "**Lucky:** On a failed attack, you can mark a Stress to reroll your attack."
+    ],
+    "effects": [
+      {
+        "id": "lucky-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.magic-weapons.blessed-anlace",
     "name": "Blessed Anlace",
     "category": "Magic Weapon",
     "tier": 3,
@@ -579,6 +658,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.ghostblade",
     "name": "Ghostblade",
     "category": "Magic Weapon",
     "tier": 3,
@@ -592,6 +672,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.runes-of-ruination",
     "name": "Runes of Ruination",
     "category": "Magic Weapon",
     "tier": 3,
@@ -602,9 +683,19 @@
     "burden": "One-Handed",
     "features": [
       "**Painful:** Each time you make a successful attack, you must mark a Stress."
+    ],
+    "effects": [
+      {
+        "id": "painful-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.magic-weapons.widogast-pendant",
     "name": "Widogast Pendant",
     "category": "Magic Weapon",
     "tier": 3,
@@ -618,6 +709,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.gilded-bow",
     "name": "Gilded Bow",
     "category": "Magic Weapon",
     "tier": 3,
@@ -631,6 +723,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.firestaff",
     "name": "Firestaff",
     "category": "Magic Weapon",
     "tier": 3,
@@ -644,6 +737,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.mage-orb",
     "name": "Mage Orb",
     "category": "Magic Weapon",
     "tier": 3,
@@ -657,6 +751,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.ilmaris-rifle",
     "name": "Ilmari's Rifle",
     "category": "Magic Weapon",
     "tier": 3,
@@ -667,9 +762,19 @@
     "burden": "One-Handed",
     "features": [
       "**Reloading:** After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again."
+    ],
+    "effects": [
+      {
+        "id": "reloading-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.magic-weapons.sword-of-light-flame",
     "name": "Sword of Light & Flame",
     "category": "Magic Weapon",
     "tier": 4,
@@ -683,6 +788,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.siphoning-gauntlets",
     "name": "Siphoning Gauntlets",
     "category": "Magic Weapon",
     "tier": 4,
@@ -696,6 +802,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.midas-scythe",
     "name": "Midas Scythe",
     "category": "Magic Weapon",
     "tier": 4,
@@ -709,6 +816,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.floating-bladeshards",
     "name": "Floating Bladeshards",
     "category": "Magic Weapon",
     "tier": 4,
@@ -722,6 +830,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.bloodstaff",
     "name": "Bloodstaff",
     "category": "Magic Weapon",
     "tier": 4,
@@ -732,9 +841,19 @@
     "burden": "Two-Handed",
     "features": [
       "**Painful:** Each time you make a successful attack, you must mark a Stress."
+    ],
+    "effects": [
+      {
+        "id": "painful-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.magic-weapons.thistlebow",
     "name": "Thistlebow",
     "category": "Magic Weapon",
     "tier": 4,
@@ -745,9 +864,20 @@
     "burden": "Two-Handed",
     "features": [
       "**Reliable:** +1 to attack rolls"
+    ],
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
     ]
   },
   {
+    "id": "equipment.magic-weapons.wand-of-essek",
     "name": "Wand of Essek",
     "category": "Magic Weapon",
     "tier": 4,
@@ -761,6 +891,7 @@
     ]
   },
   {
+    "id": "equipment.magic-weapons.magus-revolver",
     "name": "Magus Revolver",
     "category": "Magic Weapon",
     "tier": 4,
@@ -771,9 +902,19 @@
     "burden": "One-Handed",
     "features": [
       "**Reloading:** After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again."
+    ],
+    "effects": [
+      {
+        "id": "reloading-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
     ]
   },
   {
+    "id": "equipment.magic-weapons.fusion-gloves",
     "name": "Fusion Gloves",
     "category": "Magic Weapon",
     "tier": 4,

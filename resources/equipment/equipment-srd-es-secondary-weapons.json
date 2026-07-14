@@ -1,5 +1,6 @@
 [
   {
+    "id": "equipment.secondary-weapons.shortsword",
     "name": "Espada corta",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -9,11 +10,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Emparejado:** +2 al daño del arma principal a objetivos dentro de alcance de Cuerpo a cuerpo"
+      "**Emparejado:** +2 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 1 · Rasgo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8 físico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.round-shield",
     "name": "Escudo redondo",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -23,11 +25,22 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Protección:** +1 a Puntuación de Armadura"
+      "**Protector:** +1 a la Puntuación de Armadura"
     ],
-    "description": "Tier 1 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d4 físico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d4 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "protective-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.tower-shield",
     "name": "Escudo torre",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -39,9 +52,28 @@
     "features": [
       "**Barrera:** +2 a Puntuación de Armadura; -1 a Evasión"
     ],
-    "description": "Tier 1 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6 físico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "barrier-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 2,
+        "scope": "character"
+      },
+      {
+        "id": "barrier-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.small-dagger",
     "name": "Daga pequeña",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -51,11 +83,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Emparejado:** +2 al daño del arma principal a objetivos dentro de alcance de Cuerpo a cuerpo"
+      "**Emparejado:** +2 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 1 · Rasgo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8 físico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.whip",
     "name": "Látigo",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -65,11 +98,21 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Sorprendente:** Marca un Estrés para hacer restallar el látigo y obligar a todos los adversarios dentro de alcance de Cuerpo a cuerpo a regresar a alcance de Cerca."
+      "**Sorprendente:** Marca un Estrés para hacer restallar el látigo y obligar a todos los adversarios dentro del alcance Cuerpo a cuerpo a retroceder hasta alcance Cerca."
     ],
-    "description": "Tier 1 · Rasgo: Presencia · Rango: Muy cerca · Daño: d6 físico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Presencia · Rango: Muy cerca · Daño: d6 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "startling-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.grappler",
     "name": "Garfio",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -79,11 +122,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Ganchudo:** Con un ataque exitoso, puedes atraer al objetivo hasta alcance de Cuerpo a cuerpo."
+      "**Ganchudo:** Con un ataque exitoso, puedes atraer al objetivo hasta alcance Cuerpo a cuerpo."
     ],
-    "description": "Tier 1 · Rasgo: Fineza · Rango: Cerca · Daño: d6 físico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Fineza · Rango: Cerca · Daño: d6 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.hand-crossbow",
     "name": "Ballesta de mano",
     "category": "Secondary Weapon",
     "tier": 1,
@@ -92,9 +136,10 @@
     "damage": "d6+1",
     "damageType": "phy",
     "burden": "One-Handed",
-    "description": "Tier 1 · Rasgo: Fineza · Rango: Lejos · Daño: d6+1 físico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Fineza · Rango: Lejos · Daño: d6+1 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.improved-shortsword",
     "name": "Espada corta mejorada",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -104,11 +149,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Emparejado:** +3 al daño del arma principal a objetivos dentro de alcance de Cuerpo a cuerpo"
+      "**Emparejado:** +3 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 2 · Rasgo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+2 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+2 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.improved-round-shield",
     "name": "Escudo redondo mejorado",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -118,11 +164,22 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Protección:** +2 a Puntuación de Armadura"
+      "**Protector:** +2 a la Puntuación de Armadura"
     ],
-    "description": "Tier 2 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d4+2 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d4+2 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "protective-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 2,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.improved-tower-shield",
     "name": "Escudo torre mejorado",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -134,9 +191,28 @@
     "features": [
       "**Barrera:** +3 a Puntuación de Armadura; -1 a Evasión"
     ],
-    "description": "Tier 2 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6+2 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6+2 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "barrier-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 3,
+        "scope": "character"
+      },
+      {
+        "id": "barrier-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.improved-small-dagger",
     "name": "Daga pequeña mejorada",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -146,11 +222,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Emparejado:** +3 al daño del arma principal a objetivos dentro de alcance de Cuerpo a cuerpo"
+      "**Emparejado:** +3 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 2 · Rasgo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+2 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+2 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.improved-whip",
     "name": "Látigo mejorado",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -160,11 +237,21 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Sorprendente:** Marca un Estrés para hacer restallar el látigo y obligar a todos los adversarios dentro de alcance de Cuerpo a cuerpo a regresar a alcance de Cerca."
+      "**Sorprendente:** Marca un Estrés para hacer restallar el látigo y obligar a todos los adversarios dentro del alcance Cuerpo a cuerpo a retroceder hasta alcance Cerca."
     ],
-    "description": "Tier 2 · Rasgo: Presencia · Rango: Muy cerca · Daño: d6+2 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Presencia · Rango: Muy cerca · Daño: d6+2 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "startling-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.improved-grappler",
     "name": "Garfio mejorado",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -174,11 +261,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Ganchudo:** Con un ataque exitoso, puedes atraer al objetivo hasta alcance de Cuerpo a cuerpo."
+      "**Ganchudo:** Con un ataque exitoso, puedes atraer al objetivo hasta alcance Cuerpo a cuerpo."
     ],
-    "description": "Tier 2 · Rasgo: Fineza · Rango: Cerca · Daño: d6+2 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Fineza · Rango: Cerca · Daño: d6+2 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.improved-hand-crossbow",
     "name": "Ballesta de mano mejorada",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -187,9 +275,10 @@
     "damage": "d6+3",
     "damageType": "phy",
     "burden": "One-Handed",
-    "description": "Tier 2 · Rasgo: Fineza · Rango: Lejos · Daño: d6+3 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Fineza · Rango: Lejos · Daño: d6+3 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.advanced-shortsword",
     "name": "Espada corta avanzada",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -199,11 +288,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Emparejado:** +4 al daño del arma principal a objetivos dentro de alcance de Cuerpo a cuerpo"
+      "**Emparejado:** +4 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 3 · Rasgo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+4 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+4 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.advanced-round-shield",
     "name": "Escudo redondo avanzado",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -213,11 +303,22 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Protección:** +3 a Puntuación de Armadura"
+      "**Protector:** +3 a la Puntuación de Armadura"
     ],
-    "description": "Tier 3 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d4+4 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d4+4 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "protective-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 3,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.advanced-tower-shield",
     "name": "Escudo torre avanzado",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -229,9 +330,28 @@
     "features": [
       "**Barrera:** +4 a Puntuación de Armadura; -1 a Evasión"
     ],
-    "description": "Tier 3 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6+4 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6+4 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "barrier-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 4,
+        "scope": "character"
+      },
+      {
+        "id": "barrier-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.advanced-small-dagger",
     "name": "Daga pequeña avanzada",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -241,11 +361,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Emparejado:** +4 al daño del arma principal a objetivos dentro de alcance de Cuerpo a cuerpo"
+      "**Emparejado:** +4 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 3 · Rasgo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+4 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+4 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.advanced-whip",
     "name": "Látigo avanzado",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -255,11 +376,21 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Sorprendente:** Marca un Estrés para hacer restallar el látigo y obligar a todos los adversarios dentro de alcance de Cuerpo a cuerpo a regresar a alcance de Cerca."
+      "**Sorprendente:** Marca un Estrés para hacer restallar el látigo y obligar a todos los adversarios dentro del alcance Cuerpo a cuerpo a retroceder hasta alcance Cerca."
     ],
-    "description": "Tier 3 · Rasgo: Presencia · Rango: Muy cerca · Daño: d6+4 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Presencia · Rango: Muy cerca · Daño: d6+4 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "startling-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.advanced-grappler",
     "name": "Garfio avanzado",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -269,11 +400,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Ganchudo:** Con un ataque exitoso, puedes atraer al objetivo hasta alcance de Cuerpo a cuerpo."
+      "**Ganchudo:** Con un ataque exitoso, puedes atraer al objetivo hasta alcance Cuerpo a cuerpo."
     ],
-    "description": "Tier 3 · Rasgo: Fineza · Rango: Cerca · Daño: d6+4 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Fineza · Rango: Cerca · Daño: d6+4 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.advanced-hand-crossbow",
     "name": "Ballesta de mano avanzada",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -282,9 +414,10 @@
     "damage": "d6+5",
     "damageType": "phy",
     "burden": "One-Handed",
-    "description": "Tier 3 · Rasgo: Fineza · Rango: Lejos · Daño: d6+5 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Fineza · Rango: Lejos · Daño: d6+5 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.legendary-shortsword",
     "name": "Espada corta legendaria",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -294,11 +427,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Emparejado:** +5 al daño del arma principal a objetivos dentro de alcance de Cuerpo a cuerpo"
+      "**Emparejado:** +5 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 4 · Rasgo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+6 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+6 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.legendary-round-shield",
     "name": "Escudo redondo legendario",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -308,11 +442,22 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Protección:** +4 a Puntuación de Armadura"
+      "**Protector:** +4 a la Puntuación de Armadura"
     ],
-    "description": "Tier 4 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d4+6 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d4+6 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "protective-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 4,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.legendary-tower-shield",
     "name": "Escudo torre legendario",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -324,9 +469,28 @@
     "features": [
       "**Barrera:** +5 a Puntuación de Armadura; -1 a Evasión."
     ],
-    "description": "Tier 4 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6+6 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6+6 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "barrier-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 5,
+        "scope": "character"
+      },
+      {
+        "id": "barrier-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.legendary-small-dagger",
     "name": "Daga pequeña legendaria",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -336,11 +500,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Emparejado:** +5 al daño del arma principal a objetivos dentro de alcance de Cuerpo a cuerpo"
+      "**Emparejado:** +5 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 4 · Rasgo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+6 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+6 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.legendary-whip",
     "name": "Látigo legendario",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -350,11 +515,21 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Sorprendente:** Marca un Estrés para hacer restallar el látigo y obligar a todos los adversarios dentro de alcance de Cuerpo a cuerpo a regresar a alcance de Cerca."
+      "**Sorprendente:** Marca un Estrés para hacer restallar el látigo y obligar a todos los adversarios dentro del alcance Cuerpo a cuerpo a retroceder hasta alcance Cerca."
     ],
-    "description": "Tier 4 · Rasgo: Presencia · Rango: Muy cerca · Daño: d6+6 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Presencia · Rango: Muy cerca · Daño: d6+6 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "startling-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.legendary-grappler",
     "name": "Garfio legendario",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -364,11 +539,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Ganchudo:** Con un ataque exitoso, puedes atraer al objetivo hasta alcance de Cuerpo a cuerpo."
+      "**Ganchudo:** Con un ataque exitoso, puedes atraer al objetivo hasta alcance Cuerpo a cuerpo."
     ],
-    "description": "Tier 4 · Rasgo: Fineza · Rango: Cerca · Daño: d6+6 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Fineza · Rango: Cerca · Daño: d6+6 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.legendary-hand-crossbow",
     "name": "Ballesta de mano legendaria",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -377,9 +553,10 @@
     "damage": "d6+7",
     "damageType": "phy",
     "burden": "One-Handed",
-    "description": "Tier 4 · Rasgo: Fineza · Rango: Lejos · Daño: d6+7 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Fineza · Rango: Lejos · Daño: d6+7 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.spiked-shield",
     "name": "Escudo con púas",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -389,11 +566,22 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Doble función:** +1 a Puntuación de Armadura; +1 al daño del arma principal dentro de alcance de Cuerpo a cuerpo"
+      "**Doble función:** +1 a Puntuación de Armadura; +1 al daño del arma principal dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 2 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6+2 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6+2 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "double-duty-armor",
+        "kind": "stat",
+        "stat": "armorScore",
+        "operation": "add",
+        "value": 1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.parrying-dagger",
     "name": "Daga de parada",
     "category": "Secondary Weapon",
     "tier": 2,
@@ -405,10 +593,11 @@
     "features": [
       "**Parada:** Cuando te ataquen, tira los dados de daño de esta arma. Si alguno de los dados de daño del atacante obtiene el mismo valor que tus dados, los resultados coincidentes se descartan de sus dados antes de totalizar el daño que recibes."
     ],
-    "description": "Tier 2 · Rasgo: Fineza · Rango: Cuerpo a cuerpo · Daño: d6+2 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d6+2 físico · Carga: Una mano"
   },
   {
-    "name": "Hacha que regresa",
+    "id": "equipment.secondary-weapons.returning-axe",
+    "name": "Hacha retornante",
     "category": "Secondary Weapon",
     "tier": 2,
     "trait": "Agility",
@@ -417,11 +606,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Regresando:** Cuando esta arma se lanza dentro de su alcance, aparece en tu mano inmediatamente después del ataque."
+      "**Retornable:** Cuando esta arma se lanza dentro de su alcance, aparece en tu mano inmediatamente después del ataque."
     ],
-    "description": "Tier 2 · Rasgo: Agilidad · Rango: Cerca · Daño: d6+4 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Agilidad · Rango: Cerca · Daño: d6+4 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.buckler",
     "name": "Broquel",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -431,11 +621,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Desvío:** Cuando te atacan, puedes marcar un Espacio de Armadura para obtener una bonificación a tu Evasión igual a tu Puntuación de Armadura disponible contra ese ataque."
+      "**Desvío:** Cuando te atacan, puedes marcar un Espacio de armadura para obtener una bonificación a tu Evasión igual a tu Puntuación de Armadura disponible contra ese ataque."
     ],
-    "description": "Tier 3 · Rasgo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d4+4 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d4+4 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.powered-gauntlet",
     "name": "Guantelete potenciado",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -445,11 +636,21 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Cargado:** Marca un Estrés para obtener una bonificación de +1 a tu Proficiencia en un ataque con arma principal."
+      "**Cargado:** Marca un Estrés para obtener una bonificación de +1 a tu Competencia en un ataque con arma principal."
     ],
-    "description": "Tier 3 · Rasgo: Conocimiento · Rango: Cerca · Daño: d6+4 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Conocimiento · Rango: Cerca · Daño: d6+4 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "charged-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.secondary-weapons.hand-sling",
     "name": "Honda de mano",
     "category": "Secondary Weapon",
     "tier": 3,
@@ -461,10 +662,11 @@
     "features": [
       "**Versátil:** Esta arma también se puede usar con estas estadísticas: Fineza, Cerca, d8+4."
     ],
-    "description": "Tier 3 · Rasgo: Fineza · Rango: Muy lejos · Daño: d6+4 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Fineza · Rango: Muy lejos · Daño: d6+4 físico · Carga: Una mano"
   },
   {
-    "name": "escudo valiente",
+    "id": "equipment.secondary-weapons.braveshield",
+    "name": "Escudo valiente",
     "category": "Secondary Weapon",
     "tier": 4,
     "trait": "Agility",
@@ -473,11 +675,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Refugio:** Cuando marcas un Espacio de Armadura, reduce el daño para ti y todos los aliados dentro de alcance de Cuerpo a cuerpo que recibieron el mismo daño."
+      "**Refugio:** Cuando marcas un Espacio de armadura, reduce el daño para ti y para todos los aliados a alcance Cuerpo a cuerpo de ti que recibieron el mismo daño."
     ],
-    "description": "Tier 4 · Rasgo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d4+6 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d4+6 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.knuckle-claws",
     "name": "Garras de nudillos",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -487,11 +690,12 @@
     "damageType": "phy",
     "burden": "One-Handed",
     "features": [
-      "**Duplicado:** Cuando realizas un ataque con tu arma principal, puedes infligir daño a otro objetivo dentro de alcance de Cuerpo a cuerpo."
+      "**Duplicado:** Cuando realizas un ataque con tu arma principal, puedes infligir daño a otro objetivo dentro del alcance Cuerpo a cuerpo."
     ],
-    "description": "Tier 4 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6+8 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d6+8 físico · Carga: Una mano"
   },
   {
+    "id": "equipment.secondary-weapons.primer-shard",
     "name": "Fragmento cebador",
     "category": "Secondary Weapon",
     "tier": 4,
@@ -503,6 +707,6 @@
     "features": [
       "**Fijación:** Con un ataque exitoso, tu siguiente ataque contra ese mismo objetivo con tu arma principal tendrá éxito automáticamente."
     ],
-    "description": "Tier 4 · Rasgo: Instinto · Rango: Muy cerca · Daño: d4 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Instinto · Rango: Muy cerca · Daño: d4 físico · Carga: Una mano"
   }
 ]

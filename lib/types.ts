@@ -1,6 +1,7 @@
 import type { ObjectId } from "mongodb";
 import type { Language } from "@/lib/i18n";
 import type { ResourceLanguage } from "@/lib/resource-types";
+import type { EquipmentEffect } from "@/lib/equipment-effects";
 
 /** The four kinds of homebrew the Workshop creates. */
 export type BrewType = "adversary" | "colossus" | "environment" | "equipment";
@@ -148,6 +149,7 @@ export interface Equipment extends BrewBase {
   type: "equipment";
   category: string; // Physical Weapon, Magic Weapon, Secondary Weapon, Wheelchair, Armor, Loot, Consumable
   traits: Trait[];
+  effects: EquipmentEffect[];
 }
 
 export type Brew = Adversary | Colossus | Environment | Equipment;
@@ -157,6 +159,7 @@ export interface StatblockSnapshot {
   brewType: BrewType;
   data: Record<string, string>;
   traits: Trait[];
+  effects?: EquipmentEffect[];
   segments: SavedSegment[];
   trackers: TrackerConfig;
   language?: ResourceLanguage;

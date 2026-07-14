@@ -1,0 +1,2404 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "title": "Daggerheart Character Sheets and Guides",
+    "fileName": "Character-Sheets-and-Guides-Daggerheart-Aug252026.pdf",
+    "sha256": "419c805cac68deb507134da25aed624668028ce91fe97a689b322b1955a6e60f",
+    "pages": 22,
+    "pdfCreator": "Adobe InDesign 20.0 (Macintosh)",
+    "pdfCreated": "2025-05-19",
+    "pdfModified": "2026-08-25",
+    "classesPresent": [
+      "class.bard",
+      "class.druid",
+      "class.guardian",
+      "class.ranger",
+      "class.rogue",
+      "class.seraph",
+      "class.sorcerer",
+      "class.warrior",
+      "class.wizard"
+    ],
+    "classesBeyondCore": [],
+    "extractedOn": "2026-11-14",
+    "tools": {
+      "macOS": "26.6.2",
+      "poppler": "26.11.0",
+      "tesseract": "5.5.4"
+    }
+  },
+  "method": "Text layer (pdftotext, PDFKit), OCR (tesseract, Vision), vector census (pdftocairo SVG), three blind vision reads per class, two independent adversarial validators, and a lead sweep. A fact is 'verified' only when every one of these agrees; otherwise it is 'disputed' and ignored by automated checks.",
+  "reading": "boxes is the number of checkboxes printed beside the option. framed means the boxes share one outline: such a pair is a single choice that spends both of a Level's Advancement slots. cardLevelCap is the '(up to level N)' printed on the additional Domain Card option, or null when none is printed.",
+  "levelUp": {
+    "class.bard": {
+      "page": 2,
+      "tiers": {
+        "2": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 4,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "3": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 7,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "4": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "class.druid": {
+      "page": 6,
+      "tiers": {
+        "2": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 4,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "3": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 7,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "4": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "class.guardian": {
+      "page": 8,
+      "tiers": {
+        "2": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 4,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "3": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 7,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "4": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "class.ranger": {
+      "page": 11,
+      "tiers": {
+        "2": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 4,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "3": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 7,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "4": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "class.rogue": {
+      "page": 13,
+      "tiers": {
+        "2": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 4,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "3": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 7,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "4": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "class.seraph": {
+      "page": 15,
+      "tiers": {
+        "2": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 4,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "3": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 7,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "4": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "class.sorcerer": {
+      "page": 17,
+      "tiers": {
+        "2": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 4,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "3": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 7,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "4": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "class.warrior": {
+      "page": 19,
+      "tiers": {
+        "2": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 4,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "3": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 7,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "4": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    "class.wizard": {
+      "page": 21,
+      "tiers": {
+        "2": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 4,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "3": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": 7,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ],
+        "4": [
+          {
+            "advancement": "traits",
+            "boxes": 3,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "hitPoints",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "stress",
+            "boxes": 2,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "experiences",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "domainCard",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "evasion",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "subclass",
+            "boxes": 1,
+            "framed": false,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "proficiency",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          },
+          {
+            "advancement": "multiclass",
+            "boxes": 2,
+            "framed": true,
+            "cardLevelCap": null,
+            "status": "verified"
+          }
+        ]
+      }
+    }
+  },
+  "classSheets": {
+    "class.bard": {
+      "page": 1,
+      "startingEvasion": {
+        "value": 10,
+        "basis": "printed 'Start at N' under the Evasion field",
+        "status": "verified"
+      },
+      "domains": {
+        "value": [
+          "Grace",
+          "Codex"
+        ],
+        "basis": "the two words printed beside the class name, in printed order",
+        "status": "verified"
+      },
+      "startingHitPoints": {
+        "value": 5,
+        "basis": "count of solid-outlined Hit Point slots; the row draws 12 slots and no number is printed",
+        "status": "verified"
+      }
+    },
+    "class.druid": {
+      "page": 3,
+      "startingEvasion": {
+        "value": 10,
+        "basis": "printed 'Start at N' under the Evasion field",
+        "status": "verified"
+      },
+      "domains": {
+        "value": [
+          "Sage",
+          "Arcana"
+        ],
+        "basis": "the two words printed beside the class name, in printed order",
+        "status": "verified"
+      },
+      "startingHitPoints": {
+        "value": 6,
+        "basis": "count of solid-outlined Hit Point slots; the row draws 12 slots and no number is printed",
+        "status": "verified"
+      }
+    },
+    "class.guardian": {
+      "page": 7,
+      "startingEvasion": {
+        "value": 9,
+        "basis": "printed 'Start at N' under the Evasion field",
+        "status": "verified"
+      },
+      "domains": {
+        "value": [
+          "Valor",
+          "Blade"
+        ],
+        "basis": "the two words printed beside the class name, in printed order",
+        "status": "verified"
+      },
+      "startingHitPoints": {
+        "value": 7,
+        "basis": "count of solid-outlined Hit Point slots; the row draws 12 slots and no number is printed",
+        "status": "verified"
+      }
+    },
+    "class.ranger": {
+      "page": 9,
+      "startingEvasion": {
+        "value": 12,
+        "basis": "printed 'Start at N' under the Evasion field",
+        "status": "verified"
+      },
+      "domains": {
+        "value": [
+          "Bone",
+          "Sage"
+        ],
+        "basis": "the two words printed beside the class name, in printed order",
+        "status": "verified"
+      },
+      "startingHitPoints": {
+        "value": 6,
+        "basis": "count of solid-outlined Hit Point slots; the row draws 12 slots and no number is printed",
+        "status": "verified"
+      }
+    },
+    "class.rogue": {
+      "page": 12,
+      "startingEvasion": {
+        "value": 12,
+        "basis": "printed 'Start at N' under the Evasion field",
+        "status": "verified"
+      },
+      "domains": {
+        "value": [
+          "Midnight",
+          "Grace"
+        ],
+        "basis": "the two words printed beside the class name, in printed order",
+        "status": "verified"
+      },
+      "startingHitPoints": {
+        "value": 6,
+        "basis": "count of solid-outlined Hit Point slots; the row draws 12 slots and no number is printed",
+        "status": "verified"
+      }
+    },
+    "class.seraph": {
+      "page": 14,
+      "startingEvasion": {
+        "value": 9,
+        "basis": "printed 'Start at N' under the Evasion field",
+        "status": "verified"
+      },
+      "domains": {
+        "value": [
+          "Splendor",
+          "Valor"
+        ],
+        "basis": "the two words printed beside the class name, in printed order",
+        "status": "verified"
+      },
+      "startingHitPoints": {
+        "value": 7,
+        "basis": "count of solid-outlined Hit Point slots; the row draws 12 slots and no number is printed",
+        "status": "verified"
+      }
+    },
+    "class.sorcerer": {
+      "page": 16,
+      "startingEvasion": {
+        "value": 10,
+        "basis": "printed 'Start at N' under the Evasion field",
+        "status": "verified"
+      },
+      "domains": {
+        "value": [
+          "Arcana",
+          "Midnight"
+        ],
+        "basis": "the two words printed beside the class name, in printed order",
+        "status": "verified"
+      },
+      "startingHitPoints": {
+        "value": 6,
+        "basis": "count of solid-outlined Hit Point slots; the row draws 12 slots and no number is printed",
+        "status": "verified"
+      }
+    },
+    "class.warrior": {
+      "page": 18,
+      "startingEvasion": {
+        "value": 11,
+        "basis": "printed 'Start at N' under the Evasion field",
+        "status": "verified"
+      },
+      "domains": {
+        "value": [
+          "Blade",
+          "Bone"
+        ],
+        "basis": "the two words printed beside the class name, in printed order",
+        "status": "verified"
+      },
+      "startingHitPoints": {
+        "value": 6,
+        "basis": "count of solid-outlined Hit Point slots; the row draws 12 slots and no number is printed",
+        "status": "verified"
+      }
+    },
+    "class.wizard": {
+      "page": 20,
+      "startingEvasion": {
+        "value": 11,
+        "basis": "printed 'Start at N' under the Evasion field",
+        "status": "verified"
+      },
+      "domains": {
+        "value": [
+          "Codex",
+          "Splendor"
+        ],
+        "basis": "the two words printed beside the class name, in printed order",
+        "status": "verified"
+      },
+      "startingHitPoints": {
+        "value": 5,
+        "basis": "count of solid-outlined Hit Point slots; the row draws 12 slots and no number is printed",
+        "status": "verified"
+      }
+    }
+  },
+  "companionTraining": {
+    "page": 10,
+    "options": [
+      {
+        "id": "intelligent",
+        "name": "Intelligent",
+        "boxes": 3,
+        "status": "verified"
+      },
+      {
+        "id": "light-in-the-dark",
+        "name": "Light in the Dark",
+        "boxes": 1,
+        "status": "verified"
+      },
+      {
+        "id": "creature-comfort",
+        "name": "Creature Comfort",
+        "boxes": 1,
+        "status": "verified"
+      },
+      {
+        "id": "armored",
+        "name": "Armored",
+        "boxes": 1,
+        "status": "verified"
+      },
+      {
+        "id": "vicious",
+        "name": "Vicious",
+        "boxes": 3,
+        "status": "verified"
+      },
+      {
+        "id": "resilient",
+        "name": "Resilient",
+        "boxes": 3,
+        "status": "verified"
+      },
+      {
+        "id": "bonded",
+        "name": "Bonded",
+        "boxes": 1,
+        "status": "verified"
+      },
+      {
+        "id": "aware",
+        "name": "Aware",
+        "boxes": 3,
+        "status": "verified"
+      }
+    ]
+  },
+  "guides": {
+    "class.bard": {
+      "page": 2,
+      "suggestedTraits": {
+        "value": {
+          "agility": 0,
+          "strength": -1,
+          "finesse": 1,
+          "instinct": 0,
+          "presence": 2,
+          "knowledge": 1
+        },
+        "status": "verified"
+      },
+      "primaryWeapon": {
+        "value": "equipment.physical-weapons.rapier",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "secondaryWeapon": {
+        "value": "equipment.secondary-weapons.small-dagger",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "armor": {
+        "value": "equipment.armor.gambeson-armor",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "classItems": {
+        "value": [
+          "class-item.bard.romance-novel",
+          "class-item.bard.letter-never-opened"
+        ],
+        "count": 2,
+        "status": "verified"
+      },
+      "backgroundQuestions": {
+        "count": 3,
+        "sha256": "17272c113636f775b04593246840333ccaec1028d1ecaad08dcfffe009472b21",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "connectionQuestions": {
+        "count": 3,
+        "sha256": "b10adffa0df1337f3e48adffe6db99dd828ed764cfc02a4c18709f9f66d2f562",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "spellCarrierPrompt": {
+        "value": true,
+        "status": "verified"
+      }
+    },
+    "class.druid": {
+      "page": 6,
+      "suggestedTraits": {
+        "value": {
+          "agility": 1,
+          "strength": 0,
+          "finesse": 1,
+          "instinct": 2,
+          "presence": -1,
+          "knowledge": 0
+        },
+        "status": "verified"
+      },
+      "primaryWeapon": {
+        "value": "equipment.magic-weapons.shortstaff",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "secondaryWeapon": {
+        "value": "equipment.secondary-weapons.round-shield",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "armor": {
+        "value": "equipment.armor.leather-armor",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "classItems": {
+        "value": [
+          "class-item.druid.rocks-and-bones",
+          "class-item.druid.strange-pendant"
+        ],
+        "count": 2,
+        "status": "verified"
+      },
+      "backgroundQuestions": {
+        "count": 3,
+        "sha256": "1e51d0bf6f865107ad9aae40afec8e62ec8231ddb12a79e387c172ed9852bfbb",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "connectionQuestions": {
+        "count": 3,
+        "sha256": "3ca0f4f457bca5518d1fc800a3e07ee9061f28b293654818964d30e3ee0b2d4c",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "spellCarrierPrompt": {
+        "value": false,
+        "status": "verified"
+      }
+    },
+    "class.guardian": {
+      "page": 8,
+      "suggestedTraits": {
+        "value": {
+          "agility": 1,
+          "strength": 2,
+          "finesse": -1,
+          "instinct": 0,
+          "presence": 1,
+          "knowledge": 0
+        },
+        "status": "verified"
+      },
+      "primaryWeapon": {
+        "value": "equipment.physical-weapons.battleaxe",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "secondaryWeapon": {
+        "value": null,
+        "status": "verified"
+      },
+      "armor": {
+        "value": "equipment.armor.chainmail-armor",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "classItems": {
+        "value": [
+          "class-item.guardian.mentor-totem",
+          "class-item.guardian.secret-key"
+        ],
+        "count": 2,
+        "status": "verified"
+      },
+      "backgroundQuestions": {
+        "count": 3,
+        "sha256": "ec448918ce5b44d869de189f0745d535be0e1fb175833d859345f3124718ef2a",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "connectionQuestions": {
+        "count": 3,
+        "sha256": "e4af1419f7d2382da758edef1b0d71d883d7c8cbbf87283c7bfc4df70160ae75",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "spellCarrierPrompt": {
+        "value": false,
+        "status": "verified"
+      }
+    },
+    "class.ranger": {
+      "page": 11,
+      "suggestedTraits": {
+        "value": {
+          "agility": 2,
+          "strength": 0,
+          "finesse": 1,
+          "instinct": 1,
+          "presence": -1,
+          "knowledge": 0
+        },
+        "status": "verified"
+      },
+      "primaryWeapon": {
+        "value": "equipment.physical-weapons.shortbow",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "secondaryWeapon": {
+        "value": null,
+        "status": "verified"
+      },
+      "armor": {
+        "value": "equipment.armor.leather-armor",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "classItems": {
+        "value": [
+          "class-item.ranger.first-kill-trophy",
+          "class-item.ranger.broken-compass"
+        ],
+        "count": 2,
+        "status": "verified"
+      },
+      "backgroundQuestions": {
+        "count": 3,
+        "sha256": "e384533d5e57e5a61b9085f1f9b9812cfbac8baabbfa4ea6ead9836953164b61",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "connectionQuestions": {
+        "count": 3,
+        "sha256": "b51e28a50155c60c3549742db113ee939af2395b912ca46b0d703140455d4035",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "spellCarrierPrompt": {
+        "value": false,
+        "status": "verified"
+      }
+    },
+    "class.rogue": {
+      "page": 13,
+      "suggestedTraits": {
+        "value": {
+          "agility": 1,
+          "strength": -1,
+          "finesse": 2,
+          "instinct": 0,
+          "presence": 1,
+          "knowledge": 0
+        },
+        "status": "verified"
+      },
+      "primaryWeapon": {
+        "value": "equipment.physical-weapons.dagger",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "secondaryWeapon": {
+        "value": "equipment.secondary-weapons.small-dagger",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "armor": {
+        "value": "equipment.armor.gambeson-armor",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "classItems": {
+        "value": [
+          "class-item.rogue.forgery-tools",
+          "class-item.rogue.grappling-hook"
+        ],
+        "count": 2,
+        "status": "verified"
+      },
+      "backgroundQuestions": {
+        "count": 3,
+        "sha256": "347448dc5eed04521cf46db9cecc993d3e895387ac0fcc375f9e6f0e8c8ad560",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "connectionQuestions": {
+        "count": 3,
+        "sha256": "89b264b7d495d641c9a3ea892a1d258386a518834d487282ba0129e8c8876c3c",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "spellCarrierPrompt": {
+        "value": false,
+        "status": "verified"
+      }
+    },
+    "class.seraph": {
+      "page": 15,
+      "suggestedTraits": {
+        "value": {
+          "agility": 0,
+          "strength": 2,
+          "finesse": 0,
+          "instinct": 1,
+          "presence": 1,
+          "knowledge": -1
+        },
+        "status": "verified"
+      },
+      "primaryWeapon": {
+        "value": "equipment.magic-weapons.hallowed-axe",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "secondaryWeapon": {
+        "value": "equipment.secondary-weapons.round-shield",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "armor": {
+        "value": "equipment.armor.chainmail-armor",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "classItems": {
+        "value": [
+          "class-item.seraph.bundle-of-offerings",
+          "class-item.seraph.divine-sigil"
+        ],
+        "count": 2,
+        "status": "verified"
+      },
+      "backgroundQuestions": {
+        "count": 3,
+        "sha256": "9a18b52f01c30c9884faa86facbff470594d599581dcf9b29532483c5a025228",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "connectionQuestions": {
+        "count": 3,
+        "sha256": "b11a9986bdf464c7a1fc8c7e94de9f87a4be725fe4fc8ab39cbbfded2c599ffc",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "spellCarrierPrompt": {
+        "value": false,
+        "status": "verified"
+      }
+    },
+    "class.sorcerer": {
+      "page": 17,
+      "suggestedTraits": {
+        "value": {
+          "agility": 0,
+          "strength": -1,
+          "finesse": 1,
+          "instinct": 2,
+          "presence": 1,
+          "knowledge": 0
+        },
+        "status": "verified"
+      },
+      "primaryWeapon": {
+        "value": "equipment.magic-weapons.dualstaff",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "secondaryWeapon": {
+        "value": null,
+        "status": "verified"
+      },
+      "armor": {
+        "value": "equipment.armor.gambeson-armor",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "classItems": {
+        "value": [
+          "class-item.sorcerer.whispering-orb",
+          "class-item.sorcerer.family-heirloom"
+        ],
+        "count": 2,
+        "status": "verified"
+      },
+      "backgroundQuestions": {
+        "count": 3,
+        "sha256": "d78ff0c5370d18dcffc8a5752f81b693dcbdbf15e2a6ff146b4b1978fef8f317",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "connectionQuestions": {
+        "count": 3,
+        "sha256": "230e4127faa72f618f0d03078de6e6128ff64e51f9baba1cd64d6d25da8eefb8",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "spellCarrierPrompt": {
+        "value": false,
+        "status": "verified"
+      }
+    },
+    "class.warrior": {
+      "page": 19,
+      "suggestedTraits": {
+        "value": {
+          "agility": 2,
+          "strength": 1,
+          "finesse": 0,
+          "instinct": 1,
+          "presence": -1,
+          "knowledge": 0
+        },
+        "status": "verified"
+      },
+      "primaryWeapon": {
+        "value": "equipment.physical-weapons.longsword",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "secondaryWeapon": {
+        "value": null,
+        "status": "verified"
+      },
+      "armor": {
+        "value": "equipment.armor.chainmail-armor",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "classItems": {
+        "value": [
+          "class-item.warrior.lovers-drawing",
+          "class-item.warrior.sharpening-stone"
+        ],
+        "count": 2,
+        "status": "verified"
+      },
+      "backgroundQuestions": {
+        "count": 3,
+        "sha256": "ef8df2917bf0a97dbbac1951ba012469485c9ef8784e928aca1b969241ac7340",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "connectionQuestions": {
+        "count": 3,
+        "sha256": "0bc2ff1c9fc03284cbfd6390ee9a7e39396db35c79ab8c1733ea595b81372585",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "spellCarrierPrompt": {
+        "value": false,
+        "status": "verified"
+      }
+    },
+    "class.wizard": {
+      "page": 21,
+      "suggestedTraits": {
+        "value": {
+          "agility": -1,
+          "strength": 0,
+          "finesse": 0,
+          "instinct": 1,
+          "presence": 1,
+          "knowledge": 2
+        },
+        "status": "verified"
+      },
+      "primaryWeapon": {
+        "value": "equipment.magic-weapons.greatstaff",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "secondaryWeapon": {
+        "value": null,
+        "status": "verified"
+      },
+      "armor": {
+        "value": "equipment.armor.leather-armor",
+        "statisticsMatchCatalog": true,
+        "featureMatchesCatalog": true,
+        "status": "verified"
+      },
+      "classItems": {
+        "value": [
+          "class-item.wizard.translation-book",
+          "class-item.wizard.elemental-pet"
+        ],
+        "count": 2,
+        "status": "verified"
+      },
+      "backgroundQuestions": {
+        "count": 3,
+        "sha256": "3184a8568b78b85e7a7e2a4a1da3ecc80421a88c346d89e54dedd8eb80183224",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "connectionQuestions": {
+        "count": 3,
+        "sha256": "d1638000eb749408ff07af54f4d5d154acac0b5786cda7f65ebeac5ec9e31768",
+        "matchesCatalog": true,
+        "matchesSrd": true,
+        "status": "verified"
+      },
+      "spellCarrierPrompt": {
+        "value": true,
+        "status": "verified"
+      }
+    }
+  },
+  "guidesMethod": "Guide pages audited on 2026-11-14 from the retained extraction of the same document (digest above): two text-layer toolchains agreed on all 189 cells; 55 optical-recognition differences were each ruled a recognition error against the page renders by two independent validators; nine blind vision reads and a lead sweep agreed. Questions are recorded as a count and a SHA-256 of their normalized wording (NFKC, lower case, only a-z 0-9 + ? kept, joined by newline), not as text. statisticsMatchCatalog and featureMatchesCatalog record that the printed equipment line and feature equal the equipment catalog entry named by value."
+}

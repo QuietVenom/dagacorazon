@@ -149,33 +149,95 @@ export const DiceIcon = ({ size = 20, className }: Props) => (
 );
 
 /**
- * Brand mark for Dagacorazón: a dagger whose central circle reads as the
- * pommel rivet, the map pin's eye, and the "corazón", while the swept guard
- * wings echo the folded "M" of the map marker. Drawn with the same geometric
- * stroke technique on a 100x100 canvas.
+ * Brand mark for Dagacorazón, constructed on a 100x100 canvas from one unit
+ * (the stroke weight, 4) and one axis of symmetry:
+ *
+ * - Height 88 (y 6 to 94). The heart ring sits at the golden section of that
+ *   height, so hilt : blade = 1 : 1.618.
+ * - Circles in a 1 : 2 ratio: pommel radius 1 unit, heart ring radius 2 units.
+ * - Blade: the two tangents to the heart ring, meeting in a mitred point that
+ *   ends exactly at y 94. Ring plus tangents also read as a map pin.
+ * - Guard: each wing leaves the ring radially and is the single circular arc
+ *   that reaches its tip, 7 units from the axis.
+ *
+ * No stroke crosses another: every line starts or ends on the ring.
  */
-export const LogoIcon = ({ size = 26, className }: Props) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 100 100"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={4}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden
-    className={className}
-  >
-    <line x1="43" y1="14" x2="57" y2="14" />
-    <line x1="50" y1="15" x2="50" y2="33" />
-    <path d="M50 36 Q33 35 25 45" />
-    <path d="M50 36 Q67 35 75 45" />
-    <circle cx="50" cy="39" r="6" />
-    <polygon points="41,45 59,45 50,93" />
-    <line x1="50" y1="48" x2="50" y2="84" />
-  </svg>
-);
+const MARK = {
+  axis: 50,
+  pommel: { y: 10, r: 4 },
+  heart: { y: 40, r: 8 },
+  tipY: 94,
+  wing: { attachDegrees: 22, reach: 28, y: 42 },
+} as const;
+
+const round = (value: number) => Number(value.toFixed(2));
+
+function markGeometry(weight: number) {
+  const { axis, heart, tipY, wing } = MARK;
+  // The mitred point extends (weight / 2) / sin(a) past the path's vertex,
+  // with sin(a) = r / (vertexY - heart.y). Solving for a point ending at tipY:
+  const k = weight / 2 / heart.r;
+  const vertexY = (tipY + heart.y * k) / (1 + k);
+  const a = Math.asin(heart.r / (vertexY - heart.y));
+  const tangentX = heart.r * Math.cos(a);
+  const tangentY = heart.y + heart.r * Math.sin(a);
+
+  // Wing: arc from P on the ring, leaving along the radius, to the tip T.
+  const theta = (wing.attachDegrees * Math.PI) / 180;
+  const cos = Math.cos(theta);
+  const sin = Math.sin(theta);
+  const px = heart.r * cos;
+  const py = heart.y - heart.r * sin;
+  const vx = wing.reach - px;
+  const vy = wing.y - py;
+  const radius = round((vx * vx + vy * vy) / (2 * (vx * sin + vy * cos)));
+  const wingPath = (side: 1 | -1) =>
+    `M${round(axis + side * px)} ${round(py)} A${radius} ${radius} 0 0 ${
+      side === 1 ? 1 : 0
+    } ${axis + side * wing.reach} ${wing.y}`;
+
+  return {
+    blade: `M${round(axis - tangentX)} ${round(tangentY)} L${axis} ${round(
+      vertexY,
+    )} L${round(axis + tangentX)} ${round(tangentY)}`,
+    leftWing: wingPath(-1),
+    rightWing: wingPath(1),
+  };
+}
+
+export const LogoIcon = ({ size = 26, className }: Props) => {
+  // Optical size: a heavier stroke keeps the mark legible in the navigation.
+  const weight = size <= 32 ? 5 : 4;
+  const { axis, pommel, heart } = MARK;
+  const geometry = markGeometry(weight);
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={weight}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+    >
+      <circle
+        cx={axis}
+        cy={pommel.y}
+        r={pommel.r}
+        fill="currentColor"
+        stroke="none"
+      />
+      <line x1={axis} y1={pommel.y} x2={axis} y2={heart.y - heart.r} />
+      <circle cx={axis} cy={heart.y} r={heart.r} />
+      <path d={geometry.leftWing} />
+      <path d={geometry.rightWing} />
+      <path d={geometry.blade} strokeLinejoin="miter" strokeMiterlimit={12} />
+    </svg>
+  );
+};
 
 export const ImageIcon = ({ size = 16, className }: Props) => (
   <svg {...base(size)} className={className}>

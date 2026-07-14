@@ -5,6 +5,7 @@ import { createId } from "@/lib/id";
 import { useLocalJSON } from "@/lib/use-local";
 import type { BrewType, Trait, TrackerConfig, SavedSegment } from "@/lib/types";
 import type { ResourceLanguage } from "@/lib/resource-types";
+import type { EquipmentEffect } from "@/lib/equipment-effects";
 
 /**
  * Local brew storage (localStorage).
@@ -22,6 +23,8 @@ export interface SavedBrew {
   /** Form values, indexed by creator-schema field key. */
   data: Record<string, string>;
   traits: Trait[];
+  /** Language-independent mechanics. Only equipment uses this collection. */
+  effects?: EquipmentEffect[];
   segments: SavedSegment[];
   /** Which trackers the statblock shows. */
   trackers: TrackerConfig;

@@ -3,12 +3,14 @@ import { getCurrentLanguage } from "@/lib/i18n-server";
 import { CommunityIcon } from "@/components/icons";
 
 const texts = {
-  title: { es: "La Comunidad", pt: "A Comunidade" },
+  title: { en: "Community", es: "La Comunidad", pt: "A Comunidade" },
   subtitle: {
+    en: "The homebrew LATAM shared library: community-created adversaries, environments and gear, ready to use at your table.",
     es: "La biblioteca compartida de homebrew LATAM: adversarios, entornos y equipo creados por la comunidad, listos para usar en tu mesa.",
     pt: "A biblioteca compartilhada de homebrew LATAM: adversários, ambientes e equipamentos criados pela comunidade, prontos para usar na sua mesa.",
   },
   inProgress: {
+    en: "We are building this section. When it is ready you can publish your creations, explore other people's and take them directly to your Workshop or your Table.",
     es: "Estamos construyendo esta sección. Cuando esté lista podrás publicar tus creaciones, explorar las de otras personas y llevarlas directo a tu Taller o tu Mesa.",
     pt: "Estamos construindo esta seção. Quando estiver pronta você poderá publicar suas criações, explorar as de outras pessoas e levá-las direto para sua Oficina ou sua Mesa.",
   },

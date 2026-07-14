@@ -1,0 +1,4180 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "subclass.bard.troubadour.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/bard.md",
+        "heading": "Troubadour"
+      },
+      "classId": "class.bard",
+      "subclassId": "subclass.bard.troubadour",
+      "tier": "foundation",
+      "spellcastTrait": "presence",
+      "features": [
+        {
+          "id": "gifted-performer",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "relaxing-song",
+              "kind": "usage",
+              "label": "Relaxing Song",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            },
+            {
+              "id": "epic-song",
+              "kind": "usage",
+              "label": "Epic Song",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            },
+            {
+              "id": "heartbreaking-song",
+              "kind": "usage",
+              "label": "Heartbreaking Song",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "clear-self-hp",
+              "kind": "resource",
+              "resource": "hp",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "gain-self-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "gain",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "perform-relaxing-song",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "clear-self-hp",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "relaxing-song"
+            },
+            {
+              "id": "perform-epic-song",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "epic-song"
+            },
+            {
+              "id": "perform-heartbreaking-song",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "gain-self-hope",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "heartbreaking-song"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.bard.troubadour.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/bard.md",
+        "heading": "Troubadour"
+      },
+      "classId": "class.bard",
+      "subclassId": "subclass.bard.troubadour",
+      "tier": "specialization",
+      "spellcastTrait": "presence",
+      "features": [
+        {
+          "id": "maestro",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "The Rally Die recipient is an ally; their Hope gain or Stress clear belongs to their own sheet and the table."
+        }
+      ]
+    },
+    {
+      "id": "subclass.bard.troubadour.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/bard.md",
+        "heading": "Troubadour"
+      },
+      "classId": "class.bard",
+      "subclassId": "subclass.bard.troubadour",
+      "tier": "mastery",
+      "spellcastTrait": "presence",
+      "features": [
+        {
+          "id": "virtuoso",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "relaxing-song-extra-use",
+              "kind": "usageLimitBonus",
+              "target": {
+                "definitionId": "subclass.bard.troubadour.foundation",
+                "featureId": "gifted-performer",
+                "stateId": "relaxing-song"
+              },
+              "amount": 1
+            },
+            {
+              "id": "epic-song-extra-use",
+              "kind": "usageLimitBonus",
+              "target": {
+                "definitionId": "subclass.bard.troubadour.foundation",
+                "featureId": "gifted-performer",
+                "stateId": "epic-song"
+              },
+              "amount": 1
+            },
+            {
+              "id": "heartbreaking-song-extra-use",
+              "kind": "usageLimitBonus",
+              "target": {
+                "definitionId": "subclass.bard.troubadour.foundation",
+                "featureId": "gifted-performer",
+                "stateId": "heartbreaking-song"
+              },
+              "amount": 1
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "subclass.bard.wordsmith.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/bard.md",
+        "heading": "Wordsmith"
+      },
+      "classId": "class.bard",
+      "subclassId": "subclass.bard.wordsmith",
+      "tier": "foundation",
+      "spellcastTrait": "presence",
+      "features": [
+        {
+          "id": "rousing-speech",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "rousing-speech",
+              "kind": "usage",
+              "label": "Rousing Speech",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [],
+          "actions": [
+            {
+              "id": "give-rousing-speech",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "rousing-speech"
+            }
+          ]
+        },
+        {
+          "id": "heart-of-a-poet",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "inspire-attack",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "attack",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "inspire-spellcast",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "spellcast",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "inspire-trait",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "trait",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.bard.wordsmith.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/bard.md",
+        "heading": "Wordsmith"
+      },
+      "classId": "class.bard",
+      "subclassId": "subclass.bard.wordsmith",
+      "tier": "specialization",
+      "spellcastTrait": "presence",
+      "features": [
+        {
+          "id": "eloquent",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "eloquent-use",
+              "kind": "usage",
+              "label": "Eloquent",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "session"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "encourage-instruction",
+              "kind": "external",
+              "target": "table",
+              "effect": "resolve-eloquent-benefit"
+            }
+          ],
+          "actions": [
+            {
+              "id": "encourage-ally",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "encourage-instruction",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "eloquent-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.bard.wordsmith.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/bard.md",
+        "heading": "Wordsmith"
+      },
+      "classId": "class.bard",
+      "subclassId": "subclass.bard.wordsmith",
+      "tier": "mastery",
+      "spellcastTrait": "presence",
+      "features": [
+        {
+          "id": "epic-poetry",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-the-elements.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Warden of the Elements"
+      },
+      "classId": "class.druid",
+      "subclassId": "subclass.druid.warden-of-the-elements",
+      "tier": "foundation",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "elemental-incarnation",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "channeling",
+              "kind": "mode",
+              "label": "Channeling",
+              "options": [
+                "none",
+                "fire",
+                "earth",
+                "water",
+                "air"
+              ],
+              "default": "none",
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "channel-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "select-fire",
+              "kind": "state",
+              "stateId": "channeling",
+              "operation": "set",
+              "value": "fire"
+            },
+            {
+              "id": "select-earth",
+              "kind": "state",
+              "stateId": "channeling",
+              "operation": "set",
+              "value": "earth"
+            },
+            {
+              "id": "select-water",
+              "kind": "state",
+              "stateId": "channeling",
+              "operation": "set",
+              "value": "water"
+            },
+            {
+              "id": "select-air",
+              "kind": "state",
+              "stateId": "channeling",
+              "operation": "set",
+              "value": "air"
+            },
+            {
+              "id": "earth-major-threshold",
+              "kind": "statModifier",
+              "stat": "majorThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "proficiency"
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "channeling",
+                "value": "earth"
+              }
+            },
+            {
+              "id": "earth-severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "proficiency"
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "channeling",
+                "value": "earth"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "channel-fire",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "channel-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "select-fire",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "channel-earth",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "channel-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "select-earth",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "channel-water",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "channel-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "select-water",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "channel-air",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "channel-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "select-air",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-the-elements.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Warden of the Elements"
+      },
+      "classId": "class.druid",
+      "subclassId": "subclass.druid.warden-of-the-elements",
+      "tier": "specialization",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "elemental-aura",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "elemental-aura-use",
+              "kind": "usage",
+              "label": "Elemental Aura",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "aura-instruction",
+              "kind": "external",
+              "target": "table",
+              "effect": "resolve-elemental-aura"
+            }
+          ],
+          "actions": [
+            {
+              "id": "assume-aura",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "aura-instruction",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "elemental-aura-use"
+            }
+          ],
+          "activation": {
+            "kind": "cardModeChosen",
+            "definitionId": "subclass.druid.warden-of-the-elements.foundation",
+            "featureId": "elemental-incarnation",
+            "stateId": "channeling",
+            "unset": "none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-the-elements.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Warden of the Elements"
+      },
+      "classId": "class.druid",
+      "subclassId": "subclass.druid.warden-of-the-elements",
+      "tier": "mastery",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "elemental-dominion",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Its benefits depend on the Channeling element owned by the Foundation card and on dice the player rolls; the player applies them while Channeling."
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-renewal.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Warden of Renewal"
+      },
+      "classId": "class.druid",
+      "subclassId": "subclass.druid.warden-of-renewal",
+      "tier": "foundation",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "clarity-of-nature",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "clarity-of-nature",
+              "kind": "usage",
+              "label": "Clarity of Nature",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            },
+            {
+              "id": "self-clear",
+              "kind": "selectedValue",
+              "label": "Stress cleared on self",
+              "minimum": 0,
+              "maximum": 12,
+              "default": 0
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "clear-self-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "clear",
+              "amount": {
+                "kind": "reference",
+                "source": "tracker",
+                "trackerId": "self-clear"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-clarity-of-nature",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "clear-self-stress",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "clarity-of-nature"
+            }
+          ]
+        },
+        {
+          "id": "regeneration",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "regenerate-ally",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-renewal.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Warden of Renewal"
+      },
+      "classId": "class.druid",
+      "subclassId": "subclass.druid.warden-of-renewal",
+      "tier": "specialization",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "regenerative-reach",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "It extends Regeneration's range; range and positioning are table facts outside the sheet."
+        },
+        {
+          "id": "wardens-protection",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "wardens-protection-use",
+              "kind": "usage",
+              "label": "Warden's Protection",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            },
+            {
+              "id": "ally-count-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 4
+              }
+            },
+            {
+              "id": "heal-instruction",
+              "kind": "external",
+              "target": "ally",
+              "effect": "clear-2-hp-on-rolled-allies"
+            }
+          ],
+          "actions": [
+            {
+              "id": "wardens-protection",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "ally-count-roll",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "heal-instruction",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "wardens-protection-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-renewal.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Warden of Renewal"
+      },
+      "classId": "class.druid",
+      "subclassId": "subclass.druid.warden-of-renewal",
+      "tier": "mastery",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "defender",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "reduce-instruction",
+              "kind": "external",
+              "target": "ally",
+              "effect": "reduce-ally-hp-marked-by-1"
+            }
+          ],
+          "actions": [
+            {
+              "id": "defend-ally",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "reduce-instruction",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.stalwart.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/guardian.md",
+        "heading": "Stalwart"
+      },
+      "classId": "class.guardian",
+      "subclassId": "subclass.guardian.stalwart",
+      "tier": "foundation",
+      "features": [
+        {
+          "id": "unwavering",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "major-threshold",
+              "kind": "statModifier",
+              "stat": "majorThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "iron-will",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-armor",
+              "kind": "resource",
+              "resource": "armorSlots",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-iron-will",
+              "trigger": {
+                "kind": "damage",
+                "direction": "incoming",
+                "timing": "pending"
+              },
+              "condition": {
+                "kind": "triggerDamageType",
+                "value": "physical"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-armor",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.stalwart.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/guardian.md",
+        "heading": "Stalwart"
+      },
+      "classId": "class.guardian",
+      "subclassId": "subclass.guardian.stalwart",
+      "tier": "specialization",
+      "features": [
+        {
+          "id": "unrelenting",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "major-threshold",
+              "kind": "statModifier",
+              "stat": "majorThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              }
+            },
+            {
+              "id": "severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "partners-in-arms",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-armor",
+              "kind": "resource",
+              "resource": "armorSlots",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "reduce-instruction",
+              "kind": "external",
+              "target": "ally",
+              "effect": "reduce-ally-damage-severity"
+            }
+          ],
+          "actions": [
+            {
+              "id": "protect-partner",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-armor",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "reduce-instruction",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.stalwart.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/guardian.md",
+        "heading": "Stalwart"
+      },
+      "classId": "class.guardian",
+      "subclassId": "subclass.guardian.stalwart",
+      "tier": "mastery",
+      "features": [
+        {
+          "id": "undaunted",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "major-threshold",
+              "kind": "statModifier",
+              "stat": "majorThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "id": "severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 3
+              }
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "loyal-protector",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "protect-instruction",
+              "kind": "external",
+              "target": "ally",
+              "effect": "take-ally-damage-instead"
+            }
+          ],
+          "actions": [
+            {
+              "id": "protect-ally",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "protect-instruction",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.vengeance.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/guardian.md",
+        "heading": "Vengeance"
+      },
+      "classId": "class.guardian",
+      "subclassId": "subclass.guardian.vengeance",
+      "tier": "foundation",
+      "features": [
+        {
+          "id": "at-ease",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "max-stress",
+              "kind": "statModifier",
+              "stat": "maxStress",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "revenge",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "take-revenge",
+              "trigger": {
+                "kind": "incomingAttack",
+                "timing": "succeeded"
+              },
+              "condition": {
+                "kind": "triggerRange",
+                "value": "Melee"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.vengeance.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/guardian.md",
+        "heading": "Vengeance"
+      },
+      "classId": "class.guardian",
+      "subclassId": "subclass.guardian.vengeance",
+      "tier": "specialization",
+      "features": [
+        {
+          "id": "act-of-reprisal",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "The +1 Proficiency targets a remembered adversary on a future attack; the sheet stores no adversary or pending-bonus state."
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.vengeance.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/guardian.md",
+        "heading": "Vengeance"
+      },
+      "classId": "class.guardian",
+      "subclassId": "subclass.guardian.vengeance",
+      "tier": "mastery",
+      "features": [
+        {
+          "id": "nemesis",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "prioritized",
+              "kind": "mode",
+              "label": "Prioritized",
+              "options": [
+                "inactive",
+                "active"
+              ],
+              "default": "inactive",
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            },
+            {
+              "id": "set-prioritized",
+              "kind": "state",
+              "stateId": "prioritized",
+              "operation": "set",
+              "value": "active"
+            },
+            {
+              "id": "end-prioritized",
+              "kind": "state",
+              "stateId": "prioritized",
+              "operation": "set",
+              "value": "inactive"
+            },
+            {
+              "id": "swap-duality",
+              "kind": "triggerMutation",
+              "operation": "swapDualityDice",
+              "condition": {
+                "kind": "mode",
+                "stateId": "prioritized",
+                "value": "active"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "prioritize",
+              "trigger": {
+                "kind": "manual"
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "prioritized",
+                "value": "inactive"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "set-prioritized",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "swap-against-prioritized",
+              "trigger": {
+                "kind": "dualityRoll",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "swap-duality",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "end-prioritized",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "end-prioritized",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.beastbound.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/ranger.md",
+        "heading": "Beastbound"
+      },
+      "classId": "class.ranger",
+      "subclassId": "subclass.ranger.beastbound",
+      "tier": "foundation",
+      "spellcastTrait": "agility",
+      "features": [
+        {
+          "id": "companion",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.beastbound.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/ranger.md",
+        "heading": "Beastbound"
+      },
+      "classId": "class.ranger",
+      "subclassId": "subclass.ranger.beastbound",
+      "tier": "specialization",
+      "spellcastTrait": "agility",
+      "features": [
+        {
+          "id": "expert-training",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [],
+          "actions": []
+        },
+        {
+          "id": "battle-bonded",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "The +2 Evasion depends on the adversary's position relative to the companion; the player applies it to the confirmed attack."
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.beastbound.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/ranger.md",
+        "heading": "Beastbound"
+      },
+      "classId": "class.ranger",
+      "subclassId": "subclass.ranger.beastbound",
+      "tier": "mastery",
+      "spellcastTrait": "agility",
+      "features": [
+        {
+          "id": "advanced-training",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [],
+          "actions": []
+        },
+        {
+          "id": "loyal-friend",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.wayfinder.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/ranger.md",
+        "heading": "Wayfinder"
+      },
+      "classId": "class.ranger",
+      "subclassId": "subclass.ranger.wayfinder",
+      "tier": "foundation",
+      "spellcastTrait": "agility",
+      "features": [
+        {
+          "id": "ruthless-predator",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "extra-proficiency-die",
+              "kind": "rollTransform",
+              "operation": "addDamageDie",
+              "rollType": "damage"
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-ruthless-predator",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "damage",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "extra-proficiency-die",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "path-forward",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Narrative guidance and GM-provided information cannot be verified by the character sheet."
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.wayfinder.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/ranger.md",
+        "heading": "Wayfinder"
+      },
+      "classId": "class.ranger",
+      "subclassId": "subclass.ranger.wayfinder",
+      "tier": "specialization",
+      "spellcastTrait": "agility",
+      "features": [
+        {
+          "id": "elusive-predator",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "The +2 Evasion applies against the Focus's confirmed attack; the attack's identity is a table fact."
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.wayfinder.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/ranger.md",
+        "heading": "Wayfinder"
+      },
+      "classId": "class.ranger",
+      "subclassId": "subclass.ranger.wayfinder",
+      "tier": "mastery",
+      "spellcastTrait": "agility",
+      "features": [
+        {
+          "id": "apex-predator",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "fear-instruction",
+              "kind": "external",
+              "target": "gm",
+              "effect": "remove-fear-on-successful-attack"
+            }
+          ],
+          "actions": [
+            {
+              "id": "hunt-the-focus",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "fear-instruction",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.nightwalker.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/rogue.md",
+        "heading": "Nightwalker"
+      },
+      "classId": "class.rogue",
+      "subclassId": "subclass.rogue.nightwalker",
+      "tier": "foundation",
+      "spellcastTrait": "finesse",
+      "features": [
+        {
+          "id": "shadow-stepper",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "cloaked",
+              "kind": "toggle",
+              "label": "Cloaked",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "cloak",
+              "kind": "state",
+              "stateId": "cloaked",
+              "operation": "set",
+              "value": true
+            }
+          ],
+          "actions": [
+            {
+              "id": "shadow-step",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "cloak",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.nightwalker.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/rogue.md",
+        "heading": "Nightwalker"
+      },
+      "classId": "class.rogue",
+      "subclassId": "subclass.rogue.nightwalker",
+      "tier": "specialization",
+      "spellcastTrait": "finesse",
+      "features": [
+        {
+          "id": "dark-cloud",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "cloud-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 15
+            },
+            {
+              "id": "cloud-instruction",
+              "kind": "external",
+              "target": "table",
+              "effect": "resolve-dark-cloud-area"
+            }
+          ],
+          "actions": [
+            {
+              "id": "create-dark-cloud",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "cloud-roll",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "cloud-instruction",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "adrenaline",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "vulnerable",
+              "kind": "toggle",
+              "label": "Vulnerable",
+              "default": false
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "damage-bonus",
+              "kind": "rollModifier",
+              "rollType": "damage",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "level"
+              },
+              "appliesTo": "triggeringRoll",
+              "condition": {
+                "kind": "toggle",
+                "stateId": "vulnerable",
+                "value": true
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "adrenaline-damage-bonus",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "damage",
+                "timing": "unresolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-bonus",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.nightwalker.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/rogue.md",
+        "heading": "Nightwalker"
+      },
+      "classId": "class.rogue",
+      "subclassId": "subclass.rogue.nightwalker",
+      "tier": "mastery",
+      "spellcastTrait": "finesse",
+      "features": [
+        {
+          "id": "fleeting-shadow",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "evasion-bonus",
+              "kind": "statModifier",
+              "stat": "evasion",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "vanishing-act",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "cloaked",
+              "kind": "mode",
+              "label": "Cloaked (Vanishing Act)",
+              "options": [
+                "inactive",
+                "active"
+              ],
+              "default": "inactive",
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "set-cloaked",
+              "kind": "state",
+              "stateId": "cloaked",
+              "operation": "set",
+              "value": "active"
+            },
+            {
+              "id": "end-cloaked",
+              "kind": "state",
+              "stateId": "cloaked",
+              "operation": "set",
+              "value": "inactive"
+            }
+          ],
+          "actions": [
+            {
+              "id": "vanish",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "set-cloaked",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "end-vanish",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "end-cloaked",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.syndicate.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/rogue.md",
+        "heading": "Syndicate"
+      },
+      "classId": "class.rogue",
+      "subclassId": "subclass.rogue.syndicate",
+      "tier": "foundation",
+      "spellcastTrait": "finesse",
+      "features": [
+        {
+          "id": "well-connected",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Narrative contact creation and availability are decided by the table."
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.syndicate.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/rogue.md",
+        "heading": "Syndicate"
+      },
+      "classId": "class.rogue",
+      "subclassId": "subclass.rogue.syndicate",
+      "tier": "specialization",
+      "spellcastTrait": "finesse",
+      "features": [
+        {
+          "id": "contacts-everywhere",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "contacts-everywhere-use",
+              "kind": "usage",
+              "label": "Contacts Everywhere",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "session"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "contact-instruction",
+              "kind": "external",
+              "target": "table",
+              "effect": "resolve-contact-benefit"
+            }
+          ],
+          "actions": [
+            {
+              "id": "call-contact",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "contact-instruction",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "contacts-everywhere-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.syndicate.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/rogue.md",
+        "heading": "Syndicate"
+      },
+      "classId": "class.rogue",
+      "subclassId": "subclass.rogue.syndicate",
+      "tier": "mastery",
+      "spellcastTrait": "finesse",
+      "features": [
+        {
+          "id": "reliable-backup",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "contacts-extra-uses",
+              "kind": "usageLimitBonus",
+              "target": {
+                "definitionId": "subclass.rogue.syndicate.specialization",
+                "featureId": "contacts-everywhere",
+                "stateId": "contacts-everywhere-use"
+              },
+              "amount": 2
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.divine-wielder.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/seraph.md",
+        "heading": "Divine Wielder"
+      },
+      "classId": "class.seraph",
+      "subclassId": "subclass.seraph.divine-wielder",
+      "tier": "foundation",
+      "spellcastTrait": "strength",
+      "features": [
+        {
+          "id": "spirit-weapon",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "attack-additional-target",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "attackProfiles": [
+            {
+              "id": "spirit-weapon",
+              "label": "Spirit",
+              "range": "Close",
+              "trait": "spellcast",
+              "damage": {
+                "kind": "equippedMeleeWeapon",
+                "damageType": "Magical"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sparing-touch",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "sparing-touch",
+              "kind": "usage",
+              "label": "Sparing Touch",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "clear-self-hp",
+              "kind": "resource",
+              "resource": "hp",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            },
+            {
+              "id": "clear-self-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-sparing-touch",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "sparing-touch",
+              "alternatives": [
+                {
+                  "id": "self-hp",
+                  "label": "Clear 2 Hit Points",
+                  "steps": [
+                    {
+                      "mechanicId": "clear-self-hp",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "self-stress",
+                  "label": "Clear 2 Stress",
+                  "steps": [
+                    {
+                      "mechanicId": "clear-self-stress",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "ally",
+                  "label": "Apply to another creature manually",
+                  "steps": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.divine-wielder.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/seraph.md",
+        "heading": "Divine Wielder"
+      },
+      "classId": "class.seraph",
+      "subclassId": "subclass.seraph.divine-wielder",
+      "tier": "specialization",
+      "spellcastTrait": "strength",
+      "features": [
+        {
+          "id": "devout",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "sparing-touch-extra-use",
+              "kind": "usageLimitBonus",
+              "target": {
+                "definitionId": "subclass.seraph.divine-wielder.foundation",
+                "featureId": "sparing-touch",
+                "stateId": "sparing-touch"
+              },
+              "amount": 1
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.divine-wielder.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/seraph.md",
+        "heading": "Divine Wielder"
+      },
+      "classId": "class.seraph",
+      "subclassId": "subclass.seraph.divine-wielder",
+      "tier": "mastery",
+      "spellcastTrait": "strength",
+      "features": [
+        {
+          "id": "sacred-resonance",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Matching damage dice are read and doubled by the player from the real roll; the sheet never rewrites dice results."
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.winged-sentinel.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/seraph.md",
+        "heading": "Winged Sentinel"
+      },
+      "classId": "class.seraph",
+      "subclassId": "subclass.seraph.winged-sentinel",
+      "tier": "foundation",
+      "spellcastTrait": "strength",
+      "features": [
+        {
+          "id": "wings-of-light",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "flying",
+              "kind": "toggle",
+              "label": "Flying",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "start-flying",
+              "kind": "state",
+              "stateId": "flying",
+              "operation": "set",
+              "value": true
+            },
+            {
+              "id": "carry-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "take-flight",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "start-flying",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "carry-ally",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "carry-stress",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "wing-strike",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.winged-sentinel.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/seraph.md",
+        "heading": "Winged Sentinel"
+      },
+      "classId": "class.seraph",
+      "subclassId": "subclass.seraph.winged-sentinel",
+      "tier": "specialization",
+      "spellcastTrait": "strength",
+      "features": [
+        {
+          "id": "ethereal-visage",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Advantage while flying and trading a Hope gain for the GM's Fear pool are table-owned outcomes."
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.winged-sentinel.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/seraph.md",
+        "heading": "Winged Sentinel"
+      },
+      "classId": "class.seraph",
+      "subclassId": "subclass.seraph.winged-sentinel",
+      "tier": "mastery",
+      "spellcastTrait": "strength",
+      "features": [
+        {
+          "id": "ascendant",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 4
+              }
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "power-of-the-gods",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "It amplifies Wings of Light's situational extra damage die, which stays player-rolled guidance."
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.elemental-origin.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/sorcerer.md",
+        "heading": "Elemental Origin"
+      },
+      "classId": "class.sorcerer",
+      "subclassId": "subclass.sorcerer.elemental-origin",
+      "tier": "foundation",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "elementalist",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "element",
+              "kind": "mode",
+              "label": "Element",
+              "options": [
+                "air",
+                "earth",
+                "fire",
+                "lightning",
+                "water"
+              ],
+              "default": "air"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "action-bonus",
+              "kind": "rollModifier",
+              "rollType": "trait",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "appliesTo": "triggeringRoll"
+            },
+            {
+              "id": "damage-bonus",
+              "kind": "rollModifier",
+              "rollType": "damage",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 3
+              },
+              "appliesTo": "triggeringRoll"
+            }
+          ],
+          "actions": [
+            {
+              "id": "elemental-action",
+              "trigger": {
+                "kind": "traitRoll",
+                "timing": "before"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "action-bonus",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "elemental-damage",
+              "trigger": {
+                "kind": "damage",
+                "direction": "outgoing",
+                "timing": "pending"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "damage-bonus",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.elemental-origin.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/sorcerer.md",
+        "heading": "Elemental Origin"
+      },
+      "classId": "class.sorcerer",
+      "subclassId": "subclass.sorcerer.elemental-origin",
+      "tier": "specialization",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "natural-evasion",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "evasion-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 6
+              }
+            },
+            {
+              "id": "evasion-instruction",
+              "kind": "external",
+              "target": "table",
+              "effect": "add-result-to-evasion-against-attack"
+            }
+          ],
+          "actions": [
+            {
+              "id": "natural-evasion",
+              "trigger": {
+                "kind": "incomingAttack",
+                "timing": "succeeded"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "evasion-roll",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "evasion-instruction",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.elemental-origin.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/sorcerer.md",
+        "heading": "Elemental Origin"
+      },
+      "classId": "class.sorcerer",
+      "subclassId": "subclass.sorcerer.elemental-origin",
+      "tier": "mastery",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "transcendence",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "transcendence-use",
+              "kind": "usage",
+              "label": "Transcendence",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            },
+            {
+              "id": "transcendence",
+              "kind": "mode",
+              "label": "Transcendence",
+              "options": [
+                "inactive",
+                "active"
+              ],
+              "default": "inactive",
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            },
+            {
+              "id": "first-benefit",
+              "kind": "mode",
+              "label": "First benefit",
+              "options": [
+                "none",
+                "severe-threshold",
+                "trait-agility",
+                "trait-strength",
+                "trait-finesse",
+                "trait-instinct",
+                "trait-presence",
+                "trait-knowledge",
+                "proficiency",
+                "evasion"
+              ],
+              "default": "none",
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            },
+            {
+              "id": "second-benefit",
+              "kind": "mode",
+              "label": "Second benefit",
+              "options": [
+                "none",
+                "severe-threshold",
+                "trait-agility",
+                "trait-strength",
+                "trait-finesse",
+                "trait-instinct",
+                "trait-presence",
+                "trait-knowledge",
+                "proficiency",
+                "evasion"
+              ],
+              "default": "none",
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "activate",
+              "kind": "state",
+              "stateId": "transcendence",
+              "operation": "set",
+              "value": "active"
+            },
+            {
+              "id": "first-benefit-severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 4
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "first-benefit",
+                    "value": "severe-threshold"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "first-benefit-trait-agility",
+              "kind": "statModifier",
+              "stat": "agility",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "first-benefit",
+                    "value": "trait-agility"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "first-benefit-trait-strength",
+              "kind": "statModifier",
+              "stat": "strength",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "first-benefit",
+                    "value": "trait-strength"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "first-benefit-trait-finesse",
+              "kind": "statModifier",
+              "stat": "finesse",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "first-benefit",
+                    "value": "trait-finesse"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "first-benefit-trait-instinct",
+              "kind": "statModifier",
+              "stat": "instinct",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "first-benefit",
+                    "value": "trait-instinct"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "first-benefit-trait-presence",
+              "kind": "statModifier",
+              "stat": "presence",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "first-benefit",
+                    "value": "trait-presence"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "first-benefit-trait-knowledge",
+              "kind": "statModifier",
+              "stat": "knowledge",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "first-benefit",
+                    "value": "trait-knowledge"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "first-benefit-proficiency",
+              "kind": "statModifier",
+              "stat": "proficiency",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "first-benefit",
+                    "value": "proficiency"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "first-benefit-evasion",
+              "kind": "statModifier",
+              "stat": "evasion",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "first-benefit",
+                    "value": "evasion"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "second-benefit-severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 4
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "second-benefit",
+                    "value": "severe-threshold"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "second-benefit-trait-agility",
+              "kind": "statModifier",
+              "stat": "agility",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "second-benefit",
+                    "value": "trait-agility"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "second-benefit-trait-strength",
+              "kind": "statModifier",
+              "stat": "strength",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "second-benefit",
+                    "value": "trait-strength"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "second-benefit-trait-finesse",
+              "kind": "statModifier",
+              "stat": "finesse",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "second-benefit",
+                    "value": "trait-finesse"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "second-benefit-trait-instinct",
+              "kind": "statModifier",
+              "stat": "instinct",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "second-benefit",
+                    "value": "trait-instinct"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "second-benefit-trait-presence",
+              "kind": "statModifier",
+              "stat": "presence",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "second-benefit",
+                    "value": "trait-presence"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "second-benefit-trait-knowledge",
+              "kind": "statModifier",
+              "stat": "knowledge",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "second-benefit",
+                    "value": "trait-knowledge"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "second-benefit-proficiency",
+              "kind": "statModifier",
+              "stat": "proficiency",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "second-benefit",
+                    "value": "proficiency"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "second-benefit-evasion",
+              "kind": "statModifier",
+              "stat": "evasion",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "mode",
+                    "stateId": "transcendence",
+                    "value": "active"
+                  },
+                  {
+                    "kind": "mode",
+                    "stateId": "second-benefit",
+                    "value": "evasion"
+                  }
+                ]
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "become-transcendent",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "activate",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "transcendence-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.primal-origin.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/sorcerer.md",
+        "heading": "Primal Origin"
+      },
+      "classId": "class.sorcerer",
+      "subclassId": "subclass.sorcerer.primal-origin",
+      "tier": "foundation",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "manipulate-magic",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "action-bonus",
+              "kind": "rollModifier",
+              "rollType": "trait",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "appliesTo": "triggeringRoll"
+            },
+            {
+              "id": "double-damage-die",
+              "kind": "rollTransform",
+              "operation": "doubleSelected",
+              "rollType": "damage",
+              "damageType": "magic"
+            }
+          ],
+          "actions": [
+            {
+              "id": "manipulate-magic",
+              "trigger": {
+                "kind": "traitRoll",
+                "timing": "before"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ],
+              "alternatives": [
+                {
+                  "id": "action-bonus",
+                  "label": "Add +2 to the action roll",
+                  "steps": [
+                    {
+                      "mechanicId": "action-bonus",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "other-option",
+                  "label": "Range or additional target (manual)",
+                  "steps": []
+                }
+              ]
+            },
+            {
+              "id": "double-magic-damage",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "damage",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "double-damage-die",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.primal-origin.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/sorcerer.md",
+        "heading": "Primal Origin"
+      },
+      "classId": "class.sorcerer",
+      "subclassId": "subclass.sorcerer.primal-origin",
+      "tier": "specialization",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "enchanted-aid",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "enchanted-aid-swap",
+              "kind": "usage",
+              "label": "Enchanted Aid Swap",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "swap-instruction",
+              "kind": "external",
+              "target": "ally",
+              "effect": "swap-ally-duality-results"
+            }
+          ],
+          "actions": [
+            {
+              "id": "swap-ally-duality",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "swap-instruction",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "enchanted-aid-swap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.primal-origin.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/sorcerer.md",
+        "heading": "Primal Origin"
+      },
+      "classId": "class.sorcerer",
+      "subclassId": "subclass.sorcerer.primal-origin",
+      "tier": "mastery",
+      "spellcastTrait": "instinct",
+      "features": [
+        {
+          "id": "arcane-charge",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "charged",
+              "kind": "mode",
+              "label": "Charged",
+              "options": [
+                "inactive",
+                "active"
+              ],
+              "default": "inactive",
+              "transitions": [
+                {
+                  "event": "longRest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            },
+            {
+              "id": "set-charged",
+              "kind": "state",
+              "stateId": "charged",
+              "operation": "set",
+              "value": "active"
+            },
+            {
+              "id": "clear-charged",
+              "kind": "state",
+              "stateId": "charged",
+              "operation": "set",
+              "value": "inactive"
+            },
+            {
+              "id": "damage-bonus",
+              "kind": "rollModifier",
+              "rollType": "damage",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 10
+              },
+              "appliesTo": "triggeringRoll",
+              "condition": {
+                "kind": "mode",
+                "stateId": "charged",
+                "value": "active"
+              }
+            },
+            {
+              "id": "difficulty-instruction",
+              "kind": "external",
+              "target": "gm",
+              "effect": "reaction-difficulty-plus-3",
+              "condition": {
+                "kind": "mode",
+                "stateId": "charged",
+                "value": "active"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "charge-from-magic-damage",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "set-charged",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "charge-with-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "set-charged",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "empower-damage",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "damage",
+                "timing": "unresolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-bonus",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "clear-charged",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "raise-reaction-difficulty",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "difficulty-instruction",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "clear-charged",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-brave.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/warrior.md",
+        "heading": "Call of the Brave"
+      },
+      "classId": "class.warrior",
+      "subclassId": "subclass.warrior.call-of-the-brave",
+      "tier": "foundation",
+      "features": [
+        {
+          "id": "courage",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "gain-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "gain",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "gain-courage",
+              "trigger": {
+                "kind": "dualityRoll",
+                "timing": "resolved"
+              },
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "dualityOutcome",
+                    "value": "fear"
+                  },
+                  {
+                    "kind": "rollOutcome",
+                    "value": "failed"
+                  }
+                ]
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "gain-hope",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "battle-ritual",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "battle-ritual",
+              "kind": "usage",
+              "label": "Battle Ritual",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "clear-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            },
+            {
+              "id": "gain-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "gain",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "perform-battle-ritual",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "clear-stress",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "gain-hope",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "battle-ritual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-brave.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/warrior.md",
+        "heading": "Call of the Brave"
+      },
+      "classId": "class.warrior",
+      "subclassId": "subclass.warrior.call-of-the-brave",
+      "tier": "specialization",
+      "features": [
+        {
+          "id": "rise-to-the-challenge",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Rolling a d20 Hope Die changes the physical dice the player rolls; the sheet keeps the rule visible while Hit Points make it applicable."
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-brave.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/warrior.md",
+        "heading": "Call of the Brave"
+      },
+      "classId": "class.warrior",
+      "subclassId": "subclass.warrior.call-of-the-brave",
+      "tier": "mastery",
+      "features": [
+        {
+          "id": "camaraderie",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Tag Team Rolls and their Hope costs are agreements between players at the table; the sheet tracks no Tag Team state."
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-slayer.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/warrior.md",
+        "heading": "Call of the Slayer"
+      },
+      "classId": "class.warrior",
+      "subclassId": "subclass.warrior.call-of-the-slayer",
+      "tier": "foundation",
+      "features": [
+        {
+          "id": "slayer",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "slayer-dice",
+              "kind": "dicePool",
+              "label": "Slayer Dice",
+              "die": 6,
+              "capacity": {
+                "kind": "reference",
+                "source": "proficiency"
+              },
+              "transitions": [
+                {
+                  "event": "sessionEnd",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "store-die",
+              "kind": "state",
+              "stateId": "slayer-dice",
+              "operation": "increment",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "spend-die",
+              "kind": "state",
+              "stateId": "slayer-dice",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "add-slayer-die-attack",
+              "kind": "rollTransform",
+              "operation": "addStateDie",
+              "rollType": "attack",
+              "stateDieId": "slayer-dice"
+            },
+            {
+              "id": "add-slayer-die-damage",
+              "kind": "rollTransform",
+              "operation": "addStateDie",
+              "rollType": "damage",
+              "stateDieId": "slayer-dice"
+            },
+            {
+              "id": "hope-per-die",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "gain",
+              "amount": {
+                "kind": "reference",
+                "source": "tracker",
+                "trackerId": "slayer-dice"
+              }
+            },
+            {
+              "id": "clear-dice",
+              "kind": "state",
+              "stateId": "slayer-dice",
+              "operation": "clear"
+            }
+          ],
+          "actions": [
+            {
+              "id": "store-slayer-die",
+              "trigger": {
+                "kind": "dualityRoll",
+                "timing": "resolved"
+              },
+              "condition": {
+                "kind": "dualityOutcome",
+                "value": "hope"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "store-die",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "spend-slayer-die-attack",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "attack",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-die",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "add-slayer-die-attack",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "spend-slayer-die-damage",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "damage",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-die",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "add-slayer-die-damage",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "convert-slayer-dice-to-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-per-die",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "clear-dice",
+                  "role": "effect"
+                }
+              ],
+              "lifecycleEvent": "sessionEnd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-slayer.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/warrior.md",
+        "heading": "Call of the Slayer"
+      },
+      "classId": "class.warrior",
+      "subclassId": "subclass.warrior.call-of-the-slayer",
+      "tier": "specialization",
+      "features": [
+        {
+          "id": "weapon-specialist",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "weapon-specialist-reroll",
+              "kind": "usage",
+              "label": "Weapon Specialist Rerolls",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "secondary-die-instruction",
+              "kind": "external",
+              "target": "table",
+              "effect": "add-secondary-weapon-damage-die"
+            }
+          ],
+          "actions": [
+            {
+              "id": "add-secondary-die",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "secondary-die-instruction",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "reroll-slayer-ones",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "weapon-specialist-reroll"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-slayer.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/warrior.md",
+        "heading": "Call of the Slayer"
+      },
+      "classId": "class.warrior",
+      "subclassId": "subclass.warrior.call-of-the-slayer",
+      "tier": "mastery",
+      "features": [
+        {
+          "id": "martial-preparation",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "The downtime move grants Slayer Dice to allies on their own sheets; the Warrior's own die uses the existing Slayer Dice pool.",
+          "downtime": {
+            "rest": "any",
+            "effect": "move-option"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-knowledge.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/wizard.md",
+        "heading": "School of Knowledge"
+      },
+      "classId": "class.wizard",
+      "subclassId": "subclass.wizard.school-of-knowledge",
+      "tier": "foundation",
+      "spellcastTrait": "knowledge",
+      "features": [
+        {
+          "id": "prepared",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "domainCardGrants": 1
+        },
+        {
+          "id": "adept",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "experience-modifier",
+              "kind": "selectedValue",
+              "label": "Experience modifier",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 2
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "experience-bonus",
+              "kind": "rollModifier",
+              "rollType": "trait",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "tracker",
+                "trackerId": "experience-modifier"
+              },
+              "appliesTo": "triggeringRoll"
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-adept",
+              "trigger": {
+                "kind": "traitRoll",
+                "timing": "before"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "experience-bonus",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-knowledge.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/wizard.md",
+        "heading": "School of Knowledge"
+      },
+      "classId": "class.wizard",
+      "subclassId": "subclass.wizard.school-of-knowledge",
+      "tier": "specialization",
+      "spellcastTrait": "knowledge",
+      "features": [
+        {
+          "id": "accomplished",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "domainCardGrants": 1
+        },
+        {
+          "id": "perfect-recall",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "perfect-recall-use",
+              "kind": "usage",
+              "label": "Perfect Recall",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-knowledge.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/wizard.md",
+        "heading": "School of Knowledge"
+      },
+      "classId": "class.wizard",
+      "subclassId": "subclass.wizard.school-of-knowledge",
+      "tier": "mastery",
+      "spellcastTrait": "knowledge",
+      "features": [
+        {
+          "id": "brilliant",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "domainCardGrants": 1
+        },
+        {
+          "id": "honed-expertise",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "expertise-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "roll-honed-expertise",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "expertise-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-war.foundation",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/wizard.md",
+        "heading": "School of War"
+      },
+      "classId": "class.wizard",
+      "subclassId": "subclass.wizard.school-of-war",
+      "tier": "foundation",
+      "spellcastTrait": "knowledge",
+      "features": [
+        {
+          "id": "battlemage",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "max-hp",
+              "kind": "statModifier",
+              "stat": "maxHp",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "face-your-fear",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "The player confirms the qualifying attack and adds the extra damage die; no player statistic changes."
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-war.specialization",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/wizard.md",
+        "heading": "School of War"
+      },
+      "classId": "class.wizard",
+      "subclassId": "subclass.wizard.school-of-war",
+      "tier": "specialization",
+      "spellcastTrait": "knowledge",
+      "features": [
+        {
+          "id": "conjure-shield",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "evasion-bonus",
+              "kind": "statModifier",
+              "stat": "evasion",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "proficiency"
+              },
+              "condition": {
+                "kind": "characterResource",
+                "resource": "hope",
+                "operator": "gte",
+                "value": 2
+              }
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "fueled-by-fear",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "It amplifies Face Your Fear's situational extra damage, which is intentionally manual."
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-war.mastery",
+      "family": "subclass",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/wizard.md",
+        "heading": "School of War"
+      },
+      "classId": "class.wizard",
+      "subclassId": "subclass.wizard.school-of-war",
+      "tier": "mastery",
+      "spellcastTrait": "knowledge",
+      "features": [
+        {
+          "id": "thrive-in-chaos",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "extra-hp-instruction",
+              "kind": "external",
+              "target": "gm",
+              "effect": "target-marks-additional-hp"
+            }
+          ],
+          "actions": [
+            {
+              "id": "thrive-in-chaos",
+              "trigger": {
+                "kind": "attack",
+                "timing": "succeeded"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "extra-hp-instruction",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "have-no-fear",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "It amplifies Face Your Fear's situational extra damage, which is intentionally manual."
+        }
+      ]
+    }
+  ]
+}

@@ -8,26 +8,12 @@ import {
   readUpFaceValue,
   type DiePalette,
 } from "@/lib/dice-physics/visual-die";
+import type {
+  DiceTone,
+  VisualThrowProps,
+} from "@/lib/dice-roller/contracts";
 
-export type VisualDieTone = "neutral" | "hope" | "fear" | "damage";
-
-export interface VisualDie {
-  id: string;
-  sides: number;
-  tone: VisualDieTone;
-  label?: string;
-}
-
-interface DicePhysicsOverlayProps {
-  dice: VisualDie[];
-  rollKey: number;
-  /**
-   * Called once per throw with the up-face value of each die, in the same order
-   * as `dice`, the moment they have all come to rest. The physical roll is the
-   * result — the caller fills the panel from these values.
-   */
-  onResult?: (values: number[]) => void;
-}
+export type DicePhysicsOverlayProps = VisualThrowProps;
 
 const MAX_PIXEL_RATIO = 2;
 const TABLE_Y = -1.95;
@@ -52,7 +38,7 @@ const WALL_HEIGHT = 6;
 const WALL_DEPTH = 8;
 
 const toneColors: Record<
-  VisualDieTone,
+  DiceTone,
   { body: number; edge: number; text: string; label: string }
 > = {
   neutral: { body: 0x26304d, edge: 0xd4a843, text: "#f0d060", label: "#e8e4dc" },
@@ -61,11 +47,7 @@ const toneColors: Record<
   damage: { body: 0x91313d, edge: 0xf0d060, text: "#fff2d0", label: "#e05060" },
 };
 
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function diePalette(tone: VisualDieTone): DiePalette {
+function diePalette(tone: DiceTone): DiePalette {
   const palette = toneColors[tone];
   return {
     body: palette.body,
@@ -171,20 +153,26 @@ function hasSettled(body: CANNON.Body): boolean {
 
 export function DicePhysicsOverlay({
   dice,
-  rollKey,
+  attemptId,
   onResult,
+  onFinished,
+  onError,
 }: DicePhysicsOverlayProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
   const [fading, setFading] = useState(false);
   // Keep the latest callback without restarting the throw effect.
   const onResultRef = useRef(onResult);
+  const onFinishedRef = useRef(onFinished);
+  const onErrorRef = useRef(onError);
   useEffect(() => {
     onResultRef.current = onResult;
-  }, [onResult]);
+    onFinishedRef.current = onFinished;
+    onErrorRef.current = onError;
+  }, [onError, onFinished, onResult]);
 
   useEffect(() => {
-    if (dice.length === 0 || rollKey === 0 || prefersReducedMotion()) return;
+    if (dice.length === 0) return;
 
     const container = containerRef.current;
     if (!container) return;
@@ -202,7 +190,13 @@ export function DicePhysicsOverlay({
     camera.position.set(0, 13, 3.3);
     camera.lookAt(0, TABLE_Y, 0);
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    } catch {
+      onErrorRef.current(attemptId);
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
     renderer.setSize(width, height);
     renderer.shadowMap.enabled = true;
@@ -322,7 +316,7 @@ export function DicePhysicsOverlay({
       const values = physicalDice.map(
         (die) => readUpFaceValue(die.mesh, die.sides) ?? 1,
       );
-      onResultRef.current?.(values);
+      onResultRef.current(attemptId, values);
       // Fade out a moment after the dice come to rest, so faster rolls clear
       // sooner and longer rolls stay on screen for their whole tumble.
       fadeTimer = window.setTimeout(() => setFading(true), LINGER_MS);
@@ -330,6 +324,7 @@ export function DicePhysicsOverlay({
         setVisible(false);
         setFading(false);
         cleanupScene();
+        onFinishedRef.current(attemptId);
       }, LINGER_MS + FADE_MS);
     };
 
@@ -406,13 +401,13 @@ export function DicePhysicsOverlay({
     animationFrame = requestAnimationFrame(animate);
 
     return cleanupScene;
-  }, [dice, rollKey]);
+  }, [attemptId, dice]);
 
   return (
     <div
       ref={containerRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[80] transition-opacity duration-700 ${
+      className={`pointer-events-none fixed inset-0 z-80 transition-opacity duration-700 ${
         visible && !fading ? "opacity-100" : "opacity-0"
       }`}
     />

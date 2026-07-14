@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de personaje — propuesta de teléfono (390 × 844)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#0a0a13;--ink:#11111f;--card:#171728;--field:#0e0e1b;--edge:#2a2a45;--soft:#1e1e35;--gold:#d4a843;--bright:#f0d060;--dim:#8a7230;--blood:#e05060;--fear:#7b68c8;--bone:#e8e4dc;--mist:#8a8698;--ash:#b9b5c6;--vellum:#c9c5d6;--face:#1a1830;--band:#3a3270;--pipe:#6c6888}
+*{box-sizing:border-box;margin:0}
+body{background:#05050a;color:var(--bone);font-family:'Crimson Text',Georgia,serif;padding:24px}
+h1.doc{font:700 18px Cinzel,serif;color:var(--gold);letter-spacing:.08em;margin-bottom:6px}
+p.doc{color:var(--ash);max-width:900px;margin-bottom:18px;font-size:16px;line-height:1.4}
+.row{display:flex;flex-wrap:wrap;gap:28px}
+.col{display:flex;flex-direction:column;gap:8px}
+.cap{font:700 11px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.note{color:var(--ash);font-size:14px;max-width:390px;line-height:1.35}
+.phone{width:390px;height:844px;background:var(--abyss);border:1px solid var(--edge);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.nav{flex:none;height:56px;border-bottom:1px solid var(--soft);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font:700 12px Cinzel,serif;letter-spacing:.2em;color:var(--gold)}
+.nav span:last-child{color:var(--mist);letter-spacing:.1em}
+.state{flex:none;margin:8px 8px 0;border:1px solid var(--dim);border-radius:4px;background:var(--ink);box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 5px rgba(212,168,67,.3);padding:10px;display:flex;flex-direction:column;gap:7px;position:relative}
+.state i,.area i{position:absolute;width:9px;height:9px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 0 3px var(--abyss)}
+i.tl{top:-5px;left:-5px}i.tr{top:-5px;right:-5px}i.bl{bottom:-5px;left:-5px}i.br{bottom:-5px;right:-5px}
+.id{display:flex;align-items:center;gap:8px}
+.id .who{flex:1;min-width:0}
+.id h2{font:700 20px/1.05 Cinzel,serif;letter-spacing:.04em}
+.id small{display:block;font-size:12px;color:var(--ash);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvl{flex:none;width:44px;height:44px;border:1px solid var(--gold);border-radius:10px;background:var(--field);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 17px 'Geist Mono',monospace;line-height:1}
+.lvl span{font:700 8px Cinzel,serif;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-top:2px}
+.ico{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--edge);background:var(--card);display:grid;place-items:center;color:var(--bone);font-size:17px}
+.ico.rest{border-color:var(--gold);background:rgba(212,168,67,.1);color:var(--bright)}
+.vit{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.v{display:flex;align-items:center;gap:5px}
+.st{flex:none;width:30px;height:30px;border-radius:999px;border:1px solid var(--dim);display:grid;place-items:center;font:500 15px 'Geist Mono',monospace;color:var(--gold)}
+.st.off{opacity:.35}
+.v .mid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.v .lab{font:700 9px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.v .lab b{font:700 11px 'Geist Mono',monospace;color:var(--bone);letter-spacing:0;margin-left:3px}
+.v .lab b em{color:var(--mist);font-style:normal}
+.pips{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.pips s{width:7px;height:7px;transform:rotate(45deg);border:1.5px solid var(--pipe);text-decoration:none}
+.pips s.g{background:var(--gold);border-color:var(--gold)}.pips s.r{background:var(--blood);border-color:var(--blood)}.pips s.f{background:var(--fear);border-color:var(--fear)}.pips s.a{background:var(--ash);border-color:var(--ash)}
+.thr{display:flex;gap:3px;height:30px;align-items:stretch}
+.thr div{flex:1;background:var(--band);border-radius:4px;display:flex;align-items:center;justify-content:center;font:700 9px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase}
+.thr b{flex:none;width:36px;border:2px solid var(--gold);border-radius:6px;background:var(--bone);color:var(--ink);display:grid;place-items:center;font:700 14px 'Geist Mono',monospace}
+.view{flex:1;min-height:0;margin:8px;display:flex;flex-direction:column;gap:8px}
+.area{flex:1;min-height:0;border:1px solid var(--dim);border-radius:4px;background:var(--ink);box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 5px rgba(212,168,67,.3);padding:10px;display:flex;flex-direction:column;gap:8px;position:relative}
+.traits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.t{border:1px solid var(--edge);border-radius:10px;background:var(--card);padding:6px 8px;display:flex;align-items:center;gap:7px;min-height:52px}
+.t b{font:700 19px 'Geist Mono',monospace}
+.t span{font:700 8.5px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.tile{border:1px solid var(--edge);border-radius:10px;background:var(--field);padding:6px;text-align:center}
+.tile b{display:block;font:700 22px/1 'Geist Mono',monospace}
+.tile span{font:700 9px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.tile small{display:block;font-size:11px;color:var(--mist)}
+.w{border:1px solid var(--edge);border-radius:10px;background:var(--field);padding:7px 9px;display:flex;flex-direction:column;gap:3px}
+.w .top{display:flex;align-items:center;gap:8px}
+.w .top div:first-child{flex:1;min-width:0}
+.w .slot{font:700 9px Cinzel,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.w .nm{font-size:16px;font-weight:600;line-height:1.15}
+.pl{flex:none;min-width:64px;height:40px;border:1px solid var(--edge);border-radius:8px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 13px 'Geist Mono',monospace;padding:0 6px}
+.pl span{font:700 8.5px Cinzel,serif;letter-spacing:.1em;color:var(--mist);text-transform:uppercase}
+.w small{font-size:12px;color:var(--mist)}
+.xp{border:1px solid var(--edge);border-radius:10px;background:var(--field);padding:5px 9px;flex:1;min-height:0;overflow:hidden}
+.xp h3{font:700 10px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.xp div{display:flex;justify-content:space-between;border-top:1px solid var(--soft);padding:3px 0;font-size:14px}
+.xp div b{font:700 11px 'Geist Mono',monospace;color:var(--gold);border:1px solid var(--dim);border-radius:5px;padding:0 6px}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pill{display:flex;gap:2px;padding:3px;border:1px solid var(--edge);border-radius:999px;background:var(--field)}
+.pill span{min-height:36px;padding:0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;font:700 10px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+.pill span.on{background:var(--gold);color:var(--ink)}
+.arr{display:flex;gap:6px}.arr span{width:40px;height:40px;border:1px solid var(--dim);border-radius:999px;display:grid;place-items:center;color:var(--gold)}
+.track{flex:1;min-height:0;display:flex;gap:10px;overflow:hidden}
+.c{flex:0 0 88%;border:1px solid var(--dim);border-radius:16px;background:var(--face);display:flex;flex-direction:column;overflow:hidden}
+.c .hd{text-align:center;padding:10px 12px 0}
+.c .hd span{font:700 10px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.c .hd h3{font:700 17px/1.15 Cinzel,serif;letter-spacing:.03em}
+.c hr{border:0;height:1px;margin:8px 16px 0;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.c p{flex:1;min-height:0;overflow:hidden;padding:9px 13px;font-size:14px;line-height:1.33;color:var(--vellum)}
+.c .bt{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.c .bt span{flex:1 1 120px;min-height:44px;border:1px solid var(--dim);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:13.5px;color:var(--bright);padding:2px 6px}
+.c .bt span.cost{border-color:var(--gold);background:rgba(212,168,67,.14)}
+.c .ft{border-top:1px solid var(--edge);text-align:center;padding:6px;font-size:12px;color:var(--mist)}
+.gold{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gold div{border:1px solid var(--edge);border-radius:10px;background:var(--card);padding:5px 6px;display:flex;align-items:center;gap:5px}
+.gold div b{flex:1;text-align:center;font:700 17px 'Geist Mono',monospace}
+.gold div b small{display:block;font:700 8px Cinzel,serif;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.tabs{flex:none;height:60px;border-top:1px solid var(--dim);background:var(--ink);display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 8.5px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mist)}
+.tabs span b{font-size:15px;font-weight:400}
+.tabs span.on{color:var(--bright);background:rgba(212,168,67,.1);box-shadow:inset 0 2px 0 var(--gold)}
+.dice{position:absolute;right:12px;bottom:72px;width:46px;height:46px;border-radius:14px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.sec{font:700 10px Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-align:center}
+.fact{display:flex;gap:8px;border-bottom:1px solid var(--soft);padding:4px 0;font-size:14px}
+.fact span{flex:none;width:84px;font:700 9px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mist)}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.more span{min-height:44px;border:1px solid var(--dim);border-radius:10px;display:grid;place-items:center;font:700 10px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+</style>
+</head>
+<body>
+<h1 class="doc">Hoja de personaje · propuesta de teléfono (390 × 844)</h1>
+<p class="doc">Maqueta estática para aprobar antes de construir. Idea: el estado del personaje queda fijo arriba, una barra de vistas queda fija abajo, y cada vista cabe en la pantalla sin scroll de página. Solo hacen scroll el texto largo de una carta y la vista «Más».</p>
+
+<div class="row">
+
+<!-- shared pieces are repeated per frame so each one reads on its own -->
+<div class="col"><div class="cap">1 · Acción (vista inicial)</div>
+<div class="phone">
+<div class="nav"><span>DAGACORAZÓN</span><span>ES</span></div>
+<div class="state"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="id"><div class="who"><h2>Ushi</h2><small>Seraph · Winged Sentinel · Infernal Elf · Seaborne</small></div><div class="lvl">10<span>Nivel</span></div><div class="ico">✎</div><div class="ico rest">☾</div></div>
+<div class="vit">
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">Esperanza<b>2<em>/6</em></b></div><div class="pips"><s class="g"></s><s class="g"></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">PV<b>3<em>/11</em></b></div><div class="pips"><s class="r"></s><s class="r"></s><s class="r"></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">Estrés<b>2<em>/8</em></b></div><div class="pips"><s class="f"></s><s class="f"></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st off">−</div><div class="mid"><div class="lab">Armadura<b>0<em>/5</em></b></div><div class="pips"><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+</div>
+<div class="thr"><div>Menor</div><b>17</b><div>Mayor</div><b>25</b><div>Severo</div></div>
+</div>
+<div class="view"><div class="area"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="traits">
+<div class="t"><b>+0</b><span>Agilidad</span></div><div class="t"><b>+5</b><span>Fuerza</span></div><div class="t"><b>+0</b><span>Fineza</span></div>
+<div class="t"><b>+4</b><span>Instinto</span></div><div class="t"><b>−1</b><span>Presencia</span></div><div class="t"><b>+1</b><span>Conocim.</span></div>
+</div>
+<div class="tiles"><div class="tile"><b>8</b><span>Evasión</span><small>base 9 · −1</small></div><div class="tile"><b>5</b><span>Armadura</span><small>base 4 · +1</small></div><div class="tile"><b>6</b><span>Competencia</span><small>&nbsp;</small></div></div>
+<div class="w"><div class="top"><div><div class="slot">Principal</div><div class="nm">Hacha sagrada</div></div><div class="pl">+6<span>Fuerza</span></div><div class="pl">6d8+2<span>Mágico</span></div></div><small>Fuerza · Cuerpo a cuerpo · d8+1 · Mágico</small></div>
+<div class="w"><div class="top"><div><div class="slot">Secundaria</div><div class="nm">Escudo redondo</div></div><div class="pl">+6<span>Fuerza</span></div><div class="pl">6d4+1<span>Físico</span></div></div><small>Protector: +1 a la Puntuación de Armadura</small></div>
+<div class="xp"><h3>Experiencias</h3><div>I hate lies<b>+2</b></div><div>I shall free you<b>+2</b></div><div>Divine Strenght<b>+2</b></div><div>Swashbuckler<b>+2</b></div></div>
+</div></div>
+<div class="dice">⚄</div>
+<div class="tabs"><span class="on"><b>⚔</b>Acción</span><span><b>▤</b>Cartas</span><span><b>◈</b>Inventario</span><span><b>▣</b>Bóveda</span><span><b>⋯</b>Más</span></div>
+</div>
+<p class="note">Rasgos, Evasión, Armadura, Competencia, armas y Experiencias en una pantalla. Las Experiencias hacen scroll dentro de su caja si son más de cuatro.</p></div>
+
+<div class="col"><div class="cap">2 · Cartas</div>
+<div class="phone">
+<div class="nav"><span>DAGACORAZÓN</span><span>ES</span></div>
+<div class="state"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="id"><div class="who"><h2>Ushi</h2><small>Seraph · Winged Sentinel · Infernal Elf · Seaborne</small></div><div class="lvl">10<span>Nivel</span></div><div class="ico">✎</div><div class="ico rest">☾</div></div>
+<div class="vit">
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">Esperanza<b>2<em>/6</em></b></div><div class="pips"><s class="g"></s><s class="g"></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">PV<b>3<em>/11</em></b></div><div class="pips"><s class="r"></s><s class="r"></s><s class="r"></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">Estrés<b>2<em>/8</em></b></div><div class="pips"><s class="f"></s><s class="f"></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st off">−</div><div class="mid"><div class="lab">Armadura<b>0<em>/5</em></b></div><div class="pips"><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+</div>
+<div class="thr"><div>Menor</div><b>17</b><div>Mayor</div><b>25</b><div>Severo</div></div>
+</div>
+<div class="view"><div class="area"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="ctl"><div class="pill"><span class="on">Dominio 5</span><span>Rasgos 8</span></div><div class="arr"><span>‹</span><span>›</span></div></div>
+<div class="track">
+<div class="c"><div class="hd"><span>Splendor · Spell</span><h3>Healing Hands</h3></div><hr><p>Make a Spellcast Roll (13) and target a creature other than yourself within Melee range. On a success, mark a Stress to clear 2 Hit Points or 2 Stress on the target. On a failure, mark a Stress to clear a Hit Point or a Stress on the target. You can’t heal the same target again until your next long rest.</p><div class="bt"><span>Spellcast Roll ›</span><span class="cost">Mark Stress · 1 Estrés</span></div><div class="ft">Nivel 2 · Recuperación 1 · 3/5</div></div>
+<div class="c"><div class="hd"><span>Splendor · Spell</span><h3>Bolt Beacon</h3></div><hr><p>Make a Spellcast Roll against a target within Far range…</p><div class="ft">4/5</div></div>
+</div>
+</div></div>
+<div class="dice">⚄</div>
+<div class="tabs"><span><b>⚔</b>Acción</span><span class="on"><b>▤</b>Cartas</span><span><b>◈</b>Inventario</span><span><b>▣</b>Bóveda</span><span><b>⋯</b>Más</span></div>
+</div>
+<p class="note">Una carta por vista con un asomo de la siguiente. Se desliza o se usan las flechas. Marcar Estrés desde la carta se ve arriba al instante.</p></div>
+
+<div class="col"><div class="cap">3 · Inventario</div>
+<div class="phone">
+<div class="nav"><span>DAGACORAZÓN</span><span>ES</span></div>
+<div class="state"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="id"><div class="who"><h2>Ushi</h2><small>Seraph · Winged Sentinel · Infernal Elf · Seaborne</small></div><div class="lvl">10<span>Nivel</span></div><div class="ico">✎</div><div class="ico rest">☾</div></div>
+<div class="vit">
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">Esperanza<b>2<em>/6</em></b></div><div class="pips"><s class="g"></s><s class="g"></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">PV<b>3<em>/11</em></b></div><div class="pips"><s class="r"></s><s class="r"></s><s class="r"></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">Estrés<b>2<em>/8</em></b></div><div class="pips"><s class="f"></s><s class="f"></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st off">−</div><div class="mid"><div class="lab">Armadura<b>0<em>/5</em></b></div><div class="pips"><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+</div>
+<div class="thr"><div>Menor</div><b>17</b><div>Mayor</div><b>25</b><div>Severo</div></div>
+</div>
+<div class="view"><div class="area"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="ctl"><div class="pill"><span class="on">Equipado 3</span><span>Inventario 5</span></div><div class="arr"><span>‹</span><span>›</span></div></div>
+<div class="gold"><div><div class="st">−</div><b>1<small>Puñados</small></b><div class="st">+</div></div><div><div class="st off">−</div><b>0<small>Bolsas</small></b><div class="st">+</div></div><div><div class="st off">−</div><b>0<small>Cofres</small></b><div class="st">+</div></div></div>
+<div class="track">
+<div class="c"><div class="hd"><span>Arma mágica · Tier 1</span><h3>Hacha sagrada</h3></div><hr><p>Atributo: Fuerza<br>Alcance: Cuerpo a cuerpo<br>Daño: d8+1 mágico<br>Carga: Una mano</p><div class="bt"><span>Desequipar</span><span>Ver detalle</span></div><div class="ft">Arma principal · 1/3</div></div>
+<div class="c"><div class="hd"><span>Arma secundaria</span><h3>Escudo redondo</h3></div><hr><p>…</p><div class="ft">2/3</div></div>
+</div>
+</div></div>
+<div class="dice">⚄</div>
+<div class="tabs"><span><b>⚔</b>Acción</span><span><b>▤</b>Cartas</span><span class="on"><b>◈</b>Inventario</span><span><b>▣</b>Bóveda</span><span><b>⋯</b>Más</span></div>
+</div>
+<p class="note">El Oro pasa a una franja de tres contadores sobre el carrusel. «Gestión de Inventario» iría como enlace en la fila de control, igual que el gestor en Bóveda.</p></div>
+
+<div class="col"><div class="cap">4 · Más</div>
+<div class="phone">
+<div class="nav"><span>DAGACORAZÓN</span><span>ES</span></div>
+<div class="state"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="id"><div class="who"><h2>Ushi</h2><small>Seraph · Winged Sentinel · Infernal Elf · Seaborne</small></div><div class="lvl">10<span>Nivel</span></div><div class="ico">✎</div><div class="ico rest">☾</div></div>
+<div class="vit">
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">Esperanza<b>2<em>/6</em></b></div><div class="pips"><s class="g"></s><s class="g"></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">PV<b>3<em>/11</em></b></div><div class="pips"><s class="r"></s><s class="r"></s><s class="r"></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st">−</div><div class="mid"><div class="lab">Estrés<b>2<em>/8</em></b></div><div class="pips"><s class="f"></s><s class="f"></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="v"><div class="st off">−</div><div class="mid"><div class="lab">Armadura<b>0<em>/5</em></b></div><div class="pips"><s></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+</div>
+<div class="thr"><div>Menor</div><b>17</b><div>Mayor</div><b>25</b><div>Severo</div></div>
+</div>
+<div class="view"><div class="area"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="more"><span>Detalles</span><span>Compañero</span></div>
+<div class="sec">Identidad</div>
+<div><div class="fact"><span>Herencia</span>Infernal Elf · Seaborne</div><div class="fact"><span>Clase</span>Seraph · Winged Sentinel</div><div class="fact"><span>Pronombres</span>Ella</div><div class="fact"><span>Dominios</span>Esplendor · Valor</div></div>
+<div class="sec">Descripción</div>
+<div><div class="fact"><span>Ropa</span>Blanca, un vestido de estilo paladín.</div><div class="fact"><span>Ojos</span>Onyx</div><div class="fact"><span>Cuerpo</span>Pequeño</div></div>
+<div class="sec">Trasfondo</div>
+<div class="note" style="font-style:italic;color:var(--mist)">¿A qué dios consagraste tu vida?</div><div style="font-size:15px">A todos los dioses del mundo.</div>
+<div style="margin-top:auto;font-size:12px;color:var(--mist)">Guardado localmente · ↓ la vista hace scroll</div>
+</div></div>
+<div class="dice">⚄</div>
+<div class="tabs"><span><b>⚔</b>Acción</span><span><b>▤</b>Cartas</span><span><b>◈</b>Inventario</span><span><b>▣</b>Bóveda</span><span class="on"><b>⋯</b>Más</span></div>
+</div>
+<p class="note">Detalles y Compañero, que son de lectura larga. Es la única vista que hace scroll, dentro de su marco.</p></div>
+
+</div>
+</body>
+</html>

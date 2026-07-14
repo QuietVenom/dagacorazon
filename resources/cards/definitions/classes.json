@@ -1,0 +1,1447 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "class.bard",
+      "family": "class",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/bard.md",
+        "heading": "Bard"
+      },
+      "domains": [
+        "Grace",
+        "Codex"
+      ],
+      "startingEvasion": 10,
+      "startingHitPoints": 5,
+      "features": [
+        {
+          "id": "hope-make-a-scene",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "make-a-scene",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rally",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "rally-use",
+              "kind": "usage",
+              "label": "Rally",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "session"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "rally-die",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 6,
+                "upgrades": [
+                  {
+                    "level": 5,
+                    "die": 8
+                  }
+                ],
+                "cardUpgrades": [
+                  {
+                    "definitionId": "subclass.bard.wordsmith.mastery",
+                    "die": 10
+                  }
+                ]
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "rally-die",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "rally-die",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "rally-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class.druid",
+      "family": "class",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+        "heading": "Druid"
+      },
+      "domains": [
+        "Sage",
+        "Arcana"
+      ],
+      "startingEvasion": 10,
+      "startingHitPoints": 6,
+      "features": [
+        {
+          "id": "hope-evolution",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "evolution-trait",
+              "kind": "mode",
+              "label": "Evolution Trait",
+              "options": [
+                "none",
+                "agility",
+                "strength",
+                "finesse",
+                "instinct",
+                "presence",
+                "knowledge"
+              ],
+              "default": "none"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "agility-bonus",
+              "kind": "statModifier",
+              "stat": "agility",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "evolution-trait",
+                "value": "agility"
+              }
+            },
+            {
+              "id": "strength-bonus",
+              "kind": "statModifier",
+              "stat": "strength",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "evolution-trait",
+                "value": "strength"
+              }
+            },
+            {
+              "id": "finesse-bonus",
+              "kind": "statModifier",
+              "stat": "finesse",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "evolution-trait",
+                "value": "finesse"
+              }
+            },
+            {
+              "id": "instinct-bonus",
+              "kind": "statModifier",
+              "stat": "instinct",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "evolution-trait",
+                "value": "instinct"
+              }
+            },
+            {
+              "id": "presence-bonus",
+              "kind": "statModifier",
+              "stat": "presence",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "evolution-trait",
+                "value": "presence"
+              }
+            },
+            {
+              "id": "knowledge-bonus",
+              "kind": "statModifier",
+              "stat": "knowledge",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "evolution-trait",
+                "value": "knowledge"
+              }
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": "beastform",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "beastform",
+              "kind": "beastform",
+              "label": "Beastform",
+              "default": null
+            }
+          ],
+          "mechanics": [],
+          "actions": []
+        },
+        {
+          "id": "wildtouch",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Narrative nature effect with no deterministic sheet mutation."
+        }
+      ]
+    },
+    {
+      "id": "class.guardian",
+      "family": "class",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/guardian.md",
+        "heading": "Guardian"
+      },
+      "domains": [
+        "Valor",
+        "Blade"
+      ],
+      "startingEvasion": 9,
+      "startingHitPoints": 7,
+      "features": [
+        {
+          "id": "hope-frontline-tank",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "id": "clear-armor",
+              "kind": "resource",
+              "resource": "armorSlots",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "frontline-tank",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "clear-armor",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unstoppable",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "unstoppable",
+              "kind": "mode",
+              "label": "Unstoppable",
+              "options": [
+                "inactive",
+                "active"
+              ],
+              "default": "inactive",
+              "transitions": [
+                {
+                  "event": "sceneEnd",
+                  "operation": "clear"
+                },
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            },
+            {
+              "id": "unstoppable-die",
+              "kind": "stepDie",
+              "label": "Unstoppable Die",
+              "die": 4,
+              "upgrades": [
+                {
+                  "level": 5,
+                  "die": 6
+                }
+              ],
+              "initialFace": 1,
+              "overflow": {
+                "stateId": "unstoppable",
+                "value": "inactive"
+              },
+              "transitions": [
+                {
+                  "event": "sceneEnd",
+                  "operation": "clear"
+                },
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            },
+            {
+              "id": "unstoppable-use",
+              "kind": "usage",
+              "label": "Unstoppable",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "activate",
+              "kind": "state",
+              "stateId": "unstoppable",
+              "operation": "set",
+              "value": "active"
+            },
+            {
+              "id": "reset-die",
+              "kind": "state",
+              "stateId": "unstoppable-die",
+              "operation": "set",
+              "value": 1
+            },
+            {
+              "id": "advance-die",
+              "kind": "state",
+              "stateId": "unstoppable-die",
+              "operation": "advance",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "unstoppable",
+                "value": "active"
+              }
+            },
+            {
+              "id": "end",
+              "kind": "state",
+              "stateId": "unstoppable",
+              "operation": "set",
+              "value": "inactive"
+            },
+            {
+              "id": "damage-bonus",
+              "kind": "rollModifier",
+              "rollType": "damage",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "tracker",
+                "trackerId": "unstoppable-die"
+              },
+              "appliesTo": "triggeringRoll",
+              "condition": {
+                "kind": "mode",
+                "stateId": "unstoppable",
+                "value": "active"
+              }
+            },
+            {
+              "id": "reduce-physical-severity",
+              "kind": "external",
+              "target": "table",
+              "effect": "reduce-physical-damage-severity",
+              "condition": {
+                "kind": "triggerDamageType",
+                "value": "physical"
+              }
+            },
+            {
+              "id": "condition-immunity",
+              "kind": "external",
+              "target": "table",
+              "effect": "prevent-restrained-or-vulnerable"
+            }
+          ],
+          "actions": [
+            {
+              "id": "become-unstoppable",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "activate",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "reset-die",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "condition-immunity",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "unstoppable-use"
+            },
+            {
+              "id": "advance-unstoppable",
+              "trigger": {
+                "kind": "damage",
+                "timing": "completed",
+                "direction": "outgoing"
+              },
+              "condition": {
+                "kind": "damageMarks",
+                "minimumHp": 1,
+                "armorSlots": 0
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "advance-die",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "end-unstoppable",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "end",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "unstoppable-damage-bonus",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "damage",
+                "timing": "unresolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-bonus",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "unstoppable-reduce-damage",
+              "trigger": {
+                "kind": "damage",
+                "timing": "pending",
+                "direction": "incoming"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "reduce-physical-severity",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class.ranger",
+      "family": "class",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/ranger.md",
+        "heading": "Ranger"
+      },
+      "domains": [
+        "Bone",
+        "Sage"
+      ],
+      "startingEvasion": 12,
+      "startingHitPoints": 6,
+      "features": [
+        {
+          "id": "hope-hold-them-off",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "hold-them-off",
+              "trigger": {
+                "kind": "attack",
+                "timing": "succeeded"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rangers-focus",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "focus",
+              "kind": "mode",
+              "label": "Ranger's Focus",
+              "options": [
+                "none",
+                "active"
+              ],
+              "default": "none"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "set-focus",
+              "kind": "state",
+              "stateId": "focus",
+              "operation": "set",
+              "value": "active"
+            },
+            {
+              "id": "clear-focus",
+              "kind": "state",
+              "stateId": "focus",
+              "operation": "set",
+              "value": "none"
+            },
+            {
+              "id": "reroll-duality",
+              "kind": "rollTransform",
+              "operation": "rerollDuality",
+              "rollType": "duality",
+              "condition": {
+                "kind": "mode",
+                "stateId": "focus",
+                "value": "active"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-rangers-focus",
+              "trigger": {
+                "kind": "attack",
+                "timing": "succeeded"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "set-focus",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "end-focus-to-reroll",
+              "trigger": {
+                "kind": "attack",
+                "timing": "failed"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "clear-focus",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "reroll-duality",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class.rogue",
+      "family": "class",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/rogue.md",
+        "heading": "Rogue"
+      },
+      "domains": [
+        "Midnight",
+        "Grace"
+      ],
+      "startingEvasion": 12,
+      "startingHitPoints": 6,
+      "features": [
+        {
+          "id": "hope-rogues-dodge",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "dodge-active",
+              "kind": "toggle",
+              "label": "Rogue's Dodge",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "id": "enable-dodge",
+              "kind": "state",
+              "stateId": "dodge-active",
+              "operation": "set",
+              "value": true
+            },
+            {
+              "id": "disable-dodge",
+              "kind": "state",
+              "stateId": "dodge-active",
+              "operation": "set",
+              "value": false
+            },
+            {
+              "id": "evasion-bonus",
+              "kind": "statModifier",
+              "stat": "evasion",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "expires": "nextSuccessfulIncomingAttack",
+              "condition": {
+                "kind": "toggle",
+                "stateId": "dodge-active",
+                "value": true
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "rogues-dodge",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "enable-dodge",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "expire-dodge",
+              "trigger": {
+                "kind": "incomingAttack",
+                "timing": "succeeded"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "disable-dodge",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cloaked",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "cloaked",
+              "kind": "mode",
+              "label": "Cloaked",
+              "options": [
+                "inactive",
+                "active"
+              ],
+              "default": "inactive"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "cloak",
+              "kind": "state",
+              "stateId": "cloaked",
+              "operation": "set",
+              "value": "active"
+            },
+            {
+              "id": "reveal",
+              "kind": "state",
+              "stateId": "cloaked",
+              "operation": "set",
+              "value": "inactive"
+            }
+          ],
+          "actions": [
+            {
+              "id": "become-cloaked",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "cloak",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "reveal",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "reveal",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sneak-attack",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "The sheet displays the character's derived Tier; the player confirms the contextual trigger and adds that many d6 to damage manually."
+        }
+      ]
+    },
+    {
+      "id": "class.seraph",
+      "family": "class",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/seraph.md",
+        "heading": "Seraph"
+      },
+      "domains": [
+        "Splendor",
+        "Valor"
+      ],
+      "startingEvasion": 9,
+      "startingHitPoints": 7,
+      "features": [
+        {
+          "id": "hope-life-support",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "id": "clear-ally-hp",
+              "kind": "external",
+              "target": "ally",
+              "effect": "clear-hit-point",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "life-support",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "clear-ally-hp",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prayer-dice",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "prayer-dice",
+              "kind": "storedResults",
+              "label": "Prayer Dice",
+              "die": 4,
+              "capacity": {
+                "kind": "reference",
+                "source": "spellcastTrait",
+                "min": 0
+              },
+              "transitions": [
+                {
+                  "event": "sessionStart",
+                  "operation": "roll",
+                  "dice": {
+                    "count": {
+                      "kind": "reference",
+                      "source": "spellcastTrait",
+                      "min": 0
+                    },
+                    "die": 4
+                  }
+                },
+                {
+                  "event": "sessionEnd",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "class.sorcerer",
+      "family": "class",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/sorcerer.md",
+        "heading": "Sorcerer"
+      },
+      "domains": [
+        "Arcana",
+        "Midnight"
+      ],
+      "startingEvasion": 10,
+      "startingHitPoints": 6,
+      "features": [
+        {
+          "id": "hope-volatile-magic",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "id": "reroll-dice",
+              "kind": "rollTransform",
+              "operation": "rerollSelected",
+              "rollType": "damage",
+              "damageType": "magic"
+            }
+          ],
+          "actions": [
+            {
+              "id": "volatile-magic",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "damage",
+                "timing": "resolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "reroll-dice",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arcane-sense",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Narrative detection effect with no verifiable target state."
+        },
+        {
+          "id": "minor-illusion",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 10
+            },
+            {
+              "id": "illusion-result",
+              "kind": "external",
+              "target": "table",
+              "effect": "create-minor-illusion"
+            }
+          ],
+          "actions": [
+            {
+              "id": "minor-illusion",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "illusion-result",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "channel-raw-power",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "channel-use",
+              "kind": "usage",
+              "label": "Channel Raw Power",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "vault-card",
+              "kind": "selectedCardMove",
+              "selectionId": "loadout-card",
+              "destination": "vault"
+            },
+            {
+              "id": "gain-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "gain",
+              "amount": {
+                "kind": "reference",
+                "source": "selectedCardLevel",
+                "selectionId": "loadout-card"
+              }
+            },
+            {
+              "id": "damage-bonus",
+              "kind": "rollModifier",
+              "rollType": "damage",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "selectedCardLevel",
+                "selectionId": "loadout-card",
+                "multiplier": 2
+              },
+              "appliesTo": "relatedDamageRoll"
+            }
+          ],
+          "actions": [
+            {
+              "id": "channel-for-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [
+                {
+                  "id": "loadout-card",
+                  "kind": "card",
+                  "family": "domain",
+                  "zone": "loadout",
+                  "count": 1
+                }
+              ],
+              "steps": [
+                {
+                  "mechanicId": "vault-card",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "gain-hope",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "channel-use"
+            },
+            {
+              "id": "channel-for-damage",
+              "trigger": {
+                "kind": "attack",
+                "timing": "succeeded"
+              },
+              "selections": [
+                {
+                  "id": "loadout-card",
+                  "kind": "card",
+                  "family": "domain",
+                  "zone": "loadout",
+                  "count": 1
+                }
+              ],
+              "steps": [
+                {
+                  "mechanicId": "vault-card",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "damage-bonus",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "channel-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class.warrior",
+      "family": "class",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/warrior.md",
+        "heading": "Warrior"
+      },
+      "domains": [
+        "Blade",
+        "Bone"
+      ],
+      "startingEvasion": 11,
+      "startingHitPoints": 6,
+      "features": [
+        {
+          "id": "hope-no-mercy",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "no-mercy",
+              "kind": "toggle",
+              "label": "No Mercy",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "id": "activate",
+              "kind": "state",
+              "stateId": "no-mercy",
+              "operation": "set",
+              "value": true
+            },
+            {
+              "id": "attack-bonus",
+              "kind": "statModifier",
+              "stat": "attackRolls",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "expires": "nextRest",
+              "condition": {
+                "kind": "toggle",
+                "stateId": "no-mercy",
+                "value": true
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "no-mercy",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "activate",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "attack-of-opportunity",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "The player and GM resolve the reaction roll, adversary movement, and damage outside the Character Sheet."
+        },
+        {
+          "id": "combat-training",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "physical-damage-bonus",
+              "kind": "rollModifier",
+              "rollType": "damage",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "level"
+              },
+              "appliesTo": "triggeringRoll"
+            }
+          ],
+          "actions": [
+            {
+              "id": "combat-training-damage",
+              "trigger": {
+                "kind": "roll",
+                "rollType": "damage",
+                "timing": "unresolved"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "physical-damage-bonus",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "class.wizard",
+      "family": "class",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/classes/wizard.md",
+        "heading": "Wizard"
+      },
+      "domains": [
+        "Codex",
+        "Splendor"
+      ],
+      "startingEvasion": 11,
+      "startingHitPoints": 5,
+      "features": [
+        {
+          "id": "hope-not-this-time",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "not-this-time",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prestidigitation",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "manualReason": "Narrative magical effect with no deterministic sheet mutation."
+        },
+        {
+          "id": "strange-patterns",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "pattern-number",
+              "kind": "selectedValue",
+              "label": "Strange Patterns Number",
+              "minimum": 1,
+              "maximum": 12,
+              "default": 1,
+              "changeWindow": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "gain-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "gain",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "clear-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "resolve-strange-pattern",
+              "trigger": {
+                "kind": "dualityRoll",
+                "timing": "resolved"
+              },
+              "condition": {
+                "kind": "dualityDieMatchesState",
+                "stateId": "pattern-number"
+              },
+              "selections": [],
+              "steps": [],
+              "alternatives": [
+                {
+                  "id": "gain-hope",
+                  "label": "Gain Hope",
+                  "steps": [
+                    {
+                      "mechanicId": "gain-hope",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "clear-stress",
+                  "label": "Clear Stress",
+                  "steps": [
+                    {
+                      "mechanicId": "clear-stress",
+                      "role": "effect"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+import { createTestPlayerCharacter } from "@/lib/test-support/player-character-builders";
+import { describe, expect, it } from "vitest";
+import {
+  BEASTFORM_DEFINITIONS,
+  assertValidBeastformCatalog,
+  getBeastformContent,
+  resolveBeastformSelection,
+} from "@/lib/beastform-catalog";
+import {
+  CardActionError,
+  applyBeastformCharacterEvent,
+  createCharacterCardInstance,
+  deriveBeastformModifiers,
+  enterBeastform,
+  getActiveBeastform,
+  leaveBeastform,
+  isDomainActionRestrictedByBeastform,
+  executeBeastformFeatureAction,
+  restoreBeastformActionUse,
+  completeShortRest,
+} from "@/lib/card-runtime";
+import { getCardDefinition } from "@/lib/card-catalog";
+import type { BeastformSelection } from "@/lib/beastform-types";
+
+const standard = (definitionId: string): BeastformSelection => ({
+  definitionId,
+  sourceDefinitionIds: [],
+  advantageIds: [],
+  featureIds: [],
+});
+
+const druidCards = () => [
+  createCharacterCardInstance({
+    id: "druid",
+    definitionId: "class.druid",
+    location: { kind: "always" },
+  }),
+];
+
+const characterAtLevel = (level: number) => ({
+  ...createTestPlayerCharacter(),
+  baseStats: { ...createTestPlayerCharacter().baseStats, level, maxStress: 10 },
+  marked: { ...createTestPlayerCharacter().marked, hope: 6, stress: 0, armorSlots: 2 },
+});
+
+describe("Beastform catalog", () => {
+  it("contains exactly 24 sourced and explicitly curated forms", () => {
+    expect(() => assertValidBeastformCatalog()).not.toThrow();
+    expect(BEASTFORM_DEFINITIONS).toHaveLength(24);
+    for (const form of BEASTFORM_DEFINITIONS) {
+      expect(form.sourceRef.document).toBe(
+        "content/daggerheart-srd/v1.0/core-materials/classes/druid.md",
+      );
+      expect(getBeastformContent(form.id)?.name).toBeTruthy();
+      for (const feature of form.features) {
+        expect(["structured", "partial", "manual"]).toContain(feature.mechanicalCoverage);
+      }
+    }
+  });
+
+  it("resolves standard, Evolved, and Hybrid profiles deterministically", () => {
+    expect(resolveBeastformSelection(standard("beastform.agile-scout"), 1)).toMatchObject({
+      trait: "agility",
+      traitBonus: 1,
+      evasionBonus: 2,
+      attack: { range: "Melee", trait: "agility", damage: "d4", damageType: "Physical" },
+    });
+    expect(resolveBeastformSelection({
+      ...standard("beastform.legendary-beast"),
+      sourceDefinitionIds: ["beastform.agile-scout"],
+    }, 3)).toMatchObject({ traitBonus: 2, evasionBonus: 4, attack: { damage: "d4+6" } });
+
+    const sources = ["beastform.agile-scout", "beastform.pack-predator"];
+    const advantages = sources.flatMap((id) => {
+      const definition = BEASTFORM_DEFINITIONS.find((item) => item.id === id)!;
+      return definition.advantageIds.map((advantageId) => `${id}#${advantageId}`);
+    }).slice(0, 4);
+    const features = sources.flatMap((id) => {
+      const definition = BEASTFORM_DEFINITIONS.find((item) => item.id === id)!;
+      return definition.features.map((feature) => `${id}#${feature.id}`);
+    }).slice(0, 2);
+    const hybrid = resolveBeastformSelection({
+      definitionId: "beastform.legendary-hybrid",
+      sourceDefinitionIds: sources,
+      advantageIds: advantages,
+      featureIds: features,
+    }, 3);
+    expect(hybrid).toMatchObject({ additionalStress: 1, sourceDefinitionIds: sources });
+    expect(hybrid.advantages).toHaveLength(4);
+    expect(hybrid.features).toHaveLength(2);
+
+    const mythicSources = ["beastform.agile-scout", "beastform.pack-predator", "beastform.winged-beast"];
+    const mythicAdvantages = mythicSources.flatMap((id) => {
+      const definition = BEASTFORM_DEFINITIONS.find((item) => item.id === id)!;
+      return definition.advantageIds.map((advantageId) => `${id}#${advantageId}`);
+    }).slice(0, 5);
+    const mythicFeatures = mythicSources.flatMap((id) => {
+      const definition = BEASTFORM_DEFINITIONS.find((item) => item.id === id)!;
+      return definition.features.map((feature) => `${id}#${feature.id}`);
+    }).slice(0, 3);
+    const mythic = resolveBeastformSelection({
+      definitionId: "beastform.mythic-hybrid",
+      sourceDefinitionIds: mythicSources,
+      advantageIds: mythicAdvantages,
+      featureIds: mythicFeatures,
+    }, 4);
+    expect(mythic).toMatchObject({
+      trait: "strength",
+      traitBonus: 3,
+      evasionBonus: 2,
+      attack: { range: "Melee", trait: "strength", damage: "d12+10", damageType: "Physical" },
+    });
+    expect(mythic.advantages).toHaveLength(5);
+    expect(mythic.features).toHaveLength(3);
+  });
+
+  it("rejects ineligible and malformed composition references", () => {
+    expect(() => resolveBeastformSelection(standard("beastform.armored-sentry"), 1)).toThrow("beastform-ineligible");
+    expect(() => resolveBeastformSelection({
+      ...standard("beastform.legendary-beast"),
+      sourceDefinitionIds: ["beastform.armored-sentry"],
+    }, 3)).toThrow("beastform-invalid-source");
+  });
+
+  it("preserves representative Tier 2–4 defenses and Evolved damage", () => {
+    const sentry = resolveBeastformSelection(standard("beastform.armored-sentry"), 2);
+    expect(sentry.features.find((feature) => feature.id === "armored-shell")?.effects).toEqual(expect.arrayContaining([
+      { kind: "physicalResistance" },
+    ]));
+    const behemoth = resolveBeastformSelection(standard("beastform.massive-behemoth"), 4);
+    expect(behemoth.features.find((feature) => feature.id === "undaunted")?.effects).toContainEqual({ kind: "thresholdModifier", value: 2 });
+    expect(resolveBeastformSelection({
+      ...standard("beastform.mythic-beast"),
+      sourceDefinitionIds: ["beastform.powerful-beast"],
+    }, 4).attack.damage).toBe("d12+13");
+  });
+});
+
+describe("Beastform runtime", () => {
+  it("enters normally or with Evolution atomically and preserves Armor Slots", () => {
+    const normal = enterBeastform({
+      character: characterAtLevel(1),
+      cards: druidCards(),
+      selection: standard("beastform.agile-scout"),
+    });
+    expect(normal.character.marked).toMatchObject({ stress: 1, hope: 6, armorSlots: 2 });
+    expect(getActiveBeastform(normal.cards, normal.character)?.name).toBe("Agile Scout");
+    expect(deriveBeastformModifiers(normal.cards, normal.character)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ stat: "agility", value: 1 }),
+      expect.objectContaining({ stat: "evasion", value: 2 }),
+    ]));
+    const left = leaveBeastform(normal.cards);
+    expect(getActiveBeastform(left, normal.character)).toBeUndefined();
+    expect(normal.character.marked.armorSlots).toBe(2);
+
+    const evolved = enterBeastform({
+      character: characterAtLevel(1),
+      cards: druidCards(),
+      selection: standard("beastform.agile-scout"),
+      evolutionTrait: "instinct",
+    });
+    expect(evolved.character.marked).toMatchObject({ stress: 0, hope: 3 });
+    expect(evolved.cards[0].states["hope-evolution.evolution-trait"]).toEqual({ kind: "mode", value: "instinct" });
+  });
+
+  it("uses card-derived resource capacity for Beastform costs", () => {
+    const atEase = createCharacterCardInstance({
+      id: "vengeance-foundation",
+      definitionId: "subclass.guardian.vengeance.foundation",
+      location: { kind: "always" },
+    });
+    const fullBaseTrack = {
+      ...characterAtLevel(1),
+      marked: { ...characterAtLevel(1).marked, stress: 10 },
+    };
+    const entered = enterBeastform({
+      character: fullBaseTrack,
+      cards: [...druidCards(), atEase],
+      selection: standard("beastform.agile-scout"),
+    });
+    expect(entered.character.marked.stress).toBe(11);
+  });
+
+  it("rolls back failed entry and exits Fragile or last-HP forms", () => {
+    const cards = druidCards();
+    const lowStress = { ...characterAtLevel(1), marked: { ...characterAtLevel(1).marked, stress: 10 } };
+    expect(() => enterBeastform({ character: lowStress, cards, selection: standard("beastform.agile-scout") })).toThrow(CardActionError);
+    expect(cards[0].states["beastform.beastform"]).toEqual({ kind: "beastform", selection: null });
+
+    const entered = enterBeastform({ character: characterAtLevel(1), cards, selection: standard("beastform.agile-scout") });
+    const afterDamage = applyBeastformCharacterEvent({ character: entered.character, cards: entered.cards, event: { kind: "damageCompleted", severity: "major" } });
+    expect(getActiveBeastform(afterDamage, entered.character)).toBeUndefined();
+
+    const household = enterBeastform({ character: characterAtLevel(1), cards, selection: standard("beastform.household-friend") });
+    const lastHpCharacter = { ...household.character, marked: { ...household.character.marked, hp: household.character.baseStats.maxHp } };
+    expect(getActiveBeastform(applyBeastformCharacterEvent({ character: lastHpCharacter, cards: household.cards, event: { kind: "resourceChanged" } }), lastHpCharacter)).toBeUndefined();
+  });
+
+  it("restricts Domain spell actions while transformed", () => {
+    const runeWard = createCharacterCardInstance({
+      id: "rune-ward",
+      definitionId: "domain.arcana.rune-ward",
+      location: { kind: "domain", zone: "loadout" },
+    });
+    const entered = enterBeastform({
+      character: characterAtLevel(1),
+      cards: [...druidCards(), runeWard],
+      selection: standard("beastform.agile-scout"),
+    });
+    const definition = getCardDefinition("domain.arcana.rune-ward");
+    if (!definition) throw new Error("Missing Rune Ward");
+    expect(isDomainActionRestrictedByBeastform(entered.cards, entered.character, definition)).toBe(true);
+    expect(entered.character.marked.hope).toBe(6);
+  });
+
+  it("clears Elemental Incarnation after Severe damage", () => {
+    const incarnation = createCharacterCardInstance({
+      id: "incarnation",
+      definitionId: "subclass.druid.warden-of-the-elements.foundation",
+      location: { kind: "always" },
+    });
+    incarnation.states["elemental-incarnation.channeling"] = { kind: "mode", value: "earth" };
+    const result = applyBeastformCharacterEvent({
+      character: characterAtLevel(1),
+      cards: [incarnation],
+      event: { kind: "damageCompleted", severity: "severe" },
+    });
+    expect(result[0].states["elemental-incarnation.channeling"]).toEqual({ kind: "mode", value: "none" });
+  });
+
+  it("executes only player-owned Beastform costs and rest uses", () => {
+    const entered = enterBeastform({
+      character: characterAtLevel(1), cards: druidCards(), selection: standard("beastform.agile-scout"),
+    });
+    const agile = executeBeastformFeatureAction({
+      character: entered.character, cards: entered.cards, featureId: "agile", actionId: "move-far",
+    });
+    expect(agile.character.marked.hope).toBe(5);
+    expect(agile.externalInstructions).toEqual([]);
+    expect(agile.rollRequests).toEqual([]);
+
+    const grazer = enterBeastform({
+      character: characterAtLevel(1), cards: druidCards(), selection: standard("beastform.nimble-grazer"),
+    });
+    const elusive = executeBeastformFeatureAction({
+      character: grazer.character, cards: grazer.cards, featureId: "elusive-prey", actionId: "elusive-prey",
+    });
+    expect(elusive.character.marked.stress).toBe(2);
+    expect(elusive.rollRequests).toEqual([]);
+    expect(elusive.externalInstructions).toEqual([]);
+
+    const winged = enterBeastform({
+      character: characterAtLevel(2), cards: druidCards(), selection: standard("beastform.winged-beast"),
+    });
+    const used = executeBeastformFeatureAction({
+      character: winged.character, cards: winged.cards, featureId: "birds-eye-view", actionId: "birds-eye-view",
+    });
+    expect(() => executeBeastformFeatureAction({
+      character: used.character, cards: used.cards, featureId: "birds-eye-view", actionId: "birds-eye-view",
+    })).toThrow("usage-exhausted");
+    const rested = completeShortRest(used.cards, used.character);
+    expect(() => executeBeastformFeatureAction({
+      character: used.character, cards: rested, featureId: "birds-eye-view", actionId: "birds-eye-view",
+    })).not.toThrow();
+
+    const raptor = enterBeastform({
+      character: characterAtLevel(8), cards: druidCards(), selection: standard("beastform.mythic-aerial-hunter"),
+    });
+    expect(getActiveBeastform(raptor.cards, raptor.character)?.features.find(
+      (feature) => feature.id === "deadly-raptor",
+    )?.actions).toEqual([]);
+  });
+
+  it("lets the player restore a used Beastform action as a correction", () => {
+    const winged = enterBeastform({
+      character: characterAtLevel(2), cards: druidCards(), selection: standard("beastform.winged-beast"),
+    });
+    const used = executeBeastformFeatureAction({
+      character: winged.character, cards: winged.cards, featureId: "birds-eye-view", actionId: "birds-eye-view",
+    });
+    const restored = restoreBeastformActionUse(used.cards, "birds-eye-view", "birds-eye-view");
+    expect(() => executeBeastformFeatureAction({
+      character: used.character, cards: restored, featureId: "birds-eye-view", actionId: "birds-eye-view",
+    })).not.toThrow();
+    expect(() => restoreBeastformActionUse(restored, "birds-eye-view", "birds-eye-view")).toThrow("invalid-state");
+  });
+
+  it("rejects Beastform resource controls at global bounds", () => {
+    const entered = enterBeastform({
+      character: { ...characterAtLevel(1), marked: { ...characterAtLevel(1).marked, hope: 0 } },
+      cards: druidCards(),
+      selection: standard("beastform.agile-scout"),
+    });
+    expect(() => executeBeastformFeatureAction({
+      character: entered.character, cards: entered.cards, featureId: "agile", actionId: "move-far",
+    })).toThrow("insufficient-hope");
+
+    const grazer = enterBeastform({
+      character: characterAtLevel(1), cards: druidCards(), selection: standard("beastform.nimble-grazer"),
+    });
+    expect(() => executeBeastformFeatureAction({
+      character: { ...grazer.character, marked: { ...grazer.character.marked, stress: 10 } },
+      cards: grazer.cards, featureId: "elusive-prey", actionId: "elusive-prey",
+    })).toThrow("stress-limit");
+  });
+});

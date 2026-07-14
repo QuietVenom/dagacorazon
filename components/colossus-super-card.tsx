@@ -9,7 +9,7 @@ import { SegmentCard } from "@/components/segment-card";
 import { TrashIcon, ChevronIcon } from "@/components/icons";
 
 const texts = {
-  segments: { es: "segmentos", pt: "segmentos" },
+  segments: { en: "segments", es: "segmentos", pt: "segmentos" },
 } satisfies Record<string, LocalizedText>;
 
 /**

@@ -1,5 +1,6 @@
 [
   {
+    "id": "equipment.wheelchairs.light-frame-wheelchair",
     "name": "Silla de ruedas de armazón ligero",
     "category": "Wheelchair",
     "tier": 1,
@@ -11,9 +12,19 @@
     "features": [
       "**Rápido:** Cuando realizas un ataque, puedes marcar un Estrés para elegir a otra criatura dentro del alcance como objetivo."
     ],
-    "description": "Tier 1 · Rasgo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8 físico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.improved-light-frame-wheelchair",
     "name": "Silla de ruedas de armazón ligero mejorada",
     "category": "Wheelchair",
     "tier": 2,
@@ -25,9 +36,19 @@
     "features": [
       "**Rápido:** Cuando realizas un ataque, puedes marcar un Estrés para elegir a otra criatura dentro del alcance como objetivo."
     ],
-    "description": "Tier 2 · Rasgo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+3 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+3 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.advanced-light-frame-wheelchair",
     "name": "Silla de ruedas de armazón ligero avanzada",
     "category": "Wheelchair",
     "tier": 3,
@@ -39,9 +60,19 @@
     "features": [
       "**Rápido:** Cuando realizas un ataque, puedes marcar un Estrés para elegir a otra criatura dentro del alcance como objetivo."
     ],
-    "description": "Tier 3 · Rasgo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+6 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+6 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.legendary-light-frame-wheelchair",
     "name": "Silla de ruedas de armazón ligero legendaria",
     "category": "Wheelchair",
     "tier": 4,
@@ -53,9 +84,19 @@
     "features": [
       "**Rápido:** Cuando realizas un ataque, puedes marcar un Estrés para elegir a otra criatura dentro del alcance como objetivo."
     ],
-    "description": "Tier 4 · Rasgo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+9 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+9 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "quick-stress",
+        "kind": "resource",
+        "resource": "stress",
+        "operation": "mark",
+        "amount": 1
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.heavy-frame-wheelchair",
     "name": "Silla de ruedas de armazón pesado",
     "category": "Wheelchair",
     "tier": 1,
@@ -67,9 +108,20 @@
     "features": [
       "**Pesado:** -1 a Evasión"
     ],
-    "description": "Tier 1 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d12+3 físico · Carga: Dos manos"
+    "description": "Tier 1 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d12+3 físico · Carga: Dos manos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.improved-heavy-frame-wheelchair",
     "name": "Silla de ruedas de armazón pesado mejorada",
     "category": "Wheelchair",
     "tier": 2,
@@ -81,9 +133,20 @@
     "features": [
       "**Pesado:** -1 a Evasión"
     ],
-    "description": "Tier 2 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d12+6 físico · Carga: Dos manos"
+    "description": "Tier 2 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d12+6 físico · Carga: Dos manos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.advanced-heavy-frame-wheelchair",
     "name": "Silla de ruedas de armazón pesado avanzada",
     "category": "Wheelchair",
     "tier": 3,
@@ -95,9 +158,20 @@
     "features": [
       "**Pesado:** -1 a Evasión"
     ],
-    "description": "Tier 3 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d12+9 físico · Carga: Dos manos"
+    "description": "Tier 3 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d12+9 físico · Carga: Dos manos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.legendary-heavy-frame-wheelchair",
     "name": "Silla de ruedas de armazón pesado legendaria",
     "category": "Wheelchair",
     "tier": 4,
@@ -109,9 +183,20 @@
     "features": [
       "**Pesado:** -1 a Evasión"
     ],
-    "description": "Tier 4 · Rasgo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d12+12 físico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Fuerza · Rango: Cuerpo a cuerpo · Daño: d12+12 físico · Carga: Dos manos",
+    "effects": [
+      {
+        "id": "heavy-evasion",
+        "kind": "stat",
+        "stat": "evasion",
+        "operation": "add",
+        "value": -1,
+        "scope": "character"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.arcane-frame-wheelchair",
     "name": "Silla de ruedas de armazón arcano",
     "category": "Wheelchair",
     "tier": 1,
@@ -123,9 +208,20 @@
     "features": [
       "**Fiable:** +1 a las tiradas de ataque"
     ],
-    "description": "Tier 1 · Rasgo: Hechicería · Rango: Lejos · Daño: d6 mágico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Conjuro · Rango: Lejos · Daño: d6 mágico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.improved-arcane-frame-wheelchair",
     "name": "Silla de ruedas de armazón arcano mejorada",
     "category": "Wheelchair",
     "tier": 2,
@@ -137,9 +233,20 @@
     "features": [
       "**Fiable:** +1 a las tiradas de ataque"
     ],
-    "description": "Tier 2 · Rasgo: Hechicería · Rango: Lejos · Daño: d6+3 mágico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Conjuro · Rango: Lejos · Daño: d6+3 mágico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.advanced-arcane-frame-wheelchair",
     "name": "Silla de ruedas de armazón arcano avanzada",
     "category": "Wheelchair",
     "tier": 3,
@@ -151,9 +258,20 @@
     "features": [
       "**Fiable:** +1 a las tiradas de ataque"
     ],
-    "description": "Tier 3 · Rasgo: Hechicería · Rango: Lejos · Daño: d6+6 mágico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Conjuro · Rango: Lejos · Daño: d6+6 mágico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   },
   {
+    "id": "equipment.wheelchairs.legendary-arcane-frame-wheelchair",
     "name": "Silla de ruedas de armazón arcano legendaria",
     "category": "Wheelchair",
     "tier": 4,
@@ -165,6 +283,16 @@
     "features": [
       "**Fiable:** +1 a las tiradas de ataque"
     ],
-    "description": "Tier 4 · Rasgo: Hechicería · Rango: Lejos · Daño: d6+9 mágico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Conjuro · Rango: Lejos · Daño: d6+9 mágico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "reliable-attack",
+        "kind": "stat",
+        "stat": "attackRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self"
+      }
+    ]
   }
 ]

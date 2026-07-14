@@ -5,34 +5,51 @@ import Link from "next/link";
 import { GiHammerDrop } from "react-icons/gi";
 import { t } from "@/lib/i18n-core";
 import { getCurrentLanguage } from "@/lib/i18n-server";
-import { CommunityIcon, LogoIcon, MapIcon } from "@/components/icons";
+import {
+  CommunityIcon,
+  LogoIcon,
+  MapIcon,
+  SwordIcon,
+} from "@/components/icons";
 
 const texts = {
   tagline: {
+    en: "Forge your own world",
     es: "Forja tu propio mundo",
     pt: "Forje seu próprio mundo",
   },
   subtitle: {
-    es: "Planea en el Taller, juega en la Mesa y próximamente comparte con toda la comunidad LATAM.",
-    pt: "Planeje na Oficina, jogue na Mesa e em breve compartilhe com toda a comunidade LATAM.",
+    en: "Create heroes, plan in the Workshop, play on the Table and soon share with the entire LATAM community.",
+    es: "Crea personajes, planea en el Taller, juega en la Mesa y próximamente comparte con toda la comunidad LATAM.",
+    pt: "Crie personagens, planeje na Oficina, jogue na Mesa e em breve compartilhe com toda a comunidade LATAM.",
   },
-  workshopTitle: { es: "El Taller", pt: "A Oficina" },
+  workshopTitle: { en: "Workshop", es: "El Taller", pt: "A Oficina" },
   workshopDesc: {
+    en: "Your planning and creation space: design every piece of your campaign with live preview.",
     es: "Tu espacio de planeación y creación: diseña cada pieza de tu campaña con vista previa en vivo.",
     pt: "Seu espaço de planejamento e criação: projete cada peça da sua campanha com pré-visualização ao vivo.",
   },
-  tableTitle: { es: "La Mesa", pt: "A Mesa" },
+  tableTitle: { en: "Table", es: "La Mesa", pt: "A Mesa" },
   tableDesc: {
+    en: "Where planning comes to life: a free canvas with tokens, images and your creations ready for the encounter.",
     es: "Donde la planeación cobra vida: un lienzo libre con tokens, imágenes y tus creaciones listas para el encuentro.",
     pt: "Onde o planejamento ganha vida: uma tela livre com tokens, imagens e suas criações prontas para o encontro.",
   },
-  communityTitle: { es: "La Comunidad", pt: "A Comunidade" },
+  charactersTitle: { en: "Characters", es: "Personajes", pt: "Personagens" },
+  charactersDesc: {
+    en: "Create new heroes and return to every character saved in this browser.",
+    es: "Crea nuevos personajes y vuelve a todos los que guardaste en este navegador.",
+    pt: "Crie novos personagens e retorne a todos os que você salvou neste navegador.",
+  },
+  communityTitle: { en: "Community", es: "La Comunidad", pt: "A Comunidade" },
   communityDesc: {
+    en: "A shared library of homebrew: use what others have created and contribute your own.",
     es: "Una biblioteca compartida de contenido casero: usa lo que otros crearon y aporta lo tuyo.",
     pt: "Uma biblioteca compartilhada de conteúdo caseiro: use o que outros criaram e contribua com o seu.",
   },
-  enter: { es: "Entrar", pt: "Entrar" },
+  enter: { en: "Enter", es: "Entrar", pt: "Entrar" },
   disclaimer: {
+    en: "Community project with no affiliation with Darrington Press. Daggerheart™ is owned by its creators.",
     es: "Proyecto comunitario sin afiliación con Darrington Press. Daggerheart™ es propiedad de sus autores.",
     pt: "Projeto comunitário sem afiliação com a Darrington Press. Daggerheart™ é propriedade de seus autores.",
   },
@@ -46,6 +63,7 @@ const doors: {
 }[] = [
   { path: "/taller", title: texts.workshopTitle, desc: texts.workshopDesc, Icon: GiHammerDrop },
   { path: "/mesa", title: texts.tableTitle, desc: texts.tableDesc, Icon: MapIcon },
+  { path: "/personaje", title: texts.charactersTitle, desc: texts.charactersDesc, Icon: SwordIcon },
   { path: "/comunidad", title: texts.communityTitle, desc: texts.communityDesc, Icon: CommunityIcon },
 ];
 
@@ -64,7 +82,7 @@ export default async function HomePage() {
         {t(texts.subtitle, language)}
       </p>
 
-      <div className="mt-14 grid gap-5 text-left sm:grid-cols-3">
+      <div className="mt-14 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-4">
         {doors.map(({ path, title, desc, Icon }) => (
           <Link
             key={path}

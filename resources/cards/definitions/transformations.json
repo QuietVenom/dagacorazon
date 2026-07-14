@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 2.0 (2026-08-25), Transformations, pages 42–45",
+  "cards": [
+    {
+      "id": "transformation.demigod",
+      "family": "transformation",
+      "activationMode": "always",
+      "sourceRef": { "document": "https://www.daggerheart.com/wp-content/uploads/2026/08/DH_SRD_2_2026_08_25.pdf", "heading": "Transformations / Demigod" },
+      "features": [
+        { "id": "gifted", "mechanicalCoverage": "partial", "states": [], "mechanics": [
+          { "id": "action-bonus", "kind": "statModifier", "stat": "attackRolls", "operation": "add", "value": { "kind": "constant", "value": 1 } },
+          { "id": "spellcast-bonus", "kind": "statModifier", "stat": "spellcastRolls", "operation": "add", "value": { "kind": "constant", "value": 1 } },
+          { "id": "damage-bonus", "kind": "statModifier", "stat": "damageRolls", "operation": "add", "value": { "kind": "constant", "value": 1 } }
+        ], "actions": [], "manualReason": "The shared card roll pipeline adds the sourced bonus to other action and reaction rolls." },
+        { "id": "weight-of-divinity", "mechanicalCoverage": "manual", "states": [], "mechanics": [], "actions": [], "manualReason": "A failed roll does not itself confirm a Stress mark or authorize GM Fear." }
+      ]
+    },
+    {
+      "id": "transformation.ghost",
+      "family": "transformation",
+      "activationMode": "always",
+      "sourceRef": { "document": "https://www.daggerheart.com/wp-content/uploads/2026/08/DH_SRD_2_2026_08_25.pdf", "heading": "Transformations / Ghost" },
+      "features": [
+        { "id": "unfinished-business", "mechanicalCoverage": "manual", "states": [], "mechanics": [], "actions": [], "manualReason": "The bound purpose and crossing the veil are GM and narrative decisions." },
+        { "id": "ephemeral", "mechanicalCoverage": "partial", "states": [], "mechanics": [ { "id": "pass-stress", "kind": "resource", "resource": "stress", "operation": "mark", "amount": { "kind": "constant", "value": 2 } } ], "actions": [ { "id": "pass-through-object", "trigger": { "kind": "manual" }, "selections": [], "steps": [ { "mechanicId": "pass-stress", "role": "cost" } ] } ], "manualReason": "Typed damage remains guidance until the sheet owns a typed intake operation; the object passage is adjudicated by the table." }
+      ]
+    },
+    {
+      "id": "transformation.reanimated",
+      "family": "transformation",
+      "activationMode": "always",
+      "sourceRef": { "document": "https://www.daggerheart.com/wp-content/uploads/2026/08/DH_SRD_2_2026_08_25.pdf", "heading": "Transformations / Reanimated" },
+      "features": [
+        { "id": "corpse", "mechanicalCoverage": "manual", "states": [], "mechanics": [], "actions": [], "manualReason": "Access to remains is a contextual table fact.", "downtime": { "rest": "any", "effect": "restriction", "move": "tend-to-wounds" } },
+        { "id": "wont-stay-dead", "mechanicalCoverage": "manual", "states": [], "mechanics": [], "actions": [], "manualReason": "Risk It All failure, permanent HP mark, and death are not inferred from dice." }
+      ]
+    },
+    {
+      "id": "transformation.shapeshifter",
+      "family": "transformation",
+      "activationMode": "always",
+      "sourceRef": { "document": "https://www.daggerheart.com/wp-content/uploads/2026/08/DH_SRD_2_2026_08_25.pdf", "heading": "Transformations / Shapeshifter" },
+      "features": [
+        { "id": "change-shape", "mechanicalCoverage": "manual", "states": [], "mechanics": [], "actions": [], "manualReason": "A new ancestry is chosen deliberately during a rest downtime move.", "downtime": { "rest": "any", "effect": "move-option" } },
+        { "id": "only-skin-deep", "mechanicalCoverage": "partial", "states": [], "mechanics": [], "actions": [], "manualReason": "The selected ancestry feature is gated by the shared effective-feature resolver.", "downtime": { "rest": "any", "effect": "move-option" } }
+      ]
+    },
+    {
+      "id": "transformation.vampire",
+      "family": "transformation",
+      "activationMode": "always",
+      "sourceRef": { "document": "https://www.daggerheart.com/wp-content/uploads/2026/08/DH_SRD_2_2026_08_25.pdf", "heading": "Transformations / Vampire" },
+      "features": [
+        { "id": "fangs", "mechanicalCoverage": "partial", "states": [], "mechanics": [], "actions": [], "attackProfiles": [ { "id": "bite", "label": "Fangs", "range": "Melee", "trait": "choice", "damage": { "kind": "fixed", "expression": "d6", "damageType": "Physical" } } ], "manualReason": "The player chooses the attack trait; hit and target consequences remain table decisions." },
+        { "id": "feed", "mechanicalCoverage": "partial", "states": [ { "id": "feed-tokens", "kind": "tokens", "label": "Feed tokens", "minimum": 0, "maximum": { "kind": "constant", "value": 6 }, "transitions": [ { "event": "longRest", "operation": "decrement", "amount": 1 } ] } ], "mechanics": [], "actions": [], "manualReason": "Token earning, Fear die substitution, and target HP are explicit player/table actions." }
+      ]
+    },
+    {
+      "id": "transformation.werewolf",
+      "family": "transformation",
+      "activationMode": "always",
+      "sourceRef": { "document": "https://www.daggerheart.com/wp-content/uploads/2026/08/DH_SRD_2_2026_08_25.pdf", "heading": "Transformations / Werewolf" },
+      "features": [
+        { "id": "wolf-form", "mechanicalCoverage": "partial", "states": [ { "id": "wolf-form-active", "kind": "toggle", "label": "Wolf Form", "default": false, "transitions": [ { "event": "rest", "operation": "clear" } ] } ], "mechanics": [
+          { "id": "entry-stress", "kind": "resource", "resource": "stress", "operation": "mark", "amount": { "kind": "constant", "value": 1 } },
+          { "id": "enter-form", "kind": "state", "stateId": "wolf-form-active", "operation": "set", "value": true }
+        ], "actions": [ { "id": "enter-wolf-form", "trigger": { "kind": "manual" }, "selections": [], "steps": [ { "mechanicId": "entry-stress", "role": "cost" }, { "mechanicId": "enter-form", "role": "effect" } ] } ], "manualReason": "The +1d10 situational dice, Hope-result Stress, rampage, and form ending remain visible guidance." },
+        { "id": "howling-rampage", "mechanicalCoverage": "manual", "states": [], "mechanics": [], "actions": [], "manualReason": "The last Stress mark and target damage are not inferred or GM-owned by this sheet." }
+      ]
+    }
+  ]
+}

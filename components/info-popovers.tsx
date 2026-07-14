@@ -7,9 +7,10 @@ import { FaInfoCircle, FaQuestion } from "react-icons/fa";
 import { t, useLanguage, type LocalizedText } from "@/lib/i18n";
 
 const texts = {
-  info: { es: "Información", pt: "Informação" },
-  close: { es: "Cerrar", pt: "Fechar" },
+  info: { en: "Information", es: "Información", pt: "Informação" },
+  close: { en: "Close", es: "Cerrar", pt: "Fechar" },
   pickFirst: {
+    en: "Choose an option to see its explanation.",
     es: "Elige una opción para ver su explicación.",
     pt: "Escolha uma opção para ver sua explicação.",
   },

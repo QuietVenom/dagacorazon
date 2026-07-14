@@ -1,6 +1,7 @@
 import type { BrewType, SavedSegment } from "@/lib/storage";
 import type { Trait, TrackerConfig } from "@/lib/types";
 import type { Resource, ResourceLanguage } from "@/lib/resource-types";
+import { normalizeEquipmentEffects } from "@/lib/equipment-effects";
 import {
   normalizeAdversaryAttackData,
   normalizeAttackRange,
@@ -417,6 +418,10 @@ function adapt(source: Source, raw: RawRecord): Resource {
     source: source.label,
     data: normalizeBrewData(source.type, adapters[source.type](raw)),
     traits: parseTraits(raw),
+    effects:
+      source.type === "equipment"
+        ? normalizeEquipmentEffects(raw.effects, { strict: true })
+        : [],
     segments: parseSegments(raw),
     trackers: defaultTrackers(source.type),
   };

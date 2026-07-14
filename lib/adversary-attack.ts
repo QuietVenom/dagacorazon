@@ -14,19 +14,19 @@ export const ATTACK_FIELD_KEYS = [
 ] as const;
 
 export const attackRangeOptions: AttackOption[] = [
-  { value: "Melee", label: { es: "Cuerpo a cuerpo", pt: "Corpo a corpo" } },
-  { value: "Very Close", label: { es: "Muy cerca", pt: "Muito perto" } },
-  { value: "Close", label: { es: "Cerca", pt: "Perto" } },
-  { value: "Far", label: { es: "Lejos", pt: "Longe" } },
-  { value: "Very Far", label: { es: "Muy lejos", pt: "Muito longe" } },
+  { value: "Melee", label: { en: "Melee", es: "Cuerpo a cuerpo", pt: "Corpo a corpo" } },
+  { value: "Very Close", label: { en: "Very Close", es: "Muy cerca", pt: "Muito perto" } },
+  { value: "Close", label: { en: "Close", es: "Cerca", pt: "Perto" } },
+  { value: "Far", label: { en: "Far", es: "Lejos", pt: "Longe" } },
+  { value: "Very Far", label: { en: "Very Far", es: "Muy lejos", pt: "Muito longe" } },
 ];
 
 export const attackTypeOptions: AttackOption[] = [
-  { value: "Physical", label: { es: "Físico", pt: "Físico" } },
-  { value: "Magical", label: { es: "Mágico", pt: "Mágico" } },
+  { value: "Physical", label: { en: "Physical", es: "Físico", pt: "Físico" } },
+  { value: "Magical", label: { en: "Magical", es: "Mágico", pt: "Mágico" } },
   {
     value: "Physical & Magical",
-    label: { es: "Físico y mágico", pt: "Físico e mágico" },
+    label: { en: "Physical & Magical", es: "Físico y mágico", pt: "Físico e mágico" },
   },
 ];
 

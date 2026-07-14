@@ -1,0 +1,35 @@
+{
+  "reasons": {
+    "narrative-duration": "An effect lasts until the window and the Sheet owns no state for it.",
+    "referenced-feature": "The text raises the limit of another feature, and that feature declares the window.",
+    "companion-record": "The use is kept on the Ranger Companion record, which the rest refreshes.",
+    "names-other-limits": "The text mentions windows only as examples of other features' limits.",
+    "reminder-only": "The rule stays as official text; the Sheet tracks no use for it.",
+    "owner-decision-pending": "Waiting for the owner; listed in the stage's decisions document."
+  },
+  "undeclaredWindows": [
+    { "feature": "subclass.bard.troubadour.mastery#virtuoso", "window": "longRest", "reason": "referenced-feature", "note": "Adds a use to the three Gifted Performer songs, each a per-Long-Rest use on the Foundation." },
+    { "feature": "subclass.ranger.beastbound.mastery#loyal-friend", "window": "longRest", "reason": "companion-record", "note": "loyalFriendUsed is reset by completeRangerCompanionLongRest." },
+    { "feature": "subclass.rogue.syndicate.mastery#reliable-backup", "window": "session", "reason": "referenced-feature", "note": "Raises Contacts Everywhere, a per-session use on the Specialization." },
+    { "feature": "subclass.seraph.divine-wielder.specialization#devout", "window": "longRest", "reason": "referenced-feature", "note": "Adds a use to Sparing Touch, a per-Long-Rest use on the Foundation." },
+    { "feature": "subclass.warrior.call-of-the-brave.mastery#camaraderie", "window": "session", "reason": "reminder-only", "note": "Tag Team Rolls per session are a core rule the Sheet does not track." },
+    { "feature": "domain.arcana.wall-walk#main", "window": "scene", "reason": "narrative-duration", "note": "The climbing effect on a touched creature." },
+    { "feature": "domain.codex.book-of-illiat#telepathy", "window": "rest", "reason": "narrative-duration", "note": "The mental connection with a target." },
+    { "feature": "domain.codex.book-of-grynn#time-lock", "window": "rest", "reason": "narrative-duration", "note": "The object stopped in time." },
+    { "feature": "domain.codex.book-of-homet#plane-gate", "window": "rest", "reason": "narrative-duration", "note": "The gateway stays open; its per-Long-Rest use is declared." },
+    { "feature": "domain.codex.transcendent-union#main", "window": "rest", "reason": "narrative-duration", "note": "The union between allies; its per-Long-Rest use is declared." },
+    { "feature": "domain.grace.through-your-eyes#main", "window": "rest", "reason": "narrative-duration", "note": "Seeing and hearing through a target." },
+    { "feature": "domain.grace.astral-projection#main", "window": "rest", "reason": "narrative-duration", "note": "The projection lasts; its per-Long-Rest use is declared." },
+    { "feature": "domain.midnight.midnight-spirit#main", "window": "rest", "reason": "narrative-duration", "note": "The summoned spirit." },
+    { "feature": "domain.sage.natural-familiar#main", "window": "rest", "reason": "narrative-duration", "note": "The familiar's existence stays in the official text." },
+    { "feature": "domain.sage.conjured-steeds#main", "window": "longRest", "reason": "narrative-duration", "note": "The conjured steeds." },
+    { "feature": "domain.splendor.healing-hands#main", "window": "longRest", "reason": "narrative-duration", "note": "The limit is per healed target, and the Sheet stores no ally." },
+    { "feature": "domain.splendor.invigoration#main", "window": "rest", "reason": "names-other-limits", "note": "\"such as once per rest or once per session\"." },
+    { "feature": "domain.splendor.invigoration#main", "window": "session", "reason": "names-other-limits", "note": "\"such as once per rest or once per session\"." }
+  ],
+  "unnamedDeclarations": [
+    { "feature": "class.guardian#unstoppable", "window": "rest", "basis": "The text ends Unstoppable when the scene ends; a rest ends the scene, so the mode and die clear there too." },
+    { "feature": "subclass.rogue.nightwalker.foundation#shadow-stepper", "window": "rest", "basis": "Cloaked is a condition of the current scene; its reminder toggle is cleared when the character rests." },
+    { "feature": "subclass.seraph.winged-sentinel.foundation#wings-of-light", "window": "rest", "basis": "Flying is a reminder toggle for the current scene; it is cleared when the character rests." }
+  ]
+}

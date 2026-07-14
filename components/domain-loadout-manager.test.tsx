@@ -1,0 +1,107 @@
+// @vitest-environment jsdom
+
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { DomainLoadoutManager } from "@/components/domain-loadout/manager";
+import { createCharacterCardInstance } from "@/lib/card-runtime";
+
+afterEach(cleanup);
+
+const card = (name: string, zone: "loadout" | "vault", domain = "bone") =>
+  createCharacterCardInstance({
+    id: `instance-${name}`,
+    definitionId: `domain.${domain}.${name}`,
+    location: { kind: "domain", zone },
+  });
+
+const BONE = ["deft-maneuvers", "i-see-it-coming", "untouchable", "ferocity", "strategic-approach"];
+// Conjure Swarm has Recall Cost 1.
+const swarm = (zone: "loadout" | "vault") => card("conjure-swarm", zone, "sage");
+
+function open(
+  cards: ReturnType<typeof card>[],
+  recall: "free" | "stress",
+  onMove: (id: string, zone: "loadout" | "vault") => string | void = vi.fn(),
+  perfectRecallAvailable = false,
+) {
+  render(
+    <DomainLoadoutManager
+      homebrewInstanceIds={new Set()}
+      language="en"
+      cards={cards}
+      recall={recall}
+      perfectRecallAvailable={perfectRecallAvailable}
+      onMove={onMove}
+      onClose={vi.fn()}
+    />,
+  );
+  const dialog = within(screen.getByRole("dialog", { name: "Loadout & Vault" }));
+  const drop = (zone: "Loadout" | "Vault", instanceId: string) =>
+    fireEvent.drop(dialog.getByRole("region", { name: zone }), {
+      dataTransfer: { getData: () => instanceId },
+    });
+  return { dialog, drop, onMove };
+}
+
+describe("Loadout and Vault manager", () => {
+  it("moves a dropped card for free in the Builder", () => {
+    const { dialog, drop, onMove } = open([card("ferocity", "loadout"), swarm("vault")], "free");
+    drop("Loadout", "instance-conjure-swarm");
+    expect(onMove).toHaveBeenCalledWith("instance-conjure-swarm", "loadout", undefined);
+    expect(dialog.getByRole("status").textContent).toBe("Conjure Swarm moved to Loadout.");
+  });
+
+  it("asks for confirmation before a recall that marks Stress", () => {
+    const { dialog, drop, onMove } = open([card("ferocity", "loadout"), swarm("vault")], "stress");
+
+    drop("Loadout", "instance-conjure-swarm");
+    expect(onMove).not.toHaveBeenCalled();
+    expect(dialog.getByRole("status").textContent).toMatch(/marks 1 Stress/);
+
+    fireEvent.click(dialog.getByRole("button", { name: "Recall to Loadout · mark 1 Stress" }));
+    expect(onMove).toHaveBeenCalledWith("instance-conjure-swarm", "loadout", undefined);
+
+    // Sending a card to the Vault never costs anything.
+    drop("Vault", "instance-ferocity");
+    expect(onMove).toHaveBeenLastCalledWith("instance-ferocity", "vault", undefined);
+  });
+
+  it("offers Perfect Recall only when available and lowers the cost by 1", () => {
+    const first = open([swarm("vault")], "stress");
+    fireEvent.click(first.dialog.getByRole("button", { name: /Conjure Swarm/ }));
+    expect(first.dialog.queryByRole("checkbox")).toBeNull();
+    cleanup();
+
+    const { dialog, onMove } = open([swarm("vault")], "stress", vi.fn(), true);
+    fireEvent.click(dialog.getByRole("button", { name: /Conjure Swarm/ }));
+    fireEvent.click(
+      dialog.getByRole("checkbox", { name: /Perfect Recall: reduce Recall Cost by 1/ }),
+    );
+    fireEvent.click(dialog.getByRole("button", { name: "Recall to Loadout · mark 0 Stress" }));
+    expect(onMove).toHaveBeenCalledWith("instance-conjure-swarm", "loadout", {
+      perfectRecall: true,
+    });
+  });
+
+  it("refuses a sixth Loadout card and says why", () => {
+    const { dialog, drop, onMove } = open(
+      [...BONE.map((name) => card(name, "loadout")), swarm("vault")],
+      "free",
+    );
+    expect(within(dialog.getByRole("region", { name: "Loadout" })).getByText("5/5")).not.toBeNull();
+
+    drop("Loadout", "instance-conjure-swarm");
+    expect(onMove).not.toHaveBeenCalled();
+    expect(dialog.getByRole("status").textContent).toMatch(/Loadout is full/);
+    expect(
+      (dialog.getByRole("button", { name: "Move to Loadout" }) as HTMLButtonElement).disabled,
+    ).toBe(true);
+  });
+
+  it("shows the host's rejection instead of a success message", () => {
+    const { dialog } = open([card("ferocity", "loadout")], "free", () => "Not allowed.");
+    fireEvent.click(dialog.getByRole("button", { name: /Ferocity/ }));
+    fireEvent.click(dialog.getByRole("button", { name: "Move to Vault" }));
+    expect(dialog.getByRole("status").textContent).toBe("Not allowed.");
+  });
+});

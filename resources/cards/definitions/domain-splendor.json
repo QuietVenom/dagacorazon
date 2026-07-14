@@ -1,0 +1,1606 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "domain.splendor.bolt-beacon",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Bolt Beacon"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 1,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 8,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 2
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.mending-touch",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Mending Touch"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 1,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "enhanced-use",
+              "kind": "usage",
+              "label": "Enhanced Mending Touch",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-two-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-two-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-two-hope",
+                  "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "use-enhanced-mending",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "enhanced-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.reassurance",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Reassurance"
+      },
+      "domain": "Splendor",
+      "cardType": "ability",
+      "level": 1,
+      "recallCost": 0,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "reassurance-use",
+              "kind": "usage",
+              "label": "Reassurance",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [],
+          "actions": [
+            {
+              "id": "use-reassurance",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "reassurance-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.final-words",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Final Words"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 2,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 13
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.healing-hands",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Healing Hands"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 2,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 13
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.second-wind",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Second Wind"
+      },
+      "domain": "Splendor",
+      "cardType": "ability",
+      "level": 3,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "second-wind-use",
+              "kind": "usage",
+              "label": "Second Wind",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "clear-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "id": "clear-hit-point",
+              "kind": "resource",
+              "resource": "hp",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "second-wind",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "alternatives": [
+                {
+                  "id": "clear-stress",
+                  "label": "Clear 3 Stress",
+                  "steps": [
+                    {
+                      "mechanicId": "clear-stress",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "clear-hit-point",
+                  "label": "Clear 1 Hit Point",
+                  "steps": [
+                    {
+                      "mechanicId": "clear-hit-point",
+                      "role": "effect"
+                    }
+                  ]
+                }
+              ],
+              "usageStateId": "second-wind-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.voice-of-reason",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Voice of Reason"
+      },
+      "domain": "Splendor",
+      "cardType": "ability",
+      "level": 3,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "damage-proficiency-bonus",
+              "kind": "damageProficiencyModifier",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "resourceAtCapacity",
+                "resource": "stress"
+              }
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.divination",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Divination"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 4,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "divination-use",
+              "kind": "usage",
+              "label": "Divination",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-three-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-divination",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-three-hope",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "divination-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.life-ward",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Life Ward"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 4,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "ward-active",
+              "kind": "toggle",
+              "label": "Ward Active",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "longRest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-three-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "id": "activate-ward",
+              "kind": "state",
+              "stateId": "ward-active",
+              "operation": "set",
+              "value": true
+            }
+          ],
+          "actions": [
+            {
+              "id": "activate-life-ward",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-three-hope",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "activate-ward",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.shape-material",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Shape Material"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 5,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.smite",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Smite"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 5,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "charged",
+              "kind": "toggle",
+              "label": "Charged",
+              "default": false
+            },
+            {
+              "id": "smite-use",
+              "kind": "usage",
+              "label": "Smite",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-three-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "id": "charge-smite",
+              "kind": "state",
+              "stateId": "charged",
+              "operation": "set",
+              "value": true
+            }
+          ],
+          "actions": [
+            {
+              "id": "charge-smite",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-three-hope",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "charge-smite",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "smite-use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.restoration",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Restoration"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 6,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "restoration-tokens",
+              "kind": "tokens",
+              "label": "Restoration Tokens",
+              "minimum": 0,
+              "maximum": {
+                "kind": "reference",
+                "source": "spellcastTrait",
+                "min": 1
+              },
+              "transitions": [
+                {
+                  "event": "longRest",
+                  "operation": "set",
+                  "value": {
+                    "kind": "reference",
+                    "source": "spellcastTrait",
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spend-tokens",
+              "kind": "state",
+              "stateId": "restoration-tokens",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "tokens"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-tokens",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-tokens",
+                  "role": "cost"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "tokens",
+                  "kind": "number",
+                  "label": "Tokens",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "tracker",
+                    "trackerId": "restoration-tokens"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.zone-of-protection",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Zone of Protection"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 6,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "protection-die",
+              "kind": "stepDie",
+              "label": "Protection Die",
+              "die": 6,
+              "initialFace": 1
+            },
+            {
+              "id": "zone-use",
+              "kind": "usage",
+              "label": "Zone of Protection",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 16
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.healing-strike",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Healing Strike"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 7,
+      "recallCost": 1,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-two-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-two-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-two-hope",
+                  "role": "cost"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.splendor-touched",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Splendor-Touched"
+      },
+      "domain": "Splendor",
+      "cardType": "ability",
+      "level": 7,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "damage-substitution-use",
+              "kind": "usage",
+              "label": "Damage Substitution",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "longRest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "severethreshold-bonus",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 3
+              },
+              "condition": {
+                "kind": "loadoutDomainCount",
+                "domain": "Splendor",
+                "operator": "gte",
+                "value": 4
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "substitute-damage",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [],
+              "usageStateId": "damage-substitution-use"
+            }
+          ],
+          "activation": {
+            "kind": "loadoutDomainCount",
+            "domain": "Splendor",
+            "operator": "gte",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.shield-aura",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Shield Aura"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 8,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "shield-aura-active",
+              "kind": "toggle",
+              "label": "Shield Aura Active",
+              "default": false
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "activate-aura",
+              "kind": "state",
+              "stateId": "shield-aura-active",
+              "operation": "set",
+              "value": true
+            }
+          ],
+          "actions": [
+            {
+              "id": "activate-shield-aura",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "activate-aura",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.stunning-sunlight",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Stunning Sunlight"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 8,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast"
+            },
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "hope"
+              }
+            },
+            {
+              "id": "three-target-damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 3
+                },
+                "die": 20,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 3
+                }
+              }
+            },
+            {
+              "id": "four-target-damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 4
+                },
+                "die": 20,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 5
+                }
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "hope",
+                  "kind": "number",
+                  "label": "Hope",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "resource",
+                    "resource": "hope",
+                    "resourceValue": "current"
+                  },
+                  "default": 1
+                }
+              ]
+            },
+            {
+              "id": "three-target-damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "three-target-damage-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "four-target-damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "four-target-damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.overwhelming-aura",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Overwhelming Aura"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 9,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "aura-active",
+              "kind": "toggle",
+              "label": "Aura Active",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "longRest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 15
+            },
+            {
+              "id": "spend-two-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            },
+            {
+              "id": "activate-aura",
+              "kind": "state",
+              "stateId": "aura-active",
+              "operation": "set",
+              "value": true
+            },
+            {
+              "id": "presence",
+              "kind": "statModifier",
+              "stat": "presence",
+              "operation": "set",
+              "value": {
+                "kind": "reference",
+                "source": "spellcastTrait"
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "aura-active",
+                "value": true
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "activate-aura",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-two-hope",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "activate-aura",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.salvation-beam",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Salvation Beam"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 9,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 16
+            },
+            {
+              "id": "mark-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "stress"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "mark-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "mark-stress",
+                  "role": "cost"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "stress",
+                  "kind": "number",
+                  "label": "Stress",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "resource",
+                    "resource": "stress",
+                    "resourceValue": "remainingCapacity"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.invigoration",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Invigoration"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 10,
+      "recallCost": 3,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "reference",
+                "source": "actionInput",
+                "inputId": "hope"
+              }
+            },
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "actionInput",
+                  "inputId": "hope"
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spend-hope-and-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "hope",
+                  "kind": "number",
+                  "label": "Hope",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 1
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "resource",
+                    "resource": "hope",
+                    "resourceValue": "current"
+                  },
+                  "default": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.resurrection",
+      "family": "domain",
+      "activationMode": "loadout",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/appendix/domain-cards/splendor.md",
+        "heading": "Resurrection"
+      },
+      "domain": "Splendor",
+      "cardType": "spell",
+      "level": 10,
+      "recallCost": 2,
+      "loadoutPolicy": {
+        "countsTowardLimit": true,
+        "vaultable": true
+      },
+      "features": [
+        {
+          "id": "main",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "difficulty": 20
+            },
+            {
+              "id": "feature-roll",
+              "kind": "roll",
+              "rollType": "feature",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "spellcast-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "feature-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "feature-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

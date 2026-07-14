@@ -8,48 +8,55 @@ export const metadata: Metadata = {
 };
 
 const texts = {
-  aboutTitle: { es: "Acerca de Dagacorazón", pt: "Sobre o Dagacorazón" },
+  aboutTitle: { en: "About Dagacorazón", es: "Acerca de Dagacorazón", pt: "Sobre o Dagacorazón" },
 
   // Legal SRD
-  legalTitle: { es: "Aviso legal", pt: "Aviso legal" },
-  copyrightTitle: { es: "Derechos de autor", pt: "Direitos autorais" },
+  legalTitle: { en: "Legal notice", es: "Aviso legal", pt: "Aviso legal" },
+  copyrightTitle: { en: "Copyright", es: "Derechos de autor", pt: "Direitos autorais" },
   copyrightBody: {
+    en: "This site includes materials from the Daggerheart System Reference Document 1.0, © Critical Role, LLC. All rights reserved.",
     es: "Este sitio incluye materiales del Daggerheart System Reference Document 1.0, © Critical Role, LLC. Todos los derechos reservados.",
     pt: "Este site inclui materiais do Daggerheart System Reference Document 1.0, © Critical Role, LLC. Todos os direitos reservados.",
   },
-  attributionTitle: { es: "Atribución", pt: "Atribuição" },
+  attributionTitle: { en: "Attribution", es: "Atribución", pt: "Atribuição" },
   attributionBody: {
+    en: "Public game content created and owned by Darrington Press, LLC. Available in",
     es: "Contenido público del juego creado y propiedad de Darrington Press, LLC. Disponible en",
     pt: "Conteúdo público do jogo criado e de propriedade da Darrington Press, LLC. Disponível em",
   },
-  licenseTitle: { es: "Licencia", pt: "Licença" },
+  licenseTitle: { en: "License", es: "Licencia", pt: "Licença" },
   licenseBody: {
+    en: "Licensed under the Darrington Press Community Gaming License:",
     es: "Licenciado bajo la Darrington Press Community Gaming License:",
     pt: "Licenciado sob a Darrington Press Community Gaming License:",
   },
-  modificationsTitle: { es: "Modificaciones", pt: "Modificações" },
+  modificationsTitle: { en: "Modifications", es: "Modificaciones", pt: "Modificações" },
   modificationsBody: {
+    en: "Stat blocks may have minor edits to correct obvious errors.",
     es: "Los bloques de estadísticas pueden tener ediciones menores para corregir errores evidentes.",
     pt: "Os blocos de estatísticas podem ter edições menores para corrigir erros óbvios.",
   },
 
   // About project
-  projectTitle: { es: "El proyecto", pt: "O projeto" },
+  projectTitle: { en: "The project", es: "El proyecto", pt: "O projeto" },
   projectDescription: {
+    en: "Dagacorazón is a gaming and homebrew creation tool for Daggerheart, built for English-, Spanish-, and Portuguese-speaking communities. It lets you create, share and use adversaries, colossi, environments and equipment directly on the game table.",
     es: "Dagacorazón es una herramienta de juego y creación de homebrew para Daggerheart, enfocada en las comunidades hispanohablante y lusohablante de LATAM. Permite crear, compartir y usar adversarios, colosos, entornos y equipamiento directamente en la mesa de juego.",
     pt: "O Dagacorazón é uma ferramenta de jogo e criação de homebrew para Daggerheart, voltada para as comunidades hispano e lusófonas da LATAM. Permite criar, compartilhar e usar adversários, colossos, ambientes e equipamentos diretamente na mesa de jogo.",
   },
-  techTitle: { es: "Tecnología", pt: "Tecnologia" },
+  techTitle: { en: "Technology", es: "Tecnología", pt: "Tecnologia" },
   techBody: {
+    en: "Built with Next.js, TypeScript, Tailwind CSS and Cannon.js for dice physics. Authentication via Auth.js.",
     es: "Construido con Next.js, TypeScript, Tailwind CSS y Cannon.js para la física de dados. Autenticación vía Auth.js.",
     pt: "Construído com Next.js, TypeScript, Tailwind CSS e Cannon.js para a física dos dados. Autenticação via Auth.js.",
   },
-  creatorTitle: { es: "Creador", pt: "Criador" },
+  creatorTitle: { en: "Creator", es: "Creador", pt: "Criador" },
   creatorBody: {
+    en: "Made by Izcoatl Avila Marcos. For any questions or contact:",
     es: "Hecho por Izcoatl Avila Marcos. Para cualquier duda o contacto:",
     pt: "Feito por Izcoatl Avila Marcos. Para dúvidas ou contato:",
   },
-  poweredBy: { es: "Impulsado por", pt: "Desenvolvido com" },
+  poweredBy: { en: "Powered by", es: "Impulsado por", pt: "Desenvolvido com" },
 };
 
 export default async function AboutPage() {

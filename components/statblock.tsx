@@ -3,19 +3,22 @@
 import { useState } from "react";
 import { composeAttackParts } from "@/lib/adversary-attack";
 import { DamageRollButton } from "@/components/damage-roll-button";
-import { t, useLanguage, type LocalizedText } from "@/lib/i18n";
+import { t, ui, useLanguage, type LocalizedText } from "@/lib/i18n";
 import { schemas } from "@/lib/creators";
 import type { BrewType, SavedSegment, Trait, TrackerConfig, TrackerState } from "@/lib/types";
 import { emptyTrackerState } from "@/lib/types";
 import { featureTypeLabel, featureTypeOptions } from "@/lib/feature-types";
 import type { ResourceLanguage } from "@/lib/resource-types";
+import { StatblockTrackers } from "@/components/statblock/statblock-trackers";
+
+export { Pips } from "@/components/statblock/statblock-trackers";
 
 const texts = {
-  attack: { es: "Ataque estándar", pt: "Ataque padrão" },
-  clear: { es: "Limpiar", pt: "Limpar" },
-  reverse: { es: "Invertir", pt: "Reverter" },
-  countdown: { es: "Cuenta atrás", pt: "Contagem" },
-  tokens: { es: "Fichas", pt: "Fichas" },
+  attack: { en: "Standard Attack", es: "Ataque estándar", pt: "Ataque padrão" },
+  clear: { en: "Clear", es: "Limpiar", pt: "Limpar" },
+  reverse: { en: "Reverse", es: "Invertir", pt: "Reverter" },
+  countdown: { en: "Countdown", es: "Cuenta atrás", pt: "Contagem" },
+  tokens: { en: "Tokens", es: "Fichas", pt: "Fichas" },
 } satisfies Record<string, LocalizedText>;
 
 /** Renders **bold** markdown inline; leaves the rest as plain text. */
@@ -31,83 +34,6 @@ function Inline({ text }: { text: string }) {
         ),
       )}
     </>
-  );
-}
-
-const MAX_PIPS = 30;
-
-/** A clickable row of HP/Stress pips. Click a pip to fill up to it. */
-export function Pips({
-  count,
-  marked,
-  color,
-  reverse,
-  onChange,
-}: {
-  count: number;
-  marked: number;
-  color: string;
-  reverse: boolean;
-  onChange: (n: number) => void;
-}) {
-  const pips = Array.from({ length: Math.min(count, MAX_PIPS) });
-  return (
-    <div className="flex flex-wrap gap-1">
-      {pips.map((_, i) => {
-        // Normal: fill left→right. Reverse: fill right→left.
-        const position = reverse ? count - i : i + 1;
-        const filled = reverse ? position <= marked : i < marked;
-        return (
-          <button
-            key={i}
-            type="button"
-            aria-label={`${i + 1}`}
-            aria-pressed={filled}
-            onClick={() => onChange(filled && (reverse ? position : i + 1) === marked ? marked - 1 : reverse ? position : i + 1)}
-            className="h-4 w-4 rounded-full border-2 transition-colors"
-            style={{
-              borderColor: color,
-              background: filled ? color : "transparent",
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-}
-
-function Counter({
-  label,
-  value,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  onChange: (n: number) => void;
-}) {
-  return (
-    <div className="flex items-center gap-2">
-      <span className="text-[13px] font-semibold text-iron">{label}:</span>
-      <div className="flex items-center overflow-hidden rounded-md border border-iron-soft/40">
-        <button
-          type="button"
-          aria-label="−"
-          onClick={() => onChange(Math.max(0, value - 1))}
-          className="px-2 py-0.5 text-iron transition-colors hover:bg-iron/10"
-        >
-          −
-        </button>
-        <span className="min-w-6 px-1 text-center text-sm font-bold text-iron">{value}</span>
-        <button
-          type="button"
-          aria-label="+"
-          onClick={() => onChange(value + 1)}
-          className="px-2 py-0.5 text-iron transition-colors hover:bg-iron/10"
-        >
-          +
-        </button>
-      </div>
-    </div>
   );
 }
 
@@ -149,7 +75,6 @@ export function Statblock({
   const tracker = state ?? internal;
   const setTracker = (next: TrackerState) =>
     onStateChange ? onStateChange(next) : setInternal(next);
-  const patch = (p: Partial<TrackerState>) => setTracker({ ...tracker, ...p });
 
   if (!schema) return null;
 
@@ -205,7 +130,6 @@ export function Statblock({
   const stress = parseInt(data.stress ?? "", 10);
   const showHp = trackers.health && hp > 0;
   const showStress = trackers.health && stress > 0;
-  const anyTracker = showHp || showStress || trackers.countdown || trackers.token;
 
   if (isEmpty && emptyHint) {
     return (
@@ -284,7 +208,9 @@ export function Statblock({
         {/* ── Features ── */}
         {realTraits.length > 0 && (
           <div className="mt-3">
-            <h4 className="mb-1 font-display text-xl font-bold text-iron">Features</h4>
+            <h4 className="mb-1 font-display text-xl font-bold text-iron">
+              {t(ui.traits, language)}
+            </h4>
             {realTraits.map((tr, i) => (
               <p key={i} className="mb-2 text-[15px] leading-snug">
                 {tr.name && (
@@ -315,87 +241,22 @@ export function Statblock({
         )}
       </div>
 
-      {/* ── Trackers ── */}
-      {anyTracker && (
-        <div className="border-t-2 border-iron/20 px-4 py-3">
-          {trackers.health && (
-            <div className="mb-2 flex items-center justify-between">
-              <span className="font-display text-sm font-bold text-iron">{data.name}</span>
-              <label className="flex cursor-pointer items-center gap-1.5 text-[13px] text-iron">
-                {t(texts.reverse, language)}
-                <input
-                  type="checkbox"
-                  checked={tracker.reverse}
-                  onChange={(e) => patch({ reverse: e.target.checked })}
-                  className="h-3.5 w-3.5 accent-pip-stress"
-                />
-              </label>
-            </div>
-          )}
-          <div className="flex flex-wrap gap-x-8 gap-y-2">
-            {showHp && (
-              <div>
-                <div className="mb-1 flex items-center gap-2">
-                  <span className="text-[13px] font-bold text-iron">{t(field("hp")!.label, language)}</span>
-                  <button
-                    type="button"
-                    onClick={() => patch({ markedHp: 0 })}
-                    className="rounded bg-iron/10 px-1.5 text-[11px] text-iron transition-colors hover:bg-iron/20"
-                  >
-                    {t(texts.clear, language)}
-                  </button>
-                </div>
-                <Pips
-                  count={hp}
-                  marked={tracker.markedHp}
-                  color="var(--color-pip-hp)"
-                  reverse={tracker.reverse}
-                  onChange={(n) => patch({ markedHp: n })}
-                />
-              </div>
-            )}
-            {showStress && (
-              <div>
-                <div className="mb-1 flex items-center gap-2">
-                  <span className="text-[13px] font-bold text-iron">{t(field("stress")!.label, language)}</span>
-                  <button
-                    type="button"
-                    onClick={() => patch({ markedStress: 0 })}
-                    className="rounded bg-iron/10 px-1.5 text-[11px] text-iron transition-colors hover:bg-iron/20"
-                  >
-                    {t(texts.clear, language)}
-                  </button>
-                </div>
-                <Pips
-                  count={stress}
-                  marked={tracker.markedStress}
-                  color="var(--color-pip-stress)"
-                  reverse={tracker.reverse}
-                  onChange={(n) => patch({ markedStress: n })}
-                />
-              </div>
-            )}
-          </div>
-          {(trackers.countdown || trackers.token) && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
-              {trackers.countdown && (
-                <Counter
-                  label={t(texts.countdown, language)}
-                  value={tracker.countdown}
-                  onChange={(n) => patch({ countdown: n })}
-                />
-              )}
-              {trackers.token && (
-                <Counter
-                  label={t(texts.tokens, language)}
-                  value={tracker.tokens}
-                  onChange={(n) => patch({ tokens: n })}
-                />
-              )}
-            </div>
-          )}
-        </div>
-      )}
+      <StatblockTrackers
+        name={data.name}
+        trackers={trackers}
+        state={tracker}
+        hp={showHp ? hp : 0}
+        stress={showStress ? stress : 0}
+        hpLabel={
+          field("hp") ? t(field("hp")!.label, language) : "HP"
+        }
+        stressLabel={
+          field("stress")
+            ? t(field("stress")!.label, language)
+            : "Stress"
+        }
+        onChange={setTracker}
+      />
     </div>
   );
 }

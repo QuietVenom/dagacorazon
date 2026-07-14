@@ -1,0 +1,1089 @@
+{
+  "schemaVersion": 2,
+  "source": "Daggerheart SRD 1.0",
+  "cards": [
+    {
+      "id": "ancestry.clank",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Clank"
+      },
+      "features": [
+        {
+          "id": "purposeful-design",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "top",
+          "manualReason": "The permanent Experience choice belongs to character creation and the core Experience editor; duplicating it on the card would create competing state."
+        },
+        {
+          "id": "efficient",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "bottom",
+          "manualReason": "Downtime move selection and counting are resolved by the table during a rest.",
+          "downtime": {
+            "rest": "short",
+            "effect": "long-move-on-short-rest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.drakona",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Drakona"
+      },
+      "features": [
+        {
+          "id": "scales",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-scales",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "top"
+        },
+        {
+          "id": "elemental-breath",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "bottom",
+          "attackProfiles": [
+            {
+              "id": "elemental-breath",
+              "label": "Elemental Breath",
+              "range": "Very Close",
+              "trait": "instinct",
+              "damage": {
+                "kind": "fixed",
+                "expression": "d8",
+                "damageType": "Magical"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ancestry.dwarf",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Dwarf"
+      },
+      "features": [
+        {
+          "id": "thick-skin",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-thick-skin",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "top"
+        },
+        {
+          "id": "increased-fortitude",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-increased-fortitude",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "ancestry.elf",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Elf"
+      },
+      "features": [
+        {
+          "id": "quick-reactions",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-quick-reactions",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "top"
+        },
+        {
+          "id": "celestial-trance",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "trance",
+              "kind": "toggle",
+              "label": "Trance",
+              "default": false,
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            }
+          ],
+          "mechanics": [],
+          "actions": [],
+          "position": "bottom",
+          "downtime": {
+            "rest": "any",
+            "effect": "extra-move",
+            "toggle": "trance"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.faerie",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Faerie"
+      },
+      "features": [
+        {
+          "id": "luckbender",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "luckbender-use",
+              "kind": "usage",
+              "label": "Luckbender",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "session"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 3
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-luckbender",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "luckbender-use"
+            }
+          ],
+          "position": "top"
+        },
+        {
+          "id": "wings",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-wings",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "ancestry.faun",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Faun"
+      },
+      "features": [
+        {
+          "id": "caprine-leap",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "top",
+          "manualReason": "Movement permission, obstacles, gaps, and barriers are narrative table facts."
+        },
+        {
+          "id": "kick",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-kick",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "ancestry.firbolg",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Firbolg"
+      },
+      "features": [
+        {
+          "id": "charge",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-charge",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "top"
+        },
+        {
+          "id": "unshakable",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "bottom",
+          "manualReason": "The player can roll the d6 generically and omit the Stress mark on a 6; no persistent card state changes."
+        }
+      ]
+    },
+    {
+      "id": "ancestry.fungril",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Fungril"
+      },
+      "features": [
+        {
+          "id": "fungril-network",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "top",
+          "manualReason": "The generic roller covers the Instinct Roll and communication is narrative."
+        },
+        {
+          "id": "death-connection",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-death-connection",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "ancestry.galapa",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Galapa"
+      },
+      "features": [
+        {
+          "id": "shell",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "major-threshold",
+              "kind": "statModifier",
+              "stat": "majorThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "proficiency"
+              }
+            },
+            {
+              "id": "severe-threshold",
+              "kind": "statModifier",
+              "stat": "severeThreshold",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "proficiency"
+              }
+            }
+          ],
+          "actions": [],
+          "position": "top"
+        },
+        {
+          "id": "retract",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "retracted",
+              "kind": "toggle",
+              "label": "Retracted",
+              "default": false
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "id": "set-retracted",
+              "kind": "state",
+              "stateId": "retracted",
+              "operation": "set",
+              "value": true
+            }
+          ],
+          "actions": [
+            {
+              "id": "retract",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                },
+                {
+                  "mechanicId": "set-retracted",
+                  "role": "effect"
+                }
+              ]
+            }
+          ],
+          "position": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "ancestry.giant",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Giant"
+      },
+      "features": [
+        {
+          "id": "endurance",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "max-hp",
+              "kind": "statModifier",
+              "stat": "maxHp",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [],
+          "position": "top"
+        },
+        {
+          "id": "reach",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "ancestry.goblin",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Goblin"
+      },
+      "features": [
+        {
+          "id": "surefooted",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "top",
+          "manualReason": "Contextual Agility disadvantage is assembled by the player in the generic dice pool."
+        },
+        {
+          "id": "danger-sense",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "danger-sense-use",
+              "kind": "usage",
+              "label": "Danger Sense",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "rest"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-danger-sense",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                }
+              ],
+              "usageStateId": "danger-sense-use"
+            }
+          ],
+          "position": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "ancestry.halfling",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Halfling"
+      },
+      "features": [
+        {
+          "id": "luckbringer",
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "luckbringer-use",
+              "kind": "usage",
+              "label": "Luckbringer",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "onActivation",
+              "refresh": "session"
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "session-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "gain",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "gain-session-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "session-hope",
+                  "role": "effect"
+                }
+              ],
+              "usageStateId": "luckbringer-use",
+              "lifecycleEvent": "sessionStart"
+            }
+          ],
+          "position": "top"
+        },
+        {
+          "id": "internal-compass",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "bottom",
+          "manualReason": "The Hope Die reroll is handled by the player's generic dice controls and changes no persistent state."
+        }
+      ]
+    },
+    {
+      "id": "ancestry.human",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Human"
+      },
+      "features": [
+        {
+          "id": "high-stamina",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "max-stress",
+              "kind": "statModifier",
+              "stat": "maxStress",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [],
+          "position": "top"
+        },
+        {
+          "id": "adaptability",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-adaptability",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "ancestry.infernis",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Infernis"
+      },
+      "features": [
+        {
+          "id": "fearless",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-fearless",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "top"
+        },
+        {
+          "id": "dread-visage",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "bottom",
+          "manualReason": "Hostility, intimidation, and advantage are contextual table judgments."
+        }
+      ]
+    },
+    {
+      "id": "ancestry.katari",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Katari"
+      },
+      "features": [
+        {
+          "id": "feline-instincts",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-feline-instincts",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "top"
+        },
+        {
+          "id": "retracting-claws",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "bottom",
+          "manualReason": "The generic Agility Roll is sufficient and Vulnerable belongs to an external target."
+        }
+      ]
+    },
+    {
+      "id": "ancestry.orc",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Orc"
+      },
+      "features": [
+        {
+          "id": "sturdy",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "top",
+          "manualReason": "Adversary attack disadvantage is GM-owned; the sheet already displays the player's remaining Hit Points."
+        },
+        {
+          "id": "tusks",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "hope-cost",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-tusks",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "hope-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "ancestry.ribbet",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Ribbet"
+      },
+      "features": [
+        {
+          "id": "amphibious",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "top",
+          "manualReason": "Breathing and movement permissions are narrative."
+        },
+        {
+          "id": "long-tongue",
+          "mechanicalCoverage": "partial",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "stress-cost",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "mark",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "use-long-tongue",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "stress-cost",
+                  "role": "cost"
+                }
+              ]
+            }
+          ],
+          "position": "bottom",
+          "attackProfiles": [
+            {
+              "id": "long-tongue",
+              "label": "Long Tongue",
+              "range": "Close",
+              "trait": "finesse",
+              "damage": {
+                "kind": "fixed",
+                "expression": "d12",
+                "damageType": "Physical"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ancestry.simiah",
+      "family": "ancestry",
+      "activationMode": "always",
+      "sourceRef": {
+        "document": "content/daggerheart-srd/v1.0/core-materials/ancestries.md",
+        "heading": "Simiah"
+      },
+      "features": [
+        {
+          "id": "natural-climber",
+          "mechanicalCoverage": "manual",
+          "states": [],
+          "mechanics": [],
+          "actions": [],
+          "position": "top",
+          "manualReason": "Balancing, climbing, and advantage are contextual dice choices."
+        },
+        {
+          "id": "nimble",
+          "mechanicalCoverage": "structured",
+          "states": [],
+          "mechanics": [
+            {
+              "id": "evasion",
+              "kind": "statModifier",
+              "stat": "evasion",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "actions": [],
+          "position": "bottom"
+        }
+      ]
+    }
+  ]
+}

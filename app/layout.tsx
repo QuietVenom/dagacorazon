@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Cinzel, Crimson_Text, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n";
 import { getCurrentLanguage } from "@/lib/i18n-server";
-import { htmlLang } from "@/lib/i18n-core";
+import { htmlLang, t, type LocalizedText } from "@/lib/i18n-core";
 import { siteUrl } from "@/lib/site";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
@@ -27,12 +28,32 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Dagacorazón — Homebrew de Daggerheart para LATAM",
-  description:
-    "Crea, comparte y juega contenido casero de Daggerheart en español y portugués: adversarios, colosos, entornos, equipo y mesa de juego.",
-};
+const metadataText = {
+  title: {
+    en: "Dagacorazón — Daggerheart Homebrew Tools",
+    es: "Dagacorazón — Homebrew de Daggerheart para LATAM",
+    pt: "Dagacorazón — Homebrew de Daggerheart para a América Latina",
+  },
+  description: {
+    en: "Create, share, and play Daggerheart homebrew in English, Spanish, and Portuguese: adversaries, colossi, environments, equipment, and a virtual game table.",
+    es: "Crea, comparte y juega contenido casero de Daggerheart en español, inglés y portugués: adversarios, colosos, entornos, equipo y mesa de juego.",
+    pt: "Crie, compartilhe e jogue conteúdo caseiro de Daggerheart em português, inglês e espanhol: adversários, colossos, ambientes, equipamentos e mesa de jogo.",
+  },
+} satisfies Record<string, LocalizedText>;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const language = await getCurrentLanguage();
+  const title = t(metadataText.title, language);
+  const description = t(metadataText.description, language);
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
+    openGraph: { title, description, locale: htmlLang(language), type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -60,6 +81,7 @@ export default async function RootLayout({
           <SiteFooter />
           <DiceRoller />
         </LanguageProvider>
+        <Analytics />
       </body>
     </html>
   );

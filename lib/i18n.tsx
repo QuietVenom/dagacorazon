@@ -11,7 +11,14 @@ import {
   type Language,
 } from "@/lib/i18n-core";
 
-export { t, ui, type Language, type LocalizedText } from "@/lib/i18n-core";
+export {
+  languages,
+  resourceLanguage,
+  t,
+  ui,
+  type Language,
+  type LocalizedText,
+} from "@/lib/i18n-core";
 
 const LanguageContext = createContext<{
   language: Language;

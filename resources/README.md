@@ -1,7 +1,7 @@
 # Resources
 
-Contenido jugable consumido por el Taller (`Start from`) para adversarios,
-colosos, entornos y equipo.
+Contenido jugable consumido por la aplicación para adversarios, colosos,
+entornos, equipo y el catálogo estructurado de tarjetas.
 
 Este directorio contiene únicamente fuentes de datos que la app carga y
 adapta en [lib/resources.ts](../lib/resources.ts). La UI no lee estos JSON
@@ -17,6 +17,7 @@ La cobertura actual de `resources/` es esta:
 | Environments | `environment/environment-srd-{en,es,pt-br}.json` | `en`, `es`, `pt-br` | SRD |
 | Colossus | `colossus/colossus-community-{en,es,pt-br}.json` | `en`, `es`, `pt-br` | Comunidad Dagacorazón |
 | Equipment | `equipment/equipment-srd-*.json` | `en`, `es`, `pt-br` | SRD |
+| Cards | `cards/definitions/` y `cards/content/en/` | `en` con fallback | SRD |
 
 ### Desglose actual de equipo
 
@@ -43,6 +44,7 @@ El contenido de `equipment/` está dividido por categoría:
 ```text
 resources/
   adversaries/
+  cards/
   colossus/
   environment/
   equipment/
@@ -65,6 +67,11 @@ No todos los tipos usan exactamente la misma granularidad:
 - adversaries y environment hoy usan un archivo por idioma
 - colossus hoy usa un archivo comunitario por idioma
 - equipment hoy usa varios archivos por idioma y categoría
+- cards separa las mecánicas agnósticas al idioma del contenido localizado
+
+El catálogo de tarjetas no forma parte de `BrewType` ni del Taller en esta fase.
+Su contrato, generación y TODOs se documentan en
+[`cards/README.md`](cards/README.md).
 
 ## Formatos admitidos
 

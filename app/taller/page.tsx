@@ -3,12 +3,14 @@ import { getCurrentLanguage } from "@/lib/i18n-server";
 import { WorkshopGrid } from "@/components/workshop-grid";
 
 const texts = {
-  title: { es: "El Taller", pt: "A Oficina" },
+  title: { en: "Workshop", es: "El Taller", pt: "A Oficina" },
   subtitle: {
+    en: "Here you plan your campaign: choose what you want to create. Everything you save remains in your collection and will be available on the Table.",
     es: "Aquí se planea la campaña: elige qué quieres crear. Todo lo que guardes queda en tu colección y estará disponible en la Mesa.",
     pt: "Aqui se planeja a campanha: escolha o que quer criar. Tudo o que salvar fica na sua coleção e estará disponível na Mesa.",
   },
   localNotice: {
+    en: "For now your creations are saved in this browser. Coming soon: Google authentication and cloud backup.",
     es: "Por ahora tus creaciones se guardan en este navegador. Pronto: cuenta con Google Auth y respaldo en la nube.",
     pt: "Por enquanto suas criações ficam neste navegador. Em breve: conta com Google e backup na nuvem.",
   },

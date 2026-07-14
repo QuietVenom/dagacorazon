@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compañero — vista unificada (propuesta)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#0a0a13;--ink:#11111f;--card:#171728;--field:#0e0e1b;--edge:#2a2a45;--soft:#1e1e35;--gold:#d4a843;--bright:#f0d060;--dim:#8a7230;--blood:#e05060;--fear:#7b68c8;--bone:#e8e4dc;--mist:#8a8698;--ash:#b9b5c6;--vellum:#c9c5d6;--face:#1a1830;--pipe:#6c6888}
+*{box-sizing:border-box;margin:0}
+body{background:#05050a;color:var(--bone);font-family:'Crimson Text',Georgia,serif;padding:24px}
+h1.doc{font:700 18px Cinzel,serif;color:var(--gold);letter-spacing:.08em;margin-bottom:6px}
+p.doc{color:var(--ash);max-width:980px;margin-bottom:8px;font-size:16px;line-height:1.4}
+.cap{font:700 11px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px}
+.note{color:var(--ash);font-size:14px;line-height:1.35;max-width:980px;margin-top:8px}
+.lab{font:700 10px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.frame{border:1px solid var(--dim);border-radius:4px;background:var(--ink);box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 5px rgba(212,168,67,.3);position:relative}
+.frame>i{position:absolute;width:9px;height:9px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 0 3px var(--abyss)}
+i.tl{top:-5px;left:-5px}i.tr{top:-5px;right:-5px}i.bl{bottom:-5px;left:-5px}i.br{bottom:-5px;right:-5px}
+.tabs{display:flex;gap:6px}
+.tabs span{min-height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:10px;display:flex;align-items:center;font:700 12px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.tabs span.on{border-color:var(--gold);background:rgba(212,168,67,.1);color:var(--bright)}
+/* desktop module */
+.area{width:1044px;height:590px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--ink)}
+.comp{flex:1;min-height:0;display:grid;grid-template-columns:268px minmax(0,1fr);gap:20px;padding:6px}
+.rail{padding:12px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.who{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.who h2{font:700 22px/1.05 Cinzel,serif;letter-spacing:.04em}
+.who small{display:block;font-size:13px;color:var(--ash);margin-top:2px}
+.badge{flex:none;width:54px;height:58px;border:1px solid var(--gold);border-radius:12px;background:var(--field);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 20px/1 'Geist Mono',monospace}
+.badge span{font:700 8.5px Cinzel,serif;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-top:3px}
+.avail{display:flex;gap:6px}
+.pillbtn{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--gold);background:rgba(212,168,67,.1);display:flex;align-items:center;justify-content:center;gap:7px;font:700 10px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--bright)}
+.pillbtn.plain{border-color:var(--edge);background:var(--card);color:var(--bone)}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--gold)}
+.v{display:flex;align-items:center;gap:7px}
+.st{flex:none;width:30px;height:30px;border-radius:999px;border:1px solid var(--dim);display:grid;place-items:center;font:500 15px 'Geist Mono',monospace;color:var(--gold)}
+.st.off{opacity:.35}
+.v .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.v .t{display:flex;align-items:center;gap:7px;width:100%}
+.v .t:before,.v .t:after{content:"";flex:1;height:1px;background:linear-gradient(to right,transparent,var(--dim))}
+.v .t:after{background:linear-gradient(to left,transparent,var(--dim))}
+.v .t b{font:700 12px 'Geist Mono',monospace;margin-left:4px}.v .t b em{color:var(--mist);font-style:normal}
+.pips{display:flex;gap:8px}.pips s{width:11px;height:11px;transform:rotate(45deg);border:1.5px solid var(--pipe)}.pips s.f{background:var(--fear);border-color:var(--fear)}
+.rule{font-size:12.5px;line-height:1.3;color:var(--mist)}
+.xp{border:1px solid var(--edge);border-radius:12px;background:var(--field);padding:7px 9px;flex:1;min-height:0;overflow:hidden}
+.xp h3{font:700 10.5px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.xp div{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--soft);min-height:34px;font-size:14.5px}
+.xp div b{font:700 12px 'Geist Mono',monospace;color:var(--gold);margin-left:5px}
+.mini{flex:none;min-height:28px;padding:0 8px;border:1px solid var(--dim);border-radius:8px;display:flex;align-items:center;font-size:12.5px;color:var(--bright)}
+.right{display:flex;flex-direction:column;gap:20px;min-width:0;min-height:0}
+.act{padding:10px;display:flex;gap:8px;align-items:stretch}
+.tile{flex:none;width:96px;border:1px solid var(--edge);border-radius:10px;background:var(--field);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px}
+.tile b{font:700 24px/1 'Geist Mono',monospace}
+.cell{flex:1;min-width:0;border:1px solid var(--edge);border-radius:10px;background:var(--field);padding:7px 10px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.cell .top{display:flex;align-items:center;gap:8px}
+.cell .top>div:first-child{flex:1;min-width:0}
+.cell .nm{font-size:17px;font-weight:600;line-height:1.15}
+.roll{flex:none;min-width:86px;min-height:44px;padding:0 8px;border:1px solid var(--gold);border-radius:8px;background:rgba(212,168,67,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 14px 'Geist Mono',monospace;color:var(--bright)}
+.roll span{font:700 8.5px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+.cell small{font-size:12.5px;color:var(--mist)}
+.cmd{flex:none;width:150px;border:1px solid var(--gold);border-radius:10px;background:rgba(212,168,67,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;font-size:15px;color:var(--bright);padding:6px}
+.cmd span{font-size:11.5px;color:var(--ash);line-height:1.2}
+.train{flex:1;min-height:0;padding:10px;display:flex;flex-direction:column;gap:8px}
+.ctl{display:flex;align-items:center;justify-content:space-between}
+.ctl .pill{display:flex;padding:3px;border:1px solid var(--edge);border-radius:999px;background:var(--field)}
+.ctl .pill span{min-height:34px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:7px;font:700 10.5px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--ink)}
+.ctl a{font-size:14px;color:var(--gold);text-decoration:underline}
+.arr{display:flex;gap:6px;align-items:center}.arr span{width:38px;height:38px;border:1px solid var(--dim);border-radius:999px;display:grid;place-items:center;color:var(--gold)}
+.track{flex:1;min-height:0;display:flex;gap:12px;overflow:hidden}
+.c{flex:0 0 212px;border:1px solid var(--dim);border-radius:16px;background:var(--face);display:flex;flex-direction:column;overflow:hidden}
+.c .hd{text-align:center;padding:9px 10px 0}
+.c .hd h3{font:700 15px/1.15 Cinzel,serif;letter-spacing:.03em}
+.c hr{border:0;height:1px;margin:7px 14px 0;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.c p{flex:1;min-height:0;overflow:hidden;padding:7px 11px;font-size:13px;line-height:1.3;color:var(--vellum)}
+.c .bt{display:flex;flex-direction:column;gap:5px;padding:0 10px 8px}
+.c .bt span{min-height:36px;border:1px solid var(--dim);border-radius:9px;display:grid;place-items:center;text-align:center;font-size:12.5px;color:var(--bright);padding:2px 5px}
+.c .bt span.cost{border-color:var(--gold);background:rgba(212,168,67,.14)}
+.c .ft{border-top:1px solid var(--edge);text-align:center;padding:5px;font-size:11.5px;color:var(--mist)}
+/* phone */
+.phone{width:390px;height:844px;background:var(--abyss);border:1px solid var(--edge);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.pnav{flex:none;height:56px;border-bottom:1px solid var(--soft);display:flex;align-items:center;padding:0 14px;font:700 12px Cinzel,serif;letter-spacing:.2em;color:var(--gold)}
+.pstate{flex:none;margin:10px 10px 0;height:150px;display:grid;place-items:center;color:var(--mist);font-size:13px}
+.pview{flex:1;min-height:0;margin:20px 10px 10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.pbar{flex:none;height:60px;border-top:1px solid var(--dim);background:var(--ink);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font:700 8.5px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mist)}
+.pbar span.on{color:var(--bright)}
+.seg{display:flex;padding:3px;border:1px solid var(--edge);border-radius:999px;background:var(--field);align-self:flex-start}
+.seg span{min-height:34px;padding:0 13px;border-radius:999px;display:flex;align-items:center;font:700 10px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+.seg span.on{background:var(--gold);color:var(--ink)}
+.prow{display:flex;gap:6px;align-items:stretch}
+</style>
+</head>
+<body>
+<h1 class="doc">Compañero · vista unificada (propuesta)</h1>
+<p class="doc">Maqueta estática para aprobar antes de construir. El Compañero deja de ser cinco bloques sueltos y pasa a ser una hoja pequeña con la misma forma que la del personaje: un módulo de estado a la izquierda, un módulo de acción arriba a la derecha y sus cartas debajo. Los controles y las mecánicas son los mismos de hoy; solo cambia dónde vive cada uno.</p>
+
+<div class="cap">1 · Escritorio — pestaña Compañero dentro del área de cartas (1440 × 900)</div>
+<div class="frame area"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="tabs"><span>Dominio &amp; Rasgos</span><span>Inventario</span><span>Detalles</span><span>Bóveda</span><span class="on">Compañero</span></div>
+<div class="comp">
+
+<!-- estado del compañero -->
+<div class="frame rail"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="who"><div><span class="lab">Compañero</span><h2>Morrow</h2><small>Lobo de las cumbres</small></div><div class="badge">10<span>Evasión</span></div></div>
+<div class="avail"><div class="pillbtn"><span class="dot"></span>Disponible</div><div class="pillbtn plain">☾ Descanso</div></div>
+<div class="v"><div class="st">−</div><div class="mid"><div class="t"><span class="lab">Estrés</span><b>1<em>/5</em></b></div><div class="pips"><s class="f"></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<p class="rule">Cuando tu compañero vaya a recibir daño, marca un Estrés. Al marcar el último abandona la escena hasta tu próximo descanso largo.</p>
+<div class="xp"><h3>Experiencias</h3>
+<div><span>Part of the City<b>+3</b></span><span class="mini">+ 1 Esperanza</span></div>
+<div><span>Tracking<b>+2</b></span><span class="mini">+ 1 Esperanza</span></div>
+<div><span>Super Happy<b>+2</b></span><span class="mini">+ 1 Esperanza</span></div>
+<div><span>Expert Climber<b>+2</b></span><span class="mini">+ 1 Esperanza</span></div>
+<div><span>Eat or Die<b>+2</b></span><span class="mini">+ 1 Esperanza</span></div>
+</div>
+</div>
+
+<div class="right">
+<!-- acción del compañero -->
+<div class="frame act"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="cmd">Dar una orden<span>Tirada de Conjuro · sin Experiencia</span></div>
+<div class="cell"><div class="top"><div><span class="lab">Ataque</span><div class="nm">Laser Eyes</div></div><div class="roll">+5<span>Ataque</span></div><div class="roll">3d8<span>Mágico</span></div></div><small>Muy cerca · d8 · Mágico — Con un éxito, su tirada de daño usa tu Competencia y su dado de daño.</small></div>
+</div>
+
+<!-- entrenamiento como cartas -->
+<div class="frame train"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="ctl"><div class="pill"><span>Entrenamiento 3/3</span></div><div class="arr"><a>Editar datos del compañero</a><span>‹</span><span>›</span></div></div>
+<div class="track">
+<div class="c"><div class="hd"><span class="lab">Entrenamiento</span><h3>Armored</h3></div><hr><p>Cuando tu compañero recibe daño, puedes marcar uno de tus Espacios de armadura en lugar de marcar uno de su Estrés.</p><div class="bt"><span class="cost">Marcar un Espacio de armadura en su lugar</span></div><div class="ft">1/3</div></div>
+<div class="c"><div class="hd"><span class="lab">Entrenamiento</span><h3>Creature Comfort</h3></div><hr><p>Una vez por descanso, cuando te tomas un momento con tu compañero, ganas una Esperanza o ambos limpiáis un Estrés.</p><div class="bt"><span class="cost">Ganar una Esperanza</span><span class="cost">Ambos limpian un Estrés</span></div><div class="ft">Uso: 0/1 · 2/3</div></div>
+<div class="c"><div class="hd"><span class="lab">Entrenamiento · ×2</span><h3>Vicious</h3></div><hr><p>Aumenta el dado de daño o el alcance del compañero en un paso.</p><div class="ft">Dado de daño · alcance · 3/3</div></div>
+<div class="c"><div class="hd"><span class="lab">Maestría</span><h3>Loyal Friend</h3></div><hr><p>Una vez por descanso largo, uno de los dos puede recibir el golpe por el otro.</p><div class="bt"><span>Yo recibo el golpe</span><span>Mi compañero lo recibe</span></div><div class="ft">Solo con Beastbound Mastery</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="note"><b>Izquierda:</b> nombre, tipo, Evasión, disponibilidad (el mismo interruptor de hoy), acceso al descanso, Estrés con sus − y +, y las Experiencias con «+ 1 Esperanza» en cada fila. <b>Arriba a la derecha:</b> «Dar una orden» y el ataque con sus dos tiradas. <b>Abajo:</b> el entrenamiento como cartas pequeñas en carrusel; cada carta lleva solo el control de su propia mecánica. Loyal Friend aparece como una carta más cuando hay Maestría.</p>
+
+<div class="cap">2 · Teléfono — vista Más › Compañero (390 × 844)</div>
+<div class="phone">
+<div class="pnav">DAGACORAZÓN</div>
+<div class="frame pstate"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>Bloque de Estado del personaje (sin cambios)</div>
+<div class="frame pview"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+<div class="seg"><span>Detalles</span><span class="on">Compañero</span></div>
+<div class="who"><div><h2 style="font-size:19px">Morrow</h2><small>Lobo de las cumbres</small></div><div class="badge" style="width:46px;height:46px;font-size:17px">10<span style="font-size:7.5px">Evasión</span></div><div class="pillbtn" style="flex:none;padding:0 10px"><span class="dot"></span>Disponible</div></div>
+<div class="v"><div class="st">−</div><div class="mid"><div class="t"><span class="lab">Estrés</span><b>1<em>/5</em></b></div><div class="pips"><s class="f"></s><s></s><s></s><s></s><s></s></div></div><div class="st">+</div></div>
+<div class="prow"><div class="cmd" style="width:104px;font-size:13.5px">Dar una orden</div><div class="cell"><div class="top"><div><span class="lab">Ataque</span><div class="nm" style="font-size:15px">Laser Eyes</div></div><div class="roll" style="min-width:52px">+5<span>Ataque</span></div><div class="roll" style="min-width:52px">3d8<span>Mágico</span></div></div></div></div>
+<div class="seg"><span class="on">Experiencias 5</span><span>Entrenamiento 3</span></div>
+<div class="xp" style="flex:1"><div style="border-top:0"><span>Part of the City<b>+3</b></span><span class="mini">+ 1 Esperanza</span></div><div><span>Tracking<b>+2</b></span><span class="mini">+ 1 Esperanza</span></div><div><span>Super Happy<b>+2</b></span><span class="mini">+ 1 Esperanza</span></div><div><span>Expert Climber<b>+2</b></span><span class="mini">+ 1 Esperanza</span></div><div><span>Eat or Die<b>+2</b></span><span class="mini">+ 1 Esperanza</span></div></div>
+</div>
+<div class="pbar"><span>Acción</span><span>Cartas</span><span>Inventario</span><span>Bóveda</span><span class="on">Más</span></div>
+</div>
+<p class="note">En teléfono el mismo contenido en una columna: identidad y Estrés arriba, la franja de acción, y un selector entre Experiencias y Entrenamiento (este último como carrusel de una carta por vista).</p>
+</body>
+</html>

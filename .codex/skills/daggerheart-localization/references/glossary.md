@@ -105,6 +105,14 @@ Use this exact order in UI controls:
 
 Use these raw English values in stored data and localize only the visible label.
 
+## Canonical Starting Supplies
+
+| English | Spanish | Portuguese (Brazil) |
+| --- | --- | --- |
+| `Torch` | `Antorcha` | `Tocha` |
+| `50 feet of rope` | `15 metros de cuerda (50 pies)` | `15 metros de corda (50 pés)` |
+| `Basic supplies` | `Suministros básicos` | `Suprimentos básicos` |
+
 ## Canonical Core Mechanics
 
 | English | Spanish | Portuguese (Brazil) |
@@ -127,6 +135,90 @@ Use these raw English values in stored data and localize only the visible label.
 | `Instinct Reaction Roll` | `tirada de Reacción de Instinto` | `teste de Reação de Instinto` |
 | `Knowledge Reaction Roll` | `tirada de Reacción de Conocimiento` | `teste de Reação de Conhecimento` |
 | `Presence Reaction Roll` | `tirada de Reacción de Presencia` | `teste de Reação de Presença` |
+
+## Canonical Character Sheet Terms
+
+Use the English column as the canonical internal key or stored value. Translate
+only the visible label.
+
+| English | Spanish | Portuguese (Brazil) |
+| --- | --- | --- |
+| `Domains` | `Dominios` | `Domínios` |
+| `Arcana` | `Arcana` | `Arcana` |
+| `Blade` | `Filo` | `Lâmina` |
+| `Bone` | `Hueso` | `Osso` |
+| `Codex` | `Códice` | `Códice` |
+| `Grace` | `Gracia` | `Graça` |
+| `Midnight` | `Medianoche` | `Meia-noite` |
+| `Sage` | `Sabio` | `Sábio` |
+| `Splendor` | `Esplendor` | `Esplendor` |
+| `Valor` | `Valor` | `Valor` |
+| `Bard` | `Bardo` | `Bardo` |
+| `Druid` | `Druida` | `Druida` |
+| `Guardian` | `Guardián` | `Guardião` |
+| `Ranger` | `Explorador` | `Patrulheiro` |
+| `Rogue` | `Pícaro` | `Ladino` |
+| `Seraph` | `Serafín` | `Serafim` |
+| `Sorcerer` | `Hechicero` | `Feiticeiro` |
+| `Warrior` | `Guerrero` | `Guerreiro` |
+| `Wizard` | `Mago` | `Mago` |
+| `Evasion` | `Evasión` | `Evasão` |
+| `Armor` | `Armadura` | `Armadura` |
+| `Armor Slots` | `Espacios de armadura` | `Espaços de armadura` |
+| `Agility` | `Agilidad` | `Agilidade` |
+| `Strength` | `Fuerza` | `Força` |
+| `Finesse` | `Fineza` | `Finesse` |
+| `Instinct` | `Instinto` | `Instinto` |
+| `Presence` | `Presencia` | `Presença` |
+| `Knowledge` | `Conocimiento` | `Conhecimento` |
+| `Proficiency` | `Competencia` | `Proficiência` |
+| `Attack Rolls` | `Tiradas de Ataque` | `Testes de Ataque` |
+| `Spellcast Rolls` | `Tiradas de Conjuro` | `Testes de Conjuração` |
+| `Spellcast Trait` | `Atributo de Conjuro` | `Traço de Conjuração` |
+| `One-Handed` | `Una mano` | `Uma mão` |
+| `Two-Handed` | `Dos manos` | `Duas mãos` |
+| `Experience` | `Experiencia` | `Experiência` |
+| `Hit Points` | `Puntos de vida` (abbr. `PV`) | `Pontos de vida` (abbr. `PV`) |
+| `Major Threshold` | `Umbral mayor` | `Limiar maior` |
+| `Severe Threshold` | `Umbral severo` | `Limiar severo` |
+| `Level` | `Nivel` | `Nível` |
+| `Heritage` | `Herencia` | `Herança` |
+| `Class` | `Clase` | `Classe` |
+| `Subclass` | `Subclase` | `Subclasse` |
+| `Companion` | `Compañero` | `Companheiro` |
+| `Companion Experience` | `Experiencia del compañero` | `Experiência do companheiro` |
+| `Command` (the Ranger commanding their Companion; UI action) | `Dar una orden` | `Dar uma ordem` |
+| `Command with <Experience>` (UI action) | `Orden con <Experiencia>` | `Ordem com <Experiência>` |
+| `Available` / `Unavailable` (Companion) | `Disponible` / `No disponible` | `Disponível` / `Indisponível` |
+| `Beastform` | `Forma animal` | `Forma animal` |
+| `Pronouns` | `Pronombres` | `Pronomes` |
+
+## Canonical Trait Action Examples
+
+Use these localized verbs when presenting the SRD's examples for the six
+character Traits. The English identifiers and stored Trait keys remain
+unchanged.
+
+| English | Spanish | Portuguese (Brazil) |
+| --- | --- | --- |
+| `Sprint` | `Correr` | `Correr` |
+| `Leap` | `Saltar` | `Saltar` |
+| `Maneuver` | `Maniobrar` | `Manobrar` |
+| `Lift` | `Levantar` | `Erguer` |
+| `Smash` | `Destrozar` | `Esmagar` |
+| `Grapple` | `Forcejear` | `Agarrar` |
+| `Control` | `Controlar` | `Controlar` |
+| `Hide` | `Ocultarse` | `Esconder-se` |
+| `Tinker` | `Manipular` | `Manipular` |
+| `Perceive` | `Percibir` | `Perceber` |
+| `Sense` | `Sentir` | `Sentir` |
+| `Navigate` | `Orientarse` | `Navegar` |
+| `Charm` | `Encantar` | `Encantar` |
+| `Perform` | `Actuar` | `Atuar` |
+| `Deceive` | `Engañar` | `Enganar` |
+| `Recall` | `Recordar` | `Recordar` |
+| `Analyze` | `Analizar` | `Analisar` |
+| `Comprehend` | `Comprender` | `Compreender` |
 
 ## Canonical UI Rule
 
@@ -160,10 +252,10 @@ Examples:
 For the tier shorthand only:
 
 - English: `Horde (X/HP)`
-- Spanish: `Horda (X/CV)`
-- Portuguese (Brazil): `Horda (X/CV)`
+- Spanish: `Horda (X/PV)`
+- Portuguese (Brazil): `Horda (X/PV)`
 
-Outside that shorthand, preserve existing project conventions for `HP` and other stat abbreviations unless the repository is explicitly being normalized.
+Hit Points are abbreviated `PV` in Spanish and Portuguese everywhere, in UI copy and resources. Do not leave `HP` untranslated and do not use `PG` or `CV`.
 
 ## Existing Project Preference
 
@@ -181,3 +273,78 @@ If a term is not listed here:
 1. preserve the English term temporarily
 2. do not invent a one-off translation in a single file
 3. add the term here before spreading it across the project
+
+## Level Up Terms
+
+| English | Spanish | Portuguese (Brazil) |
+| --- | --- | --- |
+| `Trait` | `Atributo` | `Traço` |
+| `Advancement` | `Mejora` | `Avanço` |
+| `Tier Achievement` | `Logro de Tier` | `Conquista de Tier` |
+| `Foundation` | `Fundación` | `Fundação` |
+| `Loadout` | `Equipamiento` | `Loadout` |
+| `Vault` | `Bóveda` | `Cofre` |
+| `Multiclass` | `Multiclase` | `Multiclasse` |
+| `Intelligent` | `Inteligente` | `Inteligente` |
+| `Light in the Dark` | `Luz en la oscuridad` | `Luz na escuridão` |
+| `Creature Comfort` | `Consuelo animal` | `Conforto animal` |
+| `Armored` | `Blindado` | `Blindado` |
+| `Vicious` | `Feroz` | `Feroz` |
+| `Resilient` | `Resistente` | `Resiliente` |
+| `Bonded` | `Vinculado` | `Vinculado` |
+| `Aware` | `Alerta` | `Alerta` |
+
+## Canonical Rules Phrasing
+
+Decided by the project owner on 2026-11-17 for card text; use these forms in every new translation. Older resource files contain other variants and are not precedent for these phrases.
+
+| English | Spanish | Portuguese (Brazil) |
+| --- | --- | --- |
+| `mark a Stress` / `mark a Hit Point` | `marca un Estrés` / `marca un Punto de Vida` | `marque um Estresse` / `marque um Ponto de Vida` |
+| `clear` (a Stress, a Hit Point, an Armor Slot, a condition) | `limpiar`: `limpia un Estrés`, `hasta que esta condición se limpie` | `limpar`: `limpe um Estresse`, `até que essa condição seja limpa` |
+| `gain a Hope` / `the GM gains a Fear` | `ganas una Esperanza` / `el MJ gana un Miedo` | `você ganha uma Esperança` / `o MJ ganha um Medo` |
+| `spend a Hope` | `gasta una Esperanza` | `gaste uma Esperança` |
+| Counting resources: `spend 3 Hope`, `mark 2 Stress`, `gains 2 Fear` | Count noun: `gasta 3 Esperanzas`, `marca 2 Estrés`, `gana 2 Miedos` | Count noun: `gaste 3 Esperanças`, `marque 2 Estresses`, `ganha 2 Medos` |
+| `deal X damage` | `inflige X de daño` | `causa X de dano` |
+| `take damage` | `recibe daño` | `recebe dano` |
+| `within Far range` (in a sentence) | `dentro del alcance Lejos`; also `a alcance Cerca`, `hasta alcance Cerca`. Range name unchanged, capitalised, no `de`. | `dentro do alcance Longe`; also `a alcance Perto`. Range name unchanged, capitalised, no `de`. |
+| `Range` (field label) | `Rango` | `Alcance` |
+| `countdown` | `cuenta regresiva` | `contagem regressiva` |
+| `spotlight` (verb) | `poner el foco en` | `colocar em foco` |
+| `Severe` (damage, threshold) | `severo` | `severo` |
+| `Spellcast Roll` in running text | `tirada de Conjuro` (lowercase `tirada`) | `teste de Conjuração` (lowercase `teste`) |
+| `action roll` | `tirada de acción` | `teste de ação` |
+| `damage roll` | `tirada de daño` | `rolagem de dano` |
+| `charge` (prime a power for a later attack) | `cargar` | `carregar` |
+| `Hope Die` / `Fear Die` | `Dado de Esperanza` / `Dado de Miedo` | `Dado de Esperança` / `Dado de Medo` |
+| `advantage` / `disadvantage` | `ventaja` / `desventaja` | `vantagem` / `desvantagem` |
+| `resistance` (to a damage type) | `resistencia`: `resistencia al daño físico` | `resistência`: `resistência a dano físico` |
+| `rest` / `short rest` / `long rest` | `descanso` / `descanso corto` / `descanso largo` | `descanso` / `descanso curto` / `descanso longo` |
+| `once per rest` / `once per session` | `una vez por descanso` / `una vez por sesión` | `uma vez por descanso` / `uma vez por sessão` |
+| `damage thresholds` | `umbrales de daño` | `limiares de dano` |
+| `temporarily` | `temporalmente` | `temporariamente` |
+| `Proficiency` | `Competencia` | `Proficiência` (feminine) |
+| `Tier` | `Tier` | `Tier` |
+| `GM` / `PC` | `MJ` / `PJ` | `MJ` / `PJ` |
+| `downtime move` | `movimiento de descanso` | `movimento de descanso` |
+| `Tend to Wounds` / `Tend to All Wounds` (downtime moves) | `Atender heridas` / `Atender todas las heridas` | `Tratar ferimentos` / `Tratar todos os ferimentos` |
+| `Clear Stress` / `Clear All Stress` (downtime moves) | `Limpiar Estrés` / `Limpiar todo el Estrés` | `Limpar Estresse` / `Limpar todo o Estresse` |
+| `Repair Armor` / `Repair All Armor` (downtime moves) | `Reparar armadura` / `Reparar toda la armadura` | `Reparar armadura` / `Reparar toda a armadura` |
+| `Prepare` (downtime move) | `Prepararse` | `Preparar-se` |
+| `Work on a Project` (downtime move) | `Trabajar en un proyecto` | `Trabalhar em um projeto` |
+| `Domain Card` | `Carta de Dominio` | `Carta de Domínio` |
+| `card` (any game card) | `carta` (never `tarjeta`) | `carta` |
+| `On a success` / `On a failure` | `Con un éxito` / `Con un fallo` (impersonal; keep a subject only when the English names one) | `Em caso de sucesso` / `Em caso de falha` |
+| `On a successful attack` | `Con un ataque exitoso` | `Com um ataque bem-sucedido` |
+| `feature` | `rasgo` (reserved for features; a character Trait is `Atributo`) | `característica` |
+| `trigger` (of a feature or countdown) | `disparador` | `gatilho` |
+| `Hidden` (condition) | `Oculto` | `Oculto` |
+| `Recall Cost` | `costo de recuperación` | `custo de recuperação` |
+| `Tag Team Roll` | `tirada de equipo` | `teste em equipe` |
+| `Ooze` (creature family) | `Exudado` | `Lodo` |
+| `Sellsword` | `Mercenario` | `Mercenário` |
+| `Hallows Above` (the gods' realm) | `Santuarios Superiores` | `Santuários Superiores` |
+| `Circles Below` | `Círculos Inferiores` | `Círculos Inferiores` |
+
+Form of address: Spanish `tú` with imperative (`marca`, `gasta`, `puedes`); Portuguese `você` (`marque`, `gaste`, `você pode`).
+
