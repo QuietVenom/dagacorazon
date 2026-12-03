@@ -76,6 +76,9 @@ override("class.guardian", "hope-frontline-tank", {
   ])],
 });
 
+// Owner review 2026-12-02: one action only. Advancing the die and ending the
+// mode are the die's `+` and the mode's own control; the damage bonus and the
+// reduced severity change nothing the Sheet holds, so they stay as card text.
 override("class.guardian", "unstoppable", {
   mechanicalCoverage: "partial",
   states: [
@@ -86,10 +89,6 @@ override("class.guardian", "unstoppable", {
   mechanics: [
     { id: "activate", kind: "state", stateId: "unstoppable", operation: "set", value: "active" },
     { id: "reset-die", kind: "state", stateId: "unstoppable-die", operation: "set", value: 1 },
-    { id: "advance-die", kind: "state", stateId: "unstoppable-die", operation: "advance", amount: constant(1), condition: modeCondition("unstoppable", "active") },
-    { id: "end", kind: "state", stateId: "unstoppable", operation: "set", value: "inactive" },
-    { id: "damage-bonus", kind: "rollModifier", rollType: "damage", operation: "add", value: reference("tracker", { trackerId: "unstoppable-die" }), appliesTo: "triggeringRoll", condition: modeCondition("unstoppable", "active") },
-    { id: "reduce-physical-severity", kind: "external", target: "table", effect: "reduce-physical-damage-severity", condition: { kind: "triggerDamageType", value: "physical" } },
     { id: "condition-immunity", kind: "external", target: "table", effect: "prevent-restrained-or-vulnerable" },
   ],
   actions: [
@@ -98,16 +97,6 @@ override("class.guardian", "unstoppable", {
       { mechanicId: "reset-die", role: "effect" },
       { mechanicId: "condition-immunity", role: "effect" },
     ], { usageStateId: "unstoppable-use" }),
-    {
-      id: "advance-unstoppable",
-      trigger: { kind: "damage", timing: "completed", direction: "outgoing" },
-      condition: { kind: "damageMarks", minimumHp: 1, armorSlots: 0 },
-      selections: [],
-      steps: [{ mechanicId: "advance-die", role: "effect" }],
-    },
-    manualAction("end-unstoppable", [{ mechanicId: "end", role: "effect" }]),
-    { id: "unstoppable-damage-bonus", trigger: { kind: "roll", rollType: "damage", timing: "unresolved" }, selections: [], steps: [{ mechanicId: "damage-bonus", role: "effect" }] },
-    { id: "unstoppable-reduce-damage", trigger: { kind: "damage", timing: "pending", direction: "incoming" }, selections: [], steps: [{ mechanicId: "reduce-physical-severity", role: "effect" }] },
   ],
 });
 

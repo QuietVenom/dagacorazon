@@ -154,6 +154,7 @@ const regressionMatrix = {
       "beastform",
       "counter",
       "dicePool",
+      "experienceBonus",
       "mode",
       "multiSelect",
       "selectedValue",
@@ -168,11 +169,13 @@ const regressionMatrix = {
       "lib/card-runtime-features.test.ts",
       "lib/player-character-record.test.ts",
       "components/character-cards-interactions.test.tsx",
+      "lib/card-experience-bonus.test.ts",
     ],
   },
   stateOperations: {
+    // "advance" is a player correction on a step die, not a catalog
+    // operation: no card declares it since Unstoppable kept one action.
     expected: [
-      "advance",
       "clear",
       "decrement",
       "increment",
@@ -219,7 +222,6 @@ const regressionMatrix = {
       "attack:failed",
       "attack:succeeded",
       "damage:completed:incoming",
-      "damage:completed:outgoing",
       "damage:pending:incoming",
       "damage:pending:outgoing",
       "dualityRoll:resolved",

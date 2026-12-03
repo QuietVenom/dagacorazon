@@ -14,11 +14,16 @@ import {
   coverageCopy,
   humanize,
 } from "@/components/character-cards/copy";
-import { CardStateControl } from "@/components/character-cards/state-control";
+import {
+  CardStateControl,
+  experienceBonusSummary,
+} from "@/components/character-cards/state-control";
 import type { CharacterCardsCommands } from "@/components/character-cards/types";
 import { FloatingModule } from "@/components/ui/floating-module";
 import { getCard } from "@/lib/card-catalog";
 import { fixedActionCosts, isOneStepAction } from "@/lib/card-chips";
+import { resolveFeatureSwitches } from "@/lib/card-switches";
+import { switchActivation } from "@/components/character-cards/switch-activation";
 import {
   getCardActionAvailability,
   isCardActionConditionMet,
@@ -176,6 +181,11 @@ export function SheetCardEntry({
 
   const body: ReactNode[] = [];
   const controls: ReactNode[] = [];
+  const uses: ReactNode[] = [];
+  // With several limited uses on one card, each is named beside its window.
+  const usageStateCount = card.features
+    .flatMap((feature) => feature.states)
+    .filter((state) => state.kind === "usage").length;
 
   if (card.family === "transformation") {
     body.push(
@@ -358,17 +368,21 @@ export function SheetCardEntry({
 
     if (!featureActive) return;
 
+    // A two-position state is one switch; the actions it replaces are not
+    // offered again as buttons.
+    const switches = resolveFeatureSwitches(feature);
     if (!inactive) {
       const visibleActions = feature.actions.filter(
         (action) =>
-          action.trigger.kind !== "manual" ||
+          !switches.replacedActionIds.has(action.id) &&
+          (action.trigger.kind !== "manual" ||
           isCardActionConditionMet({
             character,
             cards,
             source: instance,
             feature,
             action,
-          }),
+          })),
       );
       for (const action of visibleActions) {
         const key = `${feature.id}.${action.id}`;
@@ -419,15 +433,19 @@ export function SheetCardEntry({
       const value = instance.states[key];
       if (!value) continue;
       // A permanent choice is changed in a floating module from its card.
-      if (state.kind === "multiSelect" && value.kind === "multiSelect") {
+      if (
+        (state.kind === "multiSelect" && value.kind === "multiSelect") ||
+        (state.kind === "experienceBonus" && value.kind === "experienceBonus")
+      ) {
         const editable = !inactive || isPermanentVaultCard;
+        const chosen =
+          state.kind === "experienceBonus" && value.kind === "experienceBonus"
+            ? experienceBonusSummary(state, value.experienceIds, character)
+            : value.kind === "multiSelect"
+              ? value.values.map(humanize).join(" · ")
+              : "";
         controls.push(
-          <CardStateBox
-            key={key}
-            label={`${state.label}: ${
-              value.values.map(humanize).join(" · ") || "—"
-            }`}
-          >
+          <CardStateBox key={key} label={`${state.label}: ${chosen || "—"}`}>
             {editable ? (
               <button
                 type="button"
@@ -442,7 +460,8 @@ export function SheetCardEntry({
         );
         continue;
       }
-      controls.push(
+      // A limited use is a row of check boxes at the top right of the card.
+      (state.kind === "usage" ? uses : controls).push(
         <CardStateControl
           key={key}
           language={language}
@@ -452,6 +471,7 @@ export function SheetCardEntry({
           source={instance}
           feature={feature}
           value={value}
+          showUseLabel={usageStateCount > 1}
           usageLimit={
             state.kind === "usage"
               ? resolveCardUsageLimit(character, cards, instance, feature, state)
@@ -459,6 +479,20 @@ export function SheetCardEntry({
           }
           readOnly={inactive}
           longRestWindowOpen={longRestPlanning}
+          activation={
+            inactive
+              ? undefined
+              : switchActivation({
+                  language,
+                  character,
+                  cards,
+                  instance,
+                  feature,
+                  state,
+                  switches,
+                  onExecute,
+                })
+          }
           onChange={(operation, nextValue) =>
             onStateChange(instance.id, feature.id, state.id, operation, nextValue)
           }
@@ -510,6 +544,7 @@ export function SheetCardEntry({
         tag={tag}
         footer={footer}
         controls={controls.length > 0 ? controls : undefined}
+        uses={uses.length > 0 ? uses : undefined}
       >
         <div className="flex flex-col gap-3 whitespace-pre-line">{body}</div>
       </SheetCard>

@@ -186,7 +186,12 @@ export const manifest = {
         })],
       }),
     },
-    { cardId: "domain.grace.master-of-the-craft", featureId: "main", build: ({ manualFeature }) => manualFeature("TODO(character-sheet-advanced-experience-benefits): select one +3 or two +2 Experience bonuses from the permanent Vault card and project them through the advanced Character Sheet.") },
+    { cardId: "domain.grace.master-of-the-craft", featureId: "main", build: () => ({
+      mechanicalCoverage: "structured",
+      // One Experience at +3 or two at +2; the Sheet derives the bonus from the chosen IDs.
+      states: [{ id: "experience-bonus", kind: "experienceBonus", label: "Permanent Experience Bonus", tiers: [{ count: 1, bonus: 3 }, { count: 2, bonus: 2 }] }],
+      mechanics: [], actions: [],
+    }) },
     { cardId: "domain.grace.encore", featureId: "main", build: ({ manualAction }) => spell(manualAction) },
     { cardId: "domain.grace.notorious", featureId: "main", build: ({ constant, manualAction }) => resource(constant, manualAction, "stress", "mark", 1, "mark-stress") },
   ],

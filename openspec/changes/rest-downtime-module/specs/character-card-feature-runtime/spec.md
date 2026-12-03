@@ -18,8 +18,8 @@ The only reasons an action MAY be unavailable are player-owned state the Sheet h
 - **THEN** the declared Hope or Stress cost is applied and the declared owned state is set, without the Sheet asking whether the attack succeeded or at what range
 
 #### Scenario: A rule tied to damage
-- **WHEN** a Guardian confirms Iron Will, Advance Unstoppable, or Valor-Touched's armor recovery, with no damage recorded in the app
-- **THEN** the declared mark, die step, or clear is applied within its bounds, without the Sheet asking for the damage type or the marks taken
+- **WHEN** a Guardian confirms Iron Will or Valor-Touched's armor recovery, with no damage recorded in the app
+- **THEN** the declared mark or clear is applied within its bounds, without the Sheet asking for the damage type or the marks taken
 
 #### Scenario: The GM allows a use by narrative
 - **WHEN** the declared trigger did not happen as written and the GM lets the player use the feature

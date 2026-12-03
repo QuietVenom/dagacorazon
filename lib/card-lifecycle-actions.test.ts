@@ -98,6 +98,34 @@ describe("card rules that run on a session event are declared actions", () => {
     expect(started.character.marked.hope).toBe(2);
   });
 
+  it("places no rest tokens on a card in the Vault, and places them in the Loadout", () => {
+    const restoration = (zone: "loadout" | "vault") =>
+      createCharacterCardInstance({
+        id: zone, definitionId: "domain.splendor.restoration", location: { kind: "domain", zone },
+      });
+    const rested = applyCardLifecycleEventWithCharacter(
+      [alwaysCard("subclass.wizard.school-of-knowledge.foundation", "foundation"), restoration("loadout"), restoration("vault")],
+      "longRest",
+      character({ hope: 2 }),
+    );
+    const tokens = (id: string) => {
+      const state = rested.cards.find((card) => card.id === id)!.states["main.restoration-tokens"];
+      return state.kind === "tokens" ? state.value : -1;
+    };
+    expect(tokens("loadout")).toBeGreaterThan(0);
+    expect(tokens("vault")).toBe(0);
+  });
+
+  it("still refreshes a spent use on a card in the Vault", () => {
+    const vaulted = createCharacterCardInstance({
+      id: "illiat", definitionId: "domain.codex.book-of-illiat", location: { kind: "domain", zone: "vault" },
+    });
+    const key = Object.keys(vaulted.states).find((name) => vaulted.states[name].kind === "usage")!;
+    vaulted.states[key] = { kind: "usage", used: 1 };
+    const rested = applyCardLifecycleEventWithCharacter([vaulted], "longRest", character({ hope: 2 }));
+    expect(rested.cards[0].states[key]).toEqual({ kind: "usage", used: 0 });
+  });
+
   it("names no card or feature in the lifecycle code", () => {
     const source = readFileSync("lib/card-runtime/lifecycle.ts", "utf8");
     expect(source).not.toMatch(/["'`](ancestry|community|class|subclass|domain|transformation|beastform)\.[a-z]/);

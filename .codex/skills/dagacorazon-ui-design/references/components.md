@@ -46,7 +46,9 @@ localized labels; unknown values fall back to the first available tab.
 
 | Primitive | Contract |
 | --- | --- |
-| `SheetCard` | The one card: watermark, gold eyebrow, name, gold rule, a body that scrolls inside the card (focusable, labelled), a controls region that also scrolls when long, a footer. Fixed width `clamp(264px, 30%, 340px)`; 88% of the track on phone so the next card shows |
+| `SheetCard` | The one card: watermark, gold eyebrow, name, gold rule, a body that scrolls inside the card (focusable, labelled), a controls region that also scrolls when long, a footer. Fixed width `clamp(264px, 30%, 340px)`; 100% of the track on phone, one card at a time with no peek of the next.|
+| `CardUseMarks` (`character-cards/state-control.tsx`) | A limited use as check boxes with its refresh window in small gold caps ("Por descanso largo ☐"). One 20 px box per use, ticked = spent, 44 px hit area on a coarse pointer; each box is a `role="checkbox"` named "<use>: uso n de total". With several uses on one card the use is named before the window | Every limited use on a card. It goes in `SheetCard`'s `uses` slot: right-aligned under the title rule, always in view, never inside the scrolling controls. Above 6 uses, or with an unresolved limit, it falls back to the counter row |
+| Card switch (`character-cards/state-control.tsx`) | A two-position state as one `role="switch"` row: label, its cost in gold while off, the state word, and a small track. Unavailable: dimmed, with the reason as text under it | Every toggle and two-option mode. Never beside a button or selector that moves the same state; `lib/card-switches.ts` decides what turning it on runs |
 | `CardActionButton` | `cost` (gold fill: marks or spends with one press) or `plain` (outline). 44 px, two per row. With `disabledReason` it is dimmed and `aria-disabled` but still fires `onClick`, so the caller reports the reason |
 | `CardStateBox` | Full-width `field` box: label left, correction controls right |
 | `CardStepperState` | A `CardStateBox` with − and + for a bounded use or counter |

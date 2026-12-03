@@ -225,7 +225,7 @@ function EmptySlotCard({ slot, text }: { slot: string; text: string }) {
   return (
     <div
       data-empty-slot
-      className="flex min-h-0 flex-[0_0_clamp(264px,30%,340px)] snap-start flex-col items-center max-[900px]:flex-[0_0_88%] justify-center gap-1.5 rounded-[18px] border border-dashed border-edge px-4 text-center"
+      className="flex min-h-0 flex-[0_0_clamp(264px,30%,340px)] snap-start flex-col items-center max-[900px]:flex-[0_0_100%] justify-center gap-1.5 rounded-[18px] border border-dashed border-edge px-4 text-center"
     >
       <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
         {slot}

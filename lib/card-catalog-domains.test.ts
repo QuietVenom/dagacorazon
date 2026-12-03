@@ -71,8 +71,14 @@ describe("reviewed Domain mappings", () => {
       "resource",
     ]);
     expect(feature("domain.grace.master-of-the-craft")).toMatchObject({
-      mechanicalCoverage: "manual",
-      manualReason: expect.stringContaining("TODO(character-sheet-advanced-experience-benefits)"),
+      mechanicalCoverage: "structured",
+      states: [
+        {
+          id: "experience-bonus",
+          kind: "experienceBonus",
+          tiers: [{ count: 1, bonus: 3 }, { count: 2, bonus: 2 }],
+        },
+      ],
     });
   });
 

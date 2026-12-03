@@ -176,6 +176,21 @@ export function validateFeatureStates(
       ) {
         issues.push({ path: statePath, message: "Multi-selection requires unique options and a valid exact count." });
       }
+    } else if (state.kind === "experienceBonus") {
+      const tiers = Array.isArray(state.tiers) ? state.tiers : [];
+      if (
+        tiers.length === 0 ||
+        !tiers.every(
+          (tier) =>
+            Number.isInteger(tier?.count) &&
+            Number(tier.count) >= 1 &&
+            Number.isInteger(tier?.bonus) &&
+            Number(tier.bonus) >= 1,
+        ) ||
+        new Set(tiers.map((tier) => tier.count)).size !== tiers.length
+      ) {
+        issues.push({ path: `${statePath}.tiers`, message: "An Experience bonus requires tiers with unique positive counts and positive bonuses." });
+      }
     }
   });
   return { stateIds, stateKinds };

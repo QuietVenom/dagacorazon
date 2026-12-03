@@ -421,4 +421,37 @@ describe("partial player character projection", () => {
       }),
     ).toEqual({ available: true });
   });
+
+  it("names the reason when a class without a Spellcast trait holds a Spell", () => {
+    const partial = projectPlayerCharacterRecord(
+      createEmptyPlayerCharacterRecord({}),
+      "en",
+    );
+    const cards = [
+      createCharacterCardInstance({
+        id: "foundation",
+        definitionId: "subclass.warrior.call-of-the-slayer.foundation",
+        location: { kind: "always" },
+      }),
+      createCharacterCardInstance({
+        id: "natural-familiar",
+        definitionId: "domain.sage.natural-familiar",
+        location: { kind: "domain", zone: "loadout" },
+      }),
+    ];
+    const availability = (actionId: string) =>
+      getCardActionAvailability({
+        character: partial.character,
+        cards,
+        sourceInstanceId: "natural-familiar",
+        featureId: "main",
+        actionId,
+      });
+    expect(availability("spellcast-roll")).toMatchObject({
+      available: false,
+      reason: "no-spellcast-trait",
+    });
+    // The rest of the card is not blocked.
+    expect(availability("mark-stress")).toEqual({ available: true });
+  });
 });

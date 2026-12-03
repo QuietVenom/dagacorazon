@@ -15,8 +15,8 @@ describe("card chips", () => {
   });
 
   it("never treats a triggered action as one step", () => {
-    // Advancing Unstoppable follows damage; the player invokes it in its floating module.
-    const { feature, action } = pick("class.guardian", "unstoppable", "advance-unstoppable");
+    // Strange Patterns follows a Duality Roll; the player invokes it in its floating module.
+    const { feature, action } = pick("class.wizard", "strange-patterns", "resolve-strange-pattern");
     expect(action.trigger.kind).not.toBe("manual");
     expect(isOneStepAction(feature, action)).toBe(false);
   });

@@ -31,17 +31,19 @@ describe("Character card interactions", () => {
       onStateChange,
     });
 
-    const decrease = screen.getByRole("button", {
-      name: "Decrease Unstoppable",
+    // The spent use is a ticked box; unticking it frees the use.
+    const use = screen.getByRole("checkbox", {
+      name: "Unstoppable: use 1 of 1",
     });
-    decrease.focus();
+    expect(use.getAttribute("aria-checked")).toBe("true");
+    use.focus();
     await user.keyboard("{Enter}");
     expect(onStateChange).toHaveBeenCalledWith(
       guardian.id,
       "unstoppable",
       "unstoppable-use",
-      "decrement",
-      undefined,
+      "set",
+      0,
     );
   });
 
@@ -140,6 +142,8 @@ describe("Character card interactions", () => {
       definitionId: "ancestry.galapa",
       location: { kind: "always" },
     });
+    // Already retracted: turning the switch off is a plain change of its state.
+    galapa.states["retract.retracted"] = { kind: "toggle", value: true };
     const elementalist = createCharacterCardInstance({
       id: "elementalist-semantic",
       definitionId: "subclass.sorcerer.elemental-origin.foundation",
@@ -172,7 +176,9 @@ describe("Character card interactions", () => {
       onStateChange,
     });
 
-    const toggle = screen.getByRole("button", { name: /Retracted/ });
+
+    const toggle = screen.getByRole("switch", { name: /Retracted/ });
+    expect(toggle.getAttribute("aria-checked")).toBe("true");
     toggle.focus();
     await user.keyboard(" ");
     expect(onStateChange).toHaveBeenCalledWith(
@@ -180,7 +186,7 @@ describe("Character card interactions", () => {
       "retract",
       "retracted",
       "set",
-      true,
+      false,
     );
 
     await user.selectOptions(
@@ -488,7 +494,7 @@ describe("Character card interactions", () => {
       (within(luck).getByRole("button", { name: "Execute" }) as HTMLButtonElement).disabled,
     ).toBe(true);
     expect(
-      (screen.getByRole("button", { name: "Decrease Luckbringer" }) as HTMLButtonElement).disabled,
+      (screen.getByRole("checkbox", { name: "Luckbringer: use 1 of 1" }) as HTMLButtonElement).disabled,
     ).toBe(false);
   });
 });

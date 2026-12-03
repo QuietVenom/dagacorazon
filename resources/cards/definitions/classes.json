@@ -403,55 +403,6 @@
               "value": 1
             },
             {
-              "id": "advance-die",
-              "kind": "state",
-              "stateId": "unstoppable-die",
-              "operation": "advance",
-              "amount": {
-                "kind": "constant",
-                "value": 1
-              },
-              "condition": {
-                "kind": "mode",
-                "stateId": "unstoppable",
-                "value": "active"
-              }
-            },
-            {
-              "id": "end",
-              "kind": "state",
-              "stateId": "unstoppable",
-              "operation": "set",
-              "value": "inactive"
-            },
-            {
-              "id": "damage-bonus",
-              "kind": "rollModifier",
-              "rollType": "damage",
-              "operation": "add",
-              "value": {
-                "kind": "reference",
-                "source": "tracker",
-                "trackerId": "unstoppable-die"
-              },
-              "appliesTo": "triggeringRoll",
-              "condition": {
-                "kind": "mode",
-                "stateId": "unstoppable",
-                "value": "active"
-              }
-            },
-            {
-              "id": "reduce-physical-severity",
-              "kind": "external",
-              "target": "table",
-              "effect": "reduce-physical-damage-severity",
-              "condition": {
-                "kind": "triggerDamageType",
-                "value": "physical"
-              }
-            },
-            {
               "id": "condition-immunity",
               "kind": "external",
               "target": "table",
@@ -480,69 +431,6 @@
                 }
               ],
               "usageStateId": "unstoppable-use"
-            },
-            {
-              "id": "advance-unstoppable",
-              "trigger": {
-                "kind": "damage",
-                "timing": "completed",
-                "direction": "outgoing"
-              },
-              "condition": {
-                "kind": "damageMarks",
-                "minimumHp": 1,
-                "armorSlots": 0
-              },
-              "selections": [],
-              "steps": [
-                {
-                  "mechanicId": "advance-die",
-                  "role": "effect"
-                }
-              ]
-            },
-            {
-              "id": "end-unstoppable",
-              "trigger": {
-                "kind": "manual"
-              },
-              "selections": [],
-              "steps": [
-                {
-                  "mechanicId": "end",
-                  "role": "effect"
-                }
-              ]
-            },
-            {
-              "id": "unstoppable-damage-bonus",
-              "trigger": {
-                "kind": "roll",
-                "rollType": "damage",
-                "timing": "unresolved"
-              },
-              "selections": [],
-              "steps": [
-                {
-                  "mechanicId": "damage-bonus",
-                  "role": "effect"
-                }
-              ]
-            },
-            {
-              "id": "unstoppable-reduce-damage",
-              "trigger": {
-                "kind": "damage",
-                "timing": "pending",
-                "direction": "incoming"
-              },
-              "selections": [],
-              "steps": [
-                {
-                  "mechanicId": "reduce-physical-severity",
-                  "role": "effect"
-                }
-              ]
             }
           ]
         }

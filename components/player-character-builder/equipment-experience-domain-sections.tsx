@@ -5,6 +5,7 @@ import {
   domainCardMeta,
 } from "@/components/player-character-builder/domain-card-details";
 import { useState } from "react";
+import { homebrewCardDefinitions } from "@/components/player-character-builder/domain-card-options";
 import ReactMarkdown from "react-markdown";
 
 import { getCard } from "@/lib/card-catalog";
@@ -312,6 +313,7 @@ export function DomainsSection({
   );
   const domains = classDomainPair(classId);
   const options = initialDomainCardOptions(classId, locale);
+  const homebrewDefinitions = homebrewCardDefinitions(record);
 
   const slots = ([0, 1] as const).map((slot) => {
     const definitionId = selectedCardDefinitionId(
@@ -507,6 +509,14 @@ export function DomainsSection({
                       {savedSlot != null ? (
                         <span className="rounded-full border border-emerald/50 px-2 py-0.5 text-xs font-semibold text-emerald">
                           {slotName(savedSlot)}
+                        </span>
+                      ) : homebrewDefinitions.has(card.id) ? (
+                        // Choosing it makes it this slot's card and drops the mark.
+                        <span
+                          data-homebrew-tag
+                          className="rounded-full border border-gold px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.14em] text-gold"
+                        >
+                          Homebrew
                         </span>
                       ) : null}
                     </button>

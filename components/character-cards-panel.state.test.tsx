@@ -22,11 +22,12 @@ describe("CharacterCardsPanel state and lifecycle", () => {
         onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
       />,
     );
-    expect(markup).toContain("Unstoppable: 1/1 used");
-    const decrease = markup.match(/<button[^>]*aria-label="Decrease Unstoppable"[^>]*>/)?.[0] ?? "";
-    expect(decrease).not.toContain('disabled=""');
-    const increase = markup.match(/<button[^>]*aria-label="Increase Unstoppable"[^>]*>/)?.[0] ?? "";
-    expect(increase).toContain('disabled=""');
+    // The spent use is a ticked box the player can untick, with its window.
+    const use = markup.match(/<button[^>]*aria-label="Unstoppable: use 1 of 1"[^>]*>/)?.[0] ?? "";
+    expect(use).toContain('role="checkbox"');
+    expect(use).toContain('aria-checked="true"');
+    expect(use).not.toContain('disabled=""');
+    expect(markup).toContain("Per long rest");
   });
 
   it("renders correctable Ancestry and Community controls without a feature-specific roller", () => {
@@ -53,15 +54,15 @@ describe("CharacterCardsPanel state and lifecycle", () => {
         onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
       />,
     );
-    expect(markup).toContain("Danger Sense: 1/1 used");
-    expect(markup).toContain('aria-label="Decrease Danger Sense"');
+    expect(markup).toMatch(/aria-checked="true"[^>]*aria-label="Danger Sense: use 1 of 1"/);
     expect(markup).toContain("Know the Tide tokens: 2");
     expect(markup).toContain('aria-label="Decrease Know the Tide tokens"');
     expect(markup).toContain('aria-label="Increase Know the Tide tokens"');
-    expect(markup).toContain("Dedicated: 1/1 used");
-    expect(markup).toContain("Nomadic Pack: 1/1 used");
+    expect(markup).toMatch(/aria-checked="true"[^>]*aria-label="Dedicated: use 1 of 1"/);
+    expect(markup).toMatch(/aria-checked="true"[^>]*aria-label="Nomadic Pack: use 1 of 1"/);
     expect(markup).toContain("Retracted");
-    expect(markup).toContain('aria-pressed="true"');
+    expect(markup).toContain('role="switch"');
+    expect(markup).toContain('aria-checked="true"');
     expect(markup).not.toContain("Danger Sense dice roller");
     expect(markup).not.toContain("Dedicated d20");
   });
@@ -101,11 +102,12 @@ describe("CharacterCardsPanel state and lifecycle", () => {
     const amplified = renderToStaticMarkup(
       <CharacterCardsPanel {...baseProps} cards={[foundation, devout]} resolvedCards={[resolvedFoundation, resolvedDevout]} />,
     );
-    expect(amplified).toContain("Sparing Touch: 0/2 used");
+    expect(amplified).toContain('aria-label="Sparing Touch: use 2 of 2"');
     const base = renderToStaticMarkup(
       <CharacterCardsPanel {...baseProps} cards={[foundation]} resolvedCards={[resolvedFoundation]} />,
     );
-    expect(base).toContain("Sparing Touch: 0/1 used");
+    expect(base).toContain('aria-label="Sparing Touch: use 1 of 1"');
+    expect(base).not.toContain("Sparing Touch: use 2 of");
   });
 
   it("renders Transcendence benefit selection through the generic mode controls", () => {
@@ -123,7 +125,7 @@ describe("CharacterCardsPanel state and lifecycle", () => {
     expect(markup).toContain("First benefit");
     expect(markup).toContain("Second benefit");
     expect(markup).toContain("Severe Threshold");
-    expect(markup).toContain("Transcendence: 0/1 used");
+    expect(markup).toContain('aria-label="Transcendence: use 1 of 1"');
   });
 
   it("keeps Strange Patterns disabled outside the Long Rest window", () => {

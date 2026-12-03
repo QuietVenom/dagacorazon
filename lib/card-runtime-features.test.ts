@@ -418,51 +418,33 @@ describe("curated Class feature runtime", () => {
     expect(sheet.marked.hope).toBe(1);
   });
 
-  it("advances Unstoppable when the player invokes it, with no damage recorded", () => {
+  it("has one Unstoppable action; the player advances the die and it ends the mode past its maximum", () => {
     const guardian = classCard("class.guardian", "guardian");
-    // The mode is Sheet-owned state: off, the action names it as the reason.
-    try {
-      executeCardAction({ character: character(), cards: [guardian], sourceInstanceId: "guardian", featureId: "unstoppable", actionId: "advance-unstoppable" });
-      throw new Error("Expected condition-not-met");
-    } catch (error) {
-      expect(error).toBeInstanceOf(CardActionError);
-      expect((error as CardActionError).code).toBe("condition-not-met");
-      expect((error as CardActionError).condition).toMatchObject({ kind: "mode", stateId: "unstoppable" });
-    }
+    const definition = getCardDefinition("class.guardian")!;
+    expect(
+      definition.features.find((feature) => feature.id === "unstoppable")!.actions.map((action) => action.id),
+    ).toEqual(["become-unstoppable"]);
+
     const active = executeCardAction({ character: character(), cards: [guardian], sourceInstanceId: "guardian", featureId: "unstoppable", actionId: "become-unstoppable" });
-    const unrecorded = executeCardAction({
-      character: active.character, cards: active.cards, sourceInstanceId: "guardian",
-      featureId: "unstoppable", actionId: "advance-unstoppable",
-    });
-    expect(unrecorded.cards[0].states["unstoppable.unstoppable-die"]).toMatchObject({ kind: "stepDie" });
-    expect(unrecorded.cards[0].states).not.toEqual(active.cards[0].states);
-    const advanced = executeCardAction({
-      character: active.character, cards: active.cards, sourceInstanceId: "guardian",
-      featureId: "unstoppable", actionId: "advance-unstoppable",
-      trigger: { id: "damage", kind: "damage", timing: "completed", direction: "outgoing", hpMarked: 1, armorSlotsMarked: 0 },
-    });
-    expect(advanced.cards[0].states["unstoppable.unstoppable-die"]).toEqual({ kind: "stepDie", face: 2 });
-    expect(JSON.stringify(advanced.cards)).not.toContain("targetId");
-    const atMaximum = structuredClone(advanced.cards);
+    expect(active.cards[0].states["unstoppable.unstoppable"]).toEqual({ kind: "mode", value: "active" });
+    expect(active.cards[0].states["unstoppable.unstoppable-use"]).toEqual({ kind: "usage", used: 1 });
+    const advance = (cards: typeof active.cards) =>
+      mutateCardState({ character: active.character, cards, instanceId: "guardian", featureId: "unstoppable", stateId: "unstoppable-die", operation: "advance" });
+    const advanced = advance(active.cards);
+    expect(advanced[0].states["unstoppable.unstoppable-die"]).toEqual({ kind: "stepDie", face: 2 });
+    const atMaximum = structuredClone(advanced);
     atMaximum[0].states["unstoppable.unstoppable-die"] = { kind: "stepDie", face: 4 };
-    const ended = executeCardAction({
-      character: active.character, cards: atMaximum, sourceInstanceId: "guardian",
-      featureId: "unstoppable", actionId: "advance-unstoppable",
-      trigger: { id: "final-damage", kind: "damage", timing: "completed", direction: "outgoing", hpMarked: 1, armorSlotsMarked: 0 },
-    });
-    expect(ended.cards[0].states["unstoppable.unstoppable"]).toEqual({ kind: "mode", value: "inactive" });
+    const ended = advance(atMaximum);
+    expect(ended[0].states["unstoppable.unstoppable"]).toEqual({ kind: "mode", value: "inactive" });
+    expect(ended[0].states["unstoppable.unstoppable-die"]).toEqual({ kind: "stepDie", face: 1 });
   });
 
   it("drops Unstoppable and resets its die on scene end and on any rest", () => {
     const guardian = classCard("class.guardian", "guardian");
     const active = executeCardAction({ character: character(), cards: [guardian], sourceInstanceId: "guardian", featureId: "unstoppable", actionId: "become-unstoppable" });
-    const advanced = executeCardAction({
-      character: active.character, cards: active.cards, sourceInstanceId: "guardian",
-      featureId: "unstoppable", actionId: "advance-unstoppable",
-      trigger: { id: "damage", kind: "damage", timing: "completed", direction: "outgoing", hpMarked: 1, armorSlotsMarked: 0 },
-    });
+    const advanced = mutateCardState({ character: active.character, cards: active.cards, instanceId: "guardian", featureId: "unstoppable", stateId: "unstoppable-die", operation: "advance" });
     for (const event of ["sceneEnd", "shortRest", "longRest"] as const) {
-      const cleared = applyCardLifecycleEvent(advanced.cards, event, { character: active.character })[0];
+      const cleared = applyCardLifecycleEvent(advanced, event, { character: active.character })[0];
       expect(cleared.states["unstoppable.unstoppable"]).toEqual({ kind: "mode", value: "inactive" });
       expect(cleared.states["unstoppable.unstoppable-die"]).toEqual({ kind: "stepDie", face: 1 });
     }

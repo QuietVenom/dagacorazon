@@ -81,7 +81,21 @@ root (same fixed shell)
   view.
 - Five views at most in the bar; the last is "More" for what does not need a
   fixed place.
-- Carousels show one card at 88% width so the next one peeks.
+- Carousels show one card at a time at the full width of the view
+  (`max-[900px]:flex-[0_0_100%]`); the next card does not peek (owner
+  decision). The arrows and the "n/total" in the card footer say there are
+  more.
+- A carousel view (Cards, Inventory, Vault) scrolls vertically as a whole
+  (`max-[900px]:overflow-y-auto` on the panel) and is the only vertical
+  scroller: its cards take their natural height, never less than
+  `--spacing-card-min-phone` (420 px, `min-h-card-min-phone`), and do not
+  scroll inside. Cards align to the top (`items-start`), so a short card is
+  not stretched to the tallest one. Do not let cards shrink to what is left
+  under the State block: on a 390 × 664 screen that was 36 px.
+- Why 420 px: a card is about 345 px wide on a 390 px screen, so 420 keeps
+  it taller than wide, close to a playing card, and fits a full feature. Why no scroll inside the card: an
+  inline scroll area inside a scrolling view traps touch scrolling (Baymard,
+  "Inline Scroll Areas").
 - Dense variants shrink labels and pips (`VitalRow dense`), never the 44 px
   touch target.
 - No horizontal overflow at 390 px outside a carousel track.
@@ -103,6 +117,14 @@ Control row on top (selectors left, arrows right, wraps on narrow widths),
 track below. Outside the fixed shell the track has a fixed `h-[460px]`; inside
 it (`sheet-fixed:h-auto`) it takes the remaining height. An `aside` module can
 sit to the right of the track on desktop and becomes a row above it on phone.
+
+Filters above a carousel fold on phone. Three rows of pills left the Vault
+cards about 30 px tall, so up to 900 px the filters sit behind one 44 px
+toggle row ("Filtros" plus what is applied, or "Todos") and open below it;
+from 901 px the toggle is hidden and the filters are always in view. It is
+done with breakpoint classes on one markup (`min-[901px]:contents` on the
+filter wrapper), not with two render paths. Any new filter row follows this
+instead of adding height above the cards.
 
 ## Spacing rhythm
 

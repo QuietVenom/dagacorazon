@@ -35,6 +35,7 @@ import {
   isCardInstanceActive,
   resolveEffectiveCardFeatures,
   resolveAvailableSpellcastTraits,
+  hasFoundationCard,
 } from "@/lib/card-runtime/collection";
 import { deriveBeastformModifiers } from "@/lib/card-runtime/beastform-profile";
 
@@ -44,10 +45,12 @@ export function resolveHighestAvailableSpellcastTraitValue(
 ): number {
   const stats = resolvePlayerCharacterStatsWithCards(character, cards);
   const traits = resolveAvailableSpellcastTraits(character, cards);
-  if (
-    traits.length === 0 ||
-    traits.some((trait) => !stats[trait].available)
-  ) {
+  if (traits.length === 0) {
+    throw new CardActionError(
+      hasFoundationCard(cards) ? "no-spellcast-trait" : "missing-character-context",
+    );
+  }
+  if (traits.some((trait) => !stats[trait].available)) {
     throw new CardActionError("missing-character-context");
   }
   return Math.max(...traits.map((trait) => stats[trait].value));
@@ -140,7 +143,8 @@ export function resolveWhenCharacterContextAvailable<T>(
   } catch (error) {
     if (
       error instanceof CardActionError &&
-      error.code === "missing-character-context"
+      (error.code === "missing-character-context" ||
+        error.code === "no-spellcast-trait")
     ) {
       return undefined;
     }

@@ -194,6 +194,8 @@ export function initialStateValue(state: CardStateDefinition): CharacterCardStat
       return { kind: "textNote", value: state.default };
     case "multiSelect":
       return { kind: "multiSelect", values: [] };
+    case "experienceBonus":
+      return { kind: "experienceBonus", experienceIds: [] };
   }
 }
 
@@ -334,6 +336,20 @@ export function resolveAvailableSpellcastTraits(
   return [...new Set(traits)];
 }
 
+/**
+ * The character has a Foundation, so whether it has a Spellcast trait is
+ * settled: none of its Foundations names one. Without a Foundation the trait
+ * is still a pending choice of the build.
+ */
+export function hasFoundationCard(
+  cards: readonly CharacterCardInstance[],
+): boolean {
+  return cards.some((instance) => {
+    if (!isCardInstanceActive(instance)) return false;
+    const definition = definitionFor(instance);
+    return definition.family === "subclass" && definition.tier === "foundation";
+  });
+}
 
 export function countDomainCardsInLoadout(
   cards: readonly CharacterCardInstance[],

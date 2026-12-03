@@ -262,6 +262,20 @@ export function mutateCardState(input: {
       throw new CardActionError("invalid-state");
     }
     next = { kind: "multiSelect", values: [...values] };
+  } else if (definition.kind === "experienceBonus") {
+    const ids = input.value;
+    const owned = new Set(input.character.experiences.map((experience) => experience.id));
+    if (
+      current.kind !== "experienceBonus" ||
+      input.operation !== "set" ||
+      !Array.isArray(ids) ||
+      !definition.tiers.some((tier) => tier.count === ids.length) ||
+      new Set(ids).size !== ids.length ||
+      ids.some((id) => typeof id !== "string" || !owned.has(id))
+    ) {
+      throw new CardActionError("invalid-state");
+    }
+    next = { kind: "experienceBonus", experienceIds: [...ids] };
   } else {
     if (definition.kind !== "usage" || current.kind !== "usage") {
       throw new CardActionError("invalid-state");

@@ -155,6 +155,20 @@ export function stateValueMatches(
         new Set(value.values).size === value.values.length &&
         value.values.every((option) => definition.options.includes(option))
       );
+    case "experienceBonus":
+      // Whether each ID is still one of the character's Experiences is not a
+      // structural fact: an Experience can be removed later, and the bonus
+      // then applies to the ones that remain.
+      return (
+        value.kind === "experienceBonus" &&
+        Array.isArray(value.experienceIds) &&
+        value.experienceIds.every((id) => typeof id === "string") &&
+        new Set(value.experienceIds).size === value.experienceIds.length &&
+        (value.experienceIds.length === 0 ||
+          definition.tiers.some(
+            (tier) => tier.count === value.experienceIds.length,
+          ))
+      );
   }
 }
 

@@ -204,7 +204,7 @@ describe("a card action is never blocked by context the Sheet cannot know", () =
         }
       }
     }
-    expect(triggered).toBe(41);
+    expect(triggered).toBe(38);
     // What is left unavailable is owned state: nothing stored to spend, a card
     // to choose, or a resource the test character does not have marked.
     const blocked = outcomes.filter((outcome) => !outcome.endsWith(": ok"));

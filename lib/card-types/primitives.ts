@@ -75,6 +75,7 @@ export const CARD_STATE_KINDS = [
   "usage",
   "textNote",
   "multiSelect",
+  "experienceBonus",
 ] as const;
 export type CardStateKind = (typeof CARD_STATE_KINDS)[number];
 

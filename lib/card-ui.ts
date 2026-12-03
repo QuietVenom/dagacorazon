@@ -50,6 +50,11 @@ const messages: Partial<Record<CardActionErrorCode, LocalizedText>> = {
     es: "Completa la selección de personaje requerida antes de usar esta acción.",
     pt: "Conclua a seleção de personagem necessária antes de usar esta ação.",
   },
+  "no-spellcast-trait": {
+    en: "This character has no Spellcast trait, so the Sheet cannot prepare this roll. Roll it by hand with the trait your GM allows.",
+    es: "Este personaje no tiene Atributo de Conjuro, así que la Hoja no puede preparar esta tirada. Tírala a mano con el atributo que permita tu MJ.",
+    pt: "Este personagem não tem Traço de Conjuração, então a Ficha não pode preparar este teste. Faça-o à mão com o traço que o MJ permitir.",
+  },
   "invalid-alternative": {
     en: "Choose an alternative that matches the triggering roll.",
     es: "Elige una alternativa que coincida con la tirada activadora.",

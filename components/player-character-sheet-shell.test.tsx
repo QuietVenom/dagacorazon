@@ -5,8 +5,11 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CharacterCardsPanel } from "@/components/character-cards-panel";
 import { CardWorkspaceFeedback } from "@/components/character-cards/workspace-chrome";
+import { useState } from "react";
+import { PlayerCharacterSheet } from "@/components/player-character-sheet";
 import {
   createCharacterCardsPanelProps,
+  createPlayerCharacterSheetProps,
   renderPlayerCharacterSheet,
 } from "@/components/test/character-sheet-fixtures";
 import { resolveSheetTab } from "@/components/player-character-sheet/tabs";
@@ -434,6 +437,32 @@ describe("Character Sheet phone layout", () => {
       within(state).getByRole("link", { name: "Edit character" }).getAttribute("href"),
     ).toBe("/personaje/abc/crear");
     expect(within(state).getByRole("region", { name: "Damage thresholds" })).not.toBeNull();
+  });
+
+  it("reaches Cards from any view when the host writes Cards as no tab in the URL", async () => {
+    useNarrow();
+    const user = userEvent.setup();
+    // The host's behaviour: the URL names every tab but Cards.
+    const Host = () => {
+      const [tab, setTab] = useState<string | null>(null);
+      return (
+        <PlayerCharacterSheet
+          {...createPlayerCharacterSheetProps({
+            tab,
+            onTabChange: (next) => setTab(next === "cards" ? null : next),
+          })}
+        />
+      );
+    };
+    render(<Host />);
+    for (const from of ["Inventory", "Vault", "More"]) {
+      await user.click(screen.getByRole("tab", { name: from }));
+      await user.click(screen.getByRole("tab", { name: "Cards" }));
+      expect(active("cards")).toBe(true);
+      expect(active("action")).toBe(false);
+    }
+    await user.click(screen.getByRole("tab", { name: "Action" }));
+    expect(active("action")).toBe(true);
   });
 
   it("marks a vital from any view and switches views with the bar", async () => {

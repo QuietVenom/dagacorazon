@@ -295,6 +295,43 @@ describe("a homebrew card in play", () => {
   });
 });
 
+describe("a rule that counts Loadout cards of a Domain", () => {
+  it("counts homebrew cards: Splendor-Touched raises the Severe threshold with four", () => {
+    const splendor = [
+      "domain.splendor.splendor-touched",
+      "domain.splendor.bolt-beacon",
+      "domain.splendor.mending-touch",
+      "domain.splendor.reassurance",
+    ];
+    let record = createVouchedTestPlayerCharacterRecord();
+    const ids: string[] = [];
+    for (const definitionId of splendor) {
+      const added = addHomebrewDomainCard(record, definitionId);
+      record = added.record;
+      ids.push(added.instanceId);
+    }
+    const severe = (cards: PlayerCharacterRecord["cards"]) => {
+      const { character } = projectPlayerCharacterRecord({ ...record, cards }, "en", context);
+      return resolvePlayerCharacterStatsWithCards(character, cards).severeThreshold.value;
+    };
+    // Everything else leaves the Loadout so the four fit under the limit.
+    const others = Object.fromEntries(
+      record.cards
+        .filter((card) => card.location.kind === "domain" && card.location.zone === "loadout")
+        .map((card) => [card.id, "vault" as const]),
+    );
+    const place = (inLoadout: string[]) =>
+      rearrangeDomainCardsForRest(record.cards, {
+        ...others,
+        ...Object.fromEntries(inLoadout.map((id) => [id, "loadout" as const])),
+      });
+
+    const three = severe(place(ids.slice(0, 3)));
+    const four = severe(place(ids));
+    expect(four).toBe(three + 3);
+  });
+});
+
 describe("a permanent-Vault card added as homebrew", () => {
   const vitality = () => {
     const { record, instanceId } = addHomebrewDomainCard(

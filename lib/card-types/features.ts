@@ -104,6 +104,16 @@ export type CardStateDefinition =
       kind: "multiSelect";
       options: string[];
       exact: number;
+    })
+  | (CardStateBase & {
+      /**
+       * A permanent bonus to Experiences the player chooses among the
+       * character's own. Each tier is one allowed way to take it: `count`
+       * Experiences at `bonus` each. The stored value is the chosen Experience
+       * IDs; the bonus is derived from the tier that matches their number.
+       */
+      kind: "experienceBonus";
+      tiers: { count: number; bonus: number }[];
     });
 
 export interface CardFeatureAttackProfile {

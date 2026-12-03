@@ -18,9 +18,15 @@ export function SheetCard({
   tag,
   footer,
   controls,
+  uses,
   children,
 }: {
   name: string;
+  /**
+   * Limited uses as check boxes, at the top right under the title: always in
+   * view, never scrolled away with the text or the controls.
+   */
+  uses?: ReactNode;
   /**
    * A mark at the card's top corner for a card that is not by the rules
    * (homebrew). The card gets a gold outline and the tag joins its name.
@@ -42,7 +48,7 @@ export function SheetCard({
     <article
       aria-labelledby={tag ? `${titleId} ${tagId}` : titleId}
       data-card-tag={tag ? "true" : undefined}
-      className={`relative flex min-h-0 flex-[0_0_clamp(264px,30%,340px)] snap-start flex-col overflow-hidden max-[900px]:flex-[0_0_88%] rounded-[18px] border bg-card-face ${
+      className={`relative flex min-h-0 flex-[0_0_clamp(264px,30%,340px)] snap-start flex-col overflow-hidden max-[900px]:min-h-card-min-phone max-[900px]:flex-[0_0_100%] rounded-[18px] border bg-card-face ${
         tag
           ? "border-gold shadow-[inset_0_0_0_1px_rgb(212_168_67/0.3)]"
           : "border-gold-dim"
@@ -77,6 +83,14 @@ export function SheetCard({
         aria-hidden="true"
         className="relative mx-[18px] mt-3 h-px flex-none bg-linear-to-r from-transparent via-gold to-transparent"
       />
+      {uses ? (
+        <div
+          data-card-uses
+          className="relative flex flex-none flex-col items-end gap-1 px-4 pt-2"
+        >
+          {uses}
+        </div>
+      ) : null}
       {/* Focusable so a keyboard user can scroll a long text. With many
           controls the text keeps a minimum height and the controls scroll. */}
       <div

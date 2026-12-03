@@ -56,6 +56,10 @@
 
   /* Height of the sticky site navigation: 3.5rem plus its 1px border. */
   --spacing-site-nav: calc(3.5rem + 1px);
+  /* Phone: the least a card in a carousel measures. A card fills the
+     width of the view, about 345 px on a 390 px screen; 420 px shows a full
+     feature and keeps the card taller than wide, close to a playing card. */
+  --spacing-card-min-phone: 420px;
 
   --animate-fade-in: fade-in 0.35s ease-out;
 

@@ -152,32 +152,44 @@ describe("cards on the Sheet", () => {
   });
 
   it("gives every action that answers a roll or damage its own control, never gated", () => {
-    renderSheet(6);
+    // Strange Patterns follows a Duality Roll the Sheet may never have seen.
+    renderSheet(6, [always("wizard", "class.wizard")]);
     showFeatures();
-    const advance = within(card("Guardian")).getByRole("button", {
-      name: /Advance Unstoppable/,
+    const resolve = within(card("Wizard")).getByRole("button", {
+      name: /Resolve Strange Pattern/,
     }) as HTMLButtonElement;
-    expect(advance.disabled).toBe(false);
-    fireEvent.click(advance);
-    expect(screen.getByRole("dialog").textContent).toContain("Advance Unstoppable");
+    expect(resolve.disabled).toBe(false);
+    fireEvent.click(resolve);
+    expect(screen.getByRole("dialog").textContent).toContain("Resolve Strange Pattern");
   });
 
-  it("corrects a mode and a bounded use on the card itself", () => {
-    const { onStateChange } = renderSheet(6);
+  it("turns a switch on through its action and corrects a bounded use on the card", () => {
+    const { onStateChange, onExecute } = renderSheet(6);
     showFeatures();
-    const retracted = within(card("Galapa")).getByRole("button", { name: /Retracted/ });
-    expect(retracted.getAttribute("aria-pressed")).toBe("false");
+    // Retract marks a Stress: the switch names the cost and runs that action,
+    // and the card offers no second "Retract" button.
+    const retracted = within(card("Galapa")).getByRole("switch", { name: /Retracted/ });
+    expect(retracted.getAttribute("aria-checked")).toBe("false");
+    expect(retracted.textContent).toContain("1 Stress");
+    expect(within(card("Galapa")).queryByRole("button", { name: /Retract/ })).toBeNull();
     fireEvent.click(retracted);
-    expect(onStateChange).toHaveBeenCalledWith("galapa", "retract", "retracted", "set", true);
-    fireEvent.click(
-      within(card("Guardian")).getByRole("button", { name: "Increase Unstoppable" }),
+    expect(onExecute).toHaveBeenCalledWith(
+      expect.objectContaining({ sourceInstanceId: "galapa", featureId: "retract", actionId: "retract" }),
     );
+    expect(onStateChange).not.toHaveBeenCalledWith("galapa", "retract", "retracted", "set", true);
+    // The use is a box at the top right of the card, outside its controls.
+    const use = within(card("Guardian")).getByRole("checkbox", {
+      name: "Unstoppable: use 1 of 1",
+    });
+    expect(use.closest("[data-card-uses]")).not.toBeNull();
+    expect(use.closest("[data-card-controls]")).toBeNull();
+    fireEvent.click(use);
     expect(onStateChange).toHaveBeenCalledWith(
       "guardian",
       "unstoppable",
       "unstoppable-use",
-      "increment",
-      undefined,
+      "set",
+      1,
     );
   });
 
@@ -481,8 +493,8 @@ describe("cards on the Sheet", () => {
         marked: { ...base.marked, stress: 0, hope: 6 },
       };
       const spell = createCharacterCardInstance({
-        id: "rune-ward",
-        definitionId: "domain.arcana.rune-ward",
+        id: "cloaking-blast",
+        definitionId: "domain.arcana.cloaking-blast",
         location: { kind: "domain", zone: "loadout" },
       });
       const entered = enterBeastform({
@@ -501,18 +513,19 @@ describe("cards on the Sheet", () => {
         cards: entered.cards,
         resolvedCards: [
           getCard("class.druid", "en")!,
-          getCard("domain.arcana.rune-ward", "en")!,
+          getCard("domain.arcana.cloaking-blast", "en")!,
         ],
         onEnterBeastform: vi.fn(),
         onLeaveBeastform: vi.fn(),
         onExecuteBeastformAction: vi.fn(),
       });
-      const charge = within(card("Rune Ward")).getByRole("button", {
-        name: "Charge",
-      }) as HTMLButtonElement;
-      expect(charge.getAttribute("aria-disabled")).toBe("true");
+      // The spell's switch runs its action, so the restriction is named on it.
+      const cloak = within(card("Cloaking Blast")).getByRole("switch", {
+        name: /Cloaked/,
+      });
+      expect(cloak.getAttribute("aria-disabled")).toBe("true");
       expect(
-        document.getElementById(charge.getAttribute("aria-describedby")!)!.textContent,
+        document.getElementById(cloak.getAttribute("aria-describedby")!)!.textContent,
       ).toMatch(/Beastform/);
     });
   });

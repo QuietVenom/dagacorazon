@@ -27,7 +27,8 @@ export type CharacterCardStateValue =
   | { kind: "beastform"; selection: BeastformSelection | null }
   | { kind: "usage"; used: number }
   | { kind: "textNote"; value: string }
-  | { kind: "multiSelect"; values: string[] };
+  | { kind: "multiSelect"; values: string[] }
+  | { kind: "experienceBonus"; experienceIds: string[] };
 
 export interface MixedAncestryFeatureSource {
   definitionId: string;
@@ -317,6 +318,7 @@ export const CARD_ACTION_ERROR_CODES = [
   "invalid-selection",
   "invalid-action-input",
   "missing-character-context",
+  "no-spellcast-trait",
   "invalid-state",
   "loadout-limit",
   "beastform-restricted",

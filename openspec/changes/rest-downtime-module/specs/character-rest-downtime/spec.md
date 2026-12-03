@@ -76,6 +76,21 @@ Confirming a rest SHALL apply, in this order, the Long Rest return of an unavail
 - **WHEN** one part of a rest raises a rules error
 - **THEN** no mark, card state, or Companion field is changed and the module shows the reason
 
+### Requirement: A rest or session event grants nothing to a card in the Vault
+The end-of-rest and session lifecycle SHALL place tokens, roll stored dice, or set a value only on a card that is active when the event completes, because Vault cards are inactive and do not influence play. A card in the Vault SHALL still have its spent uses refreshed and its states cleared or reduced by the event, so a vaulted card never keeps a spent use past its rest. A card whose ownership permanently places it in the Vault is not covered by this requirement.
+
+#### Scenario: Token card in the Vault at a Long Rest
+- **WHEN** Restoration is in the Vault and a Long Rest completes
+- **THEN** it gains no tokens
+
+#### Scenario: Token card in the Loadout at a Long Rest
+- **WHEN** Restoration is in the Loadout and a Long Rest completes
+- **THEN** its tokens are set to the resolved Spellcast trait value
+
+#### Scenario: Spent use on a card in the Vault
+- **WHEN** a card with a spent per-rest use is in the Vault and a rest of the matching kind completes
+- **THEN** the use is refreshed
+
 ### Requirement: The module shows what a rest will change before it is confirmed
 Before confirmation the module SHALL list every change the rest will make with the current selections: each resource that will be cleared or gained with its amount, each limited use that will refresh, each mode, toggle, counter, token pool, stored die, or Beastform action use that will change, and each Companion change, named by its card and feature in the active language. The list SHALL be produced by the same rules that apply the rest and SHALL list only changes that will occur. When the rest would change nothing, the module SHALL say so. After confirmation the Sheet SHALL announce that the rest was completed.
 

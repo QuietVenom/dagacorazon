@@ -158,6 +158,7 @@ export function DomainLoadoutManager({
 }) {
   const titleId = useId();
   const helpId = useId();
+  const detailRef = useRef<HTMLElement>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState<DomainZone | null>(null);
   const [message, setMessage] = useState("");
@@ -212,7 +213,11 @@ export function DomainLoadoutManager({
     setSelectedId(entry.instance.id);
     const cost = recallCost(entry, zone);
     if (cost > 0 && !blockedReason(entry, zone)) {
-      // Marking Stress needs an explicit confirmation, not just a drop.
+      // Marking Stress needs an explicit confirmation, not just a drop: bring
+      // the card's recall control into view so the next tap is obvious.
+      requestAnimationFrame(() =>
+        detailRef.current?.scrollIntoView?.({ block: "nearest" }),
+      );
       setMessage(
         t(copy.confirmRecall, language)
           .replace("{name}", entry.card.content.name)
@@ -283,7 +288,12 @@ export function DomainLoadoutManager({
                     event.preventDefault();
                     drop(zone, event.dataTransfer.getData("text/plain"));
                   }}
+                  // Stacked (below lg): Loadout, the chosen card, then the Vault,
+                  // so the card's text and its move control sit between the
+                  // two lists instead of under a long Vault.
                   className={`min-w-0 rounded-[14px] border p-3 transition-colors ${
+                    zone === "vault" ? "max-lg:order-3" : "max-lg:order-1"
+                  } ${
                     dragOver === zone
                       ? "border-gold bg-gold/10"
                       : "border-gold-dim bg-field"
@@ -331,11 +341,15 @@ export function DomainLoadoutManager({
                                 setMessage("");
                               }}
                               aria-pressed={isSelected}
-                              className={`flex min-h-11 w-full select-none items-center justify-between gap-2 rounded-[10px] border px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright ${
+                              // Opaque in every state and on its own layer: a
+                              // touch drag lifts a snapshot of the row, and a
+                              // see-through or shared layer drags its
+                              // neighbours and a black box along with it.
+                              className={`flex min-h-11 w-full transform-gpu select-none items-center justify-between gap-2 overflow-hidden rounded-[10px] border px-3 py-2 text-left text-sm [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright ${
                                 entry.lockedReason ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"
                               } ${
                                 isSelected
-                                  ? "border-gold bg-gold/10 text-bone"
+                                  ? "border-gold bg-[color-mix(in_srgb,var(--color-gold)_10%,var(--color-card-face))] text-bone"
                                   : "border-edge bg-card-face text-ash hover:border-gold-dim hover:text-bone"
                               }`}
                             >
@@ -368,8 +382,9 @@ export function DomainLoadoutManager({
             })}
 
             <section
+              ref={detailRef}
               aria-label={selected?.card.content.name ?? t(copy.pick, language)}
-              className="min-w-0"
+              className="min-w-0 scroll-mt-3 max-lg:order-2"
             >
               {selected && target ? (
                 <>

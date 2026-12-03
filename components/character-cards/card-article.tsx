@@ -8,6 +8,8 @@ import {
   humanize,
 } from "@/components/character-cards/copy";
 import { CardStateControl } from "@/components/character-cards/state-control";
+import { switchActivation } from "@/components/character-cards/switch-activation";
+import { resolveFeatureSwitches } from "@/lib/card-switches";
 import type { CharacterCardsCommands } from "@/components/character-cards/types";
 import {
   isCardActionConditionMet,
@@ -202,16 +204,18 @@ export function CharacterCardArticle({
               modifier.source.instanceId === instance.id &&
               modifier.source.featureId === feature.id,
           );
+          const switches = resolveFeatureSwitches(feature);
           const visibleActions = feature.actions.filter(
             (action) =>
-              action.trigger.kind !== "manual" ||
-              isCardActionConditionMet({
-                character,
-                cards,
-                source: instance,
-                feature,
-                action,
-              }),
+              !switches.replacedActionIds.has(action.id) &&
+              (action.trigger.kind !== "manual" ||
+                isCardActionConditionMet({
+                  character,
+                  cards,
+                  source: instance,
+                  feature,
+                  action,
+                })),
           );
 
           return (
@@ -317,9 +321,27 @@ export function CharacterCardArticle({
                   }
                   readOnly={
                     zone === "vault" &&
-                    !(isPermanentVaultCard && state.kind === "multiSelect")
+                    !(
+                      isPermanentVaultCard &&
+                      (state.kind === "multiSelect" ||
+                        state.kind === "experienceBonus")
+                    )
                   }
                   longRestWindowOpen={longRestPlanning}
+                  activation={
+                    zone === "vault"
+                      ? undefined
+                      : switchActivation({
+                          language,
+                          character,
+                          cards,
+                          instance,
+                          feature,
+                          state,
+                          switches,
+                          onExecute,
+                        })
+                  }
                   onChange={(operation, nextValue) =>
                     onStateChange(
                       instance.id,

@@ -186,8 +186,17 @@ export function PlayerCharacterSheet({
   // A tab picked here wins until the URL names a different one.
   const [picked, setPicked] = useState<{ from: string | null; tab: SheetTab } | null>(null);
   const requested = tab ?? null;
+  // The host may write the pick to the URL, and it writes Cards as "no tab".
+  // So the pick stands while the URL names nothing, the tab it had when the
+  // pick was made, or the picked tab itself. Without the first case, picking
+  // Cards on a phone from any view but Action fell back to Action.
+  const pickStands =
+    picked !== null &&
+    (requested === null ||
+      requested === picked.from ||
+      requested === picked.tab);
   const activeTab = resolveSheetTab(
-    picked && picked.from === requested ? picked.tab : requested,
+    pickStands ? picked.tab : requested,
     availableTabs,
   );
   const selectTab = (next: SheetTab) => {
@@ -211,7 +220,10 @@ export function PlayerCharacterSheet({
   const panelClass = (candidate: SheetTab, base: string) =>
     activeTab === candidate ? base : `${base} hidden`;
   // A carousel fills the Cards area; other tabs scroll inside it.
-  const carouselPanel = "flex min-h-0 min-w-0 flex-1 flex-col";
+  // On a phone the panel is the one vertical scroller: its cards keep a
+  // minimum height instead of shrinking to what is left of the screen.
+  const carouselPanel =
+    "flex min-h-0 min-w-0 flex-1 flex-col max-[900px]:overflow-y-auto";
   const scrollPanel = "min-h-0 min-w-0 flex-1 sheet-fixed:overflow-y-auto";
 
   const rest = restControl ?? (
@@ -275,7 +287,7 @@ export function PlayerCharacterSheet({
       </section>
       <section {...panelProps("vault")} className={panelClass("vault", carouselPanel)}>
         {/* The card workspace portals the Vault carousel in here. */}
-        <div id={SHEET_VAULT_SLOT_ID} className="flex min-h-0 flex-1 flex-col" />
+        <div id={SHEET_VAULT_SLOT_ID} className="flex min-h-0 flex-1 flex-col max-[900px]:flex-none" />
       </section>
       {hasCompanion ? (
         <section

@@ -73,6 +73,10 @@ export type {
   EvaluationContext,
 } from "@/lib/card-runtime/evaluation";
 export {
+  deriveCardExperienceBonuses,
+  type CardExperienceBonus,
+} from "@/lib/card-runtime/experience-bonuses";
+export {
   deriveCardAttackProfiles,
   resolveWeaponAttackWithCards,
 } from "@/lib/card-runtime/attack-profiles";

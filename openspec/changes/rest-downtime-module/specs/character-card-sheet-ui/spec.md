@@ -54,3 +54,41 @@ The Character Sheet SHALL NOT render a card action for an ordinary Agility, Stre
 #### Scenario: Sage-Touched prepares its doubled roll
 - **WHEN** the player inspects Sage-Touched with four Sage cards in the Loadout
 - **THEN** the card offers Agility and Instinct, and confirming one opens the dice interface with a Duality Roll prepared at double that trait
+
+## ADDED Requirements
+
+### Requirement: A two-position state is one switch on its card
+A card SHALL show a state with two positions (a Boolean toggle, or a mode with exactly two options) as one switch with the state's label, and SHALL NOT also offer a button or a selector that moves the same state. The controls SHALL be derived from the feature's declarations by one shared rule and SHALL NOT depend on the card's identity:
+
+- When exactly one action sets the switch on and also applies a cost, a limited use, or another owned state, and it needs no amount, choice, alternative, or dice, turning the switch on SHALL run that action atomically. The switch SHALL show the action's fixed cost while it is off, and when the action is unavailable it SHALL be marked unavailable and name the specific reason as text. The card SHALL NOT offer that action as a separate control.
+- An action whose only effect is to move the switch, alone or with table guidance that changes no state the Sheet holds, SHALL NOT be offered: the switch replaces it.
+- When turning the switch on for free is itself a declared action, when more than one action turns it on, or when no action does, turning it on SHALL be a plain change of the state, and any other action keeps its own control.
+- Turning the switch off SHALL always be a plain change of the state and SHALL NOT restore a use or refund a cost. A limited use spent by turning a switch on SHALL keep its own editable mark.
+
+#### Scenario: Switch with a cost
+- **WHEN** a Galapa character's Retracted switch is off
+- **THEN** the switch shows 1 Stress, turning it on marks 1 Stress and sets Retracted, and the card offers no separate Retract control
+
+#### Scenario: Switch with a limited use
+- **WHEN** a Guardian turns the Unstoppable switch on with its use available
+- **THEN** the mode is on, the die is 1, and the once-per-Long-Rest use is marked; the card shows the switch, the die, and the use mark, and no Become Unstoppable control
+
+#### Scenario: Use already spent
+- **WHEN** the Unstoppable use is marked and the switch is off
+- **THEN** the switch is unavailable and names the spent use; after the player clears the use mark the switch can be turned on
+
+#### Scenario: Turning a switch off
+- **WHEN** the player turns a switch off whose activation spent Hope or a use
+- **THEN** only the state changes; the Hope and the use mark are unchanged
+
+#### Scenario: Action that only moves the switch
+- **WHEN** a Rogue card with the Cloaked mode is shown
+- **THEN** the card shows the Cloaked switch and offers no Become Cloaked or Reveal control
+
+#### Scenario: More than one way to turn it on
+- **WHEN** a Primal Origin Mastery card is shown
+- **THEN** the Charged switch is a plain change, and charging with Hope keeps its own control
+
+#### Scenario: Restriction named on the switch
+- **WHEN** a Druid in Beastform has a Domain spell whose switch runs an action
+- **THEN** the switch is unavailable and names the Beastform restriction

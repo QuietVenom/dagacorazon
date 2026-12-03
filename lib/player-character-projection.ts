@@ -12,6 +12,7 @@ import {
   resolveOriginalCardFeatures,
   type CharacterCardInstance,
   type MixedAncestryComposition,
+  deriveCardExperienceBonuses,
 } from "@/lib/card-runtime";
 import type { ResolvedCard } from "@/lib/card-types";
 import {
@@ -619,6 +620,7 @@ export function projectPlayerCharacterRecord(
       selection.classCardInstanceId ? [selection.classCardInstanceId] : [],
     ),
   );
+  const cardExperienceBonuses = deriveCardExperienceBonuses(runtimeCards);
   const resolvedCards = runtimeCards.map((instance) =>
     resolveCharacterCard(instance, language, secondaryClassInstanceIds),
   );
@@ -790,7 +792,11 @@ export function projectPlayerCharacterRecord(
           experience.modifier +
           (completeAdvancementModifiers(record, assessment).experiences[
             experience.id
-          ] ?? 0),
+          ] ?? 0) +
+          // Permanent bonuses chosen on a card (Master of The Craft).
+          cardExperienceBonuses
+            .filter((bonus) => bonus.experienceId === experience.id)
+            .reduce((total, bonus) => total + bonus.bonus, 0),
       })),
       features: activeFeatures(
         runtimeCards,

@@ -9,11 +9,11 @@ import { getCard } from "@/lib/card-catalog";
 import { createCharacterCardInstance, mutateCardState } from "@/lib/card-runtime";
 
 describe("CharacterCardsPanel actions and rolls", () => {
-  it("offers Advance Unstoppable with no damage recorded and no trigger confirmation", () => {
-    const guardian = createCharacterCardInstance({ id: "guardian", definitionId: "class.guardian", location: { kind: "always" } });
-    guardian.states["unstoppable.unstoppable"] = { kind: "mode", value: "active" };
-    const resolved = getCard("class.guardian", "en");
-    if (!resolved) throw new Error("Missing Guardian card");
+  it("offers an action that answers a roll with no roll recorded and no trigger confirmation", () => {
+    // Strange Patterns follows a Duality Roll the Sheet may never have seen.
+    const guardian = createCharacterCardInstance({ id: "wizard", definitionId: "class.wizard", location: { kind: "always" } });
+    const resolved = getCard("class.wizard", "en");
+    if (!resolved) throw new Error("Missing Wizard card");
     const markup = renderToStaticMarkup(
       <CharacterCardsPanel
         language="en" character={projectPlayerCharacterRecord(createTestPlayerCharacterRecord(), "en", { equipment: createTestPlayerCharacterDefinitions().equipment }).character}
@@ -22,7 +22,7 @@ describe("CharacterCardsPanel actions and rolls", () => {
         onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
       />,
     );
-    const control = markup.split("Advance Unstoppable")[1]?.split("</fieldset>")[0] ?? "";
+    const control = markup.split("Resolve Strange Pattern")[1]?.split("</fieldset>")[0] ?? "";
     expect(markup).not.toContain("I confirm the trigger occurred");
     expect(markup).not.toContain("activation condition is not met");
     expect(control).not.toContain("Confirm the required triggering event and values.");
@@ -47,7 +47,8 @@ describe("CharacterCardsPanel actions and rolls", () => {
     expect(markup).toContain("Rally Die");
     expect(markup).toContain("Feature Roll");
     expect(markup).toContain("1d8");
-    expect(markup).toContain("Rally: 0/1 used");
+    expect(markup).toContain('aria-label="Rally: use 1 of 1"');
+    expect(markup).toContain("Per session");
     expect(markup).not.toContain("Rally Dice:");
     expect(markup).not.toContain("Spend Rally On");
   });

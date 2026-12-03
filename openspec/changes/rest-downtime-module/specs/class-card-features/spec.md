@@ -1,15 +1,19 @@
 ## MODIFIED Requirements
 
 ### Requirement: Guardian features automate self-owned defensive state
-Frontline Tank SHALL spend 3 Hope to clear up to 2 marked Armor Slots. Unstoppable SHALL activate once per Long Rest with its level-appropriate step die, add its current value to a linked owner damage roll or report it for the player when no roll is linked, reduce incoming physical damage severity for the owner, and end when the step would exceed its maximum, the scene ends, or any rest completes. The die SHALL advance only when the player invokes Advance Unstoppable; the Sheet SHALL NOT require a damage roll or ask what it marked; Restrained and Vulnerable immunity SHALL remain visible guidance until the sheet owns condition state.
+Frontline Tank SHALL spend 3 Hope to clear up to 2 marked Armor Slots. Unstoppable SHALL expose one action, Become Unstoppable, which turns the mode on, sets its level-appropriate step die to 1, and marks its once-per-Long-Rest use. The die SHALL advance only when the player advances it with the die's own correction control; the Sheet SHALL NOT require a damage roll or ask what it marked. Unstoppable SHALL end when the step would exceed its maximum, when the player turns the mode off with the mode's own control, when the scene ends, or when any rest completes. The die's bonus to damage rolls, the reduced severity of incoming physical damage, and the Restrained and Vulnerable immunity change no state the Sheet holds: they SHALL remain complete official text with the die's current value visible, and SHALL NOT be offered as actions. Unstoppable SHALL NOT offer a separate action that only repeats the die's or the mode's own control.
 
 #### Scenario: Damage roll alone does not advance Unstoppable
-- **WHEN** the Guardian completes an outgoing damage roll but does not invoke Advance Unstoppable
+- **WHEN** the Guardian completes an outgoing damage roll but does not advance the Unstoppable Die
 - **THEN** the Unstoppable Die and all card state remain unchanged
 
 #### Scenario: Unstoppable advances after damage
-- **WHEN** the Guardian invokes Advance Unstoppable with no damage roll recorded in the app and the die is below its maximum
+- **WHEN** the Guardian advances the Unstoppable Die with its control, with no damage roll recorded in the app and the die below its maximum
 - **THEN** the Unstoppable Die advances by one without storing or mutating the target
+
+#### Scenario: Unstoppable offers one action
+- **WHEN** the Guardian card is shown on the Sheet
+- **THEN** Unstoppable offers Become Unstoppable only, beside its mode, its die, and its use, each correctable with its own control
 
 #### Scenario: Unstoppable exceeds its maximum
 - **WHEN** a qualifying advance would exceed the Unstoppable Die maximum

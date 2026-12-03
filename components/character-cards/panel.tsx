@@ -67,6 +67,8 @@ export function CharacterCardsWorkspace({
   const [vaultHomebrewOnly, setVaultHomebrewOnly] = useState(false);
   // Homebrew: the add module, and the card waiting for a removal confirmation.
   const [homebrewPickerOpen, setHomebrewPickerOpen] = useState(false);
+  const [vaultFiltersOpen, setVaultFiltersOpen] = useState(false);
+  const vaultFiltersId = useId();
   const [homebrewRemoval, setHomebrewRemoval] = useState<string | null>(null);
   const removalOpener = useRef<Element | null>(null);
   const removalTitleId = useId();
@@ -260,7 +262,12 @@ export function CharacterCardsWorkspace({
           extraControls={
             beastform && entry.instance.definitionId === "class.druid" ? (
               beastformControls
-            ) : homebrew && zone === "vault" && isHomebrew(entry.instance.id) ? (
+            ) : homebrew &&
+              isHomebrew(entry.instance.id) &&
+              // In the Vault, or where a card that cannot be vaulted lives.
+              (zone === "vault" ||
+                (entry.card.family === "domain" &&
+                  !entry.card.loadoutPolicy.vaultable)) ? (
               <CardActionButton
                 key="homebrew-remove"
                 aria-haspopup="dialog"
@@ -303,8 +310,70 @@ export function CharacterCardsWorkspace({
     );
     const filterLabelClass =
       "font-display text-[11px] font-bold uppercase tracking-[0.14em] text-gold";
+    const vaultFilters = (
+      <>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span aria-hidden="true" className={filterLabelClass}>
+                      {t(copy.subDomain, language)}
+                    </span>
+                    <PillGroup
+                      size="sm"
+                      label={t(copy.vaultFilterDomain, language)}
+                      value={domainFilter}
+                      onChange={setVaultDomain}
+                      options={[
+                        { value: "all", label: t(copy.vaultAll, language) },
+                        ...vaultDomains.map((domain) => ({
+                          value: domain as string,
+                          label: domain as string,
+                        })),
+                      ]}
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span aria-hidden="true" className={filterLabelClass}>
+                      {t(copy.vaultLevel, language)}
+                    </span>
+                    <PillGroup
+                      size="sm"
+                      label={t(copy.vaultFilterLevel, language)}
+                      value={levelFilter}
+                      onChange={setVaultLevel}
+                      options={[
+                        { value: 0, label: t(copy.vaultAll, language) },
+                        ...vaultLevels.map((level) => ({
+                          value: level,
+                          label: String(level),
+                        })),
+                      ]}
+                    />
+                  </div>
+                  {vaultHasHomebrew ? (
+                    <PillGroup
+                      size="sm"
+                      label={t(copy.vaultFilterSource, language)}
+                      value={homebrewFilter ? "homebrew" : "all"}
+                      onChange={(value) =>
+                        setVaultHomebrewOnly(value === "homebrew")
+                      }
+                      options={[
+                        { value: "all", label: t(copy.vaultAll, language) },
+                        { value: "homebrew", label: t(copy.homebrew, language) },
+                      ]}
+                    />
+                  ) : null}
+                </>
+    );
+    // What the folded phone row reports as applied.
+    const activeVaultFilters = [
+      ...(domainFilter !== "all" ? [String(domainFilter)] : []),
+      ...(levelFilter !== 0
+        ? [t(copy.footerLevel, language).replace("{level}", String(levelFilter))]
+        : []),
+      ...(homebrewFilter ? [t(copy.homebrew, language)] : []),
+    ];
     return (
-      <div className="flex min-h-0 flex-1 flex-col gap-2.5">
+      <div className="flex min-h-0 flex-1 flex-col gap-2.5 max-[900px]:flex-none">
         <CardWorkspaceFeedback
           language={language}
           notice={notice}
@@ -360,60 +429,45 @@ export function CharacterCardsWorkspace({
               language,
             )}
             leading={
-              vault.length > 0 ? (
+              vault.length === 0 ? undefined : (
+                // On a phone the filters fold into one row, so the cards keep
+                // the height: the row names what is applied while it is shut.
+                // From 901 px they are always in view and the row is hidden.
                 <>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span aria-hidden="true" className={filterLabelClass}>
-                      {t(copy.subDomain, language)}
+                  <button
+                    type="button"
+                    aria-expanded={vaultFiltersOpen}
+                    aria-controls={vaultFiltersId}
+                    onClick={() => setVaultFiltersOpen((open) => !open)}
+                    className="flex min-h-11 items-center gap-2 rounded-[10px] border border-gold-dim px-3 text-sm text-gold hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright min-[901px]:hidden"
+                  >
+                    <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em]">
+                      {t(copy.vaultFilters, language)}
                     </span>
-                    <PillGroup
-                      size="sm"
-                      label={t(copy.vaultFilterDomain, language)}
-                      value={domainFilter}
-                      onChange={setVaultDomain}
-                      options={[
-                        { value: "all", label: t(copy.vaultAll, language) },
-                        ...vaultDomains.map((domain) => ({
-                          value: domain as string,
-                          label: domain as string,
-                        })),
-                      ]}
-                    />
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span aria-hidden="true" className={filterLabelClass}>
-                      {t(copy.vaultLevel, language)}
+                    <span className="text-ash">
+                      {activeVaultFilters.length > 0
+                        ? activeVaultFilters.join(" · ")
+                        : t(copy.vaultAll, language)}
                     </span>
-                    <PillGroup
-                      size="sm"
-                      label={t(copy.vaultFilterLevel, language)}
-                      value={levelFilter}
-                      onChange={setVaultLevel}
-                      options={[
-                        { value: 0, label: t(copy.vaultAll, language) },
-                        ...vaultLevels.map((level) => ({
-                          value: level,
-                          label: String(level),
-                        })),
-                      ]}
-                    />
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                      className={`size-4 flex-none transition-transform ${vaultFiltersOpen ? "rotate-180" : ""}`}
+                    >
+                      <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                  <div
+                    id={vaultFiltersId}
+                    className={`min-[901px]:contents max-[900px]:basis-full max-[900px]:flex-col max-[900px]:gap-2 ${
+                      vaultFiltersOpen ? "max-[900px]:flex" : "max-[900px]:hidden"
+                    }`}
+                  >
+                    {vaultFilters}
                   </div>
-                  {vaultHasHomebrew ? (
-                    <PillGroup
-                      size="sm"
-                      label={t(copy.vaultFilterSource, language)}
-                      value={homebrewFilter ? "homebrew" : "all"}
-                      onChange={(value) =>
-                        setVaultHomebrewOnly(value === "homebrew")
-                      }
-                      options={[
-                        { value: "all", label: t(copy.vaultAll, language) },
-                        { value: "homebrew", label: t(copy.homebrew, language) },
-                      ]}
-                    />
-                  ) : null}
                 </>
-              ) : undefined
+              )
             }
             trailing={
               // Beside the tabs on a desktop; in this row on a phone.

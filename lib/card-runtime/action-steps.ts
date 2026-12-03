@@ -22,6 +22,7 @@ import {
   definitionFor,
   resolveEffectiveCardFeatures,
   resolveAvailableSpellcastTraits,
+  hasFoundationCard,
 } from "@/lib/card-runtime/collection";
 import {
   firstUnmetCondition,
@@ -228,7 +229,11 @@ export function executeActionSteps(input: {
       if (mechanic.trait === "spellcast") {
         const available = resolveAvailableSpellcastTraits(character, cards);
         if (available.length === 0) {
-          throw new CardActionError("missing-character-context");
+          // Nothing the player can complete: no Foundation names a Spellcast
+          // trait (a Spell held by a class that has none).
+          throw new CardActionError(
+            hasFoundationCard(cards) ? "no-spellcast-trait" : "missing-character-context",
+          );
         }
         const resolvedStats = resolvePlayerCharacterStatsWithCards(character, cards);
         if (!resolvedStats.spellcastRolls.available) {

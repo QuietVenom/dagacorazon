@@ -1295,11 +1295,26 @@
       "features": [
         {
           "id": "main",
-          "mechanicalCoverage": "manual",
-          "states": [],
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "experience-bonus",
+              "kind": "experienceBonus",
+              "label": "Permanent Experience Bonus",
+              "tiers": [
+                {
+                  "count": 1,
+                  "bonus": 3
+                },
+                {
+                  "count": 2,
+                  "bonus": 2
+                }
+              ]
+            }
+          ],
           "mechanics": [],
-          "actions": [],
-          "manualReason": "TODO(character-sheet-advanced-experience-benefits): select one +3 or two +2 Experience bonuses from the permanent Vault card and project them through the advanced Character Sheet."
+          "actions": []
         }
       ]
     },

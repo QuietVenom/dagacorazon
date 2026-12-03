@@ -84,6 +84,11 @@ export function applyCardLifecycleEvent(
             next = { kind: state.kind, value: Math.max(state.minimum ?? 0, current.value - transition.amount) };
           } else {
             if (!options.character) continue;
+            // A gain (tokens placed, dice rolled) belongs to a card in play:
+            // "Vault cards are inactive and do not influence play" (SRD,
+            // Loadout & Vault). Refreshes and clears above still run, so a
+            // vaulted card never keeps a spent use past its rest.
+            if (!isCardInstanceActive(instance)) continue;
             const source = { ...instance, states };
             const context: EvaluationContext = {
               character: options.character,
