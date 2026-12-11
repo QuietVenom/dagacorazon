@@ -1,5 +1,20 @@
 ## MODIFIED Requirements
 
+### Requirement: Warrior features automate persistent player modifiers
+No Mercy SHALL spend 3 Hope and add +1 to the character's attack rolls until the next rest. Attack of Opportunity SHALL remain visible player/GM-resolved rules text because its movement, target, damage, and success choices are not Character Sheet state. Combat Training SHALL apply its bonus equal to the character's Level as an always-on modifier of physical damage: the Sheet SHALL add it to every physical damage it shows or rolls (a weapon, a Beastform attack, a card's physical Damage Roll), SHALL NOT add it to magic damage, and SHALL NOT offer a control to apply it.
+
+#### Scenario: Combat Training modifies physical damage
+- **WHEN** a Level 10 Warrior has a physical weapon whose damage is d10+3
+- **THEN** the weapon's damage reads with one flat modifier of +13 and the card offers no Combat Training control
+
+#### Scenario: Combat Training leaves magic damage alone
+- **WHEN** the same Warrior equips a weapon that deals magic damage
+- **THEN** its damage does not include the Level
+
+#### Scenario: Warrior uses Attack of Opportunity
+- **WHEN** an adversary attempts to leave Melee range
+- **THEN** the Character Sheet creates no adversary target or result and the player and GM resolve the reaction from the visible feature text
+
 ### Requirement: Guardian features automate self-owned defensive state
 Frontline Tank SHALL spend 3 Hope to clear up to 2 marked Armor Slots. Unstoppable SHALL expose one action, Become Unstoppable, which turns the mode on, sets its level-appropriate step die to 1, and marks its once-per-Long-Rest use. The die SHALL advance only when the player advances it with the die's own correction control; the Sheet SHALL NOT require a damage roll or ask what it marked. Unstoppable SHALL end when the step would exceed its maximum, when the player turns the mode off with the mode's own control, when the scene ends, or when any rest completes. The die's bonus to damage rolls, the reduced severity of incoming physical damage, and the Restrained and Vulnerable immunity change no state the Sheet holds: they SHALL remain complete official text with the die's current value visible, and SHALL NOT be offered as actions. Unstoppable SHALL NOT offer a separate action that only repeats the die's or the mode's own control.
 

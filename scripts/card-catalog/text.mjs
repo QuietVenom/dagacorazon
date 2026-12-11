@@ -63,7 +63,10 @@ export function bulletFeatures(text, pattern = /^- \*\*([^*\n]+?):\*\*\s*/gm) {
   const matches = [...text.matchAll(pattern)];
   return matches.map((match, index) => ({
     name: match[1].trim(),
-    rulesText: clean(text.slice(match.index + match[0].length, matches[index + 1]?.index ?? text.length)),
+    // A list item's indented continuation lines are source wrapping, not
+    // line breaks; a nested list item keeps its own line.
+    rulesText: clean(text.slice(match.index + match[0].length, matches[index + 1]?.index ?? text.length))
+      .replace(/\n[ \t]+(?![-*+]\s)(?=\S)/g, " "),
     index: match.index,
   }));
 }

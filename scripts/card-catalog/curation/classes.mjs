@@ -260,9 +260,10 @@ override("class.warrior", "combat-training", {
   mechanicalCoverage: "partial",
   states: [],
   mechanics: [
-    { id: "physical-damage-bonus", kind: "rollModifier", rollType: "damage", operation: "add", value: reference("level"), appliesTo: "triggeringRoll" },
+    // Always on: the Sheet adds it to every physical damage it shows.
+    { id: "physical-damage-bonus", kind: "statModifier", stat: "physicalDamageRolls", operation: "add", value: reference("level") },
   ],
-  actions: [{ id: "combat-training-damage", trigger: { kind: "roll", rollType: "damage", timing: "unresolved" }, selections: [], steps: [{ mechanicId: "physical-damage-bonus", role: "effect" }] }],
+  actions: [],
 });
 
 override("class.wizard", "hope-not-this-time", {

@@ -542,7 +542,11 @@ describe("curated Class feature runtime", () => {
       character: character({ hope: 3 }), cards: [warrior], sourceInstanceId: "warrior",
       featureId: "hope-no-mercy", actionId: "no-mercy",
     });
-    expect(deriveActiveCardModifiers(activated.character, activated.cards)).toEqual([
+    const temporary = (cards: typeof activated.cards) =>
+      deriveActiveCardModifiers(activated.character, cards).filter(
+        (modifier) => modifier.stat === "attackRolls",
+      );
+    expect(temporary(activated.cards)).toEqual([
       expect.objectContaining({
         stat: "attackRolls", value: 1,
         source: {
@@ -552,7 +556,15 @@ describe("curated Class feature runtime", () => {
       }),
     ]);
     const rested = completeShortRest(activated.cards, activated.character);
-    expect(deriveActiveCardModifiers(activated.character, rested)).toEqual([]);
+    expect(temporary(rested)).toEqual([]);
+    // Combat Training is always on: the Level, for physical damage only.
+    expect(deriveActiveCardModifiers(activated.character, rested)).toEqual([
+      expect.objectContaining({
+        stat: "physicalDamageRolls",
+        value: 1, // the test character is Level 1
+        source: expect.objectContaining({ featureId: "combat-training" }),
+      }),
+    ]);
   });
 
   it("tracks independent Foundation uses and applies owned resources", () => {

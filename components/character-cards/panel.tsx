@@ -10,7 +10,7 @@ import { HomebrewCardPicker } from "@/components/character-cards/homebrew-card-p
 import { FloatingDialog } from "@/components/ui/floating-dialog";
 import { FloatingModule } from "@/components/ui/floating-module";
 import { PillGroup } from "@/components/ui/primitives";
-import { classifyCard, type CardFeatureGroup } from "@/lib/card-feature-groups";
+import { orderFeatureCards } from "@/lib/card-feature-groups";
 import { ManageDomainLoadoutButton } from "@/components/domain-loadout/manager";
 import { Fragment, useId, useMemo, useRef, useState } from "react";
 import { BeastformControl } from "@/components/character-cards/beastform-control";
@@ -107,15 +107,8 @@ export function CharacterCardsWorkspace({
       instance.location.kind === "always" ||
       isCardPresentedAsOwnedFeature(instance),
   );
-  // Most useful in play first: cards to operate, then reminders, then
-  // cards whose bonuses are already in the numbers.
-  const alwaysByGroup = (group: CardFeatureGroup) =>
-    always.filter(({ card }) => classifyCard(card.features) === group);
-  const orderedAlways = [
-    ...alwaysByGroup("actionable"),
-    ...alwaysByGroup("reminder"),
-    ...alwaysByGroup("passive"),
-  ];
+  // Ancestry, Community, Class, Subclass cards as obtained, then the rest.
+  const orderedAlways = orderFeatureCards(always, ({ card }) => card.family);
   const perfectRecallAvailable = cards.some((candidate) => {
     const use =
       candidate.definitionId ===

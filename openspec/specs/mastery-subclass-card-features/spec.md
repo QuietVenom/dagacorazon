@@ -3,9 +3,7 @@
 ## Purpose
 
 Define the explicit curation, deterministic amplification, player-owned state, executable costs, and intentional manual boundaries for Mastery Subclass Card features.
-
 ## Requirements
-
 ### Requirement: Every Mastery feature is explicitly curated
 The catalog SHALL include the 24 features from the 18 Mastery Subclass Cards and SHALL explicitly classify each feature as `structured`, `partial`, or intentional `manual` in a generator-verified audit table. Every classification SHALL be reviewed against the canonical SRD and the explicit-confirmation, player-owned-state, no-adversary boundary, and every intentional `manual` SHALL record a rationale.
 
@@ -25,7 +23,7 @@ Undaunted SHALL add +3 to the character's damage thresholds and Ascendant SHALL 
 - **THEN** the sourced Feature Roll resolves as `1d10` and reverts to the level-based die size when the card is inactive
 
 ### Requirement: Owned Mastery modes never store external identity
-Nemesis SHALL spend 2 Hope to enter a player-owned Prioritized mode that clears at the next rest, allows only one activation at a time, and offers a confirmed Hope/Fear swap on the owner's linked attack roll. Arcane Charge SHALL enter a player-owned Charged mode only after the player confirms taking magic damage or spends 2 Hope, SHALL clear at rest, and SHALL offer a confirmed +10 transform of the owner's linked damage roll or a guidance instruction for the reaction Difficulty. Vanishing Act SHALL mark 1 Stress to enter the owned Cloaked mode with its exit conditions as confirmed events. Transcendence SHALL consume one use per Long Rest, persist exactly two selected canonical benefit IDs, and project their sourced modifiers until the next rest. No mode SHALL store an adversary, ally, or positional identity.
+Nemesis SHALL spend 2 Hope to enter a player-owned Prioritized mode that clears at the next rest, allows only one activation at a time, and offers a Hope/Fear swap that is applied to a linked attack roll or reported for the player when none is linked. Arcane Charge SHALL enter a player-owned Charged mode when the player invokes it, either as having taken magic damage or by spending 2 Hope, SHALL clear at rest, and SHALL offer a +10 that is applied to a linked damage roll or reported for the player when none is linked, or a guidance instruction for the reaction Difficulty. Vanishing Act SHALL mark 1 Stress to enter the owned Cloaked mode with its exit conditions as confirmed events. Transcendence SHALL consume one use per Long Rest, persist exactly two selected canonical benefit IDs, and project their sourced modifiers until the next rest. No mode SHALL store an adversary, ally, or positional identity.
 
 #### Scenario: Nemesis prioritizes without a target record
 - **WHEN** a Vengeance Guardian spends 2 Hope to Prioritize
@@ -52,3 +50,4 @@ Honed Expertise SHALL expose exactly one sourced `1d6` Feature Roll without pend
 #### Scenario: Sacred Resonance stays with the player
 - **WHEN** a Divine Wielder rolls Spirit Weapon damage with matching dice
 - **THEN** the sheet applies no doubling and the official rule remains visible for the player to resolve
+

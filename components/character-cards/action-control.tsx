@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Language } from "@/lib/i18n-core";
-import { t } from "@/lib/i18n-core";
+import { resourceLanguage, t } from "@/lib/i18n-core";
 import {
   evaluateCardNumericExpression,
   getCardActionAvailability,
@@ -20,6 +20,7 @@ import type {
   CardMechanic,
 } from "@/lib/card-types";
 import type { PlayerCharacterSheet } from "@/lib/player-character";
+import { getCard } from "@/lib/card-catalog";
 import { cardActionErrorText } from "@/lib/card-ui";
 import { copy, humanize } from "@/components/character-cards/copy";
 import {
@@ -136,6 +137,45 @@ export function CardActionControl({
       (mechanic.operation === "rerollSelected" ||
         mechanic.operation === "doubleSelected"),
   );
+  // What the chosen card yields, read from the steps whose amount is that
+  // card's level, so the player sees it before applying the action.
+  const selectedCardBenefits = (selectionId: string): string[] => {
+    if (!selections[selectionId]) return [];
+    const usesLevel = (expression: { kind: string; source?: string; selectionId?: string } | undefined) =>
+      expression?.kind === "reference" &&
+      expression.source === "selectedCardLevel" &&
+      expression.selectionId === selectionId;
+    const benefitContext = { character, cards, source: instance, feature, inputs, selections };
+    const resourceLabel = {
+      hope: copy.chipHope,
+      stress: copy.chipStress,
+      hp: copy.chipHp,
+      armorSlots: copy.chipArmorSlots,
+    } as const;
+    return feature.mechanics.flatMap((mechanic) => {
+      if (!chosenMechanicIds.has(mechanic.id)) return [];
+      if (mechanic.kind === "resource" && usesLevel(mechanic.amount)) {
+        const amount = resolveWhenCharacterContextAvailable(() =>
+          evaluateCardNumericExpression(mechanic.amount, benefitContext),
+        );
+        if (amount === undefined) return [];
+        const sign = mechanic.operation === "gain" ? "+" : "";
+        return [`${sign}${amount} ${t(resourceLabel[mechanic.resource], language)}`];
+      }
+      if (
+        mechanic.kind === "rollModifier" &&
+        mechanic.rollType === "damage" &&
+        usesLevel(mechanic.value)
+      ) {
+        const amount = resolveWhenCharacterContextAvailable(() =>
+          evaluateCardNumericExpression(mechanic.value, benefitContext),
+        );
+        if (amount === undefined) return [];
+        return [t(copy.selectedCardDamage, language).replace("{n}", String(amount))];
+      }
+      return [];
+    });
+  };
   const input: ExecuteCardActionInput = {
     character,
     cards,
@@ -294,11 +334,11 @@ export function CardActionControl({
             </div>
           </div>
         ) : null}
-        {action.selections.map((selection) => (
-          <label
-            key={selection.id}
-            className="text-xs text-mist sm:col-span-2"
-          >
+        {action.selections.map((selection) => {
+          const benefits = selectedCardBenefits(selection.id);
+          return (
+          <div key={selection.id} className="sm:col-span-2">
+          <label className="block text-xs text-mist">
             {t(copy.selectCard, language)}
             <select
               className="mt-1 min-h-11 w-full rounded-lg border border-edge bg-ink px-3 text-bone"
@@ -317,14 +357,32 @@ export function CardActionControl({
                     card.location.kind === "domain" &&
                     card.location.zone === selection.zone,
                 )
-                .map((card) => (
-                  <option key={card.id} value={card.id}>
-                    {card.definitionId}
-                  </option>
-                ))}
+                .map((card) => {
+                  const resolved = getCard(card.definitionId, resourceLanguage(language));
+                  const level =
+                    resolved?.family === "domain"
+                      ? ` · ${t(copy.selectedCardLevel, language).replace("{level}", String(resolved.level))}`
+                      : "";
+                  return (
+                    <option key={card.id} value={card.id}>
+                      {(resolved?.content.name ?? humanize(card.definitionId)) + level}
+                    </option>
+                  );
+                })}
             </select>
           </label>
-        ))}
+          {benefits.length > 0 ? (
+            <p
+              aria-live="polite"
+              data-selected-card-benefit
+              className="mt-2 font-display text-sm font-bold text-gold"
+            >
+              {benefits.join(" · ")}
+            </p>
+          ) : null}
+          </div>
+          );
+        })}
         {selectedDieTransform && matchingRoll ? (
           <fieldset className="sm:col-span-2">
             <legend className="text-xs text-mist">
@@ -405,6 +463,103 @@ export function CardActionControl({
                 condition: availability.condition,
                 feature,
               })}
+        </p>
+      ) : null}
+    </fieldset>
+  );
+}
+
+/**
+ * Several actions of one feature that each spend their own limited use,
+ * offered as one choice: the player picks an option and applies it.
+ */
+export function CardActionChoice({
+  language,
+  character,
+  cards,
+  instance,
+  feature,
+  actions,
+  onExecute,
+}: {
+  language: Language;
+  character: PlayerCharacterSheet;
+  cards: readonly CharacterCardInstance[];
+  instance: CharacterCardInstance;
+  feature: CardFeatureDefinition;
+  actions: readonly CardActionDefinition[];
+  onExecute: (input: ExecuteCardActionInput) => void;
+}) {
+  const options = actions.map((action) => {
+    const input: ExecuteCardActionInput = {
+      character,
+      cards,
+      sourceInstanceId: instance.id,
+      featureId: feature.id,
+      actionId: action.id,
+      selectedDice: [],
+      selections: {},
+      inputs: {},
+    };
+    const availability = getCardActionAvailability(input);
+    return {
+      action,
+      input,
+      label:
+        feature.states.find((state) => state.id === action.usageStateId)?.label ??
+        humanize(action.id),
+      reason: availability.available
+        ? undefined
+        : cardActionErrorText(availability.reason, language, {
+            condition: availability.condition,
+            feature,
+          }),
+    };
+  });
+  const [chosenId, setChosenId] = useState(
+    () => (options.find((option) => !option.reason) ?? options[0])?.action.id,
+  );
+  const chosen = options.find((option) => option.action.id === chosenId);
+  const reasonId = `${instance.id}-${feature.id}-choice-reason`;
+  return (
+    <fieldset className="rounded-lg border border-edge bg-field/70 p-3">
+      <legend className="px-1 font-display text-[10px] font-bold uppercase tracking-wider text-gold">
+        {t(copy.chooseOne, language)}
+      </legend>
+      <div className="mt-2 flex flex-col gap-2">
+        {options.map((option) => (
+          <label
+            key={option.action.id}
+            className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-edge px-3 py-2 text-sm has-checked:border-gold ${
+              option.reason ? "text-ash" : "text-bone"
+            }`}
+          >
+            <input
+              type="radio"
+              name={`${instance.id}-${feature.id}-choice`}
+              value={option.action.id}
+              checked={chosenId === option.action.id}
+              onChange={() => setChosenId(option.action.id)}
+            />
+            <span className="flex-1">{option.label}</span>
+            {option.reason ? (
+              <span className="text-xs text-ash">{t(copy.optionUsed, language)}</span>
+            ) : null}
+          </label>
+        ))}
+      </div>
+      <button
+        type="button"
+        disabled={!chosen || chosen.reason !== undefined}
+        aria-describedby={chosen?.reason ? reasonId : undefined}
+        onClick={() => chosen && onExecute(chosen.input)}
+        className="mt-3 min-h-11 rounded-lg border border-gold-dim bg-gold/10 px-4 py-2 font-display text-[10px] font-bold uppercase tracking-wider text-gold hover:bg-gold/20 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        {t(copy.execute, language)}
+      </button>
+      {chosen?.reason ? (
+        <p id={reasonId} className="mt-2 text-xs text-fear-bright" role="status">
+          {chosen.reason}
         </p>
       ) : null}
     </fieldset>

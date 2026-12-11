@@ -3,9 +3,7 @@
 ## Purpose
 
 Define the SRD-backed curation and tabletop-aid automation boundary shared by all Domain Card feature increments.
-
 ## Requirements
-
 ### Requirement: Domain curation is explicit and incremental
 The Domain catalog SHALL support one authoritative curation manifest per domain keyed by canonical card and feature identifiers. A domain SHALL count as audited only when its manifest exactly covers every feature parsed for that domain from the canonical SRD, assigns `structured`, `partial`, or intentional `manual` coverage to each feature, and supplies a nonempty rationale for every intentional `manual` feature. Unreviewed legacy fallback content SHALL NOT count as audited.
 
@@ -14,18 +12,22 @@ The Domain catalog SHALL support one authoritative curation manifest per domain 
 - **THEN** catalog generation fails with the unmatched canonical feature identifier
 
 ### Requirement: Domain automation remains a player-owned tabletop aid
-Domain features SHALL automate only deterministic current-character statistics and explicitly confirmed player-owned resources, usages, marks, modes, or sourced rolls. Official text SHALL remain the sole representation for narrative permissions, contextual advantage or disadvantage, temporary situational bonuses, ordinary generic-dice choices, movement, positioning, allies, adversaries, conditions, target selection, GM decisions, and external damage resolution.
+Domain features SHALL automate only deterministic current-character statistics and explicitly confirmed player-owned resources, usages, marks, modes, or sourced rolls. Official text SHALL remain the sole representation for narrative permissions, contextual advantage or disadvantage, temporary situational bonuses, ordinary generic-dice choices, movement, positioning, allies, adversaries, conditions, target selection, GM decisions, and external damage resolution. A temporary bonus MAY be represented only through an owner-approved, player-operated control: a manual toggle (Sage-Touched's Natural Environment) or a roll prepared from the card (Sage-Touched's doubled trait).
 
 #### Scenario: A feature grants contextual advantage
 - **WHEN** an audited Domain feature grants advantage only in a described situation
 - **THEN** the feature preserves the official rule as intentional guidance and exposes no automatic advantage state or card-specific roll control
 
 ### Requirement: Trait and weapon rolls use shared Character Sheet controls
-A Domain feature that calls for an Agility, Strength, Finesse, Instinct, Presence, or Knowledge Roll SHALL preserve the roll instruction and stated Difficulty without declaring a duplicate card roll action. A Domain feature that calls for an ordinary equipped-weapon attack SHALL use the corresponding Equipment attack control. Player-owned costs or marks surrounding either roll SHALL remain separate confirmed feature actions at the decision windows stated by the SRD.
+A Domain feature that calls for an Agility, Strength, Finesse, Instinct, Presence, or Knowledge Roll SHALL preserve the roll instruction and stated Difficulty without declaring a duplicate card roll action. A Domain feature that calls for an ordinary equipped-weapon attack SHALL use the corresponding Equipment attack control. Player-owned costs or marks surrounding either roll SHALL remain separate confirmed feature actions at the decision windows stated by the SRD. As an owner-approved exception, a feature whose rule changes how a Trait Roll is built MAY prepare that roll from its card; Sage-Touched's doubled Agility or Instinct is the reviewed case.
 
 #### Scenario: Ground Pound calls for a Strength Roll
 - **WHEN** Ground Pound is curated
 - **THEN** its feature exposes no Strength Roll card action, preserves the instruction in official text, and keeps its Hope cost and unique damage roll as separate sourced actions
+
+#### Scenario: Sage-Touched prepares a doubled roll
+- **WHEN** Sage-Touched is curated
+- **THEN** its once-per-rest action lets the player pick Agility or Instinct and requests a Duality Roll at double that trait, while its Spellcast bonus stays behind the Natural Environment toggle
 
 ### Requirement: Spell and Grimoire features own their Spellcast controls
 A Spell card's spell feature and every individual spell feature parsed from a Grimoire SHALL be eligible to expose its own sourced Spellcast Roll. When the same spell defines an attack and canonical damage, the feature SHALL expose its Spellcast attack and damage expression as one sourced spell attack profile analogous to a weapon profile. Completing either roll SHALL NOT confirm success, choose targets, apply external damage, or trigger another action automatically.
@@ -327,7 +329,7 @@ The Midnight manifest SHALL exactly cover all 21 canonical Midnight features. It
 
 #### Scenario: Midnight-Touched is active
 - **WHEN** four or more Midnight cards are in the Loadout
-- **THEN** the feature exposes Mark 1 Stress and leaves Fear replacement, Fear Die damage, qualifying success, and GM consequences in the complete official text
+- **THEN** the feature exposes its editable once-per-rest use and the Gain 1 Hope action available at 0 Hope, and leaves the GM's Fear, Fear Die damage, qualifying success, and GM consequences in the complete official text
 
 #### Scenario: Spellcharge spends selected tokens
 - **WHEN** Spellcharge has 4 current tokens and the player confirms spending 3
@@ -435,3 +437,4 @@ The Valor manifest SHALL exactly cover all 21 canonical Valor features. It SHALL
 #### Scenario: Valor is declared audited
 - **WHEN** `valor` is added to the audited-domain set
 - **THEN** generation fails unless its manifest contains exactly the 21 SRD feature identifiers and every manual feature has a nonempty rationale
+

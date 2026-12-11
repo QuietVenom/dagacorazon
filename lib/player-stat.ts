@@ -12,6 +12,7 @@ export const PLAYER_STAT_KEYS = [
   "attackRolls",
   "spellcastRolls",
   "damageRolls",
+  "physicalDamageRolls",
   "agility",
   "strength",
   "finesse",

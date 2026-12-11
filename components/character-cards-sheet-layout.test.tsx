@@ -69,7 +69,9 @@ describe("cards on the Sheet", () => {
     expect(featuresPill.getAttribute("aria-pressed")).toBe("true");
     const features = within(track("Always-active features")).getAllByRole("article");
     expect(features).toHaveLength(2);
-    expect(card("Seraph").textContent).toMatch(/Always active · 1\/2$/);
+    // Ancestry reads before Class, whatever order the record holds them in.
+    expect(card("Galapa").textContent).toMatch(/Always active · 1\/2$/);
+    expect(card("Seraph").textContent).toMatch(/Always active · 2\/2$/);
     expect(screen.queryByRole("article", { name: "Whirlwind" })).toBeNull();
   });
 

@@ -14,10 +14,9 @@ describe("card chips", () => {
     expect(fixedActionCosts(feature, action)).toEqual([{ resource: "hope", amount: 3 }]);
   });
 
-  it("never treats a triggered action as one step", () => {
-    // Strange Patterns follows a Duality Roll; the player invokes it in its floating module.
+  it("sends an action with an alternative to its floating module", () => {
+    // Strange Patterns: the player picks +1 Hope or -1 Stress.
     const { feature, action } = pick("class.wizard", "strange-patterns", "resolve-strange-pattern");
-    expect(action.trigger.kind).not.toBe("manual");
     expect(isOneStepAction(feature, action)).toBe(false);
   });
 
@@ -25,5 +24,27 @@ describe("card chips", () => {
     const { feature, action } = pick("class.bard", "rally", "rally-die");
     expect(action.trigger.kind).toBe("manual");
     expect(isOneStepAction(feature, action)).toBe(false);
+  });
+
+  it("runs a triggered action that only applies its cost from its button", () => {
+    for (const [card, featureId, actionId] of [
+      ["subclass.guardian.stalwart.foundation", "iron-will", "use-iron-will"],
+      ["subclass.bard.wordsmith.foundation", "heart-of-a-poet", "inspire-attack"],
+    ] as const) {
+      const { feature, action } = pick(card, featureId, actionId);
+      expect(action.trigger.kind).not.toBe("manual");
+      expect(isOneStepAction(feature, action)).toBe(true);
+      expect(isOneStepAction(feature, action, { rollLinked: true })).toBe(true);
+    }
+  });
+
+  it("opens the module for a dice-changing action only while a roll is linked", () => {
+    const { feature, action } = pick(
+      "subclass.sorcerer.primal-origin.foundation",
+      "manipulate-magic",
+      "double-magic-damage",
+    );
+    expect(isOneStepAction(feature, action)).toBe(true);
+    expect(isOneStepAction(feature, action, { rollLinked: true })).toBe(false);
   });
 });

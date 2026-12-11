@@ -1,7 +1,10 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { CardActionControl } from "@/components/character-cards/action-control";
+import {
+  CardActionChoice,
+  CardActionControl,
+} from "@/components/character-cards/action-control";
 import {
   CardActionButton,
   CardStateBox,
@@ -17,6 +20,7 @@ import {
 import {
   CardStateControl,
   experienceBonusSummary,
+  usePeriodCopy,
 } from "@/components/character-cards/state-control";
 import type { CharacterCardsCommands } from "@/components/character-cards/types";
 import { FloatingModule } from "@/components/ui/floating-module";
@@ -62,7 +66,8 @@ const statusClass = (on: boolean) =>
 
 /** What is open in a floating module from this card. */
 type OpenModule =
-  | { kind: "action"; feature: CardFeatureDefinition; action: CardActionDefinition }
+  | { kind: "action"; feature: CardFeatureDefinition; action: CardActionDefinition; title?: string }
+  | { kind: "useChoice"; feature: CardFeatureDefinition; actions: CardActionDefinition[]; title: string }
   | { kind: "choice"; feature: CardFeatureDefinition; state: CardStateDefinition };
 
 /**
@@ -169,23 +174,44 @@ export function SheetCardEntry({
           .join(" · ")
       : `${t(copy.footerAlways, language)} · ${place}`;
 
+  /** `name` replaces the action's own name: one control for several actions. */
   const actionLabel = (
     feature: CardFeatureDefinition,
     action: CardActionDefinition,
+    name: string = humanize(action.id),
   ) => {
     const cost = fixedActionCosts(feature, action)
       .map((item) => `${item.amount} ${t(costLabel[item.resource], language)}`)
       .join(" + ");
-    return cost ? `${humanize(action.id)} · ${cost}` : humanize(action.id);
+    return cost ? `${name} · ${cost}` : name;
   };
 
   const body: ReactNode[] = [];
   const controls: ReactNode[] = [];
   const uses: ReactNode[] = [];
   // With several limited uses on one card, each is named beside its window.
-  const usageStateCount = card.features
+  const usageStates = card.features
     .flatMap((feature) => feature.states)
-    .filter((state) => state.kind === "usage").length;
+    .filter((state) => state.kind === "usage");
+  const usageStateCount = usageStates.length;
+  // Several uses with the same window: the window is stated once, above them,
+  // so each row is only a name and its boxes.
+  const sharedUsePeriod =
+    usageStateCount > 1 &&
+    usageStates.every((state) => state.refresh === usageStates[0].refresh)
+      ? usageStates[0].refresh
+      : undefined;
+  if (sharedUsePeriod) {
+    uses.push(
+      <span
+        key="shared-use-period"
+        data-card-use-period
+        className="font-display text-[10px] font-bold uppercase leading-tight tracking-[0.12em] text-gold"
+      >
+        {t(usePeriodCopy[sharedUsePeriod], language)}
+      </span>,
+    );
+  }
 
   if (card.family === "transformation") {
     body.push(
@@ -370,7 +396,10 @@ export function SheetCardEntry({
 
     // A two-position state is one switch; the actions it replaces are not
     // offered again as buttons.
-    const switches = resolveFeatureSwitches(feature);
+    // With a roll made in the app, an action that rerolls or adds dice
+    // changes that roll: it is offered, and it opens its module.
+    const rollLinked = completedRoll?.characterId === character.id;
+    const switches = resolveFeatureSwitches(feature, { rollLinked });
     if (!inactive) {
       const visibleActions = feature.actions.filter(
         (action) =>
@@ -384,15 +413,36 @@ export function SheetCardEntry({
             action,
           })),
       );
+      // Options that each spend their own use are one control: pick and apply.
+      if (switches.useChoiceActionIds.length > 0) {
+        const title = content?.name ?? humanize(feature.id);
+        const actions = feature.actions.filter((action) =>
+          switches.useChoiceActionIds.includes(action.id),
+        );
+        controls.push(
+          <CardActionButton
+            key={`${feature.id}.use-choice`}
+            onClick={() => setOpen({ kind: "useChoice", feature, actions, title })}
+          >
+            {title} <span aria-hidden="true">›</span>
+          </CardActionButton>,
+        );
+      }
       for (const action of visibleActions) {
         const key = `${feature.id}.${action.id}`;
-        if (!isOneStepAction(feature, action)) {
+        // One control standing for several actions is named after the feature.
+        const name = switches.mergedActionIds.has(action.id)
+          ? (content?.name ?? humanize(feature.id))
+          : undefined;
+        if (!isOneStepAction(feature, action, { rollLinked })) {
           controls.push(
             <CardActionButton
               key={key}
-              onClick={() => setOpen({ kind: "action", feature, action })}
+              onClick={() =>
+                setOpen({ kind: "action", feature, action, title: name })
+              }
             >
-              {actionLabel(feature, action)} <span aria-hidden="true">›</span>
+              {actionLabel(feature, action, name)} <span aria-hidden="true">›</span>
             </CardActionButton>,
           );
           continue;
@@ -422,7 +472,7 @@ export function SheetCardEntry({
             }
             onClick={() => onExecute(input)}
           >
-            {actionLabel(feature, action)}
+            {actionLabel(feature, action, name)}
           </CardActionButton>,
         );
       }
@@ -472,6 +522,7 @@ export function SheetCardEntry({
           feature={feature}
           value={value}
           showUseLabel={usageStateCount > 1}
+          showUsePeriod={sharedUsePeriod === undefined}
           usageLimit={
             state.kind === "usage"
               ? resolveCardUsageLimit(character, cards, instance, feature, state)
@@ -551,7 +602,7 @@ export function SheetCardEntry({
       {open?.kind === "action" ? (
         <FloatingModule
           eyebrow={card.content.name}
-          title={humanize(open.action.id)}
+          title={open.title ?? humanize(open.action.id)}
           closeLabel={t(copy.moduleClose, language)}
           onClose={() => setOpen(null)}
         >
@@ -563,6 +614,27 @@ export function SheetCardEntry({
             feature={open.feature}
             action={open.action}
             completedRoll={completedRoll}
+            onExecute={(input) => {
+              onExecute(input);
+              setOpen(null);
+            }}
+          />
+        </FloatingModule>
+      ) : null}
+      {open?.kind === "useChoice" ? (
+        <FloatingModule
+          eyebrow={card.content.name}
+          title={open.title}
+          closeLabel={t(copy.moduleClose, language)}
+          onClose={() => setOpen(null)}
+        >
+          <CardActionChoice
+            language={language}
+            character={character}
+            cards={cards}
+            instance={instance}
+            feature={open.feature}
+            actions={open.actions}
             onExecute={(input) => {
               onExecute(input);
               setOpen(null);

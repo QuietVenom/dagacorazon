@@ -12,7 +12,7 @@ The catalog SHALL include the 27 features from the 18 official Foundation Subcla
 - **THEN** all 27 Foundation features have an explicit reviewed automation classification and valid declared mechanics or an intentional manual rationale
 
 ### Requirement: Bard Foundation features track uses and owned results
-Gifted Performer SHALL track each song's independent Long Rest use and apply only its self-owned Hit Point clear or Hope gain; ally and adversary consequences SHALL remain visible rules guidance. Rousing Speech SHALL track its Long Rest use without mutating allies. Heart of a Poet SHALL spend 1 Hope only after explicit confirmation of a qualifying action roll while its situational d4 remains player-managed.
+Gifted Performer SHALL track each song's independent Long Rest use and apply only its self-owned Hit Point clear or Hope gain; ally and adversary consequences SHALL remain visible rules guidance. Rousing Speech SHALL track its Long Rest use without mutating allies. Heart of a Poet SHALL spend 1 Hope only when the player invokes it, without requiring a recorded roll, while its situational d4 remains player-managed.
 
 #### Scenario: Troubadour repeats one song
 - **WHEN** the Bard has already used Relaxing Song since their last Long Rest but has not used the other songs
@@ -26,11 +26,15 @@ Elemental Incarnation SHALL preserve its exclusive selected element, entry Stres
 - **THEN** the channeling mode and its sourced threshold bonuses clear after the damage resolves
 
 ### Requirement: Guardian Foundation features apply persistent defenses and reactions
-Unwavering SHALL permanently add 1 to both damage thresholds. Iron Will SHALL expose the optional extra Armor Slot cost only for incoming physical damage while the related severity reduction remains player-managed. At Ease SHALL permanently add one Stress slot. Revenge SHALL mark 2 Stress after explicit confirmation of a qualifying successful incoming Melee attack while the attacker's Hit Point consequence remains player-managed.
+Unwavering SHALL permanently add 1 to both damage thresholds. Iron Will SHALL expose the optional extra Armor Slot cost whenever the player invokes it, without asking for the damage type, while the related severity reduction remains player-managed. At Ease SHALL permanently add one Stress slot. Revenge SHALL mark 2 Stress when the player invokes it, without asking whether the attack succeeded or its range, while the attacker's Hit Point consequence remains player-managed.
 
 #### Scenario: Iron Will lacks an Armor Slot
 - **WHEN** the Guardian cannot mark the additional Armor Slot required by Iron Will
-- **THEN** the runtime rejects that option and leaves the pending damage unchanged
+- **THEN** the runtime rejects that option, the reason names the Armor Slot, and nothing changes
+
+#### Scenario: Iron Will with no damage recorded
+- **WHEN** the Guardian invokes Iron Will with an Armor Slot available and no damage recorded in the app
+- **THEN** the additional Armor Slot is marked
 
 ### Requirement: Ranger Foundation features preserve the Companion boundary
 Companion SHALL remain `partial` because command outcomes, positioning, and narrative behavior require player and GM judgment, but it SHALL connect to the validated Ranger Companion auxiliary state owned by the Beastbound character. The Foundation feature SHALL expose the companion's canonical profile, mutable state, and confirmed player-owned actions without creating ally or adversary records. Ruthless Predator SHALL mark 1 Stress to add 1 Proficiency to a selected damage roll while the conditional target Stress remains player-managed. Path Forward SHALL remain intentional manual narrative guidance.

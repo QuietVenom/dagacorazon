@@ -143,6 +143,7 @@ export function createTestPlayerCharacter(
       attackRolls: 0,
       spellcastRolls: 0,
       damageRolls: 0,
+      physicalDamageRolls: 0,
       agility: 1,
       strength: -1,
       finesse: 0,

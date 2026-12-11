@@ -27,14 +27,21 @@ export function fixedActionCosts(
 }
 
 /**
- * A manual action whose effect is fully declared: no amount, choice,
- * alternative, roll or dice selection to provide before it applies.
+ * An action with nothing to fill in or look at before it applies: no amount,
+ * choice, alternative or dice to roll. It runs from its button, without a
+ * floating module. Its trigger does not matter: invoking the action is the
+ * player's confirmation that the rule applies.
+ *
+ * A step that changes dice (a bonus, a reroll, an added die, a Duality Dice
+ * swap) needs the module only while a roll made in the app is linked, because
+ * the module shows that roll and lets the player pick its dice. With no linked
+ * roll the step is table guidance and the button applies the owned effect.
  */
 export function isOneStepAction(
   feature: CardFeatureDefinition,
   action: CardActionDefinition,
+  options: { rollLinked?: boolean } = {},
 ): boolean {
-  if (action.trigger.kind !== "manual") return false;
   if ((action.inputs?.length ?? 0) > 0) return false;
   if (action.selections.length > 0) return false;
   if ((action.alternatives?.length ?? 0) > 0) return false;
@@ -42,6 +49,10 @@ export function isOneStepAction(
   return !feature.mechanics.some(
     (mechanic) =>
       stepIds.has(mechanic.id) &&
-      (mechanic.kind === "roll" || mechanic.kind === "rollTransform"),
+      (mechanic.kind === "roll" ||
+        (options.rollLinked === true &&
+          (mechanic.kind === "rollTransform" ||
+            mechanic.kind === "rollModifier" ||
+            mechanic.kind === "triggerMutation"))),
   );
 }

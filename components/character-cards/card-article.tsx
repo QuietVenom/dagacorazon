@@ -1,6 +1,9 @@
 "use client";
 
-import { CardActionControl } from "@/components/character-cards/action-control";
+import {
+  CardActionChoice,
+  CardActionControl,
+} from "@/components/character-cards/action-control";
 import { ChangeShapeControl } from "@/components/character-cards/change-shape";
 import {
   copy,
@@ -204,7 +207,9 @@ export function CharacterCardArticle({
               modifier.source.instanceId === instance.id &&
               modifier.source.featureId === feature.id,
           );
-          const switches = resolveFeatureSwitches(feature);
+          const switches = resolveFeatureSwitches(feature, {
+            rollLinked: completedRoll?.characterId === character.id,
+          });
           const visibleActions = feature.actions.filter(
             (action) =>
               !switches.replacedActionIds.has(action.id) &&
@@ -377,11 +382,26 @@ export function CharacterCardArticle({
                 </button>
               ) : null}
 
-              {ancestryFeatureActive && zone !== "vault" && visibleActions.length > 0 ? (
+              {ancestryFeatureActive &&
+              zone !== "vault" &&
+              (visibleActions.length > 0 || switches.useChoiceActionIds.length > 0) ? (
                 <div className="mt-4 space-y-3">
                   <p className="font-display text-[10px] font-bold uppercase tracking-wider text-gold">
                     {t(copy.actions, language)}
                   </p>
+                  {switches.useChoiceActionIds.length > 0 ? (
+                    <CardActionChoice
+                      language={language}
+                      character={character}
+                      cards={cards}
+                      instance={instance}
+                      feature={feature}
+                      actions={feature.actions.filter((action) =>
+                        switches.useChoiceActionIds.includes(action.id),
+                      )}
+                      onExecute={onExecute}
+                    />
+                  ) : null}
                   {visibleActions.map((action) => (
                     <CardActionControl
                       key={action.id}

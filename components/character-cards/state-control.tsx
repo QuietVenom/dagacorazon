@@ -218,7 +218,7 @@ export function experienceBonusSummary(
     : chosen.map((experience) => `${experience.name} +${bonus}`).join(" · ");
 }
 
-const usePeriodCopy = {
+export const usePeriodCopy = {
   rest: copy.usePerRest,
   shortRest: copy.usePerShortRest,
   longRest: copy.usePerLongRest,
@@ -239,6 +239,7 @@ export function CardUseMarks({
   language,
   label,
   showLabel,
+  showPeriod = true,
   refresh,
   used,
   limit,
@@ -249,6 +250,8 @@ export function CardUseMarks({
   label: string;
   /** Name the use beside its window: needed when a card has several. */
   showLabel: boolean;
+  /** Off when the card states the shared window once, above its uses. */
+  showPeriod?: boolean;
   refresh: keyof typeof usePeriodCopy;
   used: number;
   limit: number;
@@ -265,9 +268,12 @@ export function CardUseMarks({
     >
       <span className="min-w-0 text-right font-display text-[10px] font-bold uppercase leading-tight tracking-[0.12em] text-gold">
         {showLabel ? (
-          <span className="text-ash">{label} · </span>
+          <span className="text-ash">
+            {label}
+            {showPeriod ? " · " : ""}
+          </span>
         ) : null}
-        {period}
+        {showPeriod ? period : null}
       </span>
       <span className="flex flex-none gap-1.5">
         {Array.from({ length: limit }, (_, index) => {
@@ -311,6 +317,7 @@ export function CardStateControl({
   longRestWindowOpen,
   activation,
   showUseLabel,
+  showUsePeriod,
   onChange,
 }: {
   language: Language;
@@ -330,6 +337,8 @@ export function CardStateControl({
   activation?: { cost?: string; disabledReason?: string; onActivate: () => void };
   /** For a limited use: name it beside its window (a card with several). */
   showUseLabel?: boolean;
+  /** For a limited use: off when the card states the shared window once. */
+  showUsePeriod?: boolean;
   onChange: StateChange;
 }) {
   if (!value) return null;
@@ -350,6 +359,7 @@ export function CardStateControl({
           language={language}
           label={state.label}
           showLabel={showUseLabel ?? true}
+          showPeriod={showUsePeriod ?? true}
           refresh={state.refresh}
           used={Math.min(value.used, limit)}
           limit={limit}

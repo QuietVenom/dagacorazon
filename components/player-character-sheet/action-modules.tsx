@@ -357,6 +357,10 @@ export function ActionModule({
 }) {
   const damageReady =
     stats.proficiency.available && stats.damageRolls.available;
+  // Flat damage bonuses; the physical-only one applies to physical damage.
+  const damageBonus = (type: string) =>
+    stats.damageRolls.value +
+    (type.toLowerCase().includes("physical") ? stats.physicalDamageRolls.value : 0);
   const damageTypeLabel = (type: string) =>
     type in damageTypeCopy
       ? t(damageTypeCopy[type as keyof typeof damageTypeCopy], language)
@@ -456,7 +460,7 @@ export function ActionModule({
                     ? damageRoll(
                         stats.proficiency.value,
                         weapon.damage,
-                        stats.damageRolls.value,
+                        damageBonus(weapon.damageType),
                       )
                     : "—"
                 }
@@ -550,7 +554,7 @@ export function ActionModule({
                       ? damageRoll(
                           stats.proficiency.value,
                           activeBeastform.attack.damage,
-                          stats.damageRolls.value,
+                          damageBonus(activeBeastform.attack.damageType),
                         )
                       : "—"
                   }

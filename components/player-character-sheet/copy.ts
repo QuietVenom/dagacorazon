@@ -165,6 +165,7 @@ export const statCopy: Partial<Record<PlayerStatKey, LocalizedText>> = {
   attackRolls: { en: "Attack Rolls", es: "Tiradas de Ataque", pt: "Testes de Ataque" },
   spellcastRolls: { en: "Spellcast Rolls", es: "Tiradas de Conjuro", pt: "Testes de Conjuração" },
   damageRolls: { en: "Damage Rolls", es: "Tiradas de Daño", pt: "Rolagens de Dano" },
+  physicalDamageRolls: { en: "Physical Damage Rolls", es: "Tiradas de Daño físico", pt: "Rolagens de Dano físico" },
   proficiency: copy.proficiency,
   majorThreshold: { en: "Major Threshold", es: "Umbral Mayor", pt: "Limiar Maior" },
   severeThreshold: { en: "Severe Threshold", es: "Umbral Severo", pt: "Limiar Severo" },

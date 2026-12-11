@@ -1170,33 +1170,16 @@
           "mechanics": [
             {
               "id": "physical-damage-bonus",
-              "kind": "rollModifier",
-              "rollType": "damage",
+              "kind": "statModifier",
+              "stat": "physicalDamageRolls",
               "operation": "add",
               "value": {
                 "kind": "reference",
                 "source": "level"
-              },
-              "appliesTo": "triggeringRoll"
+              }
             }
           ],
-          "actions": [
-            {
-              "id": "combat-training-damage",
-              "trigger": {
-                "kind": "roll",
-                "rollType": "damage",
-                "timing": "unresolved"
-              },
-              "selections": [],
-              "steps": [
-                {
-                  "mechanicId": "physical-damage-bonus",
-                  "role": "effect"
-                }
-              ]
-            }
-          ]
+          "actions": []
         }
       ]
     },

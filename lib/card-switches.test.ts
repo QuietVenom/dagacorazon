@@ -7,6 +7,7 @@ const catalog = () => {
   const linked: Record<string, string> = {};
   const plain: string[] = [];
   const replaced: string[] = [];
+  const merged: Record<string, string> = {};
   for (const definition of CARD_DEFINITIONS) {
     for (const feature of definition.features) {
       const resolved = resolveFeatureSwitches(feature);
@@ -18,9 +19,12 @@ const catalog = () => {
       for (const actionId of resolved.replacedActionIds) {
         replaced.push(`${definition.id}#${actionId}`);
       }
+      for (const [kept, all] of resolved.mergedActionIds) {
+        merged[`${definition.id}#${feature.id}`] = `${kept} <= ${all.join(", ")}`;
+      }
     }
   }
-  return { linked, plain: plain.sort(), replaced: replaced.sort() };
+  return { linked, plain: plain.sort(), replaced: replaced.sort(), merged };
 };
 
 describe("two-position states are one switch on a card", () => {
@@ -72,42 +76,129 @@ describe("two-position states are one switch on a card", () => {
     `);
   });
 
-  it("replaces with the switch every action that only moves it, and each linked action", () => {
+  it("does not offer an action a state's own control performs, or one that changes nothing", () => {
     expect(catalog().replaced).toMatchInlineSnapshot(`
       [
         "ancestry.galapa#retract",
         "class.guardian#become-unstoppable",
+        "class.ranger#end-focus-to-reroll",
         "class.ranger#set-rangers-focus",
         "class.rogue#become-cloaked",
         "class.rogue#expire-dodge",
         "class.rogue#reveal",
         "class.rogue#rogues-dodge",
         "class.warrior#no-mercy",
+        "community.orderborne#use-dedicated",
+        "domain.arcana.arcana-touched#swap-duality-dice",
         "domain.arcana.cloaking-blast#become-cloaked",
+        "domain.arcana.earthquake#confirm-earthquake",
+        "domain.arcana.flight#spend-flight-token",
+        "domain.arcana.premonition#use-premonition",
         "domain.arcana.rune-ward#charge",
         "domain.arcana.sensory-projection#start-projection",
+        "domain.blade.battle-cry#battle-cry",
         "domain.blade.deadly-focus#focus-target",
         "domain.blade.frenzy#enter-frenzy",
+        "domain.blade.not-good-enough#reroll-ones-twos",
+        "domain.blade.scramble#scramble",
+        "domain.bone.signature-move#signature-move",
+        "domain.bone.strategic-approach#spend-strategy-token",
         "domain.codex.book-of-yarrow#spend-hope-and-activate",
+        "domain.grace.grace-touched#mark-armor-instead-of-stress",
         "domain.midnight.phantom-retreat#activate-retreat",
         "domain.midnight.specter-of-the-dark#mark-stress-and-become-spectral",
+        "domain.sage.towering-stalk#conjure-stalk",
         "domain.splendor.life-ward#activate-life-ward",
+        "domain.splendor.mending-touch#use-enhanced-mending",
         "domain.splendor.overwhelming-aura#activate-aura",
+        "domain.splendor.reassurance#use-reassurance",
         "domain.splendor.shield-aura#activate-shield-aura",
         "domain.splendor.smite#charge-smite",
+        "domain.splendor.splendor-touched#substitute-damage",
+        "domain.valor.bold-presence#avoid-condition",
+        "domain.valor.critical-inspiration#use-critical-inspiration",
         "domain.valor.full-surge#activate-full-surge",
         "domain.valor.hold-the-line#activate-hold-the-line",
+        "subclass.bard.troubadour.foundation#perform-epic-song",
+        "subclass.bard.troubadour.foundation#perform-heartbreaking-song",
+        "subclass.bard.troubadour.foundation#perform-relaxing-song",
+        "subclass.bard.wordsmith.foundation#give-rousing-speech",
+        "subclass.bard.wordsmith.foundation#inspire-spellcast",
+        "subclass.bard.wordsmith.foundation#inspire-trait",
+        "subclass.bard.wordsmith.specialization#encourage-ally",
+        "subclass.druid.warden-of-the-elements.specialization#assume-aura",
         "subclass.guardian.vengeance.mastery#end-prioritized",
         "subclass.guardian.vengeance.mastery#prioritize",
+        "subclass.guardian.vengeance.mastery#swap-against-prioritized",
         "subclass.rogue.nightwalker.foundation#shadow-step",
         "subclass.rogue.nightwalker.mastery#end-vanish",
         "subclass.rogue.nightwalker.mastery#vanish",
+        "subclass.rogue.nightwalker.specialization#adrenaline-damage-bonus",
+        "subclass.rogue.syndicate.specialization#call-contact",
         "subclass.seraph.winged-sentinel.foundation#take-flight",
+        "subclass.sorcerer.elemental-origin.foundation#elemental-damage",
         "subclass.sorcerer.elemental-origin.mastery#become-transcendent",
+        "subclass.sorcerer.primal-origin.foundation#manipulate-magic",
         "subclass.sorcerer.primal-origin.mastery#charge-from-magic-damage",
         "subclass.sorcerer.primal-origin.mastery#empower-damage",
         "subclass.sorcerer.primal-origin.mastery#raise-reaction-difficulty",
+        "subclass.sorcerer.primal-origin.specialization#swap-ally-duality",
+        "subclass.warrior.call-of-the-slayer.foundation#spend-slayer-die-attack",
+        "subclass.warrior.call-of-the-slayer.foundation#spend-slayer-die-damage",
+        "subclass.warrior.call-of-the-slayer.foundation#store-slayer-die",
+        "subclass.warrior.call-of-the-slayer.specialization#reroll-slayer-ones",
         "transformation.werewolf#enter-wolf-form",
+      ]
+    `);
+  });
+
+  it("offers once the actions of a feature that have the same owned effect", () => {
+    expect(catalog().merged).toMatchInlineSnapshot(`
+      {
+        "subclass.bard.wordsmith.foundation#heart-of-a-poet": "inspire-attack <= inspire-attack, inspire-spellcast, inspire-trait",
+        "subclass.sorcerer.elemental-origin.foundation#elementalist": "elemental-action <= elemental-action, elemental-damage",
+        "subclass.sorcerer.primal-origin.foundation#manipulate-magic": "double-magic-damage <= manipulate-magic, double-magic-damage",
+      }
+    `);
+  });
+
+  it("offers as one choice the actions that each spend their own use", () => {
+    const choices = CARD_DEFINITIONS.flatMap((definition) =>
+      definition.features.flatMap((feature) => {
+        const ids = resolveFeatureSwitches(feature).useChoiceActionIds;
+        return ids.length > 0 ? [`${definition.id}#${feature.id}: ${ids.join(", ")}`] : [];
+      }),
+    );
+    expect(choices).toEqual([
+      "subclass.bard.troubadour.foundation#gifted-performer: perform-relaxing-song, perform-epic-song, perform-heartbreaking-song",
+    ]);
+  });
+
+  it("offers a dice-changing action again while a roll made in the app is linked", () => {
+    const offered = (rollLinked: boolean) => {
+      const ids: string[] = [];
+      for (const definition of CARD_DEFINITIONS) {
+        for (const feature of definition.features) {
+          const { replacedActionIds } = resolveFeatureSwitches(feature, { rollLinked });
+          for (const action of feature.actions) {
+            if (!replacedActionIds.has(action.id)) ids.push(`${definition.id}#${action.id}`);
+          }
+        }
+      }
+      return new Set(ids);
+    };
+    const without = offered(false);
+    const back = [...offered(true)].filter((id) => !without.has(id)).sort();
+    expect(back).toMatchInlineSnapshot(`
+      [
+        "class.ranger#end-focus-to-reroll",
+        "domain.arcana.arcana-touched#swap-duality-dice",
+        "domain.blade.not-good-enough#reroll-ones-twos",
+        "domain.grace.grace-touched#mark-armor-instead-of-stress",
+        "subclass.guardian.vengeance.mastery#swap-against-prioritized",
+        "subclass.sorcerer.primal-origin.foundation#manipulate-magic",
+        "subclass.warrior.call-of-the-slayer.foundation#spend-slayer-die-attack",
+        "subclass.warrior.call-of-the-slayer.foundation#spend-slayer-die-damage",
       ]
     `);
   });

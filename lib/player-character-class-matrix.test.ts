@@ -294,11 +294,13 @@ describe("class-specific progression", () => {
     const bonus = feature("class.warrior", "combat-training").mechanics.find(
       (mechanic) => mechanic.id === "physical-damage-bonus",
     );
+    // Always on, and only for physical damage: the Sheet adds it itself.
     expect(bonus).toMatchObject({
-      kind: "rollModifier",
-      rollType: "damage",
+      kind: "statModifier",
+      stat: "physicalDamageRolls",
       value: { kind: "reference", source: "level" },
     });
+    expect(feature("class.warrior", "combat-training").actions).toEqual([]);
   });
 
   it("Wizard: only School of Knowledge declares Domain grants, one per tier", () => {

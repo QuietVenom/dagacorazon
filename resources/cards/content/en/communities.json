@@ -10,7 +10,7 @@
         {
           "id": "privilege",
           "name": "Privilege",
-          "rulesText": "You have advantage on rolls to consort with\n  nobles, negotiate prices, or leverage your reputation to get what you want."
+          "rulesText": "You have advantage on rolls to consort with nobles, negotiate prices, or leverage your reputation to get what you want."
         }
       ]
     },
@@ -22,7 +22,7 @@
         {
           "id": "well-read",
           "name": "Well-Read",
-          "rulesText": "You have advantage on rolls that involve the\n  history, culture, or politics of a prominent person or place."
+          "rulesText": "You have advantage on rolls that involve the history, culture, or politics of a prominent person or place."
         }
       ]
     },
@@ -34,7 +34,7 @@
         {
           "id": "dedicated",
           "name": "Dedicated",
-          "rulesText": "Record three sayings or values your upbringing\n  instilled in you. Once per rest, when you describe how you're embodying one of\n  these principles through your current action, you can roll a d20 as your Hope\n  Die."
+          "rulesText": "Record three sayings or values your upbringing instilled in you. Once per rest, when you describe how you're embodying one of these principles through your current action, you can roll a d20 as your Hope Die."
         }
       ]
     },
@@ -46,7 +46,7 @@
         {
           "id": "steady",
           "name": "Steady",
-          "rulesText": "You have advantage on rolls to traverse dangerous\n  cliffs and ledges, navigate harsh environments, and use your survival knowledge."
+          "rulesText": "You have advantage on rolls to traverse dangerous cliffs and ledges, navigate harsh environments, and use your survival knowledge."
         }
       ]
     },
@@ -58,7 +58,7 @@
         {
           "id": "know-the-tide",
           "name": "Know the Tide",
-          "rulesText": "You can sense the ebb and flow of life.\n  When you roll with Fear, place a token on your community card. You can hold a\n  number of tokens equal to your level. Before you make an action roll, you can\n  spend any number of these tokens to gain a +1 bonus to the roll for each token\n  spent. At the end of each session, clear all unspent tokens."
+          "rulesText": "You can sense the ebb and flow of life. When you roll with Fear, place a token on your community card. You can hold a number of tokens equal to your level. Before you make an action roll, you can spend any number of these tokens to gain a +1 bonus to the roll for each token spent. At the end of each session, clear all unspent tokens."
         }
       ]
     },
@@ -70,7 +70,7 @@
         {
           "id": "scoundrel",
           "name": "Scoundrel",
-          "rulesText": "You have advantage on rolls to negotiate with\n  criminals, detect lies, or find a safe place to hide."
+          "rulesText": "You have advantage on rolls to negotiate with criminals, detect lies, or find a safe place to hide."
         }
       ]
     },
@@ -82,7 +82,7 @@
         {
           "id": "low-light-living",
           "name": "Low-Light Living",
-          "rulesText": "When you're in an area with low light\n  or heavy shadow, you have advantage on rolls to hide, investigate, or perceive\n  details within that area."
+          "rulesText": "When you're in an area with low light or heavy shadow, you have advantage on rolls to hide, investigate, or perceive details within that area."
         }
       ]
     },
@@ -94,7 +94,7 @@
         {
           "id": "nomadic-pack",
           "name": "Nomadic Pack",
-          "rulesText": "Add a Nomadic Pack to your inventory. Once\n  per session, you can spend a Hope to reach into this pack and pull out a mundane\n  item that's useful to your situation. Work with the GM to figure out what item\n  you take out."
+          "rulesText": "Add a Nomadic Pack to your inventory. Once per session, you can spend a Hope to reach into this pack and pull out a mundane item that's useful to your situation. Work with the GM to figure out what item you take out."
         }
       ]
     },
@@ -106,7 +106,7 @@
         {
           "id": "lightfoot",
           "name": "Lightfoot",
-          "rulesText": "Your movement is naturally silent. You have\n  advantage on rolls to move without being heard."
+          "rulesText": "Your movement is naturally silent. You have advantage on rolls to move without being heard."
         }
       ]
     }

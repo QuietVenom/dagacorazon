@@ -232,6 +232,8 @@ function projectStats(
   values.attackRolls = available(0);
   values.spellcastRolls = available(0);
   values.damageRolls = available(0);
+  // Added only to damage whose type is physical (Combat Training).
+  values.physicalDamageRolls = available(0);
 
   for (const trait of [
     "agility",

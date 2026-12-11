@@ -111,7 +111,7 @@ The Cards area SHALL present the tabs "Domain & Features", "Inventory", "Details
 - **THEN** Features is still selected
 
 ### Requirement: Cards are shown complete in carousels
-Domain Cards in the Loadout, always-active features, equipped items, inventory items, and Vault cards SHALL each be shown as a full card in a horizontal carousel. A card SHALL show a decorative watermark, its source or kind, its name, its complete official text, its controls, and a footer that ends with its position and the total. The watermark SHALL be an original drawing and SHALL NOT be an official domain symbol. Each active card and feature SHALL appear in exactly one carousel, and no feature SHALL be repeated as a separate list. A carousel SHALL scroll horizontally with snap positions, SHALL have previous and next controls that move one card, SHALL be operable by keyboard, SHALL return to its start when its list changes, SHALL respect reduced-motion preferences, and SHALL NOT cause the page to scroll horizontally. The Domain & Features tab SHALL offer the sub-categories Domain and Features, and the Inventory tab Equipped and Inventory, each with the number of cards it holds. The Sheet SHALL NOT have an inspector pane or a review mode.
+Domain Cards in the Loadout, always-active features, equipped items, inventory items, and Vault cards SHALL each be shown as a full card in a horizontal carousel. The always-active cards SHALL be ordered Ancestry, Community, Class, Subclass cards in the order they were obtained, then every other always-active card in the order it arrived. A card SHALL show a decorative watermark, its source or kind, its name, its complete official text, its controls, and a footer that ends with its position and the total. The watermark SHALL be an original drawing and SHALL NOT be an official domain symbol. Each active card and feature SHALL appear in exactly one carousel, and no feature SHALL be repeated as a separate list. A carousel SHALL scroll horizontally with snap positions, SHALL have previous and next controls that move one card, SHALL be operable by keyboard, SHALL return to its start when its list changes, SHALL respect reduced-motion preferences, and SHALL NOT cause the page to scroll horizontally. The Domain & Features tab SHALL offer the sub-categories Domain and Features, and the Inventory tab Equipped and Inventory, each with the number of cards it holds. The Sheet SHALL NOT have an inspector pane or a review mode.
 
 #### Scenario: Read a card
 - **WHEN** the player looks at a Loadout card
@@ -125,6 +125,10 @@ Domain Cards in the Loadout, always-active features, equipped items, inventory i
 - **WHEN** a character has eight always-active features
 - **THEN** the Features carousel holds eight cards, the count reads eight, and no other part of the Sheet lists them
 
+#### Scenario: Features read in a fixed order
+- **WHEN** the Features carousel shows a character's always-active cards
+- **THEN** they read Ancestry, Community, Class, then the Subclass cards in the order they were obtained, then any other always-active card in the order it arrived
+
 #### Scenario: Passive feature
 - **WHEN** a feature has no action and no state
 - **THEN** it is shown as a card with its text and no controls
@@ -134,11 +138,15 @@ Domain Cards in the Loadout, always-active features, equipped items, inventory i
 - **THEN** the track shows the first Features card
 
 ### Requirement: Card actions and state are operated on the card
-A card SHALL show every action its definition declares as a control on the card. Activating an action is the player's confirmation: an action with a fixed cost and no further input SHALL run when activated, applying the cost within the resolved bounds. An action that needs an amount, a choice between options, or other input SHALL open a floating module that collects it, and nothing SHALL be applied until the player completes it there. A roll action SHALL open the shared dice interface. Every state a card declares (use marks, bounded counters, tokens, stored dice, step dice, modes, toggles, reminder notes) SHALL be shown on the card and SHALL be correctable there within its runtime bounds; a state of an active card SHALL NOT be static text. An action on a card that cannot be used now SHALL be dimmed and SHALL carry its specific reason as a description and a tooltip; activating it SHALL apply nothing and SHALL report that reason as a red toast, so the player learns what to do first without the card spending space on it. Other controls that cannot be used (a stepper at its bound, a confirmation inside a floating module) SHALL be disabled with their reason as text. The reasons SHALL be only those the Sheet owns. No action SHALL ask the player to confirm that its trigger occurred. The actions, costs, bounds, and results SHALL be the ones the card runtime already provides.
+A card SHALL show every action its definition declares as a control on the card. Activating an action is the player's confirmation: an action with a fixed cost and no further input SHALL run when activated, applying the cost within the resolved bounds. This holds whatever trigger the action declares: a floating module SHALL NOT open only to confirm an action that has nothing to fill in. An action that needs an amount, a choice between options, dice to roll, or other input SHALL open a floating module that collects it, and nothing SHALL be applied until the player completes it there. An action whose steps change dice SHALL open its floating module only while a roll made in the app is linked, because the module shows that roll; with no linked roll it runs when activated. A roll action SHALL open the shared dice interface. Every state a card declares (use marks, bounded counters, tokens, stored dice, step dice, modes, toggles, reminder notes) SHALL be shown on the card and SHALL be correctable there within its runtime bounds; a state of an active card SHALL NOT be static text. An action on a card that cannot be used now SHALL be dimmed and SHALL carry its specific reason as a description and a tooltip; activating it SHALL apply nothing and SHALL report that reason as a red toast, so the player learns what to do first without the card spending space on it. Other controls that cannot be used (a stepper at its bound, a confirmation inside a floating module) SHALL be disabled with their reason as text. The reasons SHALL be only those the Sheet owns. No action SHALL ask the player to confirm that its trigger occurred. The actions, costs, bounds, and results SHALL be the ones the card runtime already provides.
 
 #### Scenario: Fixed cost runs with one press
 - **WHEN** the player activates "Mark Stress" on a card that needs nothing else
 - **THEN** one Stress is marked and the State module shows the new value
+
+#### Scenario: Triggered action with only a cost
+- **WHEN** the player activates an action that declares a trigger and only a fixed cost, such as Iron Will or Heart of a Poet
+- **THEN** the cost is applied at once and no floating module opens
 
 #### Scenario: Unavailable cost
 - **WHEN** the same control is shown with every Stress slot marked

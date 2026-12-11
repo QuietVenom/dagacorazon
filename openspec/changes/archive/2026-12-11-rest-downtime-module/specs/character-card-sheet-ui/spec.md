@@ -23,13 +23,6 @@ The UI SHALL enable a card action whenever the runtime reports that its player-o
 - **WHEN** an action reports a roll change that was not applied to a linked roll
 - **THEN** the UI shows that instruction with the action's result in the active language
 
-### Requirement: Card UI does not fabricate trigger context
-The Character Sheet SHALL NOT invent placeholder ranges, outcomes, damage, targets, or attack results, and SHALL NOT need them: a card action is submitted without trigger context unless a roll made in the app is linked to it or the action defines a value for the player to enter. A missing trigger context SHALL NOT make an action unavailable.
-
-#### Scenario: Action applies on a successful attack
-- **WHEN** no completed attack exists in the app and the player confirms the action
-- **THEN** the action is submitted with no attack context and applies its player-owned effect
-
 ### Requirement: Character Sheet presents corrected Class controls
 The Character Sheet SHALL expose the Bard's single level/card-upgraded Rally Die with a correctable once-per-session use, preserve Rally destinations and outcomes as official guidance, expose Prayer Dice as an editable pool of stored dice with no per-destination actions, enforce the Long Rest change window for Strange Patterns, and offer corrected Class actions without asking the player to confirm their trigger. Generic card controls SHALL be reused when they can express the behavior accessibly.
 
@@ -57,6 +50,13 @@ The Character Sheet SHALL NOT render a card action for an ordinary Agility, Stre
 
 ## ADDED Requirements
 
+### Requirement: Card UI submits actions without trigger context
+The Character Sheet SHALL NOT invent placeholder ranges, outcomes, damage, targets, or attack results, and SHALL NOT need them: a card action is submitted without trigger context unless a roll made in the app is linked to it or the action defines a value for the player to enter. A missing trigger context SHALL NOT make an action unavailable.
+
+#### Scenario: Action applies on a successful attack
+- **WHEN** no completed attack exists in the app and the player confirms the action
+- **THEN** the action is submitted with no attack context and applies its player-owned effect
+
 ### Requirement: A two-position state is one switch on its card
 A card SHALL show a state with two positions (a Boolean toggle, or a mode with exactly two options) as one switch with the state's label, and SHALL NOT also offer a button or a selector that moves the same state. The controls SHALL be derived from the feature's declarations by one shared rule and SHALL NOT depend on the card's identity:
 
@@ -64,6 +64,34 @@ A card SHALL show a state with two positions (a Boolean toggle, or a mode with e
 - An action whose only effect is to move the switch, alone or with table guidance that changes no state the Sheet holds, SHALL NOT be offered: the switch replaces it.
 - When turning the switch on for free is itself a declared action, when more than one action turns it on, or when no action does, turning it on SHALL be a plain change of the state, and any other action keeps its own control.
 - Turning the switch off SHALL always be a plain change of the state and SHALL NOT restore a use or refund a cost. A limited use spent by turning a switch on SHALL keep its own editable mark.
+
+The same shared rule SHALL decide which of a feature's other actions a card offers:
+
+- An action whose only owned effect is to move a counter, a pool, or a step die by one SHALL NOT be offered: that state's own `−/+` performs it.
+- An action that changes no state the Sheet holds SHALL NOT be offered, and an action whose only owned effect is to mark its limited use SHALL NOT be offered: the use's own check box performs it.
+- Actions of one feature with the same owned effect SHALL be offered as one control named after the feature.
+- A step that changes dice (a reroll, an added or doubled die, a Duality Dice swap) SHALL count as owned only while a roll made in the app is linked; an action removed only for lack of a linked roll SHALL be offered again while one is linked.
+- An action that applies a player-owned cost SHALL keep its control even when the rest of its rule is applied by hand.
+
+#### Scenario: Action that repeats a pool's control
+- **WHEN** a Call of the Slayer card is shown with no roll linked
+- **THEN** it shows the Slayer Dice pool with its `−/+` and Convert Slayer Dice To Hope, and no Store or Spend Slayer Die control
+
+#### Scenario: Action that only marks its use
+- **WHEN** a card's action changes nothing but its once-per-rest use
+- **THEN** the card shows the use as a check box and offers no button for it
+
+#### Scenario: Same cost, several cases
+- **WHEN** a Wordsmith card with Heart of a Poet is shown
+- **THEN** it offers one control that spends 1 Hope, named after the feature, instead of one per kind of roll
+
+#### Scenario: Dice-changing action with a linked roll
+- **WHEN** a damage roll made in the app is linked and the character has Not Good Enough
+- **THEN** its reroll action is offered and lists the eligible dice
+
+#### Scenario: Cost-only action
+- **WHEN** a Stalwart card with Iron Will is shown
+- **THEN** it keeps its control that marks 1 Armor Slot
 
 #### Scenario: Switch with a cost
 - **WHEN** a Galapa character's Retracted switch is off
@@ -92,3 +120,34 @@ A card SHALL show a state with two positions (a Boolean toggle, or a mode with e
 #### Scenario: Restriction named on the switch
 - **WHEN** a Druid in Beastform has a Domain spell whose switch runs an action
 - **THEN** the switch is unavailable and names the Beastform restriction
+
+### Requirement: Uses that are options of one feature are one choice
+When a feature declares two or more manual actions that each spend their own limited use and need no amount, selection, alternative, or dice, the card SHALL offer them as one control named after the feature. That control SHALL open a floating module listing every option, including one whose only owned effect is its use, mark an option whose use is spent, and apply the chosen option on confirmation. Limited uses of one card that share a refresh window SHALL state that window once above their check boxes.
+
+#### Scenario: Three songs, one control
+- **WHEN** a Troubadour Foundation card is shown
+- **THEN** it offers one Gifted Performer control and no button per song, and its three uses read under one "per long rest" heading
+
+#### Scenario: Applying an option
+- **WHEN** the player opens that control, picks Heartbreaking Song, and confirms
+- **THEN** one Hope is gained and only the Heartbreaking Song use is marked
+
+### Requirement: A card selection shows the card and what it yields
+An action that asks the player to select a Domain Card SHALL list each card by its name and Level. When a step of the action depends on the selected card's Level, the module SHALL show the resulting amount as soon as a card is selected and before the action is applied.
+
+#### Scenario: Channel Raw Power
+- **WHEN** a Sorcerer opens Channel For Hope and selects a Level 8 card
+- **THEN** the selector reads the card's name with "Level 8" and the module shows "+8 Hope" before Execute
+
+### Requirement: The manager's Vault is ordered and filterable
+The Loadout and Vault manager SHALL list Vault cards by Domain, then Level, then name, wherever it is opened from, and SHALL offer a Domain filter and a Level filter built from the cards the Vault holds. A filter SHALL only hide rows; it SHALL NOT change what a move does.
+
+#### Scenario: Filtering the Vault
+- **WHEN** the player sets Domain to Arcana and Level to 2
+- **THEN** only the Arcana Level 2 cards of the Vault are listed
+
+## REMOVED Requirements
+
+### Requirement: Card UI does not fabricate trigger context
+**Reason**: Its scenario made an action unavailable when no completed attack existed in the app. A card action is never blocked by context the Sheet cannot know.
+**Migration**: Replaced by "Card UI submits actions without trigger context": the Sheet still invents no context, and a missing context no longer makes an action unavailable.

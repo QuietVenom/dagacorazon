@@ -5,9 +5,7 @@
 Define the regression boundary that protects curated card catalog, runtime,
 persistence, and reusable UI contracts without treating the provisional
 Character Sheet as final acceptance.
-
 ## Requirements
-
 ### Requirement: Curated catalog blocks have exhaustive regression coverage
 The regression suite SHALL verify the exact canonical feature coverage,
 source references, mechanical coverage classifications, and reviewed curation
@@ -66,8 +64,12 @@ markup, CSS positioning, or the final Character Sheet composition.
 - **THEN** the UI submits the canonical card command and preserves the accessible label, displayed bound, and remaining correction paths
 
 #### Scenario: An action is unavailable
-- **WHEN** current resources, usage, state, or context make a card action invalid
-- **THEN** the UI prevents activation and exposes a visible recoverable reason without fabricating missing game context
+- **WHEN** current resources, usage, or Sheet-owned state make a card action invalid
+- **THEN** the UI prevents activation and exposes a visible, specific, recoverable reason
+
+#### Scenario: A triggered action with no game context
+- **WHEN** an action whose rule applies on a roll, an attack, or damage is rendered with no such event in the app
+- **THEN** the UI allows activation and shows no text asking the player to confirm the trigger
 
 ### Requirement: Regression completion uses the full stable-contract gate
 The card mechanics regression SHALL pass catalog verification, the complete
@@ -90,3 +92,4 @@ that work under `TODO(player-character-sheet-final-regression-qa)`.
 #### Scenario: Stable card regression is documented as complete
 - **WHEN** the stable catalog, runtime, persistence, component UI, and verification gates have passed
 - **THEN** the mechanics TODO is marked complete while the final Character Sheet regression TODO remains pending in Post-funcionalidad
+

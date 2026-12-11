@@ -86,6 +86,14 @@ const copy = {
   locked: { en: "fixed", es: "fija", pt: "fixa" },
   level: { en: "L{level}", es: "N{level}", pt: "N{level}" },
   close: { en: "Close", es: "Cerrar", pt: "Fechar" },
+  filterDomain: { en: "Domain", es: "Dominio", pt: "Domínio" },
+  filterLevel: { en: "Level", es: "Nivel", pt: "Nível" },
+  filterAll: { en: "All", es: "Todos", pt: "Todos" },
+  noMatch: {
+    en: "No Vault card matches these filters.",
+    es: "Ninguna carta de la Bóveda coincide con estos filtros.",
+    pt: "Nenhuma carta do Cofre corresponde a estes filtros.",
+  },
 } as const;
 
 interface Entry {
@@ -163,6 +171,8 @@ export function DomainLoadoutManager({
   const [dragOver, setDragOver] = useState<DomainZone | null>(null);
   const [message, setMessage] = useState("");
   const [usePerfectRecall, setUsePerfectRecall] = useState(false);
+  const [vaultDomain, setVaultDomain] = useState("all");
+  const [vaultLevel, setVaultLevel] = useState(0);
 
   const entries = domainEntries(cards, language);
   const selected = entries.find((entry) => entry.instance.id === selectedId);
@@ -275,6 +285,32 @@ export function DomainLoadoutManager({
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)]">
             {(["loadout", "vault"] as const).map((zone) => {
               const inZone = entries.filter((entry) => entry.zone === zone);
+              // The Vault always reads by Domain, then Level, then name.
+              const vaultSorted = [...inZone].sort(
+                (left, right) =>
+                  left.card.domain.localeCompare(right.card.domain) ||
+                  left.card.level - right.card.level ||
+                  left.card.content.name.localeCompare(right.card.content.name),
+              );
+              const domains = [...new Set(vaultSorted.map((entry) => entry.card.domain))];
+              const levels = [...new Set(vaultSorted.map((entry) => entry.card.level))].sort(
+                (left, right) => left - right,
+              );
+              // A filter whose value left the Vault falls back to "all".
+              const domainFilter = domains.includes(vaultDomain as (typeof domains)[number])
+                ? vaultDomain
+                : "all";
+              const levelFilter = levels.includes(vaultLevel) ? vaultLevel : 0;
+              const shown =
+                zone === "loadout"
+                  ? inZone
+                  : vaultSorted.filter(
+                      (entry) =>
+                        (domainFilter === "all" || entry.card.domain === domainFilter) &&
+                        (levelFilter === 0 || entry.card.level === levelFilter),
+                    );
+              const filterClass =
+                "mt-1 min-h-11 w-full rounded-lg border border-edge bg-ink px-2 text-sm text-bone focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright";
               return (
                 <section
                   key={zone}
@@ -307,13 +343,47 @@ export function DomainLoadoutManager({
                         : inZone.length}
                     </span>
                   </h3>
-                  {inZone.length === 0 ? (
+                  {zone === "vault" && inZone.length > 1 ? (
+                    <div data-vault-filters className="mt-3 grid grid-cols-2 gap-2">
+                      <label className="text-xs text-mist">
+                        {t(copy.filterDomain, language)}
+                        <select
+                          className={filterClass}
+                          value={domainFilter}
+                          onChange={(event) => setVaultDomain(event.target.value)}
+                        >
+                          <option value="all">{t(copy.filterAll, language)}</option>
+                          {domains.map((domain) => (
+                            <option key={domain} value={domain}>
+                              {domain}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="text-xs text-mist">
+                        {t(copy.filterLevel, language)}
+                        <select
+                          className={filterClass}
+                          value={levelFilter}
+                          onChange={(event) => setVaultLevel(Number(event.target.value))}
+                        >
+                          <option value={0}>{t(copy.filterAll, language)}</option>
+                          {levels.map((level) => (
+                            <option key={level} value={level}>
+                              {level}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
+                  ) : null}
+                  {shown.length === 0 ? (
                     <p className="mt-3 rounded-[10px] border border-dashed border-edge p-3 text-sm text-mist">
-                      {t(copy.empty, language)}
+                      {t(inZone.length === 0 ? copy.empty : copy.noMatch, language)}
                     </p>
                   ) : (
                     <ul className="mt-3 space-y-2">
-                      {inZone.map((entry) => {
+                      {shown.map((entry) => {
                         const isSelected = entry.instance.id === selectedId;
                         return (
                           <li key={entry.instance.id}>

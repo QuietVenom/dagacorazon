@@ -42,15 +42,19 @@ Evolution SHALL spend 3 Hope, record the selected temporary trait bonus, and ent
 - **THEN** the Beastform mode and Evolution trait bonus are cleared while marked Armor Slots remain unchanged
 
 ### Requirement: Guardian features automate self-owned defensive state
-Frontline Tank SHALL spend 3 Hope to clear up to 2 marked Armor Slots. Unstoppable SHALL activate once per Long Rest with its level-appropriate step die, add its current value to an explicitly connected owner damage roll, reduce incoming physical damage severity for the owner, and end when the step would exceed its maximum, the scene ends, or any rest completes. The die SHALL advance only after the player confirms that a qualifying damage roll marked at least one target Hit Point; Restrained and Vulnerable immunity SHALL remain visible guidance until the sheet owns condition state.
+Frontline Tank SHALL spend 3 Hope to clear up to 2 marked Armor Slots. Unstoppable SHALL expose one action, Become Unstoppable, which turns the mode on, sets its level-appropriate step die to 1, and marks its once-per-Long-Rest use. The die SHALL advance only when the player advances it with the die's own correction control; the Sheet SHALL NOT require a damage roll or ask what it marked. Unstoppable SHALL end when the step would exceed its maximum, when the player turns the mode off with the mode's own control, when the scene ends, or when any rest completes. The die's bonus to damage rolls, the reduced severity of incoming physical damage, and the Restrained and Vulnerable immunity change no state the Sheet holds: they SHALL remain complete official text with the die's current value visible, and SHALL NOT be offered as actions. Unstoppable SHALL NOT offer a separate action that only repeats the die's or the mode's own control.
 
 #### Scenario: Damage roll alone does not advance Unstoppable
-- **WHEN** the Guardian completes an outgoing damage roll but does not confirm that it marked at least one target Hit Point
+- **WHEN** the Guardian completes an outgoing damage roll but does not advance the Unstoppable Die
 - **THEN** the Unstoppable Die and all card state remain unchanged
 
 #### Scenario: Unstoppable advances after damage
-- **WHEN** the Guardian confirms that the connected damage roll marked at least one target Hit Point and the die is below its maximum
+- **WHEN** the Guardian advances the Unstoppable Die with its control, with no damage roll recorded in the app and the die below its maximum
 - **THEN** the Unstoppable Die advances by one without storing or mutating the target
+
+#### Scenario: Unstoppable offers one action
+- **WHEN** the Guardian card is shown on the Sheet
+- **THEN** Unstoppable offers Become Unstoppable only, beside its mode, its die, and its use, each correctable with its own control
 
 #### Scenario: Unstoppable exceeds its maximum
 - **WHEN** a qualifying advance would exceed the Unstoppable Die maximum
@@ -61,10 +65,10 @@ Frontline Tank SHALL spend 3 Hope to clear up to 2 marked Armor Slots. Unstoppab
 - **THEN** the Unstoppable mode ends and its step die resets to its initial face
 
 ### Requirement: Ranger features combine player automation with external targets
-Hold Them Off SHALL spend 3 Hope only after the player confirms a qualifying successful weapon attack and SHALL leave additional adversary attacks to player and GM resolution. Ranger's Focus SHALL spend 1 Hope through an explicit feature workflow and store only the owner's active Focus mode after the player confirms success; the focused creature SHALL not be identified or persisted. The explicit reroll option MAY transform the owner's linked failed attack roll only after the player confirms it was against their Focus.
+Hold Them Off SHALL spend 3 Hope only when the player invokes it, without requiring a recorded attack, and SHALL leave additional adversary attacks to player and GM resolution. Ranger's Focus SHALL spend 1 Hope through an explicit feature workflow and store only the owner's active Focus mode when the player invokes it; the focused creature SHALL not be identified or persisted. The explicit reroll option SHALL end Focus when invoked; it SHALL transform a linked attack roll when one exists and otherwise report the reroll for the player to make.
 
 #### Scenario: Ranger activates Hold Them Off
-- **WHEN** the Ranger confirms a successful weapon attack and spends 3 Hope
+- **WHEN** the Ranger invokes Hold Them Off with no attack recorded in the app and spends 3 Hope
 - **THEN** no additional adversary target, attack, damage, or condition state is created
 
 #### Scenario: Successful roll does not automatically create Focus
@@ -72,8 +76,12 @@ Hold Them Off SHALL spend 3 Hope only after the player confirms a qualifying suc
 - **THEN** Hope and Focus state remain unchanged
 
 #### Scenario: Ranger ends Focus to reroll
-- **WHEN** the Ranger confirms a failed attack was against their Focus and chooses to end the feature
+- **WHEN** the Ranger chooses to end Focus to reroll and an attack roll made in the app is linked
 - **THEN** Focus clears and a sourced replacement Duality Roll is returned without a persisted target
+
+#### Scenario: Ranger ends Focus with physical dice
+- **WHEN** the Ranger chooses to end Focus to reroll and no roll is linked
+- **THEN** Focus clears and the reroll is reported for the player to make
 
 ### Requirement: Rogue features track temporary defense and contextual damage
 Rogue's Dodge SHALL spend 3 Hope and add +2 Evasion until the next successful incoming attack or the next rest. Cloaked SHALL expose a player-controlled contextual mode and SHALL remain partial because visibility cannot be verified.
@@ -83,19 +91,23 @@ Rogue's Dodge SHALL spend 3 Hope and add +2 Evasion until the next successful in
 - **THEN** that attack resolves against the increased Evasion and the sourced modifier expires afterward
 
 ### Requirement: Seraph features manage Prayer Dice and partial ally effects
-Life Support SHALL spend 3 Hope after confirmation and SHALL leave the ally Hit Point clear as unresolved guidance. Prayer Dice SHALL generate and store session-start d4 results using the resolved Spellcast trait count, allow selected stored values to modify the owner's linked roll or incoming damage or to gain Hope, and clear unspent results at session end. Applying a Prayer Die to an ally SHALL remain unresolved guidance and SHALL not create ally state.
+Life Support SHALL spend 3 Hope after confirmation and SHALL leave the ally Hit Point clear as unresolved guidance. Prayer Dice SHALL generate and store session-start d4 results using the resolved Spellcast trait count and SHALL clear unspent results at session end. The stored dice SHALL be the feature's only control: the player removes the die they spend and adds or removes dice to correct the pool, within its resolved capacity. The feature SHALL declare no action: adding a spent die's value to a roll, reducing incoming damage, gaining Hope, and aiding an ally SHALL remain in the official text, and the player applies them by hand with the Sheet's ordinary controls.
+
+#### Scenario: Seraph spends a Prayer Die
+- **WHEN** the Seraph removes one stored Prayer Die
+- **THEN** that exact stored value leaves the pool and Hope, Stress, Hit Points, and every roll are unchanged
 
 #### Scenario: Seraph gains Hope from a Prayer Die
-- **WHEN** the Seraph spends one stored Prayer Die to gain Hope
-- **THEN** that exact stored value is consumed and Hope increases by that value up to capacity
+- **WHEN** the Seraph spends a die to gain Hope
+- **THEN** the player removes the die and raises Hope by its value with the Hope control, within the Hope maximum
 
-#### Scenario: Seraph applies Prayer Die to own roll
-- **WHEN** the Seraph spends a selected stored Prayer Die on a valid linked owner roll
-- **THEN** the runtime returns a sourced transformed result and consumes exactly that stored value
+#### Scenario: Seraph corrects the pool
+- **WHEN** a die was removed by mistake
+- **THEN** the player can add a die of that value back, up to the pool's resolved capacity
 
-#### Scenario: Seraph aids an ally with Prayer Die
-- **WHEN** the Seraph chooses an ally application
-- **THEN** the stored value is consumed only after confirmation and the ally consequence remains a visible unresolved instruction
+#### Scenario: No Prayer Dice actions
+- **WHEN** the Seraph card is inspected
+- **THEN** it shows the official text and the stored dice, and no action to apply a die to a roll, to damage, to Hope, or to an ally
 
 ### Requirement: Sorcerer features execute rolls and card movement where owned
 Volatile Magic SHALL spend 3 Hope to reroll selected dice from the character's qualifying magic attack damage roll. Arcane Sense SHALL remain manual. Minor Illusion SHALL request its Difficulty 10 Spellcast Roll and return the illusion consequence as partial. Channel Raw Power SHALL be usable once per Long Rest, move one eligible Domain Card from Loadout to Vault, and apply the selected Hope gain or sourced spell damage bonus based on card level.
@@ -109,11 +121,15 @@ Volatile Magic SHALL spend 3 Hope to reroll selected dice from the character's q
 - **THEN** neither the card movement, usage, Hope, nor damage enhancement is applied
 
 ### Requirement: Warrior features automate persistent player modifiers
-No Mercy SHALL spend 3 Hope and add +1 to the character's attack rolls until the next rest. Attack of Opportunity SHALL remain visible player/GM-resolved rules text because its movement, target, damage, and success choices are not Character Sheet state. Combat Training SHALL continue to apply its deterministic player-owned physical damage bonus.
+No Mercy SHALL spend 3 Hope and add +1 to the character's attack rolls until the next rest. Attack of Opportunity SHALL remain visible player/GM-resolved rules text because its movement, target, damage, and success choices are not Character Sheet state. Combat Training SHALL apply its bonus equal to the character's Level as an always-on modifier of physical damage: the Sheet SHALL add it to every physical damage it shows or rolls (a weapon, a Beastform attack, a card's physical Damage Roll), SHALL NOT add it to magic damage, and SHALL NOT offer a control to apply it.
 
 #### Scenario: Combat Training modifies physical damage
-- **WHEN** the Warrior resolves a physical damage roll
-- **THEN** the result includes a sourced bonus equal to the character's current level
+- **WHEN** a Level 10 Warrior has a physical weapon whose damage is d10+3
+- **THEN** the weapon's damage reads with one flat modifier of +13 and the card offers no Combat Training control
+
+#### Scenario: Combat Training leaves magic damage alone
+- **WHEN** the same Warrior equips a weapon that deals magic damage
+- **THEN** its damage does not include the Level
 
 #### Scenario: Warrior uses Attack of Opportunity
 - **WHEN** an adversary attempts to leave Melee range
@@ -127,8 +143,8 @@ Not This Time SHALL spend 3 Hope after explicit confirmation and SHALL leave the
 - **THEN** exactly 3 Hope is spent while the adversary attack or damage roll remains entirely GM-owned
 
 #### Scenario: Strange Patterns matches a Duality Die
-- **WHEN** either die of a resolved Duality Roll equals the selected number
-- **THEN** the Wizard may apply exactly one offered Hope-gain or Stress-clear result for that roll
+- **WHEN** the Wizard invokes Strange Patterns, with or without a roll made in the app
+- **THEN** exactly one chosen Hope-gain or Stress-clear result is applied within its bounds, and the Sheet does not check the dice
 
 #### Scenario: Strange Patterns number changes outside Long Rest
 - **WHEN** the player attempts to change the selected number without a Long Rest change window
@@ -140,3 +156,4 @@ The Character Sheet SHALL derive and display the character's canonical Tier from
 #### Scenario: Rogue consults Sneak Attack damage
 - **WHEN** a Level 5 Rogue reviews Sneak Attack after a qualifying successful attack
 - **THEN** the sheet displays Tier 3 and the official Sneak Attack text without creating an executable damage action
+

@@ -221,7 +221,11 @@ export function executeActionSteps(input: {
       const giftedSource = gifted ? { instanceId: gifted.id, definitionId: gifted.definitionId, featureId: "gifted", mechanicId: "action-bonus" } : undefined;
       if (gifted && (mechanic.rollType === "trait" || mechanic.rollType === "reaction")) modifier += 1;
       if (mechanic.rollType === "damage") {
-        modifier += resolvePlayerCharacterStatsWithCards(character, cards).damageRolls.value;
+        const stats = resolvePlayerCharacterStatsWithCards(character, cards);
+        modifier += stats.damageRolls.value;
+        if (mechanic.damageType === "physical") {
+          modifier += stats.physicalDamageRolls.value;
+        }
       }
       let resolvedTrait = mechanic.trait;
       let spellcastSources: CardSpellcastSource[] | undefined;
