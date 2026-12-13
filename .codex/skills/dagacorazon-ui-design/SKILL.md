@@ -187,6 +187,11 @@ These came out of the owner's reviews. Treat them as requirements.
 - `pnpm lint`, `npx tsc --noEmit -p .`, `pnpm test`, and `pnpm build`.
 - Component tests assert roles, names, and states (Testing Library, jsdom),
   not class names. Add a regression test for every owner-reported defect.
+- There is one card view, the one the Sheet shows. Card tests mount it through
+  `components/test/character-sheet-fixtures.tsx` and act as the player does:
+  `showCardView` or `inCards` to reach the other carousel, a press on the
+  action to open its module, `mountedMarkup` to read what is on screen. Never
+  add a second view for tests to look at.
 - In the browser, at **1440 × 900** and **390 × 844**: no page scroll, no
   horizontal overflow outside a carousel track
   (`document.documentElement.scrollWidth === innerWidth`), every control
@@ -216,3 +221,17 @@ An equipped item that declares a switch shows it as a full-width switch row amon
 Every `select` draws the same gold arrow, 12 px from the right edge, from one
 rule in `app/globals.css`; do not style an arrow per field. A select that
 draws its own (`BuilderSelect`) opts out with `appearance-none`.
+
+## Paged and searched lists
+
+A long list shows one page at a time with the shared `Pagination` and `paginate` (`components/ui/pagination.tsx`): previous, "Page X of Y", next, drawn only when there is more than one page. Do not write another pager.
+
+- A change of search, filter, or order returns to the first page; a page past the end falls back to the last one.
+- Filters offer only values the list holds, and one whose value left the list falls back to "all".
+- Search ignores case and accents (`foldText` in `lib/text-search.ts`).
+- Say how many are shown ("Showing 3 of 19"), give an empty state that names the cause, and one control that clears the filters.
+
+Used by Inventory Management (10 per page), the Vault in Loadout & Vault (8), and the character list (12).
+
+A floating dialog whose list changes length (pages, filters, cards moving between columns) takes `fixedHeight`, so the window keeps one size. A preference of a list that is not game data (the favourite characters) lives in its own browser key, never in a character record.
+

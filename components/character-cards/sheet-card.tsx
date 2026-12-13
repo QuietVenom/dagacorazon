@@ -24,7 +24,7 @@ import {
 } from "@/components/character-cards/state-control";
 import type { CharacterCardsCommands } from "@/components/character-cards/types";
 import { FloatingModule } from "@/components/ui/floating-module";
-import { getCard } from "@/lib/card-catalog";
+import { getCard, swapsAncestryFeature } from "@/lib/card-catalog";
 import { fixedActionCosts, isOneStepAction } from "@/lib/card-chips";
 import { resolveFeatureSwitches } from "@/lib/card-switches";
 import {
@@ -235,17 +235,28 @@ export function SheetCardEntry({
       </div>,
     );
   }
-  const feedTokens = instance.states["feed.feed-tokens"];
-  if (
-    instance.definitionId === "transformation.vampire" &&
-    feedTokens?.kind === "tokens" &&
-    feedTokens.value === 0
-  ) {
-    body.push(
-      <p key="vampire" role="status" className={statusClass(true)}>
-        {t(copy.vampireNoTokens, language)}
-      </p>,
-    );
+  // A tracker that declares what holding none means says so while it is empty.
+  for (const feature of card.features) {
+    for (const state of feature.states) {
+      if (state.kind !== "counter" && state.kind !== "tokens") continue;
+      const held = instance.states[`${feature.id}.${state.id}`];
+      if (
+        state.whenEmpty !== "rollDisadvantage" ||
+        held?.kind !== state.kind ||
+        held.value > (state.minimum ?? 0)
+      ) {
+        continue;
+      }
+      body.push(
+        <p
+          key={`empty-${feature.id}-${state.id}`}
+          role="status"
+          className={statusClass(true)}
+        >
+          {t(copy.emptyRollDisadvantage, language).replace("{name}", state.label)}
+        </p>,
+      );
+    }
   }
   if (mixedAncestry) {
     body.push(
@@ -280,7 +291,7 @@ export function SheetCardEntry({
     );
   }
   if (
-    instance.definitionId === "transformation.shapeshifter" &&
+    swapsAncestryFeature(instance.definitionId) &&
     ancestry &&
     onShapeshifterFeatureChange &&
     onShapeshifterReturn

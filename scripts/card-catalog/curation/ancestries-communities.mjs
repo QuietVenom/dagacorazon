@@ -96,7 +96,13 @@ override("ancestry.galapa", "retract", {
   ],
   actions: [manualAction("retract", [{ mechanicId: "stress-cost", role: "cost" }, { mechanicId: "set-retracted", role: "effect" }])],
 });
-override("ancestry.giant", "reach", { mechanicalCoverage: "partial", states: [], mechanics: [], actions: [] });
+// "You treat any weapon, ability, spell, or other feature that has a Melee
+// range as though it has a Very Close range instead."
+override("ancestry.giant", "reach", {
+  mechanicalCoverage: "partial", states: [],
+  mechanics: [{ id: "melee-reach", kind: "attackRange", from: "Melee", to: "Very Close" }],
+  actions: [],
+});
 override("ancestry.goblin", "danger-sense", {
   mechanicalCoverage: "partial", states: [usage("danger-sense-use", "Danger Sense", "rest", "onActivation")],
   mechanics: [{ id: "stress-cost", kind: "resource", resource: "stress", operation: "mark", amount: constant(1) }],

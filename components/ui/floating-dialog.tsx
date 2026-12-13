@@ -30,10 +30,16 @@ export function FloatingDialog({
   onClose,
   initialFocusRef,
   size = "md",
+  fixedHeight = false,
   children,
 }: {
   /** Panel width on wider screens. */
   size?: "md" | "xl";
+  /**
+   * Always the full height the dialog may take, whatever it holds, so a list
+   * that grows, shrinks, or changes page does not resize the window.
+   */
+  fixedHeight?: boolean;
   role?: "dialog" | "alertdialog";
   labelledBy: string;
   describedBy?: string;
@@ -107,7 +113,7 @@ export function FloatingDialog({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className={`pb-safe ${goldFrameClass} flex max-h-[85dvh] w-full ${size === "xl" ? "max-w-6xl" : "max-w-2xl"} flex-col rounded-b-none p-1.5 outline-none sm:rounded-[4px]`}
+        className={`pb-safe ${goldFrameClass} flex ${fixedHeight ? "h-[85dvh]" : "max-h-[85dvh]"} w-full ${size === "xl" ? "max-w-6xl" : "max-w-2xl"} flex-col rounded-b-none p-1.5 outline-none sm:rounded-[4px]`}
         style={{
           // The frame's inner gold line plus the drop shadow under the panel.
           boxShadow:

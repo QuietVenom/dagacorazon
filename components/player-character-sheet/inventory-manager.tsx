@@ -1,5 +1,7 @@
 "use client";
 
+import { Pagination, paginate } from "@/components/ui/pagination";
+import { foldText } from "@/lib/text-search";
 import {
   CUSTOM_OBJECT_DESCRIPTION_LIMIT,
   CUSTOM_OBJECT_NAME_LIMIT,
@@ -24,8 +26,8 @@ type Category = PlayerEquipmentItem["category"];
 /** Catalogue items on one page of the list. */
 const PAGE_SIZE = 10;
 
-const pageButtonClass =
-  "min-h-11 rounded-full border border-gold-dim px-4 font-display text-[11px] font-bold uppercase tracking-[0.1em] text-gold hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-gold-dim disabled:hover:bg-transparent";
+const pillButtonClass =
+  "min-h-11 rounded-full border border-gold-dim px-4 font-display text-[11px] font-bold uppercase tracking-[0.1em] text-gold hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright";
 
 const CATEGORY_COPY = {
   "Physical Weapon": copy.categoryPhysicalWeapon,
@@ -47,8 +49,6 @@ const filterLabelClass =
   "w-20 flex-none font-display text-[11px] font-bold uppercase tracking-[0.14em] text-gold";
 
 /** Lowercase, without accents, so "pocion" finds "Poción". */
-const fold = (text: string) =>
-  text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
 /**
  * Every item of the game, to add to the character's inventory. It only lists,
@@ -120,20 +120,19 @@ export function InventoryManager({
       ),
     [catalog],
   );
-  const needle = fold(query.trim());
+  const needle = foldText(query.trim());
   const shown = catalog.filter(
     (item) =>
       (category === "all" || item.category === category) &&
       (tier === 0 || item.tier === tier) &&
-      (needle === "" || fold(item.name).includes(needle)),
+      (needle === "" || foldText(item.name).includes(needle)),
   );
   // The catalogue is long: the list shows one page at a time.
-  const pageCount = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount - 1);
-  const pageItems = shown.slice(
-    currentPage * PAGE_SIZE,
-    (currentPage + 1) * PAGE_SIZE,
-  );
+  const {
+    items: pageItems,
+    page: currentPage,
+    pageCount,
+  } = paginate(shown, page, PAGE_SIZE);
   /** A new search or filter starts again at the first page. */
   const narrowing =
     <Value,>(set: (value: Value) => void) =>
@@ -194,7 +193,7 @@ export function InventoryManager({
             data-custom-object-open
             aria-pressed={creating}
             onClick={() => setCreating(!creating)}
-            className={pageButtonClass}
+            className={pillButtonClass}
           >
             {t(creating ? copy.customObjectBack : copy.customObjectNew, language)}
           </button>
@@ -296,35 +295,13 @@ export function InventoryManager({
               })}
             </ul>
           )}
-          {pageCount > 1 ? (
-            <nav
-              aria-label={t(copy.inventoryResults, language)}
-              data-inventory-pages={pageCount}
-              className="mt-3 flex items-center justify-between gap-2"
-            >
-              <button
-                type="button"
-                disabled={currentPage === 0}
-                onClick={() => setPage(currentPage - 1)}
-                className={pageButtonClass}
-              >
-                {t(copy.previousPage, language)}
-              </button>
-              <span aria-live="polite" className="text-center font-mono text-xs text-ash">
-                {t(copy.pageOf, language)
-                  .replace("{page}", String(currentPage + 1))
-                  .replace("{total}", String(pageCount))}
-              </span>
-              <button
-                type="button"
-                disabled={currentPage >= pageCount - 1}
-                onClick={() => setPage(currentPage + 1)}
-                className={pageButtonClass}
-              >
-                {t(copy.nextPage, language)}
-              </button>
-            </nav>
-          ) : null}
+          <Pagination
+            language={language}
+            label={t(copy.inventoryResults, language)}
+            page={currentPage}
+            pageCount={pageCount}
+            onChange={setPage}
+          />
         </section>
 
         {/* First on a phone, so the chosen item is not under a long list. */}

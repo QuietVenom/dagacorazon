@@ -412,6 +412,10 @@
                 {
                   "event": "rest",
                   "operation": "clear"
+                },
+                {
+                  "event": "severeDamage",
+                  "operation": "clear"
                 }
               ]
             }
@@ -3970,7 +3974,14 @@
               "refresh": "rest"
             }
           ],
-          "mechanics": [],
+          "mechanics": [
+            {
+              "id": "recall-discount",
+              "kind": "recallCostReduction",
+              "amount": 1,
+              "usageStateId": "perfect-recall-use"
+            }
+          ],
           "actions": []
         }
       ]

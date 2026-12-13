@@ -318,7 +318,6 @@ describe("the rest module", () => {
             language="en"
             cards={cards}
             recall="free"
-            perfectRecallAvailable={false}
             onMove={vi.fn()}
           />
         }

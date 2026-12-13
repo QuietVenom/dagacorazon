@@ -18,6 +18,34 @@ import {
 } from "@/lib/card-runtime";
 import { createId } from "@/lib/id";
 import {
+  CARD_COMPOSITION_KEYS,
+  CARD_INSTANCE_KEYS,
+  CARD_SOURCE_REF_KEYS,
+  COMPANION_EXPERIENCE_KEYS,
+  COMPANION_KEYS,
+  CREATION_ANCESTRY_KEYS,
+  CREATION_KEYS,
+  CREATION_TRAIT_KEYS,
+  DOMAIN_GRANT_KEYS,
+  DORMANT_PROGRESSION_KEYS,
+  EQUIPMENT_REFERENCE_KEYS,
+  EXPERIENCE_KEYS,
+  GOLD_KEYS,
+  HOMEBREW_ENTRY_KEYS,
+  HOMEBREW_KEYS,
+  IDENTITY_KEYS,
+  LEVEL_KEYS,
+  MANUAL_MODIFIER_KEYS,
+  MARKED_KEYS,
+  MODIFIER_SOURCE_KEYS,
+  PROGRESSION_KEYS,
+  PROMPT_RESPONSE_KEYS,
+  RECORD_KEYS,
+  STARTING_EQUIPMENT_KEYS,
+  advancementKeys,
+  cardLocationKeys,
+} from "@/lib/player-character-record-keys";
+import {
   allCardReferences,
   ruleCardReferences,
 } from "@/lib/player-character-card-references";
@@ -156,32 +184,13 @@ export interface CharacterImportPlan {
   report: CharacterRepairEntry[];
 }
 
-const TRAIT_KEYS = [
-  "agility",
-  "strength",
-  "finesse",
-  "instinct",
-  "presence",
-  "knowledge",
-];
-const LEVEL_KEYS = ["level", "tierExperienceId", "advancements", "domainCardInstanceId"];
-const GRANT_KEYS = [
-  "sourceCardInstanceId",
-  "sourceDefinitionId",
-  "featureId",
-  "grantIndex",
-  "cardInstanceId",
-];
-const SOURCE_REF_KEYS = ["definitionId", "featureId"];
-const ADVANCEMENT_KEYS: Record<string, string[]> = {
-  traits: ["traits"],
-  experiences: ["experienceIds"],
-  domainCard: ["cardInstanceId"],
-  subclass: ["cardInstanceId"],
-  multiclass: ["classCardInstanceId", "domain", "foundationCardInstanceId"],
-};
 // Structural ceilings; Hope is 6 plus the Companion's Light in the Dark slot.
-const MARK_BOUNDS = { hp: 25, stress: 25, hope: 7, armorSlots: 12 } as const;
+const MARK_BOUNDS: Readonly<Record<(typeof MARKED_KEYS)[number], number>> = {
+  hp: 25,
+  stress: 25,
+  hope: 7,
+  armorSlots: 12,
+};
 
 class Repair {
   readonly report: CharacterRepairEntry[] = [];
@@ -217,24 +226,24 @@ class Repair {
 function pruneCard(repair: Repair, value: unknown, path: string) {
   const card = repair.prune(
     value,
-    ["id", "definitionId", "composition", "shapeshifterFeature", "location", "states"],
+    CARD_INSTANCE_KEYS,
     path,
   );
   if (!card) return;
   const composition = repair.prune(
     card.composition,
-    ["kind", "name", "top", "bottom"],
+    CARD_COMPOSITION_KEYS,
     `${path}.composition`,
   );
   if (composition) {
-    repair.prune(composition.top, SOURCE_REF_KEYS, `${path}.composition.top`);
-    repair.prune(composition.bottom, SOURCE_REF_KEYS, `${path}.composition.bottom`);
+    repair.prune(composition.top, CARD_SOURCE_REF_KEYS, `${path}.composition.top`);
+    repair.prune(composition.bottom, CARD_SOURCE_REF_KEYS, `${path}.composition.bottom`);
   }
-  repair.prune(card.shapeshifterFeature, SOURCE_REF_KEYS, `${path}.shapeshifterFeature`);
+  repair.prune(card.shapeshifterFeature, CARD_SOURCE_REF_KEYS, `${path}.shapeshifterFeature`);
   if (isObject(card.location)) {
     repair.prune(
       card.location,
-      card.location.kind === "domain" ? ["kind", "zone"] : ["kind"],
+      cardLocationKeys(card.location.kind),
       `${path}.location`,
     );
   }
@@ -247,7 +256,7 @@ function pruneLevel(repair: Repair, value: unknown, path: string) {
     if (!isObject(item)) return;
     repair.prune(
       item,
-      ["kind", "sourceTier", ...(ADVANCEMENT_KEYS[String(item.kind)] ?? [])],
+      advancementKeys(item.kind),
       itemPath,
     );
   });
@@ -267,42 +276,20 @@ function pruneTraining(repair: Repair, value: unknown, path: string) {
 function pruneUnknownFields(repair: Repair, record: Json) {
   repair.prune(
     record,
-    [
-      "schemaVersion",
-      "id",
-      "createdBy",
-      "level",
-      "identity",
-      "creation",
-      "progression",
-      "dormantProgression",
-      "domainGrants",
-      "manualModifiers",
-      "marked",
-      "conditions",
-      "scars",
-      "customObjects",
-      "equipment",
-      "startingSupplyIds",
-      "gold",
-      "cards",
-      "experiences",
-      "companion",
-      "homebrew",
-    ],
+    RECORD_KEYS,
     "",
   );
 
-  const homebrew = repair.prune(record.homebrew, ["vault"], "homebrew");
+  const homebrew = repair.prune(record.homebrew, HOMEBREW_KEYS, "homebrew");
   if (homebrew) {
     repair.each(homebrew.vault, "homebrew.vault", (item, path) =>
-      repair.prune(item, ["definitionId", "cardInstanceId"], path),
+      repair.prune(item, HOMEBREW_ENTRY_KEYS, path),
     );
   }
 
   const identity = repair.prune(
     record.identity,
-    ["name", "pronouns", "description", "descriptionDetails", "portrait"],
+    IDENTITY_KEYS,
     "identity",
   );
   if (identity) {
@@ -315,47 +302,27 @@ function pruneUnknownFields(repair: Repair, record: Json) {
 
   const creation = repair.prune(
     record.creation,
-    [
-      "classCardInstanceId",
-      "foundationCardInstanceId",
-      "ancestry",
-      "communityCardInstanceId",
-      "transformationCardInstanceId",
-      "traits",
-      "equipment",
-      "experienceIds",
-      "domainCardInstanceIds",
-      "background",
-      "connections",
-      "promptResponses",
-      "spellCarrier",
-    ],
+    CREATION_KEYS,
     "creation",
   );
   if (creation) {
-    repair.prune(creation.ancestry, ["kind", "cardInstanceId"], "creation.ancestry");
-    repair.prune(creation.traits, TRAIT_KEYS, "creation.traits");
+    repair.prune(creation.ancestry, CREATION_ANCESTRY_KEYS, "creation.ancestry");
+    repair.prune(creation.traits, CREATION_TRAIT_KEYS, "creation.traits");
     repair.prune(
       creation.equipment,
-      [
-        "primaryWeaponId",
-        "secondaryWeaponId",
-        "armorId",
-        "potionDefinitionId",
-        "classItemOptionId",
-      ],
+      STARTING_EQUIPMENT_KEYS,
       "creation.equipment",
     );
     repair.each(creation.promptResponses, "creation.promptResponses", (item, path) =>
       repair.prune(
         item,
-        ["kind", "sourceClassDefinitionId", "promptIndex", "customQuestion", "answer"],
+        PROMPT_RESPONSE_KEYS,
         path,
       ),
     );
   }
 
-  const progression = repair.prune(record.progression, ["levels"], "progression");
+  const progression = repair.prune(record.progression, PROGRESSION_KEYS, "progression");
   if (progression) {
     repair.each(progression.levels, "progression.levels", (item, path) =>
       pruneLevel(repair, item, path),
@@ -364,14 +331,7 @@ function pruneUnknownFields(repair: Repair, record: Json) {
 
   const dormant = repair.prune(
     record.dormantProgression,
-    [
-      "levels",
-      "cards",
-      "experiences",
-      "companionTraining",
-      "companionExperiences",
-      "domainGrants",
-    ],
+    DORMANT_PROGRESSION_KEYS,
     "dormantProgression",
   );
   if (dormant) {
@@ -382,7 +342,7 @@ function pruneUnknownFields(repair: Repair, record: Json) {
       pruneCard(repair, item, path),
     );
     repair.each(dormant.experiences, "dormantProgression.experiences", (item, path) =>
-      repair.prune(item, ["id", "name", "modifier"], path),
+      repair.prune(item, EXPERIENCE_KEYS, path),
     );
     repair.each(
       dormant.companionTraining,
@@ -392,59 +352,48 @@ function pruneUnknownFields(repair: Repair, record: Json) {
     repair.each(
       dormant.companionExperiences,
       "dormantProgression.companionExperiences",
-      (item, path) => repair.prune(item, ["id", "name"], path),
+      (item, path) => repair.prune(item, COMPANION_EXPERIENCE_KEYS, path),
     );
     repair.each(dormant.domainGrants, "dormantProgression.domainGrants", (item, path) =>
-      repair.prune(item, GRANT_KEYS, path),
+      repair.prune(item, DOMAIN_GRANT_KEYS, path),
     );
   }
 
   repair.each(record.domainGrants, "domainGrants", (item, path) =>
-    repair.prune(item, GRANT_KEYS, path),
+    repair.prune(item, DOMAIN_GRANT_KEYS, path),
   );
   repair.each(record.manualModifiers, "manualModifiers", (item, path) => {
     const modifier = repair.prune(
       item,
-      ["id", "stat", "operation", "value", "active", "priority", "expires", "source"],
+      MANUAL_MODIFIER_KEYS,
       path,
     );
     if (modifier) {
       repair.prune(
         modifier.source,
-        ["id", "type", "label", "definitionId", "featureId", "mechanicId"],
+        MODIFIER_SOURCE_KEYS,
         `${path}.source`,
       );
     }
   });
-  repair.prune(record.marked, Object.keys(MARK_BOUNDS), "marked");
-  repair.prune(record.gold, ["handfuls", "bags", "chests"], "gold");
+  repair.prune(record.marked, MARKED_KEYS, "marked");
+  repair.prune(record.gold, GOLD_KEYS, "gold");
   repair.each(record.equipment, "equipment", (item, path) =>
-    repair.prune(item, ["id", "definitionId", "equippedSlot", "switchesOn"], path),
+    repair.prune(item, EQUIPMENT_REFERENCE_KEYS, path),
   );
   repair.each(record.cards, "cards", (item, path) => pruneCard(repair, item, path));
   repair.each(record.experiences, "experiences", (item, path) =>
-    repair.prune(item, ["id", "name", "modifier"], path),
+    repair.prune(item, EXPERIENCE_KEYS, path),
   );
 
   const companion = repair.prune(
     record.companion,
-    [
-      "name",
-      "type",
-      "attackDescription",
-      "attackType",
-      "experiences",
-      "training",
-      "markedStress",
-      "available",
-      "creatureComfortUsed",
-      "loyalFriendUsed",
-    ],
+    COMPANION_KEYS,
     "companion",
   );
   if (companion) {
     repair.each(companion.experiences, "companion.experiences", (item, path) =>
-      repair.prune(item, ["id", "name"], path),
+      repair.prune(item, COMPANION_EXPERIENCE_KEYS, path),
     );
     repair.each(companion.training, "companion.training", (item, path) =>
       pruneTraining(repair, item, path),

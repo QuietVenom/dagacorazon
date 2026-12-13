@@ -630,7 +630,14 @@
           "id": "reach",
           "mechanicalCoverage": "partial",
           "states": [],
-          "mechanics": [],
+          "mechanics": [
+            {
+              "id": "melee-reach",
+              "kind": "attackRange",
+              "from": "Melee",
+              "to": "Very Close"
+            }
+          ],
           "actions": [],
           "position": "bottom"
         }

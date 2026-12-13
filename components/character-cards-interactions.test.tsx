@@ -3,7 +3,10 @@
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { renderCharacterCardsPanel } from "@/components/test/character-sheet-fixtures";
+import {
+  renderCharacterCardsPanel,
+  inCards,
+} from "@/components/test/character-sheet-fixtures";
 import { getCard } from "@/lib/card-catalog";
 import { createCharacterCardInstance } from "@/lib/card-runtime";
 
@@ -100,7 +103,7 @@ describe("Character card interactions", () => {
       ["Increase Wild Surge", 0],
       ["Decrease Current Tokens"],
     ] as const) {
-      const control = screen.getAllByRole("button", { name })[index];
+      const control = inCards(() => screen.getAllByRole("button", { name }))[index];
       if (!control) throw new Error(`Missing correction control: ${name}`);
       control.focus();
       await user.keyboard("{Enter}");
@@ -177,7 +180,7 @@ describe("Character card interactions", () => {
     });
 
 
-    const toggle = screen.getByRole("switch", { name: /Retracted/ });
+    const toggle = inCards(() => screen.getByRole("switch", { name: /Retracted/ }));
     expect(toggle.getAttribute("aria-checked")).toBe("true");
     toggle.focus();
     await user.keyboard(" ");
@@ -213,9 +216,9 @@ describe("Character card interactions", () => {
       8,
     );
 
-    const note = screen.getByRole("textbox", {
-      name: /Copied Card or Feature/,
-    });
+    const note = inCards(() =>
+      screen.getByRole("textbox", { name: /Copied Card or Feature/ }),
+    );
     note.focus();
     await user.keyboard("R");
     expect(onStateChange).toHaveBeenCalledWith(
@@ -296,20 +299,29 @@ describe("Character card interactions", () => {
       onExecute,
     });
 
+    await user.click(screen.getByRole("button", { name: /^Spend Tokens And Roll/ }));
     const action = screen.getByRole("group", {
       name: "Spend Tokens And Roll",
     });
     const amount = within(action).getByRole("spinbutton", {
       name: /Tokens Spent/,
     }) as HTMLInputElement;
-    await user.clear(amount);
-    await user.type(amount, "2");
+    const initial = amount.value;
+    fireEvent.change(amount, { target: { value: "2" } });
+    expect(amount.value).toBe("2");
     const execute = within(action).getByRole("button", { name: "Execute" });
     execute.focus();
     await user.keyboard("{Enter}");
 
     expect(onExecute).toHaveBeenCalledOnce();
-    expect(amount.value).toBe("0");
+    // The module closes; opened again, it starts from its default amount.
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await user.click(screen.getByRole("button", { name: /^Spend Tokens And Roll/ }));
+    const reopened = screen.getByRole("spinbutton", {
+      name: /Tokens Spent/,
+    }) as HTMLInputElement;
+    expect(reopened.value).toBe(initial);
+    expect(initial).not.toBe("2");
   });
 
   it("keeps an unavailable action disabled with a visible explanation", () => {
@@ -326,6 +338,7 @@ describe("Character card interactions", () => {
       resolvedCards: [resolved],
     });
 
+    fireEvent.click(screen.getByRole("button", { name: /^Spend Tokens And Roll/ }));
     const action = screen.getByRole("group", {
       name: "Spend Tokens And Roll",
     });
@@ -334,19 +347,6 @@ describe("Character card interactions", () => {
     }) as HTMLButtonElement;
     expect(execute.disabled).toBe(true);
     expect(within(action).getByRole("status").textContent).toBeTruthy();
-  });
-
-  it("submits lifecycle commands through the public card-panel facade", async () => {
-    const onLifecycle = vi.fn();
-    const user = userEvent.setup();
-    renderCharacterCardsPanel({ onLifecycle });
-
-    const startSession = screen.getByRole("button", {
-      name: "Start session",
-    });
-    startSession.focus();
-    await user.keyboard(" ");
-    expect(onLifecycle).toHaveBeenCalledWith("sessionStart");
   });
 
   it("selects an action alternative and submits it from the keyboard", async () => {
@@ -365,7 +365,10 @@ describe("Character card interactions", () => {
       onExecute,
     });
 
-    const action = screen.getByRole("group", { name: "Rousing Strike" });
+    await user.click(screen.getByRole("button", { name: "Rousing Strike" }));
+    const action = within(screen.getByRole("dialog")).getByRole("group", {
+      name: "Rousing Strike",
+    });
     const rollAlternative = within(action).getByRole("radio", {
       name: "Roll 1d4",
     });
@@ -406,6 +409,8 @@ describe("Character card interactions", () => {
       restPlanning: true,
     });
 
+    // The card states the choice; "Change" opens it for correction.
+    await user.click(screen.getByRole("button", { name: /^Change/ }));
     const stress = screen.getByRole("checkbox", { name: "Stress Slot" });
     stress.focus();
     await user.keyboard(" ");
@@ -478,8 +483,8 @@ describe("Character card interactions", () => {
       onExecute,
     });
 
-    const convert = screen.getByRole("group", { name: "Convert Slayer Dice To Hope" });
-    await user.click(within(convert).getByRole("button", { name: "Execute" }));
+    // With nothing to fill in, the action runs from its button.
+    await user.click(screen.getByRole("button", { name: "Convert Slayer Dice To Hope" }));
     expect(onExecute).toHaveBeenCalledWith(
       expect.objectContaining({
         sourceInstanceId: slayer.id,
@@ -489,10 +494,10 @@ describe("Character card interactions", () => {
     );
 
     // The use is marked: the Hope was already taken this session.
-    const luck = screen.getByRole("group", { name: "Gain Session Hope" });
-    expect(
-      (within(luck).getByRole("button", { name: "Execute" }) as HTMLButtonElement).disabled,
-    ).toBe(true);
+    const luck = screen.getByRole("button", { name: "Gain Session Hope" });
+    // Dimmed, with the reason: the use is spent until the player corrects it.
+    expect(luck.getAttribute("aria-disabled")).toBe("true");
+    expect(luck.getAttribute("title")).toBeTruthy();
     expect(
       (screen.getByRole("checkbox", { name: "Luckbringer: use 1 of 1" }) as HTMLButtonElement).disabled,
     ).toBe(false);

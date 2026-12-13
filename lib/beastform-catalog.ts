@@ -1,3 +1,4 @@
+import { hasOnlyKeys } from "@/lib/exact-keys";
 import definitionsDocument from "@/resources/cards/definitions/beastforms.json";
 import contentDocument from "@/resources/cards/content/en/beastforms.json";
 import {
@@ -174,9 +175,6 @@ const FAVORITE_SELECTION_KEYS = [
 ];
 const isStringList = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === "string");
-const hasExactly = (value: object, keys: readonly string[]) =>
-  Object.keys(value).length === keys.length &&
-  keys.every((key) => key in value);
 
 /**
  * Whether a stored list of saved builds is valid: bounded, uniquely named,
@@ -187,7 +185,7 @@ export function isValidBeastformFavorites(value: unknown): value is BeastformFav
   if (!Array.isArray(value) || value.length > BEASTFORM_FAVORITE_LIMIT) return false;
   const names = new Set<string>();
   for (const item of value) {
-    if (typeof item !== "object" || item === null || !hasExactly(item, FAVORITE_KEYS)) return false;
+    if (typeof item !== "object" || item === null || !hasOnlyKeys(item, FAVORITE_KEYS)) return false;
     const { name, selection } = item as { name: unknown; selection: unknown };
     if (
       typeof name !== "string" ||
@@ -197,7 +195,7 @@ export function isValidBeastformFavorites(value: unknown): value is BeastformFav
       names.has(name)
     ) return false;
     names.add(name);
-    if (typeof selection !== "object" || selection === null || !hasExactly(selection, FAVORITE_SELECTION_KEYS)) return false;
+    if (typeof selection !== "object" || selection === null || !hasOnlyKeys(selection, FAVORITE_SELECTION_KEYS)) return false;
     const candidate = selection as Record<string, unknown>;
     if (
       typeof candidate.definitionId !== "string" ||

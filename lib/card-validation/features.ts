@@ -44,6 +44,9 @@ export function validateFeature(
       message: "Manual Class features require an intentional rationale.",
     });
   }
+  if (value.ancestryFeatureSwap !== undefined && value.ancestryFeatureSwap !== true) {
+    issues.push({ path: `${path}.ancestryFeatureSwap`, message: "Expected true when declared." });
+  }
   if (
     value.domainCardGrants !== undefined &&
     (cardFamily !== "subclass" ||

@@ -11,6 +11,7 @@ import { t, type Language } from "@/lib/i18n-core";
 import { parseDamageExpression } from "@/lib/dice";
 import {
   resolveWeaponAttack,
+  isPhysicalDamageType,
   resolveWeaponDamageBonus,
   type PlayerBaseStatPart,
   type PlayerCharacterSheet,
@@ -35,6 +36,7 @@ import {
   traitKeys,
 } from "@/components/player-character-sheet/copy";
 import {
+  appliedBonuses,
   damageRoll,
   signed,
   sourceName,
@@ -115,9 +117,7 @@ function parseThresholds(value: string | undefined): [number, number] | null {
 /** The modifiers of a stat as parts, without its base (for a summed row). */
 function modifierParts(stat: ResolvedPlayerStat, language: Language) {
   return stat.available
-    ? stat.applied
-        .filter((modifier) => modifier.operation === "add" && modifier.value !== 0)
-        .map((modifier) => ({
+    ? appliedBonuses(stat).map((modifier) => ({
           label: sourceName(modifier.source, language),
           value: signed(modifier.value),
         }))
@@ -200,7 +200,6 @@ export function buildBreakdown({
     type in damageTypeCopy
       ? t(damageTypeCopy[type as keyof typeof damageTypeCopy], language)
       : type;
-  const isPhysical = (type: string) => type.toLowerCase().includes("ph");
 
   const damageRow = (
     key: string,
@@ -214,7 +213,7 @@ export function buildBreakdown({
     const equipment = weapon
       ? resolveWeaponDamageBonus(character, weapon, stats, range)
       : { bonus: 0, sources: [] };
-    const physical = isPhysical(damageType) ? stats.physicalDamageRolls : null;
+    const physical = isPhysicalDamageType(damageType) ? stats.physicalDamageRolls : null;
     const bonus =
       stats.damageRolls.value + (physical?.value ?? 0) + equipment.bonus;
     const flat = parseDamageExpression(damage)?.modifier ?? 0;

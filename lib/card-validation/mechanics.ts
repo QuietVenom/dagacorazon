@@ -18,6 +18,7 @@ import {
   validateExpression,
 } from "@/lib/card-validation/expressions";
 import { validateCondition } from "@/lib/card-validation/conditions";
+import { ATTACK_RANGES } from "@/lib/card-types/features";
 
 export function validateFeatureMechanics(
   mechanics: unknown[],
@@ -232,6 +233,21 @@ export function validateFeatureMechanics(
           }
         }
         validateExpression(mechanic.amount, `${mechanicPath}.amount`, stateIds, issues);
+      }
+    } else if (mechanic.kind === "attackRange") {
+      if (
+        !isOneOf(mechanic.from, ATTACK_RANGES) ||
+        !isOneOf(mechanic.to, ATTACK_RANGES) ||
+        mechanic.from === mechanic.to
+      ) {
+        issues.push({ path: mechanicPath, message: "An attack range change needs two different ranges." });
+      }
+    } else if (mechanic.kind === "recallCostReduction") {
+      if (!Number.isInteger(mechanic.amount) || Number(mechanic.amount) < 1) {
+        issues.push({ path: `${mechanicPath}.amount`, message: "Expected a positive integer reduction." });
+      }
+      if (typeof mechanic.usageStateId !== "string" || !stateIds.has(mechanic.usageStateId)) {
+        issues.push({ path: `${mechanicPath}.usageStateId`, message: "A recall cost reduction spends a use of its own feature." });
       }
     } else if (mechanic.kind === "usageLimitBonus") {
       if (

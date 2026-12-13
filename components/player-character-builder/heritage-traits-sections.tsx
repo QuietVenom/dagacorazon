@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getCard, getCards } from "@/lib/card-catalog";
+import { getCard, getCards, swapsAncestryFeature } from "@/lib/card-catalog";
 import { isMixedAncestryInstance } from "@/lib/card-runtime";
 import { resourceLanguage, t } from "@/lib/i18n-core";
 import {
@@ -305,7 +305,7 @@ export function HeritageSection({
             </div>
             {previewTransformation ? <HeritageCardPreview card={previewTransformation} language={language} /> : null}
           </div>
-          {transformationId === "transformation.shapeshifter" ? (
+          {swapsAncestryFeature(transformationId) ? (
             <p className="rounded-lg border border-gold-dim/60 px-3 py-2 text-sm leading-relaxed text-mist">{t(builderCopy.shapeshifterOnSheet, language)}</p>
           ) : null}
         </section>

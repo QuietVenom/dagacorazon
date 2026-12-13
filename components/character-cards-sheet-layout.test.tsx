@@ -30,7 +30,6 @@ const renderSheet = (
   const onExecute = vi.fn();
   const onStateChange = vi.fn();
   renderCharacterCardsPanel({
-    compact: true,
     character: { ...base, marked: { ...base.marked, hope } },
     cards,
     resolvedCards: cards.map((card) => getCard(card.definitionId, "en")!),
@@ -375,7 +374,6 @@ describe("cards on the Sheet", () => {
       const onEnterBeastform = vi.fn();
       const onLeaveBeastform = vi.fn();
       renderCharacterCardsPanel({
-        compact: true,
         character: state.character,
         cards: state.cards,
         resolvedCards: [getCard("class.druid", "en")!],
@@ -445,7 +443,6 @@ describe("cards on the Sheet", () => {
       const onExecuteBeastformAction = vi.fn();
       const onRestoreBeastformAction = vi.fn();
       const props = (cards: typeof entered.cards) => ({
-        compact: true,
         character: entered.character,
         cards,
         resolvedCards: [getCard("class.druid", "en")!],
@@ -510,7 +507,6 @@ describe("cards on the Sheet", () => {
         },
       });
       renderCharacterCardsPanel({
-        compact: true,
         character: entered.character,
         cards: entered.cards,
         resolvedCards: [

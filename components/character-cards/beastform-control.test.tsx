@@ -25,6 +25,7 @@ const evolution = (trait: string) => ({
   name: "Evolution",
   rulesText: "Spend 3 Hope to transform into a Beastform without marking a Stress.",
   trait,
+  options: ["none", "agility", "strength", "finesse", "instinct", "presence", "knowledge"],
   onTraitChange: vi.fn(),
 });
 

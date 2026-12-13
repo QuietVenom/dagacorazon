@@ -15,6 +15,13 @@ import {
   traitCopy,
 } from "@/components/player-character-sheet/copy";
 
+/** The flat bonuses a stat received: its added, non-zero modifiers. */
+export function appliedBonuses(stat: ResolvedPlayerStat) {
+  return stat.applied.filter(
+    (modifier) => modifier.operation === "add" && modifier.value !== 0,
+  );
+}
+
 export function signed(value: number): string {
   return value >= 0 ? `+${value}` : String(value);
 }

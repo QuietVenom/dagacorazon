@@ -235,6 +235,14 @@ export interface ResolvedWeaponDamageBonus {
 }
 
 /** Daggerheart SRD: Tier 1 is level 1; Tiers 2–4 begin at levels 2, 5, and 8. */
+/**
+ * Whether a damage type includes physical damage, in any spelling the
+ * catalogs use ("phy", "Physical", "Physical & Magical").
+ */
+export function isPhysicalDamageType(type: string): boolean {
+  return /phy/i.test(type);
+}
+
 export function characterTier(level: number): PlayerTier {
   if (level >= 8) return 4;
   if (level >= 5) return 3;

@@ -85,6 +85,8 @@ export type {
 } from "@/lib/card-runtime/attack-profiles";
 export {
   deriveActiveCardDamageImmunities,
+  deriveRecallCostReductions,
+  resolveAttackRange,
   deriveActiveCardDamageProficiencyModifiers,
   resolveCardRollDiceCount,
 } from "@/lib/card-runtime/passive-effects";
@@ -97,6 +99,8 @@ export type {
 export {
   deriveBeastformModifiers,
   getActiveBeastform,
+  getBeastformState,
+  isBeastformSourceCard,
   isDomainActionRestrictedByBeastform,
   leaveBeastform,
 } from "@/lib/card-runtime/beastform-profile";

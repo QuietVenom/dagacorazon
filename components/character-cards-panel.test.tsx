@@ -1,20 +1,21 @@
+// @vitest-environment jsdom
 import { createTestPlayerCharacterDefinitions, createTestPlayerCharacterRecord } from "@/lib/test-support/player-character-builders";
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { CharacterCardsPanel } from "@/components/character-cards-panel";
+import { CharacterCardsPanel, mountedMarkup } from "@/components/test/character-sheet-fixtures";
 import {
   projectPlayerCharacterRecord,
 } from "@/lib/player-character-record";
 
 describe("CharacterCardsPanel facade", () => {
-  it("renders mobile-friendly Loadout, Vault, coverage, actions, and rest controls", () => {
+  it("renders the Loadout, the Vault, and the features with their coverage and actions", () => {
     const hydrated = projectPlayerCharacterRecord(
       createTestPlayerCharacterRecord(),
       "es",
       { equipment: createTestPlayerCharacterDefinitions().equipment },
     );
-    const markup = renderToStaticMarkup(
+    const panel = (view: "domain" | "features") => (
       <CharacterCardsPanel
+        view={view}
         language="es"
         character={hydrated.character}
         cards={hydrated.cards}
@@ -25,23 +26,22 @@ describe("CharacterCardsPanel facade", () => {
         onRecall={vi.fn()}
         onStateChange={vi.fn()}
         onRestMove={vi.fn()}
-        onToggleRestPlanning={vi.fn()}
-        onCompleteShortRest={vi.fn()}
-        onCompleteLongRest={vi.fn()}
-        onLifecycle={vi.fn()}
-      />,
+      />
     );
-    expect(markup).toContain("Cartas y rasgos");
-    expect(markup).toContain("Equipamiento");
-    expect(markup).toContain("Bóveda");
-    expect(markup).toContain("Arcana-Touched");
-    expect(markup).toContain("Estructurada");
-    expect(markup).toContain("Completar descanso corto");
-    expect(markup).toContain("Switch Hope and Fear Dice");
-    expect(markup).toContain("Rasgos siempre activos");
-    expect(markup).toContain("Sorcerer");
-    expect(markup).toContain("Arcane Sense");
-    expect(markup).toContain("Manual");
-    expect(markup).toContain("Channel Raw Power");
+    // The card area opens on the Loadout, with the Vault and its manager.
+    const domain = mountedMarkup(panel("domain"));
+    expect(domain).toContain("Dominio");
+    expect(domain).toContain("Rasgos");
+    expect(domain).toContain("Bóveda");
+    expect(domain).toContain("Arcana-Touched");
+    expect(domain).toContain("Estructurada");
+    expect(domain).toContain("Switch Hope and Fear Dice");
+    expect(domain).not.toContain("Arcane Sense");
+    // The other carousel holds the always-active features.
+    const features = mountedMarkup(panel("features"));
+    expect(features).toContain("Sorcerer");
+    expect(features).toContain("Arcane Sense");
+    expect(features).toContain("Manual");
+    expect(features).toContain("Channel Raw Power");
   });
 });

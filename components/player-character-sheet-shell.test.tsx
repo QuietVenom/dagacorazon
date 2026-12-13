@@ -3,7 +3,7 @@
 import { act, cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CharacterCardsPanel } from "@/components/character-cards-panel";
+import { CharacterCardsPanel } from "@/components/test/character-sheet-fixtures";
 import { CardWorkspaceFeedback } from "@/components/character-cards/workspace-chrome";
 import { useState } from "react";
 import { PlayerCharacterSheet } from "@/components/player-character-sheet";
@@ -299,7 +299,6 @@ describe("Character Sheet shell", () => {
       cardsContent: (
         <CharacterCardsPanel
           {...createCharacterCardsPanelProps({
-            compact: true,
             cards: [vaulted],
             resolvedCards: [getCard("domain.blade.whirlwind", "en")!],
           })}
@@ -336,7 +335,6 @@ describe("Character Sheet shell", () => {
       cardsContent: (
         <CharacterCardsPanel
           {...createCharacterCardsPanelProps({
-            compact: true,
             notice: "Card action applied.",
           })}
         />

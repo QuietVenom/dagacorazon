@@ -55,7 +55,13 @@ describe("CharacterCardsPanel Beastform interactions", () => {
       onLeaveBeastform: vi.fn(),
       onExecuteBeastformAction: vi.fn(),
     });
-    const enter = screen.getByRole("button", { name: "Enter form" });
+    // The Druid card opens the Beastform module; the module enters the form.
+    const open = screen.getByRole("button", { name: /^Enter form/ });
+    open.focus();
+    await user.keyboard("{Enter}");
+    const enter = within(screen.getByRole("dialog")).getByRole("button", {
+      name: "Enter form",
+    });
     enter.focus();
     await user.keyboard("{Enter}");
     expect(onEnterBeastform).toHaveBeenCalledWith(
@@ -124,7 +130,7 @@ describe("CharacterCardsPanel Beastform interactions", () => {
       onRestoreBeastformAction,
     });
 
-    const restore = screen.getByRole("button", { name: "Restore use" });
+    const restore = screen.getByRole("button", { name: /^Restore use/ });
     restore.focus();
     await user.keyboard("{Enter}");
     expect(onRestoreBeastformAction).toHaveBeenCalledWith(

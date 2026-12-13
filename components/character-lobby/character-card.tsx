@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { MdContentCopy } from "react-icons/md";
+import { MdContentCopy, MdStar, MdStarBorder } from "react-icons/md";
 import { DownloadIcon, EditIcon, TrashIcon } from "@/components/icons";
 import { CharacterDamageDetails } from "@/components/character-lobby/damaged-character";
 import { characterLobbyCopy as copy } from "@/components/character-lobby/copy";
@@ -112,6 +112,8 @@ export function CharacterCard({
   language,
   classNames,
   summary,
+  favorite,
+  onToggleFavorite,
   cloneBlocked,
   onClone,
   onDownload,
@@ -121,6 +123,9 @@ export function CharacterCard({
   language: Language;
   classNames: CharacterClassNames;
   summary: PlayerCharacterRequirementSummary;
+  /** Marked as a favourite in this browser. */
+  favorite: boolean;
+  onToggleFavorite: () => void;
   /** True while the name still carries a clone tag. */
   cloneBlocked: boolean;
   onClone: () => void;
@@ -150,7 +155,19 @@ export function CharacterCard({
       }`}
     >
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100" />
-      <div className="flex min-w-0 gap-4 p-4 sm:p-5">
+      <button
+        type="button"
+        data-favorite={favorite}
+        aria-pressed={favorite}
+        aria-label={`${t(favorite ? copy.removeFavorite : copy.addFavorite, language)}: ${name}`}
+        onClick={onToggleFavorite}
+        className={`absolute right-2 top-2 z-10 grid size-11 place-items-center rounded-full transition-colors hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
+          favorite ? "text-gold-bright" : "text-haze hover:text-gold"
+        }`}
+      >
+        {favorite ? <MdStar size={22} /> : <MdStarBorder size={22} />}
+      </button>
+      <div className="flex min-w-0 gap-4 p-4 pr-14 sm:p-5 sm:pr-14">
         <div className="grid size-16 shrink-0 place-items-center rounded-xl border border-gold-dim/50 bg-[radial-gradient(circle_at_35%_25%,rgba(198,155,73,0.2),transparent_55%),linear-gradient(145deg,rgba(44,40,68,0.95),rgba(14,14,25,0.95))] font-display text-2xl font-bold text-gold shadow-inner">
           {initial}
         </div>

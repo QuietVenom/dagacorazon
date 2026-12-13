@@ -186,7 +186,7 @@ function automaticProficiency(level: number): number {
  * The parts of every base value with more than one source, in reading
  * order: the starting value, then each level that raised it, then scars.
  */
-export function projectBaseStatParts(
+function projectBaseStatParts(
   record: PlayerCharacterRecord,
   assessment: PlayerCharacterAssessment,
 ): PlayerBaseStatParts {

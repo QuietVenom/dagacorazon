@@ -14,6 +14,10 @@ import type { InitialDomainCardOption } from "@/lib/initial-domain-cards";
 import { copy as cardsCopy } from "@/components/character-cards/copy";
 import { DomainCardDetails } from "@/components/player-character-builder/domain-card-details";
 import { FloatingDialog } from "@/components/ui/floating-dialog";
+import { Pagination, paginate } from "@/components/ui/pagination";
+
+/** Vault cards on one page of the manager's list. */
+const VAULT_PAGE_SIZE = 8;
 
 export type DomainZone = "loadout" | "vault";
 
@@ -136,7 +140,7 @@ export function DomainLoadoutManager({
   recall,
   notice,
   homebrewInstanceIds,
-  perfectRecallAvailable = false,
+  recallReduction,
   onMove,
   onClose,
 }: {
@@ -155,7 +159,11 @@ export function DomainLoadoutManager({
    * The Wizard's Perfect Recall use is available: a recall may spend it to
    * lower the Recall Cost by 1. Only meaningful with `recall="stress"`.
    */
-  perfectRecallAvailable?: boolean;
+  /**
+   * A declared way to recall for less Stress that has a use left, offered as
+   * an option of the recall (Perfect Recall).
+   */
+  recallReduction?: { name: string; amount: number };
   /** Asks the host to move a card. Returns an error message when rejected. */
   onMove: (
     instanceId: string,
@@ -173,6 +181,7 @@ export function DomainLoadoutManager({
   const [usePerfectRecall, setUsePerfectRecall] = useState(false);
   const [vaultDomain, setVaultDomain] = useState("all");
   const [vaultLevel, setVaultLevel] = useState(0);
+  const [vaultPage, setVaultPage] = useState(0);
 
   const entries = domainEntries(cards, language);
   const selected = entries.find((entry) => entry.instance.id === selectedId);
@@ -201,7 +210,7 @@ export function DomainLoadoutManager({
       return;
     }
     const perfectRecall =
-      usePerfectRecall && perfectRecallAvailable && recallCost(entry, zone) > 0;
+      usePerfectRecall && recallReduction !== undefined && recallCost(entry, zone) > 0;
     const error = onMove(
       entry.instance.id,
       zone,
@@ -246,9 +255,11 @@ export function DomainLoadoutManager({
   const targetBlocked =
     selected && target ? blockedReason(selected, target) : undefined;
   const fullCost = selected && target ? recallCost(selected, target) : 0;
-  const offerPerfectRecall = perfectRecallAvailable && fullCost > 0;
+  const offerPerfectRecall = recallReduction !== undefined && fullCost > 0;
   const targetCost =
-    offerPerfectRecall && usePerfectRecall ? fullCost - 1 : fullCost;
+    offerPerfectRecall && usePerfectRecall
+      ? Math.max(0, fullCost - recallReduction.amount)
+      : fullCost;
 
   return (
     <FloatingDialog
@@ -256,6 +267,7 @@ export function DomainLoadoutManager({
       describedBy={helpId}
       onClose={onClose}
       size="xl"
+      fixedHeight
     >
       <header className="flex items-start justify-between gap-3 border-b border-edge-soft px-4 py-3 sm:px-6">
         <div className="min-w-0">
@@ -301,7 +313,7 @@ export function DomainLoadoutManager({
                 ? vaultDomain
                 : "all";
               const levelFilter = levels.includes(vaultLevel) ? vaultLevel : 0;
-              const shown =
+              const matching =
                 zone === "loadout"
                   ? inZone
                   : vaultSorted.filter(
@@ -309,6 +321,12 @@ export function DomainLoadoutManager({
                         (domainFilter === "all" || entry.card.domain === domainFilter) &&
                         (levelFilter === 0 || entry.card.level === levelFilter),
                     );
+              // The Loadout holds at most five cards; only the Vault is paged.
+              const paged =
+                zone === "vault"
+                  ? paginate(matching, vaultPage, VAULT_PAGE_SIZE)
+                  : { items: matching, page: 0, pageCount: 1 };
+              const shown = paged.items;
               const filterClass =
                 "mt-1 min-h-11 w-full rounded-lg border border-edge bg-ink px-2 text-sm text-bone focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright";
               return (
@@ -350,7 +368,10 @@ export function DomainLoadoutManager({
                         <select
                           className={filterClass}
                           value={domainFilter}
-                          onChange={(event) => setVaultDomain(event.target.value)}
+                          onChange={(event) => {
+                            setVaultDomain(event.target.value);
+                            setVaultPage(0);
+                          }}
                         >
                           <option value="all">{t(copy.filterAll, language)}</option>
                           {domains.map((domain) => (
@@ -365,7 +386,10 @@ export function DomainLoadoutManager({
                         <select
                           className={filterClass}
                           value={levelFilter}
-                          onChange={(event) => setVaultLevel(Number(event.target.value))}
+                          onChange={(event) => {
+                            setVaultLevel(Number(event.target.value));
+                            setVaultPage(0);
+                          }}
                         >
                           <option value={0}>{t(copy.filterAll, language)}</option>
                           {levels.map((level) => (
@@ -426,7 +450,7 @@ export function DomainLoadoutManager({
                               <span className="min-w-0 wrap-break-word font-semibold">
                                 {entry.card.content.name}
                                 {homebrewInstanceIds.has(entry.instance.id) ? (
-                                  <span className="ml-2 rounded-full border border-gold px-1.5 py-px align-middle font-display text-[9px] font-bold uppercase tracking-[0.12em] text-gold-bright">
+                                  <span className="ml-2 inline-block whitespace-nowrap rounded-full border border-gold px-1.5 py-px align-middle font-display text-[9px] font-bold uppercase tracking-[0.12em] text-gold-bright">
                                     Homebrew
                                   </span>
                                 ) : null}
@@ -447,6 +471,15 @@ export function DomainLoadoutManager({
                       })}
                     </ul>
                   )}
+                  {zone === "vault" ? (
+                    <Pagination
+                      language={language}
+                      label={zoneName(zone)}
+                      page={paged.page}
+                      pageCount={paged.pageCount}
+                      onChange={setVaultPage}
+                    />
+                  ) : null}
                 </section>
               );
             })}
@@ -470,7 +503,9 @@ export function DomainLoadoutManager({
                           setUsePerfectRecall(event.target.checked)
                         }
                       />
-                      {t(cardsCopy.perfectRecall, language)}
+                      {t(cardsCopy.recallReduction, language)
+                        .replace("{name}", recallReduction.name)
+                        .replace("{amount}", String(recallReduction.amount))}
                     </label>
                   ) : null}
                   <button

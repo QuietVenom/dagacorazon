@@ -72,6 +72,80 @@ describe("CharacterLobby", () => {
     expect(screen.getByText("Nivel 3 · Sorcerer")).toBeTruthy();
   });
 
+  it("searches, filters, and orders the characters", async () => {
+    const make = (name: string, level: number, withClass: boolean) => {
+      const record = createEmptyPlayerCharacterRecord({ name, level });
+      if (withClass) {
+        const classInstance = createCharacterCardInstance({
+          id: `${name}-class`,
+          definitionId: "class.sorcerer",
+          location: { kind: "always" },
+        });
+        record.cards.push(classInstance);
+        record.creation.classCardInstanceId = classInstance.id;
+      }
+      return record;
+    };
+    writeCharacterRecords(window.localStorage, [
+      make("Zoe", 2, true),
+      make("Ana", 5, false),
+      make("Milo", 9, true),
+    ]);
+    render(<CharacterLobby language="en" classNames={classNames} />);
+    const listed = () =>
+      screen.getAllByRole("heading", { level: 3 }).map((item) => item.textContent);
+    await waitFor(() => expect(listed()).toHaveLength(3));
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Sort by" }), {
+      target: { value: "name" },
+    });
+    expect(listed()).toEqual(["Ana", "Milo", "Zoe"]);
+    fireEvent.change(screen.getByRole("combobox", { name: "Sort by" }), {
+      target: { value: "level" },
+    });
+    expect(listed()).toEqual(["Milo", "Ana", "Zoe"]);
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Class" }), {
+      target: { value: "class.sorcerer" },
+    });
+    expect(listed()).toEqual(["Milo", "Zoe"]);
+    expect(screen.getByText("Showing 2 of 3")).toBeTruthy();
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search by name" }), {
+      target: { value: "ana" },
+    });
+    expect(screen.getByText("No character matches this search.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(listed()).toEqual(["Milo", "Ana", "Zoe"]);
+  });
+
+  it("marks a favourite, keeps it in the browser, and filters by it", async () => {
+    writeCharacterRecords(window.localStorage, [
+      createEmptyPlayerCharacterRecord({ name: "Zoe", level: 2 }),
+      createEmptyPlayerCharacterRecord({ name: "Ana", level: 5 }),
+    ]);
+    const first = render(<CharacterLobby language="en" classNames={classNames} />);
+    const listed = () =>
+      screen.getAllByRole("heading", { level: 3 }).map((item) => item.textContent);
+    await waitFor(() => expect(listed()).toHaveLength(2));
+    fireEvent.click(screen.getByRole("button", { name: "Mark as favorite: Zoe" }));
+    expect(
+      screen.getByRole("button", { name: "Remove from favorites: Zoe" }).getAttribute("aria-pressed"),
+    ).toBe("true");
+    fireEvent.change(screen.getByRole("combobox", { name: "Sort by" }), {
+      target: { value: "favorites" },
+    });
+    expect(listed()).toEqual(["Zoe", "Ana"]);
+
+    // A new visit reads the favourite from the browser.
+    first.unmount();
+    render(<CharacterLobby language="en" classNames={classNames} />);
+    await waitFor(() => expect(listed()).toHaveLength(2));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Only favorites" }));
+    expect(listed()).toEqual(["Zoe"]);
+    expect(stored().records.every((record) => !("favorite" in record))).toBe(true);
+  });
+
   it("keeps malformed storage in a visible recovery state", async () => {
     window.localStorage.setItem(CHARACTER_STORAGE_KEY, "not-json");
 

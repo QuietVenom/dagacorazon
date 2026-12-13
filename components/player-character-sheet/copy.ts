@@ -88,15 +88,6 @@ export const copy = {
     pt: "Todos os espaços de Esperança estão riscados: pelas regras, a jornada deste personagem termina.",
   },
   inventoryFilter: { en: "Filter inventory", es: "Filtrar inventario", pt: "Filtrar inventário" },
-  inventoryFilterEmpty: {
-    en: "Nothing in this category.",
-    es: "No hay nada en esta categoría.",
-    pt: "Nada nesta categoria.",
-  },
-  pageOf: { en: "Page {page} of {total}", es: "Página {page} de {total}", pt: "Página {page} de {total}" },
-  previousPage: { en: "Previous page", es: "Página anterior", pt: "Página anterior" },
-  nextPage: { en: "Next page", es: "Página siguiente", pt: "Próxima página" },
-  resultsCount: { en: "{count} items", es: "{count} objetos", pt: "{count} itens" },
   useExperience: {
     en: "Use {name}: spend 1 Hope and add {value} to the roll",
     es: "Usar {name}: gastar 1 Esperanza y sumar {value} a la tirada",

@@ -1,5 +1,6 @@
 "use client";
 
+import { foldText } from "@/lib/text-search";
 import { useId, useMemo, useState } from "react";
 import { copy } from "@/components/character-cards/copy";
 import {
@@ -26,8 +27,6 @@ const filterLabelClass =
   "w-16 flex-none font-display text-[11px] font-bold uppercase tracking-[0.14em] text-gold";
 
 /** Lowercase, without accents, so "boveda" finds "Bóveda". */
-const fold = (text: string) =>
-  text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
 /**
  * The module that adds any Domain Card of the catalog to the Vault as
@@ -64,13 +63,13 @@ export function HomebrewCardPicker({
     () => [...new Set(catalog.map((card) => card.level))].sort((a, b) => a - b),
     [catalog],
   );
-  const needle = fold(query.trim());
+  const needle = foldText(query.trim());
   const shown = catalog.filter(
     (card) =>
       (domain === "all" || card.domain === domain) &&
       (level === 0 || card.level === level) &&
       (type === "all" || card.cardType === type) &&
-      (needle === "" || fold(card.content.name).includes(needle)),
+      (needle === "" || foldText(card.content.name).includes(needle)),
   );
   const selected = shown.find((card) => card.id === selectedId);
   const owned = selected ? ownedDefinitionIds.has(selected.id) : false;

@@ -1,12 +1,14 @@
 import type {
+  AttackRange,
   CardFeatureDefinition,
   CardMechanic,
 } from "@/lib/card-types/features";
 import type { PlayerCharacterSheet } from "@/lib/player-character";
-import type {
-  ActiveCardDamageImmunity,
-  ActiveCardDamageProficiencyModifier,
-  CharacterCardInstance,
+import {
+  cardStateKey,
+  type ActiveCardDamageImmunity,
+  type ActiveCardDamageProficiencyModifier,
+  type CharacterCardInstance,
 } from "@/lib/card-runtime/contracts";
 import {
   assertValidCharacterCardCollection,
@@ -18,6 +20,7 @@ import {
   conditionMatches,
   evaluateCardNumericExpression,
   expressionReferencesProficiency,
+  resolveCardUsageLimit,
   type EvaluationContext,
 } from "@/lib/card-runtime/evaluation";
 
@@ -123,3 +126,85 @@ export function resolveCardRollDiceCount(input: {
     input.cards,
   ).reduce((total, declaration) => total + declaration.value, 0);
 }
+
+/**
+ * The range an attack reaches once every active "attackRange" declaration is
+ * applied (Giant's Reach: Melee reaches Very Close).
+ */
+export function resolveAttackRange<Range extends string | undefined>(
+  character: PlayerCharacterSheet,
+  cards: readonly CharacterCardInstance[],
+  range: Range,
+): Range | AttackRange {
+  let reached: Range | AttackRange = range;
+  for (const instance of cards) {
+    if (!isCardInstanceActive(instance)) continue;
+    for (const { feature } of resolveEffectiveCardFeatures(instance)) {
+      const context: EvaluationContext = { character, cards, source: instance, feature };
+      if (!conditionMatches(feature.activation, context)) continue;
+      for (const mechanic of feature.mechanics) {
+        if (
+          mechanic.kind === "attackRange" &&
+          mechanic.from === range &&
+          conditionMatches(mechanic.condition, context)
+        ) {
+          reached = mechanic.to;
+        }
+      }
+    }
+  }
+  return reached;
+}
+
+export interface RecallCostReduction {
+  instanceId: string;
+  definitionId: string;
+  featureId: string;
+  stateKey: string;
+  amount: number;
+  /** Uses left of the feature that gives it. */
+  remaining: number;
+}
+
+/**
+ * The declared ways to recall a Domain Card for less Stress, each with the
+ * uses its feature has left (Perfect Recall).
+ */
+export function deriveRecallCostReductions(
+  character: PlayerCharacterSheet,
+  cards: readonly CharacterCardInstance[],
+): RecallCostReduction[] {
+  const reductions: RecallCostReduction[] = [];
+  for (const instance of cards) {
+    if (!isCardInstanceActive(instance)) continue;
+    for (const { definition, feature } of resolveEffectiveCardFeatures(instance)) {
+      const context: EvaluationContext = { character, cards, source: instance, feature };
+      if (!conditionMatches(feature.activation, context)) continue;
+      for (const mechanic of feature.mechanics) {
+        if (
+          mechanic.kind !== "recallCostReduction" ||
+          !conditionMatches(mechanic.condition, context)
+        ) {
+          continue;
+        }
+        const stateKey = cardStateKey(feature.id, mechanic.usageStateId);
+        const use = instance.states[stateKey];
+        const state = feature.states.find((item) => item.id === mechanic.usageStateId);
+        if (use?.kind !== "usage" || state?.kind !== "usage") continue;
+        reductions.push({
+          instanceId: instance.id,
+          definitionId: definition.id,
+          featureId: feature.id,
+          stateKey,
+          amount: mechanic.amount,
+          remaining: Math.max(
+            0,
+            resolveCardUsageLimit(character, cards, instance, feature, state) - use.used,
+          ),
+        });
+      }
+    }
+  }
+  return reductions;
+}
+

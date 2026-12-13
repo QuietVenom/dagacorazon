@@ -16,7 +16,6 @@ import {
 } from "@/lib/player-character";
 import {
   CardActionError,
-  cardStateKey,
   type CardActionResult,
   type CardRollRequest,
   type CardRuntimeSource,
@@ -37,6 +36,7 @@ import {
   leaveBeastform,
 } from "@/lib/card-runtime/beastform-profile";
 import { applyCharacterResource } from "@/lib/card-runtime/resources";
+import { applyCardLifecycleEvent } from "@/lib/card-runtime/lifecycle";
 
 export interface EnterBeastformInput {
   character: PlayerCharacterSheet;
@@ -111,13 +111,8 @@ export function applyBeastformCharacterEvent(input: {
 }): CharacterCardInstance[] {
   let cards = input.cards.map((card) => ({ ...card, states: { ...card.states } }));
   if (input.event.kind === "damageCompleted" && input.event.severity === "severe") {
-    cards = cards.map((card) => {
-      if (card.definitionId !== "subclass.druid.warden-of-the-elements.foundation") return card;
-      const key = cardStateKey("elemental-incarnation", "channeling");
-      return card.states[key]?.kind === "mode"
-        ? { ...card, states: { ...card.states, [key]: { kind: "mode" as const, value: "none" } } }
-        : card;
-    });
+    // Any state that declares it ends on Severe damage (Elemental Incarnation).
+    cards = applyCardLifecycleEvent(cards, "severeDamage", { phase: "transitions" });
   }
   const active = getActiveBeastform(cards, input.character);
   if (!active) return cards;

@@ -196,7 +196,7 @@ describe("Daggerheart card catalog", () => {
         expect(item.actions.every((action) => action.trigger.kind === "manual")).toBe(true);
         expect(
           item.mechanics.every((mechanic) =>
-            ["statModifier", "resource", "state"].includes(mechanic.kind),
+            ["statModifier", "resource", "state", "attackRange"].includes(mechanic.kind),
           ),
         ).toBe(true);
       }

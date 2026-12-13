@@ -1,7 +1,7 @@
+// @vitest-environment jsdom
 import { createTestPlayerCharacterDefinitions, createTestPlayerCharacterRecord } from "@/lib/test-support/player-character-builders";
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { CharacterCardsPanel } from "@/components/character-cards-panel";
+import { CharacterCardsPanel, mountedMarkup } from "@/components/test/character-sheet-fixtures";
 import {
   normalizeProgressionLedger,
   projectPlayerCharacterRecord,
@@ -29,13 +29,12 @@ describe("CharacterCardsPanel Ranger Companion", () => {
 
   it("renders the Beastbound Companion in blocks only when eligible", () => {
     const hydrated = beastbound();
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={hydrated.character} cards={hydrated.cards} resolvedCards={hydrated.resolvedCards}
         companion={hydrated.companion} externalInstructions={[]} restPlanning={false} longRestPlanning={false}
         onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()}
-        onToggleRestPlanning={vi.fn()} onToggleLongRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()}
-        onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()} onCompanionChange={vi.fn()} onCompanionAction={vi.fn()}
+   onCompanionChange={vi.fn()} onCompanionAction={vi.fn()}
       />,
     );
     expect(markup).toContain("Ranger Companion");
@@ -58,24 +57,23 @@ describe("CharacterCardsPanel Ranger Companion", () => {
     expect(markup).not.toContain("adversary health");
 
     const ineligible = projectPlayerCharacterRecord(createTestPlayerCharacterRecord(), "en", { equipment: createTestPlayerCharacterDefinitions().equipment });
-    const withoutCompanion = renderToStaticMarkup(
+    const withoutCompanion = mountedMarkup(
       <CharacterCardsPanel language="en" character={ineligible.character} cards={ineligible.cards} resolvedCards={ineligible.resolvedCards}
         companion={null} externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()}
-        onStateChange={vi.fn()} onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()}
-        onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()} onCompanionChange={vi.fn()} onCompanionAction={vi.fn()} />,
+        onStateChange={vi.fn()} onRestMove={vi.fn()}
+   onCompanionChange={vi.fn()} onCompanionAction={vi.fn()} />,
     );
     expect(withoutCompanion).not.toContain("Ranger Companion");
   });
 
   it("offers Companion Stress and availability corrections", () => {
     const hydrated = beastbound();
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={hydrated.character} cards={hydrated.cards} resolvedCards={hydrated.resolvedCards}
         companion={hydrated.companion} externalInstructions={[]} restPlanning={false}
         onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()}
-        onToggleRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()}
-        onLifecycle={vi.fn()} onCompanionChange={vi.fn()} onCompanionAction={vi.fn()}
+  onCompanionChange={vi.fn()} onCompanionAction={vi.fn()}
       />,
     );
     expect(markup).toContain('aria-label="Clear a Companion Stress"');
@@ -91,13 +89,12 @@ describe("CharacterCardsPanel Ranger Companion", () => {
       markedStress: 1,
       training: [{ optionId: "bonded" as const }],
     };
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={{ ...hydrated.character, marked: { ...hydrated.character.marked, hp: 0 } }}
         cards={hydrated.cards} resolvedCards={hydrated.resolvedCards} companion={companion}
         externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()}
-        onStateChange={vi.fn()} onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()}
-        onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onStateChange={vi.fn()} onRestMove={vi.fn()}
         onCompanionChange={vi.fn()} onCompanionAction={vi.fn()}
       />,
     );
@@ -125,13 +122,12 @@ describe("CharacterCardsPanel Ranger Companion", () => {
       record.companion = { ...createRangerCompanion(), name: "Morrow" };
       return projectPlayerCharacterRecord(record, "en", { equipment: createTestPlayerCharacterDefinitions().equipment });
     })();
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={withMastery.character} cards={withMastery.cards} resolvedCards={withMastery.resolvedCards}
         companion={withMastery.companion} externalInstructions={[]} restPlanning={false}
         onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()}
-        onToggleRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()}
-        onLifecycle={vi.fn()} onCompanionChange={vi.fn()} onCompanionAction={vi.fn()}
+  onCompanionChange={vi.fn()} onCompanionAction={vi.fn()}
       />,
     );
     // Loyal Friend is one more card of the Companion, with its official text.
@@ -141,13 +137,12 @@ describe("CharacterCardsPanel Ranger Companion", () => {
     expect(markup).toContain("Training 0/5");
 
     const withoutMastery = beastbound();
-    const baseMarkup = renderToStaticMarkup(
+    const baseMarkup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={withoutMastery.character} cards={withoutMastery.cards} resolvedCards={withoutMastery.resolvedCards}
         companion={withoutMastery.companion} externalInstructions={[]} restPlanning={false}
         onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()}
-        onToggleRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()}
-        onLifecycle={vi.fn()} onCompanionChange={vi.fn()} onCompanionAction={vi.fn()}
+  onCompanionChange={vi.fn()} onCompanionAction={vi.fn()}
       />,
     );
     expect(baseMarkup).not.toContain("Loyal Friend");

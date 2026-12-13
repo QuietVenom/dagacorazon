@@ -127,10 +127,12 @@ const FOUNDATION_FEATURE_AUDIT = {
 const regressionMatrix = {
   mechanicKinds: {
     expected: [
+      "attackRange",
       "cardSwap",
       "damageImmunity",
       "damageProficiencyModifier",
       "external",
+      "recallCostReduction",
       "resource",
       "resourceRestriction",
       "roll",
@@ -195,6 +197,7 @@ const regressionMatrix = {
       "sceneEnd",
       "sessionEnd",
       "sessionStart",
+      "severeDamage",
     ],
     tests: [
       "lib/card-runtime-lifecycle.test.ts",

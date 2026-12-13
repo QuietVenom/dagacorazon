@@ -309,7 +309,11 @@ override(
         label: "Channeling",
         options: ["none", "fire", "earth", "water", "air"],
         default: "none",
-        transitions: [{ event: "rest", operation: "clear" }],
+        // "...until you take Severe damage or until your next rest."
+        transitions: [
+          { event: "rest", operation: "clear" },
+          { event: "severeDamage", operation: "clear" },
+        ],
       },
     ],
     mechanics: [

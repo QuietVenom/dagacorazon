@@ -1,7 +1,7 @@
+// @vitest-environment jsdom
 import { createTestPlayerCharacterDefinitions, createTestPlayerCharacterRecord } from "@/lib/test-support/player-character-builders";
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { CharacterCardsPanel } from "@/components/character-cards-panel";
+import { CharacterCardsPanel, mountedMarkup } from "@/components/test/character-sheet-fixtures";
 import {
   projectPlayerCharacterRecord,
 } from "@/lib/player-character-record";
@@ -14,12 +14,11 @@ describe("CharacterCardsPanel state and lifecycle", () => {
     guardian.states["unstoppable.unstoppable-use"] = { kind: "usage", used: 1 };
     const resolved = getCard("class.guardian", "en");
     if (!resolved) throw new Error("Missing Guardian card");
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={projectPlayerCharacterRecord(createTestPlayerCharacterRecord(), "en", { equipment: createTestPlayerCharacterDefinitions().equipment }).character}
         cards={[guardian]} resolvedCards={[resolved]} externalInstructions={[]} restPlanning={false}
-        onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()}
-        onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()}
       />,
     );
     // The spent use is a ticked box the player can untick, with its window.
@@ -46,12 +45,11 @@ describe("CharacterCardsPanel state and lifecycle", () => {
     const resolvedCards = cards.map((card) => getCard(card.definitionId, "en"));
     if (resolvedCards.some((card) => !card)) throw new Error("Missing ancestry/community card");
     const character = projectPlayerCharacterRecord(createTestPlayerCharacterRecord(), "en", { equipment: createTestPlayerCharacterDefinitions().equipment }).character;
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={character} cards={cards} resolvedCards={resolvedCards as NonNullable<(typeof resolvedCards)[number]>[]}
         externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()}
-        onStateChange={vi.fn()} onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()}
-        onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onStateChange={vi.fn()} onRestMove={vi.fn()}
       />,
     );
     expect(markup).toMatch(/aria-checked="true"[^>]*aria-label="Danger Sense: use 1 of 1"/);
@@ -72,12 +70,11 @@ describe("CharacterCardsPanel state and lifecycle", () => {
     seraph.states["prayer-dice.prayer-dice"] = { kind: "storedResults", values: [2, 4] };
     const resolved = getCard("class.seraph", "en");
     if (!resolved) throw new Error("Missing Seraph card");
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={projectPlayerCharacterRecord(createTestPlayerCharacterRecord(), "en", { equipment: createTestPlayerCharacterDefinitions().equipment }).character}
         cards={[seraph]} resolvedCards={[resolved]} externalInstructions={[]} restPlanning={false}
-        onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()}
-        onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()}
       />,
     );
     expect(markup).toContain("Prayer Dice · d4");
@@ -96,14 +93,13 @@ describe("CharacterCardsPanel state and lifecycle", () => {
       language: "en" as const,
       character: projectPlayerCharacterRecord(createTestPlayerCharacterRecord(), "en", { equipment: createTestPlayerCharacterDefinitions().equipment }).character,
       externalInstructions: [], restPlanning: false,
-      onExecute: vi.fn(), onRecall: vi.fn(), onStateChange: vi.fn(), onRestMove: vi.fn(), onToggleRestPlanning: vi.fn(),
-      onCompleteShortRest: vi.fn(), onCompleteLongRest: vi.fn(), onLifecycle: vi.fn(),
+      onExecute: vi.fn(), onRecall: vi.fn(), onStateChange: vi.fn(), onRestMove: vi.fn(),
     };
-    const amplified = renderToStaticMarkup(
+    const amplified = mountedMarkup(
       <CharacterCardsPanel {...baseProps} cards={[foundation, devout]} resolvedCards={[resolvedFoundation, resolvedDevout]} />,
     );
     expect(amplified).toContain('aria-label="Sparing Touch: use 2 of 2"');
-    const base = renderToStaticMarkup(
+    const base = mountedMarkup(
       <CharacterCardsPanel {...baseProps} cards={[foundation]} resolvedCards={[resolvedFoundation]} />,
     );
     expect(base).toContain('aria-label="Sparing Touch: use 1 of 1"');
@@ -114,13 +110,14 @@ describe("CharacterCardsPanel state and lifecycle", () => {
     const transcendence = createCharacterCardInstance({ id: "transcendence", definitionId: "subclass.sorcerer.elemental-origin.mastery", location: { kind: "always" } });
     const resolved = getCard("subclass.sorcerer.elemental-origin.mastery", "en");
     if (!resolved) throw new Error("Missing Transcendence card");
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={projectPlayerCharacterRecord(createTestPlayerCharacterRecord(), "en", { equipment: createTestPlayerCharacterDefinitions().equipment }).character}
         cards={[transcendence]} resolvedCards={[resolved]} externalInstructions={[]} restPlanning={false}
-        onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()}
-        onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()}
       />,
+      // The card states what is chosen; "Change" opens the two selectors.
+      "Change",
     );
     expect(markup).toContain("First benefit");
     expect(markup).toContain("Second benefit");
@@ -135,13 +132,12 @@ describe("CharacterCardsPanel state and lifecycle", () => {
     const baseProps = {
       language: "en" as const, character: projectPlayerCharacterRecord(createTestPlayerCharacterRecord(), "en", { equipment: createTestPlayerCharacterDefinitions().equipment }).character,
       cards: [wizard], resolvedCards: [resolved], externalInstructions: [], restPlanning: false,
-      onExecute: vi.fn(), onRecall: vi.fn(), onStateChange: vi.fn(), onRestMove: vi.fn(), onToggleRestPlanning: vi.fn(),
-      onCompleteShortRest: vi.fn(), onCompleteLongRest: vi.fn(), onLifecycle: vi.fn(),
+      onExecute: vi.fn(), onRecall: vi.fn(), onStateChange: vi.fn(), onRestMove: vi.fn(),
     };
-    const closed = renderToStaticMarkup(<CharacterCardsPanel {...baseProps} longRestPlanning={false} />);
+    const closed = mountedMarkup(<CharacterCardsPanel {...baseProps} longRestPlanning={false} />);
     expect(closed).toContain("This value can only change while preparing a Long Rest.");
-    expect(closed).toMatch(/type="number"[^>]*disabled/);
-    const open = renderToStaticMarkup(<CharacterCardsPanel {...baseProps} longRestPlanning />);
+    expect(closed).toMatch(/<input[^>]*disabled=""[^>]*type="number"/);
+    const open = mountedMarkup(<CharacterCardsPanel {...baseProps} longRestPlanning />);
     expect(open).not.toContain("This value can only change while preparing a Long Rest.");
   });
 
@@ -150,14 +146,15 @@ describe("CharacterCardsPanel state and lifecycle", () => {
     const thornSkin = createCharacterCardInstance({ id: "thorn-skin", definitionId: "domain.sage.thorn-skin", location: { kind: "domain", zone: "loadout" } });
     const resolved = getCard(thornSkin.definitionId, "en");
     if (!resolved) throw new Error("Missing Thorn Skin card");
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={hydrated.character} cards={[thornSkin]} resolvedCards={[resolved]}
         externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()}
-        onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onRestMove={vi.fn()}
       />,
+      "Spend Tokens And Roll",
     );
-    const control = markup.split("Spend Tokens And Roll")[1]?.split("</fieldset>")[0] ?? "";
+    const control = markup.split("<legend")[1]?.split("</fieldset>")[0] ?? "";
     expect(control).toContain("Tokens Spent · 0 available");
     expect(control).toContain('value="0"');
     expect(control.match(/disabled=""/g)).toHaveLength(2);

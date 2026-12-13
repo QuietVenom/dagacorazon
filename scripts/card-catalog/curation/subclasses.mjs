@@ -429,7 +429,8 @@ override("subclass.wizard.school-of-knowledge.specialization", "accomplished", {
 override("subclass.wizard.school-of-knowledge.specialization", "perfect-recall", {
   mechanicalCoverage: "structured",
   states: [usage("perfect-recall-use", "Perfect Recall", "rest", "manual")],
-  mechanics: [], actions: [],
+  mechanics: [{ id: "recall-discount", kind: "recallCostReduction", amount: 1, usageStateId: "perfect-recall-use" }],
+  actions: [],
 });
 override("subclass.wizard.school-of-war.specialization", "conjure-shield", {
   mechanicalCoverage: "structured", states: [],

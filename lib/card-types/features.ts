@@ -48,12 +48,21 @@ interface CardStateBase {
   transitions?: CardStateTransition[];
 }
 
+export const ATTACK_RANGES = ["Melee", "Very Close", "Close", "Far", "Very Far"] as const;
+export type AttackRange = (typeof ATTACK_RANGES)[number];
+
 export type CardStateDefinition =
   | (CardStateBase & {
       kind: "counter" | "tokens";
       initial?: NumericExpression;
       minimum?: number;
       maximum?: NumericExpression;
+      /**
+       * What holding none means for the character, shown on the card as a
+       * notice the player applies by hand. `rollDisadvantage`: action and
+       * reaction rolls have disadvantage (Vampire's Feed).
+       */
+      whenEmpty?: "rollDisadvantage";
     })
   | (CardStateBase & {
       kind: "storedResults";
@@ -247,6 +256,28 @@ export type CardMechanic =
       condition?: CardCondition;
     }
   | {
+      /**
+       * Attacks at `from` reach `to` instead: weapons and card attacks alike
+       * (Giant's Reach).
+       */
+      id: string;
+      kind: "attackRange";
+      from: AttackRange;
+      to: AttackRange;
+      condition?: CardCondition;
+    }
+  | {
+      /**
+       * Recalling a Domain Card costs `amount` less Stress when the player
+       * asks for it, spending one use of `usageStateId` (Perfect Recall).
+       */
+      id: string;
+      kind: "recallCostReduction";
+      amount: number;
+      usageStateId: string;
+      condition?: CardCondition;
+    }
+  | {
       id: string;
       kind: "usageLimitBonus";
       target: { definitionId: string; featureId: string; stateId: string };
@@ -387,6 +418,12 @@ export interface CardFeatureDefinition {
    * Advancement point and does not replace the Level's normal Domain Card.
    */
   domainCardGrants?: number;
+  /**
+   * This feature lets the character give up one feature of their ancestry
+   * and assume one of another (Shapeshifter's Change Shape). The Builder and
+   * the card offer the choice; the record keeps it on the ancestry card.
+   */
+  ancestryFeatureSwap?: true;
   /**
    * Declares that this feature changes the rest itself (an extra downtime
    * move, a Long Rest move on a Short Rest, a new move, a change to a move's

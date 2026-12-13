@@ -1,3 +1,4 @@
+import { hasOnlyKeys } from "@/lib/exact-keys";
 import { createId } from "@/lib/id";
 import type { PlayerCharacterRecord } from "@/lib/player-character-record-types";
 
@@ -6,7 +7,7 @@ import type { PlayerCharacterRecord } from "@/lib/player-character-record-types"
  * ("a bag of donuts"): a name and a description, nothing else. It is not
  * equipment, not homebrew, and no rule reads it.
  */
-export const CUSTOM_OBJECT_KIND = "custom_object" as const;
+const CUSTOM_OBJECT_KIND = "custom_object" as const;
 export const CUSTOM_OBJECT_NAME_LIMIT = 60;
 export const CUSTOM_OBJECT_DESCRIPTION_LIMIT = 500;
 export const CUSTOM_OBJECT_LIMIT = 50;
@@ -37,7 +38,7 @@ export function isCustomObject(value: unknown): value is PlayerCustomObject {
   }
   const entry = value as Record<string, unknown>;
   return (
-    Object.keys(entry).sort().join() === KEYS.join() &&
+    hasOnlyKeys(entry, KEYS) &&
     typeof entry.id === "string" &&
     entry.id.length > 0 &&
     entry.kind === CUSTOM_OBJECT_KIND &&

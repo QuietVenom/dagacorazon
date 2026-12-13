@@ -42,11 +42,6 @@ export interface CharacterCardsPanelProps {
   onShapeshifterFeatureChange?: (source: MixedAncestryFeatureSource) => void;
   onShapeshifterReturn?: () => void;
   onRestMove: (instanceId: string, zone: "loadout" | "vault") => void;
-  onToggleRestPlanning: () => void;
-  onToggleLongRestPlanning?: () => void;
-  onCompleteShortRest: () => void;
-  onCompleteLongRest: () => void;
-  onLifecycle: (event: "sessionStart" | "sessionEnd" | "sceneEnd") => void;
   onEnterBeastform?: (
     selection: BeastformSelection,
     evolutionTrait?: PlayerTraitKey,
@@ -64,8 +59,6 @@ export interface CharacterCardsPanelProps {
       "character" | "companion"
     >,
   ) => void;
-  /** Compact entries with one inspector, as the Character Sheet shows them. */
-  compact?: boolean;
 }
 
 export interface CharacterCardsViewModel {
@@ -101,11 +94,6 @@ export interface CharacterCardsCommands {
   changeShapeshifterFeature?: NonNullable<CharacterCardsPanelProps["onShapeshifterFeatureChange"]>;
   returnToOriginalForm?: NonNullable<CharacterCardsPanelProps["onShapeshifterReturn"]>;
   moveForRest: CharacterCardsPanelProps["onRestMove"];
-  toggleRestPlanning: () => void;
-  toggleLongRestPlanning: () => void;
-  completeShortRest: () => void;
-  completeLongRest: () => void;
-  lifecycle: CharacterCardsPanelProps["onLifecycle"];
 }
 
 export interface BeastformPanelContract {
@@ -145,14 +133,4 @@ export interface CharacterCardsWorkspaceProps {
   beastform?: BeastformPanelContract;
   rangerCompanion?: RangerCompanionPanelContract;
   homebrew?: HomebrewCardsContract;
-  /**
-   * Rest, session, and scene buttons in the workspace header. The Character
-   * Sheet turns them off: its rest module owns those actions.
-   */
-  lifecycleControls?: boolean;
-  /**
-   * Compact entries that open the complete card in an inspector. Off, every
-   * card is rendered in full (standalone use and review mode).
-   */
-  compact?: boolean;
 }

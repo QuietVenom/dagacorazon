@@ -98,6 +98,19 @@ export function getCardDefinition(id: string): CardDefinition | undefined {
   return definitionsById.get(id);
 }
 
+/**
+ * Whether this card lets the character give up one feature of their ancestry
+ * and assume another: a feature declares `ancestryFeatureSwap`.
+ */
+export function swapsAncestryFeature(definitionId: string | null | undefined): boolean {
+  return Boolean(
+    definitionId &&
+      definitionsById
+        .get(definitionId)
+        ?.features.some((feature) => feature.ancestryFeatureSwap === true),
+  );
+}
+
 export function getCardContent(
   id: string,
   requestedLanguage: ResourceLanguage,

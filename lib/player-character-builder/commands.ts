@@ -1,4 +1,4 @@
-import { getCardDefinition } from "@/lib/card-catalog";
+import { getCardDefinition, swapsAncestryFeature } from "@/lib/card-catalog";
 import {
   createCharacterCardInstance,
   createMixedAncestryCardInstance,
@@ -474,7 +474,7 @@ export function selectSingleAncestry(
     definitionId,
     location: { kind: "always" },
   });
-  const shapeshifter = record.cards.some((card) => card.id === record.creation.transformationCardInstanceId && card.definitionId === "transformation.shapeshifter");
+  const shapeshifter = record.cards.some((card) => card.id === record.creation.transformationCardInstanceId && swapsAncestryFeature(card.definitionId));
   const next = reconcileCharacterCardInstanceState(shapeshifter ? { ...created, shapeshifterFeature: null } : created, current);
   return finish({
     ...record,
@@ -517,7 +517,7 @@ export function selectMixedAncestry(
     topDefinitionId: input.topDefinitionId,
     bottomDefinitionId: input.bottomDefinitionId,
   });
-  const shapeshifter = record.cards.some((card) => card.id === record.creation.transformationCardInstanceId && card.definitionId === "transformation.shapeshifter");
+  const shapeshifter = record.cards.some((card) => card.id === record.creation.transformationCardInstanceId && swapsAncestryFeature(card.definitionId));
   const next = reconcileCharacterCardInstanceState(shapeshifter ? { ...created, shapeshifterFeature: null } : created, current);
   return finish({
     ...record,
@@ -549,7 +549,7 @@ export function selectTransformation(
   const ancestryId = next.creation.ancestry?.cardInstanceId;
   return finish({ ...next, cards: next.cards.map((card) => {
     if (card.id !== ancestryId) return card;
-    if (definitionId === "transformation.shapeshifter") {
+    if (swapsAncestryFeature(definitionId)) {
       return reconcileCharacterCardInstanceState({ ...card, shapeshifterFeature: null });
     }
     const ungated = { ...card };
@@ -564,7 +564,7 @@ export function selectShapeshifterFeature(
 ): PlayerCharacterRecord {
   const transformation = record.cards.find((card) => card.id === record.creation.transformationCardInstanceId);
   const ancestry = record.cards.find((card) => card.id === record.creation.ancestry?.cardInstanceId);
-  if (transformation?.definitionId !== "transformation.shapeshifter" || !ancestry) {
+  if (!swapsAncestryFeature(transformation?.definitionId) || !ancestry) {
     throw new Error("shapeshifter-not-selected");
   }
   const sourceDefinition = getCardDefinition(source.definitionId);
@@ -582,7 +582,7 @@ export function returnToOriginalForm(
 ): PlayerCharacterRecord {
   const transformation = record.cards.find((card) => card.id === record.creation.transformationCardInstanceId);
   const ancestry = record.cards.find((card) => card.id === record.creation.ancestry?.cardInstanceId);
-  if (transformation?.definitionId !== "transformation.shapeshifter" || !ancestry) {
+  if (!swapsAncestryFeature(transformation?.definitionId) || !ancestry) {
     throw new Error("shapeshifter-not-selected");
   }
   if (!ancestry.shapeshifterFeature) return finish(record);

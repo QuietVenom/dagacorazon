@@ -5,6 +5,7 @@ import {
   CUSTOM_OBJECT_LIMIT,
   addCustomObject,
   removeCustomObject,
+  type CustomObjectError,
 } from "@/lib/player-custom-objects";
 import type { Route } from "next";
 import { useEffect, useMemo, useState } from "react";
@@ -59,6 +60,7 @@ import {
   addEquipmentToInventory,
   ownedEquipmentCounts,
   removeEquipmentFromInventory,
+  type InventoryError,
 } from "@/lib/player-character-inventory";
 import { returnToOriginalForm, selectShapeshifterFeature, setGoldBalance, removeStartingSupply } from "@/lib/player-character-builder/commands";
 import {
@@ -121,6 +123,15 @@ const copy = {
   missingBody: { en: "This character is not saved in this browser.", es: "Este personaje no está guardado en este navegador.", pt: "Este personagem não está salvo neste navegador." },
   builder: { en: "Character Builder", es: "Creador de personaje", pt: "Criador de personagem" },
 } satisfies Record<string, LocalizedText>;
+
+/** The inventory failures the player can cause, each with its message. */
+const inventoryErrorCopy = {
+  "custom-object-limit": sheetCopy.customObjectLimit,
+  "custom-object-name": sheetCopy.customObjectNameRequired,
+  "inventory-copy-limit": sheetCopy.itemCopyLimit,
+} satisfies Partial<
+  Record<InventoryError | CustomObjectError, { en: string; es: string; pt: string }>
+>;
 
 export function PlayerCharacterContainer({
   language,
@@ -275,12 +286,11 @@ export function PlayerCharacterContainer({
           ? t(copy.homebrewNotInVault, language)
         : error instanceof HomebrewCardError && error.code === "card-already-owned"
           ? t(copy.homebrewOwned, language)
-        : error instanceof Error && error.message === "custom-object-limit"
-          ? t(sheetCopy.customObjectLimit, language)
-        : error instanceof Error && error.message === "custom-object-name"
-          ? t(sheetCopy.customObjectNameRequired, language)
-        : error instanceof Error && error.message === "inventory-copy-limit"
-          ? t(sheetCopy.itemCopyLimit, language)
+        : error instanceof Error && error.message in inventoryErrorCopy
+          ? t(
+              inventoryErrorCopy[error.message as keyof typeof inventoryErrorCopy],
+              language,
+            )
         : error instanceof Error
           ? error.message
           : "card-action-error",
@@ -626,16 +636,6 @@ export function PlayerCharacterContainer({
       catch (error) { reportError(error); }
     },
     moveForRest,
-    // Rests and session events run from the rest module; the workspace
-    // header's own buttons are turned off below.
-    toggleRestPlanning: () => setRestView(restPlanning ? null : "short"),
-    toggleLongRestPlanning: () =>
-      setRestView(longRestPlanning ? null : "long"),
-    completeShortRest: () =>
-      confirmRest({ kind: "short", moves: [], refresh: true }),
-    completeLongRest: () =>
-      confirmRest({ kind: "long", moves: [], refresh: true }),
-    lifecycle: applyLifecycle,
   };
 
   const cardsPanel = (
@@ -653,8 +653,6 @@ export function PlayerCharacterContainer({
         completedRoll,
         externalInstructions,
       }}
-      compact
-      lifecycleControls={false}
       lifecycle={{ restPlanning, longRestPlanning }}
       commands={cardCommands}
       beastform={{
@@ -731,7 +729,6 @@ export function PlayerCharacterContainer({
                 recall="free"
                 notice={notice}
                 homebrewInstanceIds={homebrewCardInstanceIds(record)}
-                perfectRecallAvailable={false}
                 onMove={(instanceId, zone) => moveForRest(instanceId, zone)}
               />
             }

@@ -364,6 +364,8 @@ export function validateMechanicReachability(
       mechanic.kind === "damageProficiencyModifier" ||
       mechanic.kind === "resourceRestriction" ||
       mechanic.kind === "usageLimitBonus" ||
+      mechanic.kind === "attackRange" ||
+      mechanic.kind === "recallCostReduction" ||
       mechanic.kind === "damageImmunity"
     ) continue;
     if (!referencedMechanics.has(mechanicId)) {

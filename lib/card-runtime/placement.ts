@@ -3,7 +3,6 @@ import { resolvePlayerCharacterStats } from "@/lib/player-character";
 import type { PlayerCharacterSheet } from "@/lib/player-character";
 import {
   CardActionError,
-  cardStateKey,
   type CharacterCardInstance,
 } from "@/lib/card-runtime/contracts";
 import {
@@ -12,8 +11,8 @@ import {
   createCharacterCardInstance,
   definitionFor,
   domainDefinitionFor,
-  isCardInstanceActive,
 } from "@/lib/card-runtime/collection";
+import { deriveRecallCostReductions } from "@/lib/card-runtime/passive-effects";
 import { applyCharacterResource } from "@/lib/card-runtime/resources";
 
 export function swapDomainCards(
@@ -71,9 +70,6 @@ export function updateDomainLocations(
   return next;
 }
 
-const PERFECT_RECALL_DEFINITION_ID = "subclass.wizard.school-of-knowledge.specialization";
-const PERFECT_RECALL_STATE_KEY = cardStateKey("perfect-recall", "perfect-recall-use");
-
 export function recallDomainCard(input: {
   character: PlayerCharacterSheet;
   cards: readonly CharacterCardInstance[];
@@ -111,19 +107,27 @@ export function recallDomainCard(input: {
   let cards = updateDomainLocations(input.cards, updates);
   let cost = domainDefinitionFor(incoming).recallCost;
   if (input.perfectRecall) {
-    const wizard = cards.find(
-      (card) =>
-        card.definitionId === PERFECT_RECALL_DEFINITION_ID && isCardInstanceActive(card),
-    );
-    const use = wizard?.states[PERFECT_RECALL_STATE_KEY];
-    if (!wizard || use?.kind !== "usage") throw new CardActionError("invalid-selection");
-    if (use.used >= 1) throw new CardActionError("usage-exhausted");
-    cards = cards.map((card) =>
-      card.id === wizard.id
-        ? { ...card, states: { ...card.states, [PERFECT_RECALL_STATE_KEY]: { kind: "usage", used: use.used + 1 } } }
-        : card,
-    );
-    cost = Math.max(0, cost - 1);
+    // The declared reduction with a use left; the player asked for it.
+    const reductions = deriveRecallCostReductions(input.character, cards);
+    const reduction = reductions.find((item) => item.remaining > 0);
+    if (!reduction) {
+      throw new CardActionError(
+        reductions.length > 0 ? "usage-exhausted" : "invalid-selection",
+      );
+    }
+    cards = cards.map((card) => {
+      const use = card.states[reduction.stateKey];
+      return card.id === reduction.instanceId && use?.kind === "usage"
+        ? {
+            ...card,
+            states: {
+              ...card.states,
+              [reduction.stateKey]: { kind: "usage" as const, used: use.used + 1 },
+            },
+          }
+        : card;
+    });
+    cost = Math.max(0, cost - reduction.amount);
   }
   const character = applyCharacterResource(
     { ...input.character, marked: { ...input.character.marked } },

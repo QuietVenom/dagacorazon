@@ -309,5 +309,18 @@ Added by the owner while reviewing the open work. Each item states its open deci
   - [x] 23.13b Saved builds on the character (`favorites` in the Beastform state, no schema bump): save, replace by name, load, remove; validated in the record; kept through enter, use, rest, leave.
   - [x] 23.13c Tests: runtime, record validation, module.
   - [ ] 23.13d Owner check in the app, also on a phone.
+- [ ] 23.14 Clean-up sweep and paged lists (owner request 2026-12-12)
+  - [x] 23.14a Two sweeps of the last commit: unused text keys and exports removed; one exact-keys check, one physical-damage check, one applied-bonus filter; the Beastform module reads declared options and one state accessor.
+  - [x] 23.14b Shared `Pagination`/`paginate` and `foldText`; the Vault in Loadout & Vault is paged (8).
+  - [x] 23.14c Character list: search by name, Class and Level filters, order by recent, name, or Level, count, clear, pages (12).
+  - [x] 23.14f Loadout & Vault keeps one size (`fixedHeight` on the floating dialog). Character list: favourites kept in the browser (`dagacorazon.character-favorites`, not in the record), a star on each character, "Only favorites", and the order "Favorites first (A–Z)".
+  - [ ] 23.14d Owner check in the app, also on a phone.
+  - [x] 23.14e Owner decision on what the sweep left: apply all three (2026-12-12).
+  - [x] 23.14g One card view. `card-article.tsx`, `character-cards-panel.tsx`, the old branch of `panel.tsx`, and the header, collection, and lifecycle buttons of `workspace-chrome.tsx` are deleted, with the five lifecycle commands only they used. The card tests mount the real view through the test adapter (`CharacterCardsPanel`, `mountedMarkup`, `showCardView`, `inCards` in `components/test/character-sheet-fixtures.tsx`): they switch carousel and open an action's module as the player does.
+  - [x] 23.14h Card names out of the code. Five branches became declarations: `attackRange` mechanic (Giant's Reach), `recallCostReduction` mechanic (Perfect Recall), a `severeDamage` state transition (Warden's Channeling), `whenEmpty: "rollDisadvantage"` on a tracker (Vampire's Feed tokens), `ancestryFeatureSwap` on a feature (Shapeshifter). `lib/card-declared-rules.test.ts` fails if a runtime or component names one of those cards again.
+  - [x] 23.14i One list of the record's fields (`lib/player-character-record-keys.ts`) read by validation, file loading, and the Companion, with a compile-time check against the record type.
+  - [x] 23.14j The character list is titled "Local characters".
+  - [ ] 23.14k Owner check in the app: Giant's reach on a Melee weapon, Perfect Recall in Loadout & Vault, the Vampire's empty Feed notice, the Shapeshifter's control, the Warden's element cleared by Severe damage.
+  - [ ] 23.14l Card names still in code, for a later decision: Transcendence's two benefits (`card-runtime/state.ts`, `actions.ts`), `class.druid` (`beastform-profile.ts`, the Builder's class section), the Ranger and Beastbound IDs (`ranger-companion.ts`, the Builder's Companion), the `hope-` feature prefix in the projection.
   - [x] 23.9e Traits information control: opaque, and it glows when pointed at or focused instead of turning translucent. Glossary: scar, unarmed attack, custom object.
 - [ ] 23.6 Stage close: `pnpm lint`, `npx tsc --noEmit -p .`, `pnpm test`, `pnpm build`, `openspec validate character-sheet-revamp --strict`, browser check at 1440 px and on a phone, owner review

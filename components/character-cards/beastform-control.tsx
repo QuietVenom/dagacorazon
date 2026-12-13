@@ -6,6 +6,7 @@ import { t } from "@/lib/i18n-core";
 import {
   characterTier,
   getActiveBeastform,
+  getBeastformState,
   type CharacterCardInstance,
 } from "@/lib/card-runtime";
 import type {
@@ -28,18 +29,11 @@ import type {
   BeastformSelection,
   ResolvedBeastform,
 } from "@/lib/beastform-types";
+import { TRAIT_KEYS } from "@/lib/card-validation/primitives";
 import { copy, humanize } from "@/components/character-cards/copy";
 
-const EVOLUTION_TRAITS = [
-  "agility",
-  "strength",
-  "finesse",
-  "instinct",
-  "presence",
-  "knowledge",
-] as const satisfies readonly PlayerTraitKey[];
-const isEvolutionTrait = (value: string): value is PlayerTraitKey =>
-  (EVOLUTION_TRAITS as readonly string[]).includes(value);
+const isTraitKey = (value: string): value is PlayerTraitKey =>
+  (TRAIT_KEYS as readonly string[]).includes(value);
 
 const fieldClass =
   "mt-1 min-h-11 w-full rounded-[10px] border border-edge bg-field px-3 text-bone focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright";
@@ -78,6 +72,8 @@ export function BeastformControl({
     name: string;
     rulesText: string;
     trait: string;
+    /** Every position the feature declares for the trait, its empty one included. */
+    options: readonly string[];
     onTraitChange: (trait: string) => void;
   };
   /** Inside a floating module, which already frames and titles the control. */
@@ -101,18 +97,12 @@ export function BeastformControl({
   const [featureIds, setFeatureIds] = useState<string[]>([]);
   const [entryMode, setEntryMode] = useState<"normal" | "evolution">("normal");
   const [evolutionTrait, setEvolutionTrait] = useState<PlayerTraitKey>(
-    evolution && isEvolutionTrait(evolution.trait) ? evolution.trait : "agility",
+    evolution && isTraitKey(evolution.trait) ? evolution.trait : TRAIT_KEYS[0],
   );
   const active = getActiveBeastform(cards, character);
-  const beastformState = cards.find(
-    (card) => card.definitionId === "class.druid",
-  )?.states["beastform.beastform"];
-  const usedActionIds =
-    beastformState?.kind === "beastform"
-      ? (beastformState.selection?.usedActionIds ?? [])
-      : [];
-  const favorites =
-    beastformState?.kind === "beastform" ? (beastformState.favorites ?? []) : [];
+  const beastformState = getBeastformState(cards);
+  const usedActionIds = beastformState?.selection?.usedActionIds ?? [];
+  const favorites = beastformState?.favorites ?? [];
   const [favoriteName, setFavoriteName] = useState("");
   const definition = getBeastformDefinition(definitionId);
   const composition = definition?.composition;
@@ -241,7 +231,7 @@ export function BeastformControl({
                 onChange={(event) => evolution.onTraitChange(event.target.value)}
                 className={`${fieldClass} font-body text-base font-normal normal-case tracking-normal`}
               >
-                {["none", ...EVOLUTION_TRAITS].map((trait) => (
+                {evolution.options.map((trait) => (
                   <option key={trait} value={trait}>
                     {humanize(trait)}
                   </option>
@@ -488,11 +478,13 @@ export function BeastformControl({
               <select
                 value={evolutionTrait}
                 onChange={(event) =>
-                  setEvolutionTrait(event.target.value as PlayerTraitKey)
+                  setEvolutionTrait(
+                    isTraitKey(event.target.value) ? event.target.value : evolutionTrait,
+                  )
                 }
                 className={`${fieldClass} font-body text-base font-normal normal-case tracking-normal`}
               >
-                {EVOLUTION_TRAITS.map((trait) => (
+                {evolution.options.filter(isTraitKey).map((trait) => (
                   <option key={trait} value={trait}>
                     {humanize(trait)}
                   </option>

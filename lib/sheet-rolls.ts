@@ -9,7 +9,7 @@ import type { PlayerTraitKey } from "@/lib/player-character";
  */
 
 /** Definition IDs of the Sheet's own roll sources (they are not cards). */
-export const SHEET_ROLL_SOURCE = {
+const SHEET_ROLL_SOURCE = {
   trait: "sheet.trait",
   attack: "sheet.attack",
   damage: "sheet.damage",
@@ -143,7 +143,7 @@ export function sheetExperienceRoll(input: {
 }
 
 /** True for a roll of two Duality Dice, which a bonus can join. */
-export function isDualityRequest(request: CardRollRequest): boolean {
+function isDualityRequest(request: CardRollRequest): boolean {
   return (
     request.dice.length === 2 &&
     request.dice[0].tone === "hope" &&
@@ -152,7 +152,7 @@ export function isDualityRequest(request: CardRollRequest): boolean {
 }
 
 /** Adds a bonus to a prepared roll. */
-export function withRollBonus(
+function withRollBonus(
   request: CardRollRequest,
   bonus: SheetRollBonus,
 ): CardRollRequest {

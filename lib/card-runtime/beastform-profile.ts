@@ -19,6 +19,22 @@ export function druidCard(cards: readonly CharacterCardInstance[]): CharacterCar
   return cards.find((card) => card.definitionId === "class.druid");
 }
 
+/** The Beastform state the character holds, on the card that declares it. */
+export function getBeastformState(
+  cards: readonly CharacterCardInstance[],
+): Extract<CharacterCardInstance["states"][string], { kind: "beastform" }> | undefined {
+  const state = druidCard(cards)?.states[BEASTFORM_STATE_KEY];
+  return state?.kind === "beastform" ? state : undefined;
+}
+
+/** Whether this card is the one that carries the character's Beastform. */
+export function isBeastformSourceCard(
+  cards: readonly CharacterCardInstance[],
+  instance: CharacterCardInstance,
+): boolean {
+  return druidCard(cards)?.id === instance.id;
+}
+
 export function getActiveBeastform(
   cards: readonly CharacterCardInstance[],
   character: PlayerCharacterSheet,

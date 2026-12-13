@@ -62,13 +62,13 @@ export interface FeatureSwitches {
 /** The declared value of a mode's default that means "nothing chosen". */
 export const EMPTY_MODE_OPTION = "none";
 /** More options than this stay a drop-down: a row of boxes would not fit. */
-export const MAX_OPTION_BOXES = 6;
+const MAX_OPTION_BOXES = 6;
 
 /**
  * The options of a multi-position mode offered as check boxes, or undefined
  * when the state is a switch, is not a mode, or has too many options.
  */
-export function optionPositions(
+function optionPositions(
   state: CardStateDefinition,
 ): { empty?: string; options: readonly string[] } | undefined {
   if (state.kind !== "mode" || state.options.length < 3) return undefined;

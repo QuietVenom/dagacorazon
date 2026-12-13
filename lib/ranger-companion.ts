@@ -1,3 +1,4 @@
+import { COMPANION_KEYS } from "@/lib/player-character-record-keys";
 import { characterCreationCatalog } from "@/lib/character-creation-catalog";
 import type { CardRollRequest, CardRuntimeSource } from "@/lib/card-runtime";
 import {
@@ -308,7 +309,7 @@ export function assertValidRangerCompanion(
   level: RangerCompanionLevel,
   cards?: RangerCompanionCardContext,
 ): void {
-  const allowedKeys = new Set(["name", "type", "attackDescription", "attackType", "experiences", "training", "markedStress", "available", "creatureComfortUsed", "loyalFriendUsed"]);
+  const allowedKeys = new Set<string>(COMPANION_KEYS);
   if (
     !isRecord(companion) ||
     typeof companion.name !== "string" ||

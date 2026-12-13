@@ -87,6 +87,8 @@ export const CARD_LIFECYCLE_EVENTS = [
   "rest",
   "shortRest",
   "longRest",
+  // The character took Severe damage. Only declared transitions answer it.
+  "severeDamage",
 ] as const;
 export type CardLifecycleEvent = (typeof CARD_LIFECYCLE_EVENTS)[number];
 

@@ -1,10 +1,11 @@
 import { createTestPlayerCharacterDefinitions, createTestPlayerCharacterRecord } from "@/lib/test-support/player-character-builders";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
+import { useLayoutEffect, useRef, type ReactElement } from "react";
+import { copy as cardsCopy } from "@/components/character-cards/copy";
+import { t } from "@/lib/i18n-core";
 import { vi } from "vitest";
-import {
-  CharacterCardsPanel,
-  type CharacterCardsPanelProps,
-} from "@/components/character-cards-panel";
+import { CharacterCardsWorkspace } from "@/components/character-cards/panel";
+import type { CharacterCardsPanelProps } from "@/components/character-cards/types";
 import {
   PlayerCharacterSheet,
   type PlayerCharacterSheetProps,
@@ -44,19 +45,115 @@ export function createCharacterCardsPanelProps(
     onRecall: vi.fn<CharacterCardsPanelProps["onRecall"]>(),
     onStateChange: vi.fn<CharacterCardsPanelProps["onStateChange"]>(),
     onRestMove: vi.fn<CharacterCardsPanelProps["onRestMove"]>(),
-    onToggleRestPlanning:
-      vi.fn<CharacterCardsPanelProps["onToggleRestPlanning"]>(),
-    onToggleLongRestPlanning:
-      vi.fn<
-        NonNullable<CharacterCardsPanelProps["onToggleLongRestPlanning"]>
-      >(),
-    onCompleteShortRest:
-      vi.fn<CharacterCardsPanelProps["onCompleteShortRest"]>(),
-    onCompleteLongRest:
-      vi.fn<CharacterCardsPanelProps["onCompleteLongRest"]>(),
-    onLifecycle: vi.fn<CharacterCardsPanelProps["onLifecycle"]>(),
     ...overrides,
   };
+}
+
+/**
+ * The Sheet's card area, as the Character Sheet mounts it, fed from one flat
+ * set of props so a test states only what it cares about.
+ */
+export function CharacterCardsPanel({
+  view = "auto",
+  ...props
+}: CharacterCardsPanelProps & {
+  /**
+   * Which carousel the test looks at. The Sheet opens on the Domain cards;
+   * `auto` opens the features when the character has no card in the Loadout.
+   */
+  view?: "auto" | "domain" | "features";
+}) {
+  const host = useRef<HTMLDivElement>(null);
+  const featuresFirst =
+    view === "features" ||
+    (view === "auto" &&
+      !props.cards.some(
+        (card) => card.location.kind === "domain" && card.location.zone === "loadout",
+      ));
+  useLayoutEffect(() => {
+    if (!featuresFirst) return;
+    const label = t(cardsCopy.subFeatures, props.language);
+    Array.from(host.current?.querySelectorAll("button") ?? [])
+      .find((button) => button.textContent?.startsWith(label))
+      ?.click();
+    // Once, on mount: the test drives the view from here on.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const beastform =
+    props.onEnterBeastform &&
+    props.onLeaveBeastform &&
+    props.onExecuteBeastformAction
+      ? {
+          enter: props.onEnterBeastform,
+          leave: props.onLeaveBeastform,
+          executeAction: props.onExecuteBeastformAction,
+          restoreAction: props.onRestoreBeastformAction,
+          saveFavorite: props.onSaveBeastformFavorite,
+          removeFavorite: props.onRemoveBeastformFavorite,
+        }
+      : undefined;
+  const rangerCompanion =
+    props.onCompanionChange && props.onCompanionAction
+      ? {
+          companion: props.companion ?? null,
+          change: props.onCompanionChange,
+          execute: props.onCompanionAction,
+        }
+      : undefined;
+  return (
+    <div ref={host}>
+    <CharacterCardsWorkspace
+      model={{
+        language: props.language,
+        character: props.character,
+        cards: props.cards,
+        resolvedCards: props.resolvedCards,
+      }}
+      feedback={{
+        notice: props.notice,
+        completedRoll: props.completedRoll,
+        externalInstructions: props.externalInstructions,
+      }}
+      lifecycle={{
+        restPlanning: props.restPlanning,
+        longRestPlanning: props.longRestPlanning ?? false,
+      }}
+      commands={{
+        execute: props.onExecute,
+        recall: props.onRecall,
+        changeState: props.onStateChange,
+        changeShapeshifterFeature: props.onShapeshifterFeatureChange,
+        returnToOriginalForm: props.onShapeshifterReturn,
+        moveForRest: props.onRestMove,
+      }}
+      beastform={beastform}
+      rangerCompanion={rangerCompanion}
+    />
+    </div>
+  );
+}
+
+/**
+ * The markup of what the Sheet shows once mounted, floating modules included.
+ * Use it where a test reads the rendered text instead of querying it.
+ */
+export function mountedMarkup(
+  element: ReactElement,
+  /** Press the control with this name first: an action opens its module. */
+  open?: string,
+): string {
+  const view = render(element);
+  if (open) {
+    const control = Array.from(view.baseElement.querySelectorAll("button")).find(
+      (button) =>
+        (button.getAttribute("aria-label") ?? button.textContent ?? "").includes(open),
+    );
+    if (!control) throw new Error(`No control named "${open}" to open.`);
+    fireEvent.click(control);
+  }
+  const markup = view.baseElement.innerHTML;
+  view.unmount();
+  return markup;
 }
 
 export function renderCharacterCardsPanel(
@@ -135,3 +232,30 @@ export function createRangerCompanionFixture(
     equipment: createTestPlayerCharacterDefinitions().equipment,
   });
 }
+
+/** Show the other carousel of the card area, as the player does. */
+export function showCardView(view: "domain" | "features", language: Language = "en") {
+  const label = t(view === "domain" ? cardsCopy.subDomain : cardsCopy.subFeatures, language);
+  const control = Array.from(document.querySelectorAll("button")).find(
+    (button) => button.textContent?.startsWith(label) && button.hasAttribute("aria-pressed"),
+  );
+  if (!control) throw new Error(`No "${label}" view to show.`);
+  fireEvent.click(control);
+}
+
+/**
+ * A control wherever its card is: the Loadout carousel or the features one.
+ * It shows the other carousel when the query finds nothing in this one.
+ */
+export function inCards<T>(find: () => T, language: Language = "en"): T {
+  try {
+    return find();
+  } catch {
+    const shown = Array.from(document.querySelectorAll('button[aria-pressed="true"]')).some(
+      (button) => button.textContent?.startsWith(t(cardsCopy.subDomain, language)),
+    );
+    showCardView(shown ? "features" : "domain", language);
+    return find();
+  }
+}
+

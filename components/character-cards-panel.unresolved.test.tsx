@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CharacterCardsPanel } from "@/components/character-cards-panel";
+import { CharacterCardsPanel, showCardView } from "@/components/test/character-sheet-fixtures";
 import { CardErrorBoundary } from "@/components/character-cards/card-error-boundary";
 import { getCard } from "@/lib/card-catalog";
 import {
@@ -81,10 +81,8 @@ function renderPanel(
       onRecall={vi.fn()}
       onStateChange={onStateChange}
       onRestMove={vi.fn()}
-      onToggleRestPlanning={vi.fn()}
-      onCompleteShortRest={vi.fn()}
-      onCompleteLongRest={vi.fn()}
-      onLifecycle={vi.fn()}
+
+
     />,
   );
   return { character, cards, onStateChange };
@@ -99,9 +97,11 @@ describe("card controls with unresolved Traits", () => {
     for (let start = 0; start < TRAIT_DERIVED_DOMAIN_CARDS.length; start += 5) {
       const group = TRAIT_DERIVED_DOMAIN_CARDS.slice(start, start + 5);
       expect(() => renderPanel(false, group)).not.toThrow();
-      for (const id of ["class.seraph", ...group]) {
+      for (const id of group) {
         expect(card(getCard(id, "en")!.content.name)).toBeTruthy();
       }
+      showCardView("features");
+      expect(card("Seraph")).toBeTruthy();
       cleanup();
     }
   });
@@ -168,7 +168,9 @@ describe("card controls with unresolved Traits", () => {
 
   it("shows a Trait-derived roll as unavailable instead of a dice expression", () => {
     renderPanel(false, ["domain.codex.banish"], "pt");
-    const banish = within(card("Banish"));
+    // The roll is prepared in the action's module.
+    fireEvent.click(within(card("Banish")).getByRole("button", { name: /^Feature Roll/ }));
+    const banish = within(screen.getByRole("dialog"));
     expect(banish.getAllByText(/Atribua seus Traços/).length).toBeGreaterThan(0);
     expect(banish.queryByText(/\dd20/)).toBeNull();
   });
@@ -176,7 +178,9 @@ describe("card controls with unresolved Traits", () => {
   it("resolves the same controls once Traits are assigned", () => {
     renderPanel(true, ["domain.sage.thorn-skin", "domain.codex.banish"]);
     expect(screen.queryByText(/Assign your Traits/)).toBeNull();
-    expect(within(card("Banish")).getByText(/\dd20/)).toBeTruthy();
+    fireEvent.click(within(card("Banish")).getByRole("button", { name: /^Feature Roll/ }));
+    expect(within(screen.getByRole("dialog")).getByText(/\dd20/)).toBeTruthy();
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Close" }));
     expect(
       within(card("Thorn Skin")).getByText(/Current Tokens: 0 \/ \d/),
     ).toBeTruthy();

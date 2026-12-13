@@ -41,7 +41,7 @@
       "activationMode": "always",
       "sourceRef": { "document": "https://www.daggerheart.com/wp-content/uploads/2026/08/DH_SRD_2_2026_08_25.pdf", "heading": "Transformations / Shapeshifter" },
       "features": [
-        { "id": "change-shape", "mechanicalCoverage": "manual", "states": [], "mechanics": [], "actions": [], "manualReason": "A new ancestry is chosen deliberately during a rest downtime move.", "downtime": { "rest": "any", "effect": "move-option" } },
+        { "id": "change-shape", "mechanicalCoverage": "manual", "ancestryFeatureSwap": true, "states": [], "mechanics": [], "actions": [], "manualReason": "A new ancestry is chosen deliberately during a rest downtime move.", "downtime": { "rest": "any", "effect": "move-option" } },
         { "id": "only-skin-deep", "mechanicalCoverage": "partial", "states": [], "mechanics": [], "actions": [], "manualReason": "The selected ancestry feature is gated by the shared effective-feature resolver.", "downtime": { "rest": "any", "effect": "move-option" } }
       ]
     },
@@ -52,7 +52,7 @@
       "sourceRef": { "document": "https://www.daggerheart.com/wp-content/uploads/2026/08/DH_SRD_2_2026_08_25.pdf", "heading": "Transformations / Vampire" },
       "features": [
         { "id": "fangs", "mechanicalCoverage": "partial", "states": [], "mechanics": [], "actions": [], "attackProfiles": [ { "id": "bite", "label": "Fangs", "range": "Melee", "trait": "choice", "damage": { "kind": "fixed", "expression": "d6", "damageType": "Physical" } } ], "manualReason": "The player chooses the attack trait; hit and target consequences remain table decisions." },
-        { "id": "feed", "mechanicalCoverage": "partial", "states": [ { "id": "feed-tokens", "kind": "tokens", "label": "Feed tokens", "minimum": 0, "maximum": { "kind": "constant", "value": 6 }, "transitions": [ { "event": "longRest", "operation": "decrement", "amount": 1 } ] } ], "mechanics": [], "actions": [], "manualReason": "Token earning, Fear die substitution, and target HP are explicit player/table actions." }
+        { "id": "feed", "mechanicalCoverage": "partial", "states": [ { "id": "feed-tokens", "kind": "tokens", "label": "Feed tokens", "whenEmpty": "rollDisadvantage", "minimum": 0, "maximum": { "kind": "constant", "value": 6 }, "transitions": [ { "event": "longRest", "operation": "decrement", "amount": 1 } ] } ], "mechanics": [], "actions": [], "manualReason": "Token earning, Fear die substitution, and target HP are explicit player/table actions." }
       ]
     },
     {

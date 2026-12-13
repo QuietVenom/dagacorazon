@@ -6,6 +6,7 @@ import {
   type ResolvedWeaponAttack,
 } from "@/lib/player-character";
 import type { CharacterCardInstance } from "@/lib/card-runtime/contracts";
+import { resolveAttackRange } from "@/lib/card-runtime/passive-effects";
 import {
   definitionFor,
   isCardInstanceActive,
@@ -29,17 +30,10 @@ export function resolveWeaponAttackWithCards(
     ...options,
     modifiers: deriveActiveCardModifiers(character, cards),
   });
-  const hasReach = cards.some(
-    (card) =>
-      isCardInstanceActive(card) &&
-      resolveEffectiveCardFeatures(card).some(
-        ({ definition, feature }) =>
-          definition.id === "ancestry.giant" && feature.id === "reach",
-      ),
-  );
-  return hasReach && resolved.item.range === "Melee"
-    ? { ...resolved, item: { ...resolved.item, range: "Very Close" } }
-    : resolved;
+  const range = resolveAttackRange(character, cards, resolved.item.range);
+  return range === resolved.item.range
+    ? resolved
+    : { ...resolved, item: { ...resolved.item, range } };
 }
 
 export interface DerivedCardAttackProfile {
@@ -60,16 +54,8 @@ export function deriveCardAttackProfiles(
   cards: readonly CharacterCardInstance[],
 ): DerivedCardAttackProfile[] {
   const stats = resolvePlayerCharacterStatsWithCards(character, cards);
-  const hasReach = cards.some(
-    (card) =>
-      isCardInstanceActive(card) &&
-      resolveEffectiveCardFeatures(card).some(
-        ({ definition, feature }) =>
-          definition.id === "ancestry.giant" && feature.id === "reach",
-      ),
-  );
   const reach = (range: DerivedCardAttackProfile["range"]) =>
-    hasReach && range === "Melee" ? "Very Close" as const : range;
+    resolveAttackRange(character, cards, range);
   const profiles: DerivedCardAttackProfile[] = [];
   for (const instance of cards.filter(isCardInstanceActive)) {
     const ownerDefinition = definitionFor(instance);

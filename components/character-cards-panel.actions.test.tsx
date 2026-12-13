@@ -1,7 +1,7 @@
+// @vitest-environment jsdom
 import { createTestPlayerCharacterDefinitions, createTestPlayerCharacterRecord } from "@/lib/test-support/player-character-builders";
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { CharacterCardsPanel } from "@/components/character-cards-panel";
+import { CharacterCardsPanel, mountedMarkup } from "@/components/test/character-sheet-fixtures";
 import {
   projectPlayerCharacterRecord,
 } from "@/lib/player-character-record";
@@ -14,15 +14,15 @@ describe("CharacterCardsPanel actions and rolls", () => {
     const guardian = createCharacterCardInstance({ id: "wizard", definitionId: "class.wizard", location: { kind: "always" } });
     const resolved = getCard("class.wizard", "en");
     if (!resolved) throw new Error("Missing Wizard card");
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={projectPlayerCharacterRecord(createTestPlayerCharacterRecord(), "en", { equipment: createTestPlayerCharacterDefinitions().equipment }).character}
         cards={[guardian]} resolvedCards={[resolved]} externalInstructions={[]} restPlanning={false}
-        onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()}
-        onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()}
       />,
+      "Resolve Strange Pattern",
     );
-    const control = markup.split("Resolve Strange Pattern")[1]?.split("</fieldset>")[0] ?? "";
+    const control = markup.split("<legend")[1]?.split("</fieldset>")[0] ?? "";
     expect(markup).not.toContain("I confirm the trigger occurred");
     expect(markup).not.toContain("activation condition is not met");
     expect(control).not.toContain("Confirm the required triggering event and values.");
@@ -35,14 +35,13 @@ describe("CharacterCardsPanel actions and rolls", () => {
     const resolved = getCard("class.bard", "en");
     if (!resolved) throw new Error("Missing Bard card");
     const base = projectPlayerCharacterRecord(createTestPlayerCharacterRecord(), "en", { equipment: createTestPlayerCharacterDefinitions().equipment }).character;
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={{ ...base, baseStats: { ...base.baseStats, level: 5 } }}
         cards={[bard]} resolvedCards={[resolved]} externalInstructions={[]} restPlanning={false}
         onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()}
-        onToggleRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()}
-        onLifecycle={vi.fn()}
       />,
+      "Rally Die",
     );
     expect(markup).toContain("Rally Die");
     expect(markup).toContain("Feature Roll");
@@ -59,26 +58,28 @@ describe("CharacterCardsPanel actions and rolls", () => {
     const resolvedArcaneCharge = getCard("subclass.sorcerer.primal-origin.mastery", "en");
     if (!resolvedArcaneCharge) throw new Error("Missing Arcane Charge card");
     const character = projectPlayerCharacterRecord(createTestPlayerCharacterRecord(), "en", { equipment: createTestPlayerCharacterDefinitions().equipment }).character;
-    const arcaneMarkup = renderToStaticMarkup(
+    const arcaneMarkup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={character} cards={[arcaneCharge]} resolvedCards={[resolvedArcaneCharge]}
         completedRoll={{ id: "damage", characterId: character.id, rollType: "damage", dice: [{ sides: 10, value: 6 }], modifier: 0, total: 6 }}
         externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()}
-        onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onRestMove={vi.fn()}
       />,
     );
-    const empowerControl = arcaneMarkup.split("Empower Damage")[1]?.split("</fieldset>")[0] ?? "";
-    expect(empowerControl).not.toContain('disabled=""');
+    // Arcane Charge only moves its switch, so a roll adds no control to it.
+    expect(arcaneMarkup).not.toContain("Empower Damage");
+    expect(arcaneMarkup).toMatch(/role="switch"[^>]*aria-checked="true"/);
 
     const expertise = createCharacterCardInstance({ id: "expertise", definitionId: "subclass.wizard.school-of-knowledge.mastery", location: { kind: "always" } });
     const resolvedExpertise = getCard("subclass.wizard.school-of-knowledge.mastery", "en");
     if (!resolvedExpertise) throw new Error("Missing Honed Expertise card");
-    const expertiseMarkup = renderToStaticMarkup(
+    const expertiseMarkup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={character} cards={[expertise]} resolvedCards={[resolvedExpertise]}
         externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()}
-        onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onRestMove={vi.fn()}
       />,
+      "Roll Honed Expertise",
     );
     expect(expertiseMarkup).toContain("Roll Honed Expertise");
     expect(expertiseMarkup).toContain("Feature Roll");
@@ -100,26 +101,32 @@ describe("CharacterCardsPanel actions and rolls", () => {
     cards[1].states["main.current-tokens"] = { kind: "tokens", value: 1 };
     const resolvedCards = ids.map((id) => getCard(id, "en"));
     if (resolvedCards.some((card) => !card)) throw new Error("Missing reviewed Domain card");
-    const markup = renderToStaticMarkup(
+    const panel = (
       <CharacterCardsPanel
         language="en" character={hydrated.character} cards={cards} resolvedCards={resolvedCards as NonNullable<(typeof resolvedCards)[number]>[]}
         externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()}
-        onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
-      />,
+        onRestMove={vi.fn()}
+      />
     );
+    // The cards offer each roll by its purpose and each cost by its amount.
+    const markup = mountedMarkup(panel);
     expect(markup).toContain("Power Push");
     expect(markup).toContain("Ice Spike");
     expect(markup).toContain("Spellcast Roll");
     expect(markup).toContain("Damage Roll");
-    expect(markup).toContain("Feature Roll");
     expect(markup).toContain("Current Tokens: 1 /");
-    expect(markup).toContain("Tokens Spent");
     expect(markup).toContain("Copied Card or Feature");
-    expect(markup).toContain('maxLength="120"');
-    expect(markup).toContain("Spend Tokens And Damage Roll");
-    expect(markup).toContain(">Spend Hope</legend>");
-    expect(markup).toContain(">Damage Roll</legend>");
-    expect(markup).not.toContain(">Strength Roll</legend>");
+    expect(markup).toContain('maxlength="120"');
+    expect(markup).toContain("Spend Hope · 1 Hope");
+    // A Trait Roll is the Sheet's own control, never a card action.
+    expect(markup).not.toMatch(/<button[^>]*>Strength Roll/);
+    // An action that collects an amount and rolls opens its module.
+    const tokens = mountedMarkup(panel, "Spend Tokens And Roll");
+    expect(tokens).toContain("Feature Roll");
+    expect(tokens).toContain("Tokens Spent");
+    const damage = mountedMarkup(panel, "Spend Tokens And Damage Roll");
+    expect(damage).toContain(">Spend Tokens And Damage Roll</legend>");
+    expect(damage).toContain("Damage Roll");
   });
 
   it("offers Banish's highest Feature Roll as an explicit, correctable Difficulty update", () => {
@@ -127,7 +134,7 @@ describe("CharacterCardsPanel actions and rolls", () => {
     const banish = createCharacterCardInstance({ id: "banish", definitionId: "domain.codex.banish", location: { kind: "domain", zone: "loadout" } });
     const resolved = getCard(banish.definitionId, "en");
     if (!resolved) throw new Error("Missing Banish card");
-    const markup = renderToStaticMarkup(
+    const markup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={hydrated.character} cards={[banish]} resolvedCards={[resolved]}
         completedRoll={{
@@ -137,7 +144,7 @@ describe("CharacterCardsPanel actions and rolls", () => {
           source: { instanceId: banish.id, definitionId: banish.definitionId, featureId: "main", actionId: "roll-feature", mechanicId: "feature-roll" },
         }}
         externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()}
-        onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onRestMove={vi.fn()}
       />,
     );
     expect(markup).toContain("Set Difficulty to 18");
@@ -150,12 +157,12 @@ describe("CharacterCardsPanel actions and rolls", () => {
     const card = createCharacterCardInstance({ id: "not-good-enough", definitionId: "domain.blade.not-good-enough", location: { kind: "domain", zone: "loadout" } });
     const resolved = getCard(card.definitionId, "en");
     if (!resolved) throw new Error("Missing Not Good Enough card");
-    const markup = renderToStaticMarkup(<CharacterCardsPanel
+    const markup = mountedMarkup(<CharacterCardsPanel
       language="en" character={hydrated.character} cards={[card]} resolvedCards={[resolved]}
       completedRoll={{ id: "damage", characterId: hydrated.character.id, rollType: "damage", dice: [{ sides: 8, value: 1 }, { sides: 8, value: 5 }, { sides: 8, value: 2 }], modifier: 0, total: 8 }}
       externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()}
-      onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()} onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
-    />);
+      onRestMove={vi.fn()}
+    />, "Reroll Ones Twos");
     expect(markup).toContain("Eligible dice");
     expect(markup).toContain("d8: 1");
     expect(markup).toContain("d8: 5 · ineligible");
@@ -209,12 +216,10 @@ describe("CharacterCardsPanel actions and rolls", () => {
       onRecall: vi.fn(),
       onStateChange: vi.fn(),
       onRestMove: vi.fn(),
-      onToggleRestPlanning: vi.fn(),
-      onCompleteShortRest: vi.fn(),
-      onCompleteLongRest: vi.fn(),
-      onLifecycle: vi.fn(),
+
+
     };
-    const inactive = renderToStaticMarkup(
+    const inactive = mountedMarkup(
       <CharacterCardsPanel {...props} cards={cards} />,
     );
     expect(inactive).toContain("Automatic unarmored benefits are active.");
@@ -222,8 +227,8 @@ describe("CharacterCardsPanel actions and rolls", () => {
       "Damage Roll Proficiency +1 is active.",
     );
     expect(inactive).toContain("Mark Stress");
-    expect(inactive).not.toContain(">Spend Hope</legend>");
-    expect(inactive).not.toContain(">Clear Armor Slot</legend>");
+    expect(inactive).not.toContain("Spend Hope · 1 Hope");
+    expect(inactive).not.toContain("Clear Armor Slot");
 
     const transformed = mutateCardState({
       character,
@@ -234,10 +239,10 @@ describe("CharacterCardsPanel actions and rolls", () => {
       operation: "set",
       value: true,
     });
-    const active = renderToStaticMarkup(
+    const active = mountedMarkup(
       <CharacterCardsPanel {...props} cards={transformed} />,
     );
-    expect(active).toContain(">Spend Hope</legend>");
-    expect(active).toContain(">Clear Armor Slot</legend>");
+    expect(active).toContain("Spend Hope · 1 Hope");
+    expect(active).toContain("Clear Armor Slot");
   });
 });

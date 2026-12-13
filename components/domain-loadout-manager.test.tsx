@@ -30,7 +30,9 @@ function open(
       language="en"
       cards={cards}
       recall={recall}
-      perfectRecallAvailable={perfectRecallAvailable}
+      recallReduction={
+        perfectRecallAvailable ? { name: "Perfect Recall", amount: 1 } : undefined
+      }
       onMove={onMove}
       onClose={vi.fn()}
     />,
@@ -103,5 +105,27 @@ describe("Loadout and Vault manager", () => {
     fireEvent.click(dialog.getByRole("button", { name: /Ferocity/ }));
     fireEvent.click(dialog.getByRole("button", { name: "Move to Vault" }));
     expect(dialog.getByRole("status").textContent).toBe("Not allowed.");
+  });
+
+  it("shows the Vault one page at a time and restarts at page one on a filter", () => {
+    const vault = [
+      ...BONE.map((name) => card(name, "vault")),
+      ...["natures-tongue", "gifted-tracker", "vicious-entangle", "conjure-swarm", "natural-familiar"].map(
+        (name) => card(name, "vault", "sage"),
+      ),
+    ];
+    const { dialog } = open(vault, "free");
+    const region = within(dialog.getByRole("region", { name: "Vault" }));
+    const rows = () => region.getAllByRole("button", { pressed: false }).length;
+    expect(region.getByText("Page 1 of 2")).toBeTruthy();
+    expect(rows()).toBe(8);
+    fireEvent.click(region.getByRole("button", { name: "Next page" }));
+    expect(region.getByText("Page 2 of 2")).toBeTruthy();
+    expect(rows()).toBe(2);
+    const domain = region.getByRole("combobox", { name: "Domain" }) as HTMLSelectElement;
+    const bone = [...domain.options].find((option) => /bone/i.test(option.text))!;
+    fireEvent.change(domain, { target: { value: bone.value } });
+    expect(region.queryByText(/Page \d of/)).toBeNull();
+    expect(rows()).toBe(5);
   });
 });

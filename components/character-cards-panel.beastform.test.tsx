@@ -1,7 +1,7 @@
+// @vitest-environment jsdom
 import { createTestPlayerCharacterDefinitions, createTestPlayerCharacterRecord } from "@/lib/test-support/player-character-builders";
-import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { CharacterCardsPanel } from "@/components/character-cards-panel";
+import { CharacterCardsPanel, mountedMarkup } from "@/components/test/character-sheet-fixtures";
 import {
   projectPlayerCharacterRecord,
 } from "@/lib/player-character-record";
@@ -23,15 +23,16 @@ describe("CharacterCardsPanel Beastform", () => {
     const druid = createCharacterCardInstance({ id: "druid", definitionId: "class.druid", location: { kind: "always" } });
     const resolved = getCard("class.druid", "en");
     if (!resolved) throw new Error("Missing Druid card");
-    const selector = renderToStaticMarkup(
+    const selector = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={character} cards={[druid]} resolvedCards={[resolved]}
         externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()}
-        onStateChange={vi.fn()} onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()}
-        onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onStateChange={vi.fn()} onRestMove={vi.fn()}
         onEnterBeastform={vi.fn()} onLeaveBeastform={vi.fn()}
         onExecuteBeastformAction={vi.fn()}
       />,
+      // The Druid card opens the Beastform module.
+      "Enter form",
     );
     expect(selector).toContain("Agile Scout");
     expect(selector).not.toContain("Armored Sentry");
@@ -43,19 +44,31 @@ describe("CharacterCardsPanel Beastform", () => {
       cards: [druid],
       selection: { definitionId: "beastform.agile-scout", sourceDefinitionIds: [], advantageIds: [], featureIds: [] },
     });
-    const activeMarkup = renderToStaticMarkup(
+    const activeMarkup = mountedMarkup(
       <CharacterCardsPanel
         language="en" character={active.character} cards={active.cards} resolvedCards={[resolved]}
         externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()}
-        onStateChange={vi.fn()} onRestMove={vi.fn()} onToggleRestPlanning={vi.fn()}
-        onCompleteShortRest={vi.fn()} onCompleteLongRest={vi.fn()} onLifecycle={vi.fn()}
+        onStateChange={vi.fn()} onRestMove={vi.fn()}
         onEnterBeastform={vi.fn()} onLeaveBeastform={vi.fn()}
         onExecuteBeastformAction={vi.fn()}
       />,
     );
+    // The card names the form, leaves it, and offers its action.
     expect(activeMarkup).toContain("Leave Beastform");
-    expect(activeMarkup).toContain("Agility +1");
-    expect(activeMarkup).toContain("Fragile");
+    expect(activeMarkup).toContain("Beastform: Agile Scout");
     expect(activeMarkup).toContain("Move up to Far range");
+    // The module holds the form's profile.
+    const profile = mountedMarkup(
+      <CharacterCardsPanel
+        language="en" character={active.character} cards={active.cards} resolvedCards={[resolved]}
+        externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()}
+        onStateChange={vi.fn()} onRestMove={vi.fn()}
+        onEnterBeastform={vi.fn()} onLeaveBeastform={vi.fn()}
+        onExecuteBeastformAction={vi.fn()}
+      />,
+      "Beastform ›",
+    );
+    expect(profile).toContain("Agility +1");
+    expect(profile).toContain("Fragile");
   });
 });

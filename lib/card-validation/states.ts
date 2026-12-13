@@ -84,6 +84,9 @@ export function validateFeatureStates(
       });
     }
     if (state.kind === "counter" || state.kind === "tokens") {
+      if (state.whenEmpty !== undefined && state.whenEmpty !== "rollDisadvantage") {
+        issues.push({ path: `${statePath}.whenEmpty`, message: "Unknown empty-state effect." });
+      }
       if (state.initial !== undefined) validateExpression(state.initial, `${statePath}.initial`, stateIds, issues);
       if (state.maximum !== undefined) validateExpression(state.maximum, `${statePath}.maximum`, stateIds, issues);
       if (

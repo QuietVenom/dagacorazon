@@ -5,6 +5,7 @@ import type { EquipmentEffect } from "@/lib/equipment-effects";
 import {
   resolveWeaponAttack,
   resolveWeaponDamageBonus,
+  isPhysicalDamageType,
   type PlayerCharacterSheet,
   type PlayerEquipmentItem,
   type ResolvedPlayerStat,
@@ -44,6 +45,7 @@ import {
   damageRoll,
   effectSummary,
   modifierTitle,
+  appliedBonuses,
   signed,
   sourceShortName,
   statDelta,
@@ -101,8 +103,7 @@ export function TraitsModule({
       >
         {t(copy.actionRollBonus, language).replace(
           "{list}",
-          stats.actionRolls.applied
-            .filter((modifier) => modifier.operation === "add" && modifier.value !== 0)
+          appliedBonuses(stats.actionRolls)
             .map(
               (modifier) =>
                 `${signed(modifier.value)} ${sourceShortName(modifier.source, language)}`,
@@ -512,7 +513,7 @@ export function ActionModule({
   // Flat damage bonuses; the physical-only one applies to physical damage.
   const damageBonus = (type: string) =>
     stats.damageRolls.value +
-    (type.toLowerCase().includes("physical") ? stats.physicalDamageRolls.value : 0);
+    (isPhysicalDamageType(type) ? stats.physicalDamageRolls.value : 0);
   const named = (entry: { en: string; es: string; pt: string }, name: string) =>
     t(entry, language).replace("{name}", name);
   /** The plate props that prepare an attack roll. */
@@ -571,9 +572,7 @@ export function ActionModule({
   ) => {
     if (!damageReady) return null;
     const fromStat = (stat: ResolvedPlayerStat) =>
-      stat.applied
-        .filter((modifier) => modifier.operation === "add" && modifier.value !== 0)
-        .map((modifier) => ({
+      appliedBonuses(stat).map((modifier) => ({
           name: sourceShortName(modifier.source, language),
           value: modifier.value,
         }));
@@ -586,7 +585,7 @@ export function ActionModule({
         value: entry.value,
       })),
       ...fromStat(stats.damageRolls),
-      ...(type.toLowerCase().includes("physical")
+      ...(isPhysicalDamageType(type)
         ? fromStat(stats.physicalDamageRolls)
         : []),
       ...equipment,

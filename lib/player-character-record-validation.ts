@@ -1,4 +1,34 @@
-import { getCardDefinition } from "@/lib/card-catalog";
+import { hasOnlyKeys } from "@/lib/exact-keys";
+import {
+  CARD_COMPOSITION_KEYS,
+  CARD_INSTANCE_KEYS,
+  CARD_INSTANCE_REQUIRED_KEYS,
+  CARD_SOURCE_REF_KEYS,
+  COMPANION_EXPERIENCE_KEYS,
+  CREATION_ANCESTRY_KEYS,
+  CREATION_KEYS,
+  DOMAIN_GRANT_KEYS,
+  DORMANT_PROGRESSION_KEYS,
+  EXPERIENCE_KEYS,
+  GOLD_KEYS,
+  HOMEBREW_ENTRY_KEYS,
+  HOMEBREW_KEYS,
+  IDENTITY_KEYS,
+  LEVEL_KEYS,
+  MANUAL_MODIFIER_KEYS,
+  MANUAL_MODIFIER_REQUIRED_KEYS,
+  MARKED_KEYS,
+  MODIFIER_SOURCE_KEYS,
+  MODIFIER_SOURCE_REQUIRED_KEYS,
+  PROGRESSION_KEYS,
+  PROMPT_RESPONSE_KEYS,
+  RECORD_KEYS,
+  STARTING_EQUIPMENT_KEYS,
+  advancementKeys,
+  cardLocationKeys,
+  equipmentReferenceKeys,
+} from "@/lib/player-character-record-keys";
+import { getCardDefinition, swapsAncestryFeature } from "@/lib/card-catalog";
 import { domainCardGrantCount } from "@/lib/player-character-domain-grants";
 import {
   assertValidCharacterCardCollection,
@@ -64,17 +94,6 @@ const isStringOrNull = (value: unknown): value is string | null =>
 
 const isSafeNonNegativeInteger = (value: unknown): value is number =>
   Number.isSafeInteger(value) && Number(value) >= 0;
-
-const hasOnlyKeys = (
-  value: Record<string, unknown>,
-  keys: readonly string[],
-): boolean => {
-  const allowed = new Set(keys);
-  return (
-    Object.keys(value).length === keys.length &&
-    Object.keys(value).every((key) => allowed.has(key))
-  );
-};
 
 const hasAllowedKeys = (
   value: Record<string, unknown>,
@@ -195,8 +214,8 @@ function assertCardInstanceShape(
   if (
     !hasAllowedKeys(
       candidate,
-      ["id", "definitionId", "composition", "shapeshifterFeature", "location", "states"],
-      ["id", "definitionId", "location", "states"],
+      CARD_INSTANCE_KEYS,
+      CARD_INSTANCE_REQUIRED_KEYS,
     ) ||
     typeof candidate.id !== "string" ||
     !candidate.id ||
@@ -211,7 +230,7 @@ function assertCardInstanceShape(
     const compositionValue = candidate.composition;
     if (
       !isRecord(compositionValue) ||
-      !hasOnlyKeys(compositionValue, ["kind", "name", "top", "bottom"]) ||
+      !hasOnlyKeys(compositionValue, CARD_COMPOSITION_KEYS) ||
       compositionValue.kind !== "mixedAncestry" ||
       typeof compositionValue.name !== "string" ||
       compositionValue.name.length > 80 ||
@@ -224,7 +243,7 @@ function assertCardInstanceShape(
     for (const position of ["top", "bottom"] as const) {
       const source = composition[position] as Record<string, unknown>;
       if (
-        !hasOnlyKeys(source, ["definitionId", "featureId"]) ||
+        !hasOnlyKeys(source, CARD_SOURCE_REF_KEYS) ||
         typeof source.definitionId !== "string" ||
         !source.definitionId ||
         typeof source.featureId !== "string" ||
@@ -245,7 +264,7 @@ function assertCardInstanceShape(
   }
   if (candidate.shapeshifterFeature !== undefined && candidate.shapeshifterFeature !== null) {
     const source = candidate.shapeshifterFeature;
-    if (!isRecord(source) || !hasOnlyKeys(source, ["definitionId", "featureId"]) ||
+    if (!isRecord(source) || !hasOnlyKeys(source, CARD_SOURCE_REF_KEYS) ||
       typeof source.definitionId !== "string" || typeof source.featureId !== "string") {
       fail("invalid-character-record", `${path}.shapeshifterFeature`);
     }
@@ -254,9 +273,9 @@ function assertCardInstanceShape(
   if (
     !(
       (location.kind === "always" &&
-        hasOnlyKeys(location, ["kind"])) ||
+        hasOnlyKeys(location, cardLocationKeys(location.kind))) ||
       (location.kind === "domain" &&
-        hasOnlyKeys(location, ["kind", "zone"]) &&
+        hasOnlyKeys(location, cardLocationKeys(location.kind)) &&
         (location.zone === "loadout" || location.zone === "vault"))
     )
   ) {
@@ -348,7 +367,7 @@ function assertAdvancement(
   }
   switch (candidate.kind) {
     case "traits":
-      if (!hasOnlyKeys(candidate, ["kind", "sourceTier", "traits"])) {
+      if (!hasOnlyKeys(candidate, advancementKeys("traits"))) {
         fail("invalid-character-record", path);
       }
       assertTuple(
@@ -367,7 +386,7 @@ function assertAdvancement(
       );
       return;
     case "experiences":
-      if (!hasOnlyKeys(candidate, ["kind", "sourceTier", "experienceIds"])) {
+      if (!hasOnlyKeys(candidate, advancementKeys("experiences"))) {
         fail("invalid-character-record", path);
       }
       assertTuple(
@@ -379,7 +398,7 @@ function assertAdvancement(
     case "domainCard":
     case "subclass":
       if (
-        !hasOnlyKeys(candidate, ["kind", "sourceTier", "cardInstanceId"]) ||
+        !hasOnlyKeys(candidate, advancementKeys(candidate.kind)) ||
         !isStringOrNull(candidate.cardInstanceId)
       ) {
         fail("invalid-character-record", `${path}.cardInstanceId`);
@@ -387,13 +406,7 @@ function assertAdvancement(
       return;
     case "multiclass":
       if (
-        !hasOnlyKeys(candidate, [
-          "kind",
-          "sourceTier",
-          "classCardInstanceId",
-          "domain",
-          "foundationCardInstanceId",
-        ]) ||
+        !hasOnlyKeys(candidate, advancementKeys("multiclass")) ||
         !isStringOrNull(candidate.classCardInstanceId) ||
         !isStringOrNull(candidate.foundationCardInstanceId) ||
         !(
@@ -410,7 +423,7 @@ function assertAdvancement(
     case "stress":
     case "evasion":
     case "proficiency":
-      if (!hasOnlyKeys(candidate, ["kind", "sourceTier"])) {
+      if (!hasOnlyKeys(candidate, advancementKeys(candidate.kind))) {
         fail("invalid-character-record", path);
       }
       return;
@@ -425,13 +438,7 @@ function assertPromptResponses(responses: unknown[]): void {
     const path = `creation.promptResponses.${index}`;
     if (
       !isRecord(response) ||
-      !hasOnlyKeys(response, [
-        "kind",
-        "sourceClassDefinitionId",
-        "promptIndex",
-        "customQuestion",
-        "answer",
-      ]) ||
+      !hasOnlyKeys(response, PROMPT_RESPONSE_KEYS) ||
       !(response.kind === "background" || response.kind === "connection") ||
       typeof response.sourceClassDefinitionId !== "string" ||
       getCardDefinition(response.sourceClassDefinitionId)?.family !== "class" ||
@@ -465,12 +472,7 @@ function assertLevelEntryShape(
 ): void {
   if (
     !isRecord(entry) ||
-    !hasOnlyKeys(entry, [
-      "level",
-      "tierExperienceId",
-      "advancements",
-      "domainCardInstanceId",
-    ]) ||
+    !hasOnlyKeys(entry, LEVEL_KEYS) ||
     entry.level !== expectedLevel ||
     !isStringOrNull(entry.tierExperienceId) ||
     !isStringOrNull(entry.domainCardInstanceId)
@@ -495,7 +497,7 @@ function assertLevelEntryShape(
 function assertExperienceShape(experience: unknown, path: string): void {
   if (
     !isRecord(experience) ||
-    !hasOnlyKeys(experience, ["id", "name", "modifier"]) ||
+    !hasOnlyKeys(experience, EXPERIENCE_KEYS) ||
     typeof experience.id !== "string" ||
     !experience.id ||
     typeof experience.name !== "string" ||
@@ -508,13 +510,7 @@ function assertExperienceShape(experience: unknown, path: string): void {
 function assertDomainGrantShape(grant: unknown, path: string): void {
   if (
     !isRecord(grant) ||
-    !hasOnlyKeys(grant, [
-      "sourceCardInstanceId",
-      "sourceDefinitionId",
-      "featureId",
-      "grantIndex",
-      "cardInstanceId",
-    ]) ||
+    !hasOnlyKeys(grant, DOMAIN_GRANT_KEYS) ||
     typeof grant.sourceCardInstanceId !== "string" ||
     !grant.sourceCardInstanceId ||
     typeof grant.sourceDefinitionId !== "string" ||
@@ -574,7 +570,7 @@ function assertDomainGrants(record: PlayerCharacterRecord): void {
  */
 function assertHomebrew(record: PlayerCharacterRecord): void {
   const homebrew = record.homebrew as unknown as Record<string, unknown>;
-  if (!hasOnlyKeys(homebrew, ["vault"]) || !Array.isArray(homebrew.vault)) {
+  if (!hasOnlyKeys(homebrew, HOMEBREW_KEYS) || !Array.isArray(homebrew.vault)) {
     fail("invalid-character-record", "homebrew");
   }
   const claimed = ruleCardReferences(record);
@@ -586,7 +582,7 @@ function assertHomebrew(record: PlayerCharacterRecord): void {
       (item) => item.id === candidate.cardInstanceId,
     );
     if (
-      !hasOnlyKeys(candidate, ["definitionId", "cardInstanceId"]) ||
+      !hasOnlyKeys(candidate, HOMEBREW_ENTRY_KEYS) ||
       typeof candidate.definitionId !== "string" ||
       typeof candidate.cardInstanceId !== "string" ||
       card === undefined ||
@@ -614,29 +610,7 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
     fail("unsupported-character-version", "schemaVersion");
   }
   if (
-    !hasOnlyKeys(candidate, [
-      "schemaVersion",
-      "id",
-      "createdBy",
-      "level",
-      "identity",
-      "creation",
-      "progression",
-      "dormantProgression",
-      "domainGrants",
-      "manualModifiers",
-      "marked",
-      "conditions",
-      "scars",
-      "customObjects",
-      "equipment",
-      "startingSupplyIds",
-      "gold",
-      "cards",
-      "experiences",
-      "companion",
-      "homebrew",
-    ])
+    !hasOnlyKeys(candidate, RECORD_KEYS)
   ) {
     fail("invalid-character-record", "record");
   }
@@ -672,13 +646,7 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
 
   const identity = candidate.identity as Record<string, unknown>;
   if (
-    !hasOnlyKeys(identity, [
-      "name",
-      "pronouns",
-      "description",
-      "descriptionDetails",
-      "portrait",
-    ]) ||
+    !hasOnlyKeys(identity, IDENTITY_KEYS) ||
     !isRecord(identity.descriptionDetails) ||
     !hasOnlyKeys(identity.descriptionDetails, DESCRIPTION_DETAIL_KEYS) ||
     !DESCRIPTION_DETAIL_KEYS.every((key) => {
@@ -700,21 +668,7 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
 
   const creation = candidate.creation as Record<string, unknown>;
   if (
-    !hasOnlyKeys(creation, [
-      "classCardInstanceId",
-      "foundationCardInstanceId",
-      "ancestry",
-      "communityCardInstanceId",
-      "transformationCardInstanceId",
-      "traits",
-      "equipment",
-      "experienceIds",
-      "domainCardInstanceIds",
-      "background",
-      "connections",
-      "promptResponses",
-      "spellCarrier",
-    ]) ||
+    !hasOnlyKeys(creation, CREATION_KEYS) ||
     !isStringOrNull(creation.classCardInstanceId) ||
     !isStringOrNull(creation.foundationCardInstanceId) ||
     !isStringOrNull(creation.communityCardInstanceId) ||
@@ -741,10 +695,10 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
     if (
       !(
         (ancestryRecord.kind === "single" &&
-          hasOnlyKeys(ancestryRecord, ["kind", "cardInstanceId"]) &&
+          hasOnlyKeys(ancestryRecord, CREATION_ANCESTRY_KEYS) &&
           typeof ancestryRecord.cardInstanceId === "string") ||
         (ancestryRecord.kind === "mixed" &&
-          hasOnlyKeys(ancestryRecord, ["kind", "cardInstanceId"]) &&
+          hasOnlyKeys(ancestryRecord, CREATION_ANCESTRY_KEYS) &&
           typeof ancestryRecord.cardInstanceId === "string")
       )
     ) {
@@ -780,13 +734,7 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
   }
   const startingEquipment = creation.equipment as Record<string, unknown>;
   if (
-    !hasOnlyKeys(startingEquipment, [
-      "primaryWeaponId",
-      "secondaryWeaponId",
-      "armorId",
-      "potionDefinitionId",
-      "classItemOptionId",
-    ])
+    !hasOnlyKeys(startingEquipment, STARTING_EQUIPMENT_KEYS)
   ) {
     fail("invalid-character-record", "creation.equipment");
   }
@@ -814,7 +762,7 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
 
   const progression = candidate.progression as Record<string, unknown>;
   if (
-    !hasOnlyKeys(progression, ["levels"]) ||
+    !hasOnlyKeys(progression, PROGRESSION_KEYS) ||
     !Array.isArray(progression.levels) ||
     progression.levels.length !== Number(candidate.level) - 1
   ) {
@@ -826,20 +774,13 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
 
   const dormant = candidate.dormantProgression as Record<string, unknown>;
   if (
-    !hasOnlyKeys(dormant, [
-      "levels",
-      "cards",
-      "experiences",
-      "companionTraining",
-      "companionExperiences",
-      "domainGrants",
-    ]) ||
+    !hasOnlyKeys(dormant, DORMANT_PROGRESSION_KEYS) ||
     !Array.isArray(dormant.levels) ||
     !Array.isArray(dormant.cards) ||
     !Array.isArray(dormant.experiences) ||
     !Array.isArray(dormant.domainGrants) ||
     !Array.isArray(dormant.companionExperiences) ||
-    !dormant.companionExperiences.every((item) => isRecord(item) && hasOnlyKeys(item, ["id", "name"]) && typeof item.id === "string" && typeof item.name === "string") ||
+    !dormant.companionExperiences.every((item) => isRecord(item) && hasOnlyKeys(item, COMPANION_EXPERIENCE_KEYS) && typeof item.id === "string" && typeof item.name === "string") ||
     !Array.isArray(dormant.companionTraining) ||
     !dormant.companionTraining.every(isRecord) ||
     Number(candidate.level) + dormant.levels.length > PLAYER_CHARACTER_MAX_LEVEL
@@ -882,17 +823,8 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
       !modifierRecord ||
       !hasAllowedKeys(
         modifierRecord,
-        [
-          "id",
-          "stat",
-          "operation",
-          "value",
-          "active",
-          "priority",
-          "expires",
-          "source",
-        ],
-        ["id", "stat", "operation", "value", "active", "source"],
+        MANUAL_MODIFIER_KEYS,
+        MANUAL_MODIFIER_REQUIRED_KEYS,
       ) ||
       typeof modifierRecord.id !== "string" ||
       !isPlayerStatKey(modifierRecord.stat) ||
@@ -911,15 +843,8 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
       !modifierSource ||
       !hasAllowedKeys(
         modifierSource,
-        [
-          "id",
-          "type",
-          "label",
-          "definitionId",
-          "featureId",
-          "mechanicId",
-        ],
-        ["id", "type", "label"],
+        MODIFIER_SOURCE_KEYS,
+        MODIFIER_SOURCE_REQUIRED_KEYS,
       ) ||
       typeof modifierSource.id !== "string" ||
       typeof modifierSource.label !== "string" ||
@@ -948,10 +873,10 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
   }
 
   const marked = candidate.marked as Record<string, unknown>;
-  if (!hasOnlyKeys(marked, ["hp", "stress", "hope", "armorSlots"])) {
+  if (!hasOnlyKeys(marked, MARKED_KEYS)) {
     fail("invalid-character-record", "marked");
   }
-  for (const key of ["hp", "stress", "hope", "armorSlots"]) {
+  for (const key of MARKED_KEYS) {
     if (!isSafeNonNegativeInteger(marked[key])) {
       fail("invalid-character-record", `marked.${key}`);
     }
@@ -981,7 +906,7 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
   }
   const gold = candidate.gold as Record<string, unknown>;
   if (
-    !hasOnlyKeys(gold, ["handfuls", "bags", "chests"]) ||
+    !hasOnlyKeys(gold, GOLD_KEYS) ||
     !isSafeNonNegativeInteger(gold.handfuls) || Number(gold.handfuls) > 9 ||
     !isSafeNonNegativeInteger(gold.bags) || Number(gold.bags) > 9 ||
     !isSafeNonNegativeInteger(gold.chests) || Number(gold.chests) > 1
@@ -993,12 +918,7 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
     if (
       !isRecord(reference) ||
       // `switchesOn` is optional: absent means no switch is on.
-      !hasOnlyKeys(reference, [
-        "id",
-        "definitionId",
-        "equippedSlot",
-        ...(reference.switchesOn === undefined ? [] : ["switchesOn"]),
-      ]) ||
+      !hasOnlyKeys(reference, equipmentReferenceKeys(reference)) ||
       !(
         reference.switchesOn === undefined ||
         (Array.isArray(reference.switchesOn) &&
@@ -1173,7 +1093,7 @@ function assertCanonicalReferences(
   ) {
     fail("invalid-character-record", "creation.transformationCardInstanceId");
   }
-  const shapeshifter = ownedTransformations[0]?.definitionId === "transformation.shapeshifter";
+  const shapeshifter = swapsAncestryFeature(ownedTransformations[0]?.definitionId);
   for (const card of record.cards) {
     if (card.shapeshifterFeature === undefined) continue;
     if (!shapeshifter || card.id !== record.creation.ancestry?.cardInstanceId) {
