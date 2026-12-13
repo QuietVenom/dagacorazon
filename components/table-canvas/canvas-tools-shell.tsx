@@ -1,9 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { ChevronIcon, PlusIcon } from "@/components/icons";
 import { canvasTexts } from "@/components/table-canvas/canvas-copy";
 import { t, useLanguage } from "@/lib/i18n";
+import { useContainedScroll } from "@/lib/use-contained-scroll";
 
 export function CanvasToolsShell({
   isDesktop,
@@ -21,11 +22,13 @@ export function CanvasToolsShell({
   children: ReactNode;
 }) {
   const { language } = useLanguage();
+  const overlayRef = useRef<HTMLDivElement>(null);
+  useContainedScroll(overlayRef, !isDesktop && mobileToolsOpen);
 
   if (isDesktop) {
     if (!panelOpen) return null;
     return (
-      <aside className="flex w-60 shrink-0 flex-col gap-2 overflow-y-auto border-r border-edge bg-ink/60 p-4">
+      <aside className="@container flex w-60 shrink-0 flex-col gap-2 overflow-y-auto border-r border-edge bg-ink/60 p-4">
         <div className="mb-1 flex items-center justify-between gap-2">
           <h1 className="font-display text-sm font-bold tracking-wider text-gold uppercase">
             {t(canvasTexts.title, language)}
@@ -47,15 +50,17 @@ export function CanvasToolsShell({
 
   if (!mobileToolsOpen) return null;
   return (
-    <>
+    <div ref={overlayRef} className="fixed inset-0 z-60">
       <button
         type="button"
         aria-label={t(canvasTexts.closePanel, language)}
-        className="fixed inset-0 z-60 cursor-default bg-black/50"
+        className="absolute inset-0 cursor-default bg-black/50"
         onClick={() => onMobileToolsOpenChange(false)}
       />
-      <aside className="pb-safe fixed inset-x-0 bottom-0 z-60 flex max-h-[85dvh] flex-col gap-2 overflow-y-auto rounded-t-2xl border-t border-edge bg-ink/95 p-4 shadow-2xl shadow-black/70 backdrop-blur">
-        <div className="mb-1 flex items-center justify-between gap-2">
+      {/* One size whatever is open inside: it starts under the navigation, so
+          the catalog sections sit mid-screen and open into room of their own. */}
+      <aside className="@container absolute inset-x-0 top-[calc(var(--spacing-site-nav)+0.75rem)] bottom-0 flex flex-col rounded-t-2xl border-t border-edge bg-ink/95 shadow-2xl shadow-black/70 backdrop-blur">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-edge/60 px-4 py-2">
           <h1 className="font-display text-sm font-bold tracking-wider text-gold uppercase">
             {t(canvasTexts.title, language)}
           </h1>
@@ -63,14 +68,16 @@ export function CanvasToolsShell({
             type="button"
             aria-label={t(canvasTexts.closePanel, language)}
             onClick={() => onMobileToolsOpenChange(false)}
-            className="-mr-1 flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-md text-mist transition-colors hover:bg-white/5 hover:text-bone"
+            className="-mr-2 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-mist transition-colors hover:bg-white/5 hover:text-bone"
           >
             ✕
           </button>
         </div>
-        {children}
+        <div className="pb-safe flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4">
+          {children}
+        </div>
       </aside>
-    </>
+    </div>
   );
 }
 

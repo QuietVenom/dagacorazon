@@ -51,47 +51,51 @@ export function CanvasToolsPanel({
       >
         <SessionsIcon /> {t(canvasTexts.sessions, language)}
       </button>
-      <button
-        type="button"
-        className={toolButtonClasses}
-        onClick={() =>
-          addElement({
-            kind: "pc-token",
-            name: t(canvasTexts.token, language),
-            color: PC_TOKEN_COLOR,
-          })
-        }
-      >
-        <PlusIcon /> {t(canvasTexts.token, language)}
-      </button>
-      <button
-        type="button"
-        className={toolButtonClasses}
-        onClick={() => addElement({ kind: "counter", name: "", count: 0 })}
-      >
-        <PlusIcon /> {t(canvasTexts.counter, language)}
-      </button>
-      <button
-        type="button"
-        className={toolButtonClasses}
-        onClick={() => addElement({ kind: "note", name: "", threads: [] })}
-      >
-        <PlusIcon /> {t(canvasTexts.note, language)}
-      </button>
-      <button
-        type="button"
-        className={toolButtonClasses}
-        onClick={() => uploadImage("pc-token")}
-      >
-        <ImageIcon /> {t(canvasTexts.imageToken, language)}
-      </button>
-      <button
-        type="button"
-        className={toolButtonClasses}
-        onClick={() => uploadImage("image")}
-      >
-        <ImageIcon /> {t(canvasTexts.image, language)}
-      </button>
+      {/* Two across where the panel is wide enough (the phone sheet), one
+          per row in the narrow side panel. */}
+      <div className="grid grid-cols-1 gap-2 @xs:grid-cols-2">
+        <button
+          type="button"
+          className={toolButtonClasses}
+          onClick={() =>
+            addElement({
+              kind: "pc-token",
+              name: t(canvasTexts.token, language),
+              color: PC_TOKEN_COLOR,
+            })
+          }
+        >
+          <PlusIcon /> {t(canvasTexts.token, language)}
+        </button>
+        <button
+          type="button"
+          className={toolButtonClasses}
+          onClick={() => addElement({ kind: "counter", name: "", count: 0 })}
+        >
+          <PlusIcon /> {t(canvasTexts.counter, language)}
+        </button>
+        <button
+          type="button"
+          className={toolButtonClasses}
+          onClick={() => addElement({ kind: "note", name: "", threads: [] })}
+        >
+          <PlusIcon /> {t(canvasTexts.note, language)}
+        </button>
+        <button
+          type="button"
+          className={toolButtonClasses}
+          onClick={() => uploadImage("pc-token")}
+        >
+          <ImageIcon /> {t(canvasTexts.imageToken, language)}
+        </button>
+        <button
+          type="button"
+          className={toolButtonClasses}
+          onClick={() => uploadImage("image")}
+        >
+          <ImageIcon /> {t(canvasTexts.image, language)}
+        </button>
+      </div>
       {imageStorageError && (
         <p role="alert" className="text-xs leading-snug text-blood-bright">
           {t(canvasTexts.imageStorageError, language)}

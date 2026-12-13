@@ -18,6 +18,7 @@ import type {
   CanvasSessionSummary,
 } from "@/lib/canvas";
 import { t, useLanguage } from "@/lib/i18n";
+import { useContainedScroll } from "@/lib/use-contained-scroll";
 
 export interface CanvasSessionsDialogProps {
   open: boolean;
@@ -49,6 +50,8 @@ export function CanvasSessionsDialogView({
   const [busy, setBusy] = useState<SessionDialogBusy>(null);
   const [message, setMessage] = useState<SessionDialogMessage | null>(null);
   const dialogRef = useRef<HTMLElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  useContainedScroll(overlayRef, open);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useDialogFocus({
@@ -62,6 +65,7 @@ export function CanvasSessionsDialogView({
 
   return (
     <div
+      ref={overlayRef}
       className="fixed inset-0 z-100 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();

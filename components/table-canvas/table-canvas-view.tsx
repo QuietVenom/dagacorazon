@@ -1,5 +1,6 @@
 "use client";
 
+import { useDocumentFlag } from "@/lib/use-document-flag";
 import {
   useCallback,
   useEffect,
@@ -185,8 +186,13 @@ export function TableCanvasView() {
   const closeSessions = useCallback(() => setSessionsOpen(false), []);
   const { chooseImage, imageStorageError } = useCanvasImageUpload(addElement);
 
+  // The table fills the viewport and reads its own gestures: the page chrome
+  // steps aside, and the table is pinned under the navigation instead of
+  // sized in the page flow, so there is nothing for the page to scroll.
+  useDocumentFlag("canvasShell");
+
   return (
-    <div className="flex h-[calc(100dvh-56px)]">
+    <div className="fixed inset-x-0 top-(--spacing-site-nav) bottom-0 flex">
       <CanvasToolsShell
         isDesktop={isDesktop}
         panelOpen={panelOpen}

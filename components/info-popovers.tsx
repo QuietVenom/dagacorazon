@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { FaInfoCircle, FaQuestion } from "react-icons/fa";
 import { t, useLanguage, type LocalizedText } from "@/lib/i18n";
+import { useContainedScroll } from "@/lib/use-contained-scroll";
 
 const texts = {
   info: { en: "Information", es: "Información", pt: "Informação" },
@@ -29,6 +30,8 @@ export function InfoModal({
 }) {
   const { language } = useLanguage();
   const [open, setOpen] = useState(false);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  useContainedScroll(overlayRef, open);
 
   useEffect(() => {
     if (!open) return;
@@ -51,6 +54,7 @@ export function InfoModal({
 
       {open && (
         <div
+          ref={overlayRef}
           className="fixed inset-0 z-[70] grid place-items-end p-0 sm:place-items-center sm:p-4"
           role="dialog"
           aria-modal="true"

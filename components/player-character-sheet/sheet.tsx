@@ -1,7 +1,7 @@
 "use client";
 
 import { InventorySection } from "@/components/player-character-sheet/inventory-section";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import type { EquipmentEffect } from "@/lib/equipment-effects";
 import {
   resolvePlayerCharacterStats,
@@ -25,6 +25,7 @@ import { clampScars } from "@/lib/player-scars";
 import type { PlayerConditionKey } from "@/lib/player-conditions";
 import { cardActionErrorText } from "@/lib/card-ui";
 import { resourceLanguage, t } from "@/lib/i18n-core";
+import { useDocumentFlag } from "@/lib/use-document-flag";
 import {
   ActionModule,
   TraitsModule,
@@ -286,12 +287,7 @@ export function PlayerCharacterSheet({
     onTabChange?.(next);
   };
   // Lets the page chrome (the site footer) step aside for the fixed shell.
-  useEffect(() => {
-    document.documentElement.dataset.sheetShell = "true";
-    return () => {
-      delete document.documentElement.dataset.sheetShell;
-    };
-  }, []);
+  useDocumentFlag("sheetShell");
 
   const panelProps = (candidate: SheetTab) => ({
     role: "tabpanel" as const,

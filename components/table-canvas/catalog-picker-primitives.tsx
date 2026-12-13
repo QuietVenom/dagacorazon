@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { PlusIcon } from "@/components/icons";
 
 export const toolButtonClasses =
-  "flex min-h-10 w-full items-center gap-2 rounded-lg border border-edge bg-ink px-3 py-2 text-left font-display text-[11px] font-semibold tracking-wide text-mist uppercase transition-colors hover:border-gold-dim hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+  "flex min-h-10 pointer-coarse:min-h-11 w-full items-center gap-2 rounded-lg border border-edge bg-ink px-3 py-2 text-left font-display text-[11px] font-semibold tracking-wide text-mist uppercase transition-colors hover:border-gold-dim hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
 export function CatalogHeading({ children }: { children: ReactNode }) {
   return (

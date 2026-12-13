@@ -11,6 +11,7 @@ import {
 import type { DomainCardDefinition } from "@/lib/card-types";
 import { resourceLanguage, t, type Language } from "@/lib/i18n-core";
 import type { InitialDomainCardOption } from "@/lib/initial-domain-cards";
+import { dropZoneProps, usePointerDrag } from "@/lib/use-pointer-drag";
 import { copy as cardsCopy } from "@/components/character-cards/copy";
 import { DomainCardDetails } from "@/components/player-character-builder/domain-card-details";
 import { FloatingDialog } from "@/components/ui/floating-dialog";
@@ -176,7 +177,6 @@ export function DomainLoadoutManager({
   const helpId = useId();
   const detailRef = useRef<HTMLElement>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [dragOver, setDragOver] = useState<DomainZone | null>(null);
   const [message, setMessage] = useState("");
   const [usePerfectRecall, setUsePerfectRecall] = useState(false);
   const [vaultDomain, setVaultDomain] = useState("all");
@@ -226,7 +226,6 @@ export function DomainLoadoutManager({
   };
 
   const drop = (zone: DomainZone, instanceId: string) => {
-    setDragOver(null);
     const entry = entries.find((item) => item.instance.id === instanceId);
     if (!entry || entry.zone === zone) return;
     setSelectedId(entry.instance.id);
@@ -246,6 +245,9 @@ export function DomainLoadoutManager({
     }
     move(entry, zone);
   };
+  const drag = usePointerDrag((zone, instanceId) => {
+    if (zone === "loadout" || zone === "vault") drop(zone, instanceId);
+  });
 
   const target: DomainZone | undefined = selected
     ? selected.zone === "loadout"
@@ -333,22 +335,14 @@ export function DomainLoadoutManager({
                 <section
                   key={zone}
                   aria-label={zoneName(zone)}
-                  onDragOver={(event) => {
-                    event.preventDefault();
-                    setDragOver(zone);
-                  }}
-                  onDragLeave={() => setDragOver(null)}
-                  onDrop={(event) => {
-                    event.preventDefault();
-                    drop(zone, event.dataTransfer.getData("text/plain"));
-                  }}
+                  {...dropZoneProps(zone)}
                   // Stacked (below lg): Loadout, the chosen card, then the Vault,
                   // so the card's text and its move control sit between the
                   // two lists instead of under a long Vault.
                   className={`min-w-0 rounded-[14px] border p-3 transition-colors ${
                     zone === "vault" ? "max-lg:order-3" : "max-lg:order-1"
                   } ${
-                    dragOver === zone
+                    drag.over === zone
                       ? "border-gold bg-gold/10"
                       : "border-gold-dim bg-field"
                   }`}
@@ -411,36 +405,31 @@ export function DomainLoadoutManager({
                         const isSelected = entry.instance.id === selectedId;
                         return (
                           <li key={entry.instance.id}>
-                            {/* A div, not a <button>: Firefox does not start a
-                                drag from a button element. */}
+                            {/* The app draws the drag (usePointerDrag): a
+                                copy of this plate follows the pointer. */}
                             <div
                               role="button"
                               tabIndex={0}
-                              draggable={!entry.lockedReason}
+                              onPointerDown={(event) => {
+                                if (!entry.lockedReason) {
+                                  drag.start(entry.instance.id, event);
+                                }
+                              }}
                               onKeyDown={(event) => {
                                 if (event.key !== "Enter" && event.key !== " ") return;
                                 event.preventDefault();
                                 setSelectedId(entry.instance.id);
                                 setMessage("");
                               }}
-                              onDragStart={(event) => {
-                                event.dataTransfer.setData(
-                                  "text/plain",
-                                  entry.instance.id,
-                                );
-                                event.dataTransfer.effectAllowed = "move";
-                              }}
                               onClick={() => {
                                 setSelectedId(entry.instance.id);
                                 setMessage("");
                               }}
                               aria-pressed={isSelected}
-                              // Opaque in every state and on its own layer: a
-                              // touch drag lifts a snapshot of the row, and a
-                              // see-through or shared layer drags its
-                              // neighbours and a black box along with it.
-                              className={`flex min-h-11 w-full transform-gpu select-none items-center justify-between gap-2 overflow-hidden rounded-[10px] border px-3 py-2 text-left text-sm [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright ${
+                              className={`flex min-h-11 w-full select-none items-center justify-between gap-2 overflow-hidden rounded-[10px] border px-3 py-2 text-left text-sm [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright ${
                                 entry.lockedReason ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"
+                              } ${
+                                drag.dragging === entry.instance.id ? "opacity-40" : ""
                               } ${
                                 isSelected
                                   ? "border-gold bg-[color-mix(in_srgb,var(--color-gold)_10%,var(--color-card-face))] text-bone"

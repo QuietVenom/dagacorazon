@@ -247,6 +247,21 @@ body {
   }
 }
 
+/*
+ * The table canvas is pinned under the site navigation. With the footer below
+ * it the page scrolled by the footer's height, so a pan or a pinch that
+ * started outside the canvas slid the table under the navigation. The page is
+ * left with nothing to scroll; it is not locked with `overflow: hidden`, which
+ * left the table blank on a phone.
+ */
+html[data-canvas-shell] [data-site-footer] {
+  display: none;
+}
+html[data-canvas-shell],
+html[data-canvas-shell] body {
+  overscroll-behavior: none;
+}
+
 @media (min-height: 620px) {
   html[data-sheet-shell] [data-site-footer] {
     display: none;

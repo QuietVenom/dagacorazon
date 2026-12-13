@@ -28,6 +28,37 @@ root:   flex flex-col bg-abyss text-bone
 - The site footer is hidden on these screens while the window is tall enough
   (`html[data-sheet-shell] [data-site-footer]`), because it would force a
   scroll. A screen opts in by setting `data-sheet-shell` on `<html>`.
+- A screen marks the document with `useDocumentFlag` (`lib/use-document-flag.ts`),
+  never with an effect of its own. The table canvas (Mesa) sets
+  `data-canvas-shell`: it reads its own pan and pinch, so the footer is hidden
+  at every size and the table is pinned (`fixed`, from `--spacing-site-nav`
+  to the bottom), so the page has nothing to scroll; with the footer below
+  it, a gesture that started outside the canvas slid the table under the
+  navigation. Do not lock the page with `overflow: hidden` on `html` and
+  `body`: on a phone that left the table blank.
+- A floating window keeps its gestures to itself with `useContainedScroll`
+  (`lib/use-contained-scroll.ts`) on its overlay element: a drag or a wheel
+  scrolls what can scroll inside it and otherwise does nothing, so the page
+  behind never moves. `FloatingDialog` has it, so every floating module does;
+  an overlay written apart (info popover, the Mesa's sessions dialog and tools
+  sheet) calls the same hook. Never lock the page with `overflow: hidden` on
+  `body` for this. A pinch is left alone.
+- Dragging an item between places uses `usePointerDrag`
+  (`lib/use-pointer-drag.ts`) and nothing else: the item calls `start` from
+  `onPointerDown`, each place it can land carries `dropZoneProps(zone)`, and
+  the hook reports the drop. The app draws a copy of the item under the
+  pointer. Never use the browser's own drag (`draggable`, `onDragStart`) for
+  an element: on a phone it lifts a snapshot onto a white backing, which no
+  CSS removes. A finger lifts an item by resting on it, so a swipe still
+  scrolls; a tap, the keyboard, and the move button keep working without it.
+  Dropping a file from the system onto a page is the one use of the browser's
+  drop events.
+- A phone sheet that holds sections that open (the Mesa's tools) has one
+  size: from just under the navigation to the bottom, a header that stays,
+  and a body that scrolls inside with `overscroll-contain`. It never grows
+  with its content, and its sections start mid-screen, within reach. Buttons
+  that add things go two across where the panel is wide enough (`@container`
+  and `@xs:grid-cols-2`), one per row in a narrow side panel.
 - Inside the root, everything is a flex or grid chain where each level that
   must shrink has `min-h-0` (and `min-w-0` for width). One missing `min-h-0`
   breaks the whole chain and the page scrolls.

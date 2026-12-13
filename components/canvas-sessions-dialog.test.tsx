@@ -57,7 +57,6 @@ function renderDialog(
 
 afterEach(() => {
   cleanup();
-  document.body.style.overflow = "";
 });
 
 describe("CanvasSessionsDialog", () => {
@@ -72,7 +71,8 @@ describe("CanvasSessionsDialog", () => {
 
     const close = screen.getByRole("button", { name: "Close" });
     expect(document.activeElement).toBe(close);
-    expect(document.body.style.overflow).toBe("hidden");
+    // The page is never locked: the dialog keeps its own gestures instead.
+    expect(document.body.style.overflow).toBe("");
 
     close.focus();
     await user.keyboard("{Shift>}{Tab}{/Shift}");
@@ -84,7 +84,6 @@ describe("CanvasSessionsDialog", () => {
     rendered.rerender(
       <CanvasSessionsDialog {...rendered.props} open={false} />,
     );
-    expect(document.body.style.overflow).toBe("");
     expect(document.activeElement).toBe(opener);
     opener.remove();
   });

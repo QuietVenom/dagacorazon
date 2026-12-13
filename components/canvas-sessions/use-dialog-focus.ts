@@ -22,8 +22,6 @@ export function useDialogFocus({
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     initialFocusRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -57,7 +55,6 @@ export function useDialogFocus({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
       if (opener?.isConnected) opener.focus();
     };

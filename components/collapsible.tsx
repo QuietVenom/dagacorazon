@@ -22,7 +22,7 @@ export function Collapsible({
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-2 py-1 font-display text-[11px] font-semibold tracking-[0.2em] text-mist uppercase transition-colors hover:text-bone"
+        className="flex w-full items-center justify-between gap-2 py-1 pointer-coarse:min-h-11 font-display text-[11px] font-semibold tracking-[0.2em] text-mist uppercase transition-colors hover:text-bone"
       >
         <span>
           {title}

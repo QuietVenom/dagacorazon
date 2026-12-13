@@ -6,6 +6,7 @@ import {
   FrameCorners,
   goldFrameClass,
 } from "@/components/ui/primitives";
+import { useContainedScroll } from "@/lib/use-contained-scroll";
 
 /**
  * Open dialogs, oldest first. A dialog opened from inside another one (a card
@@ -49,6 +50,10 @@ export function FloatingDialog({
   children: React.ReactNode;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  // A drag or a wheel anywhere on the dialog stays in it: the page behind
+  // never scrolls under an open dialog.
+  useContainedScroll(overlayRef);
   const closeRef = useRef(onClose);
   useEffect(() => {
     closeRef.current = onClose;
@@ -102,6 +107,7 @@ export function FloatingDialog({
   if (typeof document === "undefined") return null;
   return createPortal(
     <div
+      ref={overlayRef}
       className="fixed inset-0 z-[70] grid place-items-end p-0 sm:place-items-center sm:p-4"
       role={role}
       aria-modal="true"

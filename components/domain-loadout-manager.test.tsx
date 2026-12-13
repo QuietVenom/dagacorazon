@@ -38,10 +38,22 @@ function open(
     />,
   );
   const dialog = within(screen.getByRole("dialog", { name: "Loadout & Vault" }));
-  const drop = (zone: "Loadout" | "Vault", instanceId: string) =>
-    fireEvent.drop(dialog.getByRole("region", { name: zone }), {
-      dataTransfer: { getData: () => instanceId },
-    });
+  // A mouse drag drawn by the app: press the card's row, move past the start
+  // distance, and release over the column. jsdom lays nothing out, so the
+  // element under the pointer is answered here.
+  const drop = (zone: "Loadout" | "Vault", instanceId: string) => {
+    const row = dialog.getAllByRole("button", {
+      name: new RegExp(instanceId.replace("instance-", "").replace(/-/g, " "), "i"),
+    })[0];
+    const region = dialog.getByRole("region", { name: zone });
+    document.elementFromPoint = () => region;
+    const pointer = { pointerId: 1, isPrimary: true, pointerType: "mouse", button: 0 };
+    fireEvent.pointerDown(row, { ...pointer, clientX: 10, clientY: 10 });
+    fireEvent.pointerMove(window, { ...pointer, clientX: 40, clientY: 60 });
+    fireEvent.pointerUp(window, { ...pointer, clientX: 40, clientY: 60 });
+    // The browser follows a mouse release with a click; the drag swallows it.
+    fireEvent.click(region);
+  };
   return { dialog, drop, onMove };
 }
 
