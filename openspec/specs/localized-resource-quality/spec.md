@@ -1,7 +1,7 @@
 # localized-resource-quality Specification
 
 ## Purpose
-TBD - created by archiving change fix-published-translations. Update Purpose after archive.
+Define the quality every published resource must meet in Spanish and Brazilian Portuguese: one canonical term per game concept, no registered false friend, text audited against its English source, corrections that change text only, and a regression check that guards each corrected defect.
 ## Requirements
 ### Requirement: Hit Points use one localized term
 Spanish and Brazilian Portuguese UI copy and published resources SHALL name Hit Points with the glossary term and abbreviation of their language: `Puntos de vida` and `PV` in Spanish, `Pontos de vida` and `PV` in Portuguese. They SHALL NOT show `PG`, `Puntos de golpe`, or an untranslated `HP`. English text, stored values, and internal identifiers SHALL remain unchanged.

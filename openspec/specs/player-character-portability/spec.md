@@ -1,7 +1,7 @@
 # player-character-portability Specification
 
 ## Purpose
-TBD - created by archiving change character-json-portability. Update Purpose after archive.
+Define how a player character travels and is managed outside the Builder: the portable character file, loading it as a copy with a report of unacceptable content, cloning and deleting a character, and showing a damaged character so it can be recovered.
 ## Requirements
 ### Requirement: Portable character file
 The system SHALL export one character as a JSON document with `format` `dagacorazon-character`, a `version`, an export timestamp and the canonical record, produced by the canonical serialize contract. The document SHALL contain no localized official text, derived values or assessment output. The same download SHALL be available from the lobby, the Builder and the Resource Hub.
