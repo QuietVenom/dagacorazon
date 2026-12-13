@@ -6,6 +6,7 @@ import {
   completeLongRest,
   completeShortRest,
   deriveActiveCardDamageProficiencyModifiers,
+  deriveCardExperienceBonuses,
   executeCardAction,
   mutateCardState,
   resolvePlayerCharacterStatsWithCards,
@@ -13,6 +14,7 @@ import {
 import type { PlayerEquipmentItem } from "@/lib/player-character";
 
 import {
+  alwaysCard,
   domainCard,
   character,
   expectCardError,
@@ -50,12 +52,77 @@ describe("curated Sage, Splendor, and Valor runtime", () => {
     expect(countDomainCardsInLoadout(moved, "Sage")).toBe(1);
   });
 
+  it("reads the Channeling element of the Foundation for Elemental Dominion", () => {
+    const foundation = alwaysCard("subclass.druid.warden-of-the-elements.foundation", "foundation");
+    const mastery = alwaysCard("subclass.druid.warden-of-the-elements.mastery", "mastery");
+    const channeling = (value: string) => [
+      {
+        ...foundation,
+        states: {
+          ...foundation.states,
+          "elemental-incarnation.channeling": { kind: "mode" as const, value },
+        },
+      },
+      mastery,
+    ];
+    const evasion = (value: string) =>
+      resolvePlayerCharacterStatsWithCards(character(), channeling(value)).evasion.value;
+    const damageProficiency = (value: string) =>
+      deriveActiveCardDamageProficiencyModifiers(character(), channeling(value)).reduce(
+        (total, modifier) => total + modifier.value,
+        0,
+      );
+    expect(evasion("air")).toBe(evasion("none") + 1);
+    expect(evasion("fire")).toBe(evasion("none"));
+    expect(damageProficiency("fire")).toBe(1);
+    expect(damageProficiency("air")).toBe(0);
+  });
+
+  it("gives Clank's Purposeful Design +1 to the one chosen Experience", () => {
+    const clank = alwaysCard("ancestry.clank", "clank");
+    const chosen = {
+      ...clank,
+      states: {
+        ...clank.states,
+        "purposeful-design.experience-bonus": { kind: "experienceBonus" as const, experienceIds: ["experience-1"] },
+      },
+    };
+    expect(deriveCardExperienceBonuses([clank])).toEqual([]);
+    expect(deriveCardExperienceBonuses([chosen]).map((entry) => [entry.experienceId, entry.bonus])).toEqual([
+      ["experience-1", 1],
+    ]);
+  });
+
+  it("adds Shadowhunter's Evasion only while its manual switch is on", () => {
+    const off = domainCard("domain.midnight.shadowhunter", "loadout", "shadowhunter");
+    const on = {
+      ...off,
+      states: { ...off.states, "main.in-shadow": { kind: "toggle" as const, value: true } },
+    };
+    const base = resolvePlayerCharacterStatsWithCards(character(), [off]).evasion.value;
+    expect(resolvePlayerCharacterStatsWithCards(character(), [on]).evasion.value).toBe(base + 1);
+    // Nothing turns it on but the player.
+    expect(off.states["main.in-shadow"]).toEqual({ kind: "toggle", value: false });
+  });
+
+  it("adds Deadly Focus's Proficiency only while its switch is on", () => {
+    const off = domainCard("domain.blade.deadly-focus", "loadout", "deadly-focus");
+    const on = {
+      ...off,
+      states: { ...off.states, "main.focused": { kind: "toggle" as const, value: true } },
+    };
+    const base = resolvePlayerCharacterStatsWithCards(character(), [off]).proficiency.value;
+    expect(resolvePlayerCharacterStatsWithCards(character(), [on]).proficiency.value).toBe(base + 1);
+  });
+
   it("applies Bare Bones only while Armor is unequipped", () => {
     const bareBones = domainCard("domain.valor.bare-bones", "loadout", "bare-bones");
     const unarmored = resolvePlayerCharacterStatsWithCards(character(), [bareBones]);
     expect(unarmored.armorScore.value).toBe(2);
-    expect(unarmored.majorThreshold.value).toBe(9);
-    expect(unarmored.severeThreshold.value).toBe(19);
+    // Tier 1 base thresholds 9 / 19, plus the Level.
+    const level = character().baseStats.level;
+    expect(unarmored.majorThreshold.value).toBe(9 + level);
+    expect(unarmored.severeThreshold.value).toBe(19 + level);
 
     const armor: PlayerEquipmentItem = {
       id: "armor",

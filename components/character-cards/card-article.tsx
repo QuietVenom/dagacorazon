@@ -11,7 +11,10 @@ import {
   humanize,
 } from "@/components/character-cards/copy";
 import { CardStateControl } from "@/components/character-cards/state-control";
-import { switchActivation } from "@/components/character-cards/switch-activation";
+import {
+  optionActivations,
+  switchActivation,
+} from "@/components/character-cards/switch-activation";
 import { resolveFeatureSwitches } from "@/lib/card-switches";
 import type { CharacterCardsCommands } from "@/components/character-cards/types";
 import {
@@ -303,7 +306,7 @@ export function CharacterCardArticle({
                 </p>
               ) : null}
 
-              {ancestryFeatureActive && feature.states.map((state) => (
+              {ancestryFeatureActive && feature.states.filter((state) => state.control !== "beastform").map((state) => (
                 <CardStateControl
                   key={state.id}
                   language={language}
@@ -337,6 +340,23 @@ export function CharacterCardArticle({
                     zone === "vault"
                       ? undefined
                       : switchActivation({
+                          language,
+                          character,
+                          cards,
+                          instance,
+                          feature,
+                          state,
+                          switches,
+                          onExecute,
+                        })
+                  }
+                  optionChoice={switches.optionChoices.find(
+                    (item) => item.stateId === state.id,
+                  )}
+                  optionActivation={
+                    zone === "vault"
+                      ? undefined
+                      : optionActivations({
                           language,
                           character,
                           cards,

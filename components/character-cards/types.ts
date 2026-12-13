@@ -54,6 +54,8 @@ export interface CharacterCardsPanelProps {
   onLeaveBeastform?: () => void;
   onExecuteBeastformAction?: (featureId: string, actionId: string) => void;
   onRestoreBeastformAction?: (featureId: string, actionId: string) => void;
+  onSaveBeastformFavorite?: (name: string, selection: BeastformSelection) => void;
+  onRemoveBeastformFavorite?: (name: string) => void;
   companion?: ResolvedRangerCompanion | null;
   onCompanionChange?: (companion: RangerCompanionRecord) => void;
   onCompanionAction?: (
@@ -113,6 +115,8 @@ export interface BeastformPanelContract {
     CharacterCardsPanelProps["onExecuteBeastformAction"]
   >;
   restoreAction?: CharacterCardsPanelProps["onRestoreBeastformAction"];
+  saveFavorite?: CharacterCardsPanelProps["onSaveBeastformFavorite"];
+  removeFavorite?: CharacterCardsPanelProps["onRemoveBeastformFavorite"];
 }
 
 export interface RangerCompanionPanelContract {

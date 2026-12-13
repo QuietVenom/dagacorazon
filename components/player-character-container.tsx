@@ -1,5 +1,11 @@
 "use client";
 
+import { applyEquipmentSwitchEvents } from "@/lib/equipment-switches";
+import {
+  CUSTOM_OBJECT_LIMIT,
+  addCustomObject,
+  removeCustomObject,
+} from "@/lib/player-custom-objects";
 import type { Route } from "next";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -19,7 +25,9 @@ import {
   applyBeastformCharacterEvent,
   executeCardAction,
   executeBeastformFeatureAction,
+  removeBeastformFavorite,
   restoreBeastformActionUse,
+  saveBeastformFavorite,
   enterBeastform,
   leaveBeastform,
   mutateCardState,
@@ -45,6 +53,13 @@ import {
   ownedCardDefinitionIds,
   removeHomebrewDomainCard,
 } from "@/lib/player-character-homebrew";
+import { copy as sheetCopy } from "@/components/player-character-sheet/copy";
+import { getEquipment } from "@/lib/equipment-catalog";
+import {
+  addEquipmentToInventory,
+  ownedEquipmentCounts,
+  removeEquipmentFromInventory,
+} from "@/lib/player-character-inventory";
 import { returnToOriginalForm, selectShapeshifterFeature, setGoldBalance, removeStartingSupply } from "@/lib/player-character-builder/commands";
 import {
   projectPlayerCharacterRecord,
@@ -218,7 +233,29 @@ export function PlayerCharacterContainer({
     );
   }
 
-  const commit = (next: PlayerCharacterRecord, message?: string) => {
+  const commit = (candidate: PlayerCharacterRecord, message?: string) => {
+    // A declared mark event (the last Armor Slot marked, one cleared) moves
+    // the switch of an equipped item; whatever changed the marks.
+    let next = candidate;
+    if (candidate.marked !== record.marked) {
+      try {
+        const stats = resolvePlayerCharacterStatsWithCards(
+          projectPlayerCharacterRecord(
+            candidate,
+            resourceLanguage(language),
+            definitions,
+          ).character,
+          candidate.cards,
+        );
+        next = applyEquipmentSwitchEvents(record, candidate, definitions, {
+          armorSlots: stats.armorSlots.value,
+          hp: stats.maxHp.value,
+          stress: stats.maxStress.value,
+        });
+      } catch {
+        // An invalid candidate is reported by the save below.
+      }
+    }
     repository.save(next);
     if (message) setNotice(message);
   };
@@ -238,6 +275,12 @@ export function PlayerCharacterContainer({
           ? t(copy.homebrewNotInVault, language)
         : error instanceof HomebrewCardError && error.code === "card-already-owned"
           ? t(copy.homebrewOwned, language)
+        : error instanceof Error && error.message === "custom-object-limit"
+          ? t(sheetCopy.customObjectLimit, language)
+        : error instanceof Error && error.message === "custom-object-name"
+          ? t(sheetCopy.customObjectNameRequired, language)
+        : error instanceof Error && error.message === "inventory-copy-limit"
+          ? t(sheetCopy.itemCopyLimit, language)
         : error instanceof Error
           ? error.message
           : "card-action-error",
@@ -310,13 +353,21 @@ export function PlayerCharacterContainer({
     commit({
       ...record,
       marked: character.marked,
+      conditions: character.conditions ?? record.conditions,
+      scars: character.scars ?? record.scars,
       cards,
-      equipment: record.equipment.map((reference) => ({
-        ...reference,
-        equippedSlot:
-          character.equipment.find((item) => item.id === reference.id)
-            ?.equippedSlot ?? null,
-      })),
+      equipment: record.equipment.map((reference) => {
+        const item = character.equipment.find(
+          (candidate) => candidate.id === reference.id,
+        );
+        const { switchesOn: _stored, ...rest } = reference;
+        void _stored;
+        return {
+          ...rest,
+          equippedSlot: item?.equippedSlot ?? null,
+          ...(item?.switchesOn?.length ? { switchesOn: item.switchesOn } : {}),
+        };
+      }),
     });
   };
 
@@ -438,6 +489,16 @@ export function PlayerCharacterContainer({
     }
   };
 
+  const changeBeastformFavorites = (
+    change: () => PlayerCharacterRecord["cards"],
+  ) => {
+    try {
+      commit({ ...record, cards: change() }, t(copy.actionApplied, language));
+    } catch (error) {
+      reportError(error);
+    }
+  };
+
   const restoreCharacterBeastformAction = (
     featureId: string,
     actionId: string,
@@ -522,6 +583,9 @@ export function PlayerCharacterContainer({
   const cardName = (definitionId: string) =>
     getCard(definitionId, resourceLanguage(language))?.content.name ?? definitionId;
 
+  const equipmentName = (definitionId: string) =>
+    getEquipment(definitionId, resourceLanguage(language))?.name ?? definitionId;
+
   const addHomebrewCard = (definitionId: string) => {
     try {
       commit(
@@ -598,6 +662,14 @@ export function PlayerCharacterContainer({
         leave: leaveCharacterBeastform,
         executeAction: executeCharacterBeastformAction,
         restoreAction: restoreCharacterBeastformAction,
+        saveFavorite: (name, selection) =>
+          changeBeastformFavorites(() =>
+            saveBeastformFavorite(record.cards, name, selection),
+          ),
+        removeFavorite: (name) =>
+          changeBeastformFavorites(() =>
+            removeBeastformFavorite(record.cards, name),
+          ),
       }}
       rangerCompanion={{
         companion: hydrated.companion,
@@ -695,6 +767,56 @@ export function PlayerCharacterContainer({
         editHref={`/personaje/${record.id}/crear`}
         subtitle={t(copy.saved, language)}
         onCharacterChange={updateCharacter}
+        inventoryManagement={{
+          ownedCounts: ownedEquipmentCounts(record),
+          onAdd: (definitionId) => {
+            try {
+              commit(
+                addEquipmentToInventory(record, definitionId),
+                t(sheetCopy.itemAdded, language).replace("{name}", equipmentName(definitionId)),
+              );
+            } catch (error) {
+              reportError(error);
+            }
+          },
+          customObjectsFull: record.customObjects.length >= CUSTOM_OBJECT_LIMIT,
+          onAddCustom: (object) => {
+            try {
+              commit(
+                addCustomObject(record, object),
+                t(sheetCopy.itemAdded, language).replace("{name}", object.name.trim()),
+              );
+            } catch (error) {
+              reportError(error);
+            }
+          },
+          onRemoveCustom: (id) => {
+            const name = record.customObjects.find((entry) => entry.id === id)?.name;
+            try {
+              commit(
+                removeCustomObject(record, id),
+                t(sheetCopy.itemRemoved, language).replace("{name}", name ?? ""),
+              );
+            } catch (error) {
+              reportError(error);
+            }
+          },
+          onRemove: (id) => {
+            const definitionId = record.equipment.find((item) => item.id === id)
+              ?.definitionId;
+            try {
+              commit(
+                removeEquipmentFromInventory(record, id),
+                t(sheetCopy.itemRemoved, language).replace(
+                  "{name}",
+                  definitionId ? equipmentName(definitionId) : "",
+                ),
+              );
+            } catch (error) {
+              reportError(error);
+            }
+          },
+        }}
         onStartingSupplyRemove={(id) => {
           try { commit(removeStartingSupply(record, id)); }
           catch (error) { reportError(error); }

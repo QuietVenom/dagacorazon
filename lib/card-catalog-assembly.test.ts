@@ -182,7 +182,8 @@ describe("Daggerheart card catalog", () => {
         }, {});
 
     // Celestial Trance is partial: it owns the Trance toggle of the rest module.
-    expect(coverage("ancestry")).toEqual({ structured: 5, partial: 19, manual: 12 });
+    // Purposeful Design is structured: it owns the chosen Experience.
+    expect(coverage("ancestry")).toEqual({ structured: 6, partial: 19, manual: 11 });
     expect(coverage("community")).toEqual({ partial: 3, manual: 6 });
 
     for (const card of CARD_DEFINITIONS.filter(

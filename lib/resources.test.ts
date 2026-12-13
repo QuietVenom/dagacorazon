@@ -99,8 +99,8 @@ describe("resource resolver", () => {
 
     const countEffectful = (resources: typeof english) =>
       resources.filter((resource) => (resource.effects?.length ?? 0) > 0).length;
-    expect(countEffectful(english)).toBe(96);
-    expect(countEffectful(spanish)).toBe(96);
-    expect(countEffectful(portuguese)).toBe(96);
+    expect(countEffectful(english)).toBe(107);
+    expect(countEffectful(spanish)).toBe(107);
+    expect(countEffectful(portuguese)).toBe(107);
   });
 });

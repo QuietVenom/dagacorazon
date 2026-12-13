@@ -281,11 +281,24 @@ describe("representative card mechanics", () => {
     });
     expect(bareBones.mechanics[1]).toMatchObject({
       stat: "majorThreshold",
-      value: { kind: "table", values: { "1": 9, "4": 15 } },
+      // Base thresholds: the Level is added, as to an armor's.
+      value: {
+        kind: "sum",
+        terms: [
+          { kind: "table", values: { "1": 9, "4": 15 } },
+          { kind: "reference", source: "level" },
+        ],
+      },
     });
     expect(bareBones.mechanics[2]).toMatchObject({
       stat: "severeThreshold",
-      value: { kind: "table", values: { "1": 19, "4": 38 } },
+      value: {
+        kind: "sum",
+        terms: [
+          { kind: "table", values: { "1": 19, "4": 38 } },
+          { kind: "reference", source: "level" },
+        ],
+      },
     });
   });
 });

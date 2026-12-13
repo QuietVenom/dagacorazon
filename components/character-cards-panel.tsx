@@ -19,6 +19,8 @@ export function CharacterCardsPanel({
           leave: props.onLeaveBeastform,
           executeAction: props.onExecuteBeastformAction,
           restoreAction: props.onRestoreBeastformAction,
+          saveFavorite: props.onSaveBeastformFavorite,
+          removeFavorite: props.onRemoveBeastformFavorite,
         }
       : undefined;
   const rangerCompanion =

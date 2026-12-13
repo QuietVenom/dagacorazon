@@ -1,3 +1,8 @@
+import {
+  BreakdownButton,
+  BreakdownOverlay,
+  useBreakdown,
+} from "@/components/player-character-sheet/breakdown-context";
 import type { Route } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -25,6 +30,7 @@ import {
 import {
   modifierTitle,
   signed,
+  statLabel,
 } from "@/components/player-character-sheet/presentation";
 
 /** Pips shown for Proficiency; a higher value adds pips. */
@@ -105,13 +111,16 @@ function ThresholdPlate({
   language: Language;
 }) {
   return (
-    <div
+    <BreakdownButton
+      target={stat.key}
+      name={`${statLabel(stat.key, language)} ${stat.available ? stat.value : "—"}`}
+      language={language}
       data-stat-key={stat.key}
       title={modifierTitle(stat, language)}
       className="flex w-[46px] flex-none items-center justify-center rounded-lg border-2 border-gold bg-bone font-mono text-[19px] font-bold text-ink"
     >
       {stat.available ? stat.value : "—"}
-    </div>
+    </BreakdownButton>
   );
 }
 
@@ -193,6 +202,7 @@ function SheetVital({
   onVitalChange: VitalChange;
   dense?: boolean;
 }) {
+  const openBreakdown = useBreakdown();
   return (
     <div
       data-stat-key={vital.statKey}
@@ -210,6 +220,12 @@ function SheetVital({
         }
         decreaseLabel={t(vital.downLabel, language)}
         increaseLabel={t(vital.upLabel, language)}
+        {...(openBreakdown
+          ? {
+              onInfo: () => openBreakdown(vital.statKey),
+              infoLabel: `${t(vital.label, language)}. ${t(copy.viewBreakdown, language)}`,
+            }
+          : {})}
         onDecrease={() => onVitalChange(vital.resource, vital.down)}
         onIncrease={() => onVitalChange(vital.resource, vital.up)}
       />
@@ -217,14 +233,23 @@ function SheetVital({
   );
 }
 
-/** The character's Experiences with their modifiers; read-only. */
+/**
+ * The character's Experiences with their modifiers. With `onUse` each one is
+ * a button: it spends the Hope an Experience costs and adds its modifier to
+ * the roll being prepared in the dice interface.
+ */
 export function ExperiencesBox({
   language,
   character,
+  onUse,
+  hopeAvailable = true,
   className = "",
 }: {
   language: Language;
   character: PlayerCharacterSheet;
+  onUse?: (experience: PlayerCharacterSheet["experiences"][number]) => void;
+  /** False when the character has no Hope to spend. */
+  hopeAvailable?: boolean;
   className?: string;
 }) {
   return (
@@ -247,9 +272,25 @@ export function ExperiencesBox({
             <span className="min-w-0 wrap-break-word text-[15px] text-bone">
               {experience.name}
             </span>
-            <span className="flex-none rounded-md border border-gold-dim px-2 py-px font-mono text-xs font-bold text-gold">
-              {signed(experience.modifier)}
-            </span>
+            {onUse ? (
+              <button
+                type="button"
+                data-experience-roll={experience.id}
+                aria-disabled={hopeAvailable ? undefined : true}
+                aria-label={t(copy.useExperience, language)
+                  .replace("{name}", experience.name)
+                  .replace("{value}", signed(experience.modifier))}
+                title={t(copy.experienceHopeCost, language)}
+                onClick={() => onUse(experience)}
+                className="relative flex-none rounded-md border border-gold-dim px-2 py-px font-mono text-xs font-bold text-gold after:absolute after:-inset-2 hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright aria-disabled:opacity-40 aria-disabled:hover:border-gold-dim aria-disabled:hover:bg-transparent"
+              >
+                {signed(experience.modifier)}
+              </button>
+            ) : (
+              <span className="flex-none rounded-md border border-gold-dim px-2 py-px font-mono text-xs font-bold text-gold">
+                {signed(experience.modifier)}
+              </span>
+            )}
           </li>
         ))}
       </ul>
@@ -315,7 +356,14 @@ export function StateModule({
   assessment,
   restControl,
   onVitalChange,
+  onUseExperience,
+  breakdownControl,
 }: {
+  /** Opens the breakdown of every derived number. */
+  breakdownControl?: ReactNode;
+  onUseExperience?: (
+    experience: PlayerCharacterSheet["experiences"][number],
+  ) => void;
   language: Language;
   character: PlayerCharacterSheet;
   stats: ResolvedPlayerStats;
@@ -396,6 +444,7 @@ export function StateModule({
               {restControl}
             </div>
           ) : null}
+          {breakdownControl}
           <AssessmentNotice
             language={language}
             assessment={assessment}
@@ -410,8 +459,13 @@ export function StateModule({
             .replace("{total}", String(proficiencyTotal))}
           data-stat-key="proficiency"
           title={modifierTitle(stats.proficiency, language)}
-          className="flex flex-col items-center gap-[7px]"
+          className="relative flex flex-col items-center gap-[7px]"
         >
+          <BreakdownOverlay
+            target="proficiency"
+            name={`${t(copy.proficiency, language)} ${proficiency}`}
+            language={language}
+          />
           <div className="w-full">
             <SectionTitle>{t(copy.proficiency, language)}</SectionTitle>
           </div>
@@ -463,7 +517,12 @@ export function StateModule({
           {marks.map(vitalRow)}
         </section>
 
-        <ExperiencesBox language={language} character={character} />
+        <ExperiencesBox
+          language={language}
+          character={character}
+          onUse={onUseExperience}
+          hopeAvailable={hope.marked > 0}
+        />
 
         {/* Pushed to the bottom: action results (portalled in by the card
             workspace, so every tab sees them), then the save status. */}
@@ -503,13 +562,16 @@ export function CompactStateModule({
   const tier = characterTier(stats.level.value);
   const { hope, marks } = sheetVitals(stats, marked);
   const plate = (stat: ResolvedPlayerStat) => (
-    <div
+    <BreakdownButton
+      target={stat.key}
+      name={`${statLabel(stat.key, language)} ${stat.available ? stat.value : "—"}`}
+      language={language}
       data-stat-key={stat.key}
       title={modifierTitle(stat, language)}
-      className="flex w-9 flex-none items-center justify-center rounded-md border-2 border-gold bg-bone font-mono text-sm font-bold text-ink"
+      className="flex w-9 flex-none items-center justify-center rounded-md border-2 border-gold bg-bone font-mono text-sm font-bold text-ink pointer-coarse:relative pointer-coarse:after:absolute pointer-coarse:after:-inset-y-3 pointer-coarse:after:-inset-x-1 pointer-coarse:after:content-['']"
     >
       {stat.available ? stat.value : "—"}
-    </div>
+    </BreakdownButton>
   );
   const band = (id: string, label: LocalizedText) => (
     <div

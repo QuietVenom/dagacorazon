@@ -160,8 +160,9 @@ describe("active card stat modifiers", () => {
     const stats = resolvePlayerCharacterStatsWithCards(character(), cards);
     expect(stats.armorScore.value).toBe(2);
     expect(stats.armorSlots.value).toBe(2);
-    expect(stats.majorThreshold.value).toBe(9);
-    expect(stats.severeThreshold.value).toBe(19);
+    const level = character().baseStats.level;
+    expect(stats.majorThreshold.value).toBe(9 + level);
+    expect(stats.severeThreshold.value).toBe(19 + level);
   });
 
   it("preserves deterministic traceability without mutating inputs", () => {

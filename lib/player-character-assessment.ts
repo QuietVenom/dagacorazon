@@ -233,6 +233,13 @@ function initialCreationNodes(
     record.creation.equipment.secondaryWeaponId,
   );
   const armor = selectedEquipment(record.creation.equipment.armorId);
+  // A choice that names an item no longer carried was made and then removed
+  // from the inventory: the requirement stays complete.
+  const removed = (instanceId: string | null) =>
+    instanceId !== null &&
+    !record.equipment.some((item) => item.id === instanceId);
+  const removedNode = (id: string) =>
+    node(id, scope, "complete", "removed-from-inventory");
   const hasSpellcast = selectedFoundationDefinitions(record).some((foundation) => Boolean(foundation.spellcastTrait));
   result.push(
     !record.creation.equipment.primaryWeaponId
@@ -242,6 +249,8 @@ function initialCreationNodes(
           "pending",
           "missing-primary-weapon",
         )
+      : removed(record.creation.equipment.primaryWeaponId)
+        ? removedNode("creation.equipment.primaryWeaponId")
       : !primary ||
           primary.tier !== 1 ||
           !["Physical Weapon", "Magic Weapon", "Wheelchair"].includes(
@@ -261,7 +270,9 @@ function initialCreationNodes(
             "selected",
           ),
   );
-  const secondaryRequired = primary?.burden !== "Two-Handed";
+  const secondaryRequired =
+    !removed(record.creation.equipment.primaryWeaponId) &&
+    primary?.burden !== "Two-Handed";
   result.push(
     !record.creation.equipment.secondaryWeaponId
       ? node(
@@ -272,6 +283,8 @@ function initialCreationNodes(
             ? "missing-secondary-weapon"
             : "two-handed-primary",
         )
+      : removed(record.creation.equipment.secondaryWeaponId)
+        ? removedNode("creation.equipment.secondaryWeaponId")
       : !secondary ||
           secondary.tier !== 1 ||
           secondary.category !== "Secondary Weapon"
@@ -296,6 +309,8 @@ function initialCreationNodes(
           "pending",
           "missing-armor",
         )
+      : removed(record.creation.equipment.armorId)
+        ? removedNode("creation.equipment.armorId")
       : !armor || armor.tier !== 1 || armor.category !== "Armor"
         ? node(
             "creation.equipment.armorId",

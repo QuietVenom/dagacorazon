@@ -1,6 +1,9 @@
-import type {
-  EquipmentEffect,
-  EquipmentStatEffect,
+import type { PlayerConditionKey } from "@/lib/player-conditions";
+import {
+  equipmentEffectIsOn,
+  rangeIsWithin,
+  type EquipmentEffect,
+  type EquipmentStatEffect,
 } from "@/lib/equipment-effects";
 import {
   PLAYER_STAT_KEYS,
@@ -63,6 +66,21 @@ export interface PlayerStatModifier {
 
 export type PlayerBaseStats = Record<PlayerStatKey, number>;
 
+/**
+ * What a base value is made of, for the breakdown: the class or starting
+ * value, each level that raised it, and the scars that lowered it.
+ */
+export interface PlayerBaseStatPart {
+  kind: "start" | "class" | "creation" | "level" | "scars";
+  value: number;
+  /** The level that gave a "level" part. */
+  level?: number;
+}
+
+export type PlayerBaseStatParts = Partial<
+  Record<PlayerStatKey, PlayerBaseStatPart[]>
+>;
+
 export interface AppliedPlayerStatModifier extends PlayerStatModifier {
   before: number;
   after: number;
@@ -96,6 +114,8 @@ export interface PlayerEquipmentItem {
   features: string[];
   description?: string;
   effects: EquipmentEffect[];
+  /** IDs of this item's declared switches that the player has on. */
+  switchesOn?: string[];
 }
 
 export interface PlayerInventoryEntry {
@@ -106,6 +126,8 @@ export interface PlayerInventoryEntry {
   features: string[];
   equipmentInstanceId?: string;
   equippedSlot?: PlayerEquipmentSlot | null;
+  /** A custom object of the record: its ID, used to remove it. */
+  customObjectId?: string;
 }
 
 export interface PlayerExperience {
@@ -146,14 +168,20 @@ export interface PlayerCharacterSheet {
   /** Transient recommendation only when one source has the unique highest value. */
   recommendedSpellcastSourceId?: string;
   baseStats: PlayerBaseStats;
+  /** The parts of each base value that has more than one source. */
+  baseStatParts?: PlayerBaseStatParts;
   unavailableStats: Partial<Record<PlayerStatKey, string>>;
   modifiers: PlayerStatModifier[];
+  /** Hope slots crossed out by scars; absent means none. */
+  scars?: number;
   marked: {
     hp: number;
     stress: number;
     hope: number;
     armorSlots: number;
   };
+  /** The character's own conditions; absent means none. */
+  conditions?: PlayerConditionKey[];
   equipment: PlayerEquipmentItem[];
   inventory?: PlayerInventoryEntry[];
   gold?: { handfuls: number; bags: number; chests: number };
@@ -198,6 +226,14 @@ export interface ResolvedWeaponAttack {
   scopedBonus: number;
 }
 
+/** Flat damage bonuses that equipment gives one equipped weapon. */
+export interface ResolvedWeaponDamageBonus {
+  /** Always added to this weapon's damage. */
+  bonus: number;
+  /** The equipment that adds to `bonus`, for the breakdown. */
+  sources: Array<{ name: string; value: number }>;
+}
+
 /** Daggerheart SRD: Tier 1 is level 1; Tiers 2–4 begin at levels 2, 5, and 8. */
 export function characterTier(level: number): PlayerTier {
   if (level >= 8) return 4;
@@ -235,6 +271,7 @@ export function derivePlayerBaseStats(character: PlayerCharacterSheet): PlayerBa
     base.armorScore = score;
     base.armorSlots = score;
   } else {
+    // Unarmored: the projection already gives the thresholds for it.
     base.armorScore = 0;
     base.armorSlots = 0;
   }
@@ -271,6 +308,7 @@ export function deriveEquipmentModifiers(
     if (item.equippedSlot === null) return [];
     return item.effects.flatMap((effect) => {
       if (effect.kind !== "stat" || effect.scope !== "character") return [];
+      if (!equipmentEffectIsOn(item, effect)) return [];
       const modifiers = [equipmentEffectModifier(item, effect)];
       if (effect.stat === "armorScore") {
         modifiers.push(equipmentEffectModifier(item, effect, "armorSlots"));
@@ -395,7 +433,8 @@ export function resolveWeaponAttack(
   const scopedFor = (stat: PlayerStatKey) =>
     scoped.filter((effect) => effect.stat === stat).reduce((sum, effect) => sum + effect.value, 0);
   const traitValue = stats[trait].value + scopedFor(trait);
-  const attackRollBonus = stats.attackRolls.value + scopedFor("attackRolls");
+  const attackRollBonus =
+    stats.attackRolls.value + stats.actionRolls.value + scopedFor("attackRolls");
   const spellcastRollBonus = options.spellcast
     ? stats.spellcastRolls.value + scopedFor("spellcastRolls")
     : 0;
@@ -410,6 +449,44 @@ export function resolveWeaponAttack(
     spellcastRollBonus,
     scopedBonus,
   };
+}
+
+/**
+ * The weapon-scoped damage bonuses of every equipped item for one weapon.
+ * `range` is the weapon's resolved range when a card changed it.
+ */
+export function resolveWeaponDamageBonus(
+  character: PlayerCharacterSheet,
+  weapon: PlayerEquipmentItem,
+  stats: ResolvedPlayerStats,
+  range: string | undefined = weapon.range,
+): ResolvedWeaponDamageBonus {
+  const resolved: ResolvedWeaponDamageBonus = { bonus: 0, sources: [] };
+  for (const source of character.equipment) {
+    for (const effect of source.effects) {
+      if (
+        effect.kind !== "stat" ||
+        effect.stat !== "damageRolls" ||
+        effect.scope === "character" ||
+        !equipmentEffectIsOn(source, effect) ||
+        !effectAppliesToWeapon(effect, source, weapon)
+      ) {
+        continue;
+      }
+      if (effect.valueStat && !stats[effect.valueStat].available) continue;
+      const value =
+        effect.value * (effect.valueStat ? stats[effect.valueStat].value : 1);
+      if (value === 0) continue;
+      // A bonus for targets within a range belongs to a weapon that reaches
+      // no farther; a weapon of a longer range does not get it.
+      if (effect.withinRange && !rangeIsWithin(range, effect.withinRange)) {
+        continue;
+      }
+      resolved.bonus += value;
+      resolved.sources.push({ name: source.name, value });
+    }
+  }
+  return resolved;
 }
 
 export function activeResourceEffects(character: PlayerCharacterSheet) {

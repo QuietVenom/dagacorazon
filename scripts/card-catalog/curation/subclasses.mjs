@@ -2,8 +2,8 @@ import {
   constant,
   reference,
   cardModeChosenCondition,
+  cardModeCondition,
   modeCondition,
-  toggleCondition,
   usage,
   override,
   manualFeature,
@@ -249,7 +249,7 @@ export const SPECIALIZATION_FEATURE_AUDIT = {
 export const MASTERY_FEATURE_AUDIT = {
   "subclass.bard.troubadour.mastery": { virtuoso: "structured" },
   "subclass.bard.wordsmith.mastery": { "epic-poetry": "partial" },
-  "subclass.druid.warden-of-the-elements.mastery": { "elemental-dominion": "manual" },
+  "subclass.druid.warden-of-the-elements.mastery": { "elemental-dominion": "partial" },
   "subclass.druid.warden-of-renewal.mastery": { defender: "partial" },
   "subclass.guardian.stalwart.mastery": { undaunted: "structured", "loyal-protector": "partial" },
   "subclass.guardian.vengeance.mastery": { nemesis: "partial" },
@@ -366,11 +366,13 @@ override("subclass.rogue.nightwalker.specialization", "dark-cloud", {
 });
 override("subclass.rogue.nightwalker.specialization", "adrenaline", {
   mechanicalCoverage: "partial",
-  states: [{ id: "vulnerable", kind: "toggle", label: "Vulnerable", default: false }],
+  // Vulnerable is the character's own condition, set on the Sheet; the
+  // bonus is projected on every damage roll while it is on.
+  states: [],
   mechanics: [
-    { id: "damage-bonus", kind: "rollModifier", rollType: "damage", operation: "add", value: reference("level"), appliesTo: "triggeringRoll", condition: toggleCondition("vulnerable") },
+    { id: "damage-bonus", kind: "statModifier", stat: "damageRolls", operation: "add", value: reference("level"), condition: { kind: "characterCondition", condition: "vulnerable" } },
   ],
-  actions: [{ id: "adrenaline-damage-bonus", trigger: { kind: "roll", rollType: "damage", timing: "unresolved" }, selections: [], steps: [{ mechanicId: "damage-bonus", role: "effect" }] }],
+  actions: [],
 });
 override("subclass.rogue.syndicate.specialization", "contacts-everywhere", {
   mechanicalCoverage: "partial",
@@ -450,7 +452,18 @@ override("subclass.bard.troubadour.mastery", "virtuoso", {
 override("subclass.bard.wordsmith.mastery", "epic-poetry", {
   mechanicalCoverage: "partial", states: [], mechanics: [], actions: [],
 });
-override("subclass.druid.warden-of-the-elements.mastery", "elemental-dominion", manualFeature("Its benefits depend on the Channeling element owned by the Foundation card and on dice the player rolls; the player applies them while Channeling."));
+// The Channeling element lives on the Foundation card. Air and Fire give a
+// flat number, projected while that element is chosen; Earth rolls dice and
+// Water answers an attack, so both stay in the official text.
+override("subclass.druid.warden-of-the-elements.mastery", "elemental-dominion", {
+  mechanicalCoverage: "partial",
+  states: [],
+  mechanics: [
+    { id: "air-evasion", kind: "statModifier", stat: "evasion", operation: "add", value: constant(1), condition: cardModeCondition("subclass.druid.warden-of-the-elements.foundation", "elemental-incarnation", "channeling", "air") },
+    { id: "fire-damage-proficiency", kind: "damageProficiencyModifier", operation: "add", value: constant(1), condition: cardModeCondition("subclass.druid.warden-of-the-elements.foundation", "elemental-incarnation", "channeling", "fire") },
+  ],
+  actions: [],
+});
 override("subclass.druid.warden-of-renewal.mastery", "defender", {
   mechanicalCoverage: "partial", states: [],
   mechanics: [
@@ -567,8 +580,8 @@ override("subclass.seraph.winged-sentinel.mastery", "power-of-the-gods", manualF
     states: [
       usage("transcendence-use", "Transcendence", "longRest", "onActivation"),
       { id: "transcendence", kind: "mode", label: "Transcendence", options: ["inactive", "active"], default: "inactive", transitions: [{ event: "rest", operation: "clear" }] },
-      { id: "first-benefit", kind: "mode", label: "First benefit", options: benefitOptions, default: "none", transitions: [{ event: "rest", operation: "clear" }] },
-      { id: "second-benefit", kind: "mode", label: "Second benefit", options: benefitOptions, default: "none", transitions: [{ event: "rest", operation: "clear" }] },
+      { id: "first-benefit", kind: "mode", label: "First benefit", control: "module", options: benefitOptions, default: "none", transitions: [{ event: "rest", operation: "clear" }] },
+      { id: "second-benefit", kind: "mode", label: "Second benefit", control: "module", options: benefitOptions, default: "none", transitions: [{ event: "rest", operation: "clear" }] },
     ],
     mechanics: [
       { id: "activate", kind: "state", stateId: "transcendence", operation: "set", value: "active" },

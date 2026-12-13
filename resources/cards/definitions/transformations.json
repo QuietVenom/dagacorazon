@@ -9,10 +9,9 @@
       "sourceRef": { "document": "https://www.daggerheart.com/wp-content/uploads/2026/08/DH_SRD_2_2026_08_25.pdf", "heading": "Transformations / Demigod" },
       "features": [
         { "id": "gifted", "mechanicalCoverage": "partial", "states": [], "mechanics": [
-          { "id": "action-bonus", "kind": "statModifier", "stat": "attackRolls", "operation": "add", "value": { "kind": "constant", "value": 1 } },
-          { "id": "spellcast-bonus", "kind": "statModifier", "stat": "spellcastRolls", "operation": "add", "value": { "kind": "constant", "value": 1 } },
+          { "id": "action-bonus", "kind": "statModifier", "stat": "actionRolls", "operation": "add", "value": { "kind": "constant", "value": 1 } },
           { "id": "damage-bonus", "kind": "statModifier", "stat": "damageRolls", "operation": "add", "value": { "kind": "constant", "value": 1 } }
-        ], "actions": [], "manualReason": "The shared card roll pipeline adds the sourced bonus to other action and reaction rolls." },
+        ], "actions": [], "manualReason": "The bonus is projected on every action, reaction, and damage roll the Sheet prepares; a roll made with physical dice adds it by hand." },
         { "id": "weight-of-divinity", "mechanicalCoverage": "manual", "states": [], "mechanics": [], "actions": [], "manualReason": "A failed roll does not itself confirm a Stress mark or authorize GM Fear." }
       ]
     },

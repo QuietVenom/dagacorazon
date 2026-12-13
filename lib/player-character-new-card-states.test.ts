@@ -83,6 +83,19 @@ describe("a saved character whose card gained a state", () => {
     expect(planCharacterImport(record).report).toEqual([]);
   });
 
+  it("drops a state the card stopped declaring, and keeps the others", () => {
+    const { record, cardId } = savedBefore();
+    const card = record.cards.find((item) => item.id === cardId)!;
+    const before = structuredClone(card.states);
+    // As Adrenaline's own Vulnerable toggle, before it became a condition.
+    card.states["retired-feature.retired-state"] = { kind: "toggle", value: true };
+    const upgraded = upgradePlayerCharacterRecord(record) as typeof record;
+    const states = upgraded.cards.find((item) => item.id === cardId)!.states;
+    expect(states["retired-feature.retired-state"]).toBeUndefined();
+    expect(states).toMatchObject(before);
+    expect(planCharacterImport(record).report).toEqual([]);
+  });
+
   it("still reports a state whose stored value is wrong", () => {
     const { record, cardId, kept, original } = savedBefore();
     const card = record.cards.find((item) => item.id === cardId)!;

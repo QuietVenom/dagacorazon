@@ -12,7 +12,18 @@
     "features": [
       "**Emparejado:** +2 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 1 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8 físico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 2,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
+    ]
   },
   {
     "id": "equipment.secondary-weapons.round-shield",
@@ -85,7 +96,18 @@
     "features": [
       "**Emparejado:** +2 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 1 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8 físico · Carga: Una mano"
+    "description": "Tier 1 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 2,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
+    ]
   },
   {
     "id": "equipment.secondary-weapons.whip",
@@ -151,7 +173,18 @@
     "features": [
       "**Emparejado:** +3 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 2 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+2 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+2 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 3,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
+    ]
   },
   {
     "id": "equipment.secondary-weapons.improved-round-shield",
@@ -224,7 +257,18 @@
     "features": [
       "**Emparejado:** +3 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 2 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+2 físico · Carga: Una mano"
+    "description": "Tier 2 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+2 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 3,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
+    ]
   },
   {
     "id": "equipment.secondary-weapons.improved-whip",
@@ -290,7 +334,18 @@
     "features": [
       "**Emparejado:** +4 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 3 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+4 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+4 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 4,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
+    ]
   },
   {
     "id": "equipment.secondary-weapons.advanced-round-shield",
@@ -363,7 +418,18 @@
     "features": [
       "**Emparejado:** +4 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 3 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+4 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+4 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 4,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
+    ]
   },
   {
     "id": "equipment.secondary-weapons.advanced-whip",
@@ -429,7 +495,18 @@
     "features": [
       "**Emparejado:** +5 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 4 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+6 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+6 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 5,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
+    ]
   },
   {
     "id": "equipment.secondary-weapons.legendary-round-shield",
@@ -502,7 +579,18 @@
     "features": [
       "**Emparejado:** +5 al daño del arma principal a objetivos dentro del alcance Cuerpo a cuerpo"
     ],
-    "description": "Tier 4 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+6 físico · Carga: Una mano"
+    "description": "Tier 4 · Atributo: Fineza · Rango: Cuerpo a cuerpo · Daño: d8+6 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 5,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
+    ]
   },
   {
     "id": "equipment.secondary-weapons.legendary-whip",
@@ -577,6 +665,15 @@
         "operation": "add",
         "value": 1,
         "scope": "character"
+      },
+      {
+        "id": "double-duty-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
       }
     ]
   },

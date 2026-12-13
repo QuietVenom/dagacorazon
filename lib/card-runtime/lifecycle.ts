@@ -58,7 +58,7 @@ export function applyCardLifecycleEvent(
           states = {
             ...states,
             [key]: {
-              kind: "beastform",
+              ...current,
               selection: { ...current.selection, usedActionIds: [] },
             },
           };

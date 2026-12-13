@@ -4,17 +4,31 @@ import { t, type Language } from "@/lib/i18n-core";
 import type { EquipmentEffect } from "@/lib/equipment-effects";
 import {
   resolveWeaponAttack,
+  resolveWeaponDamageBonus,
   type PlayerCharacterSheet,
   type PlayerEquipmentItem,
   type ResolvedPlayerStat,
   type ResolvedPlayerStats,
 } from "@/lib/player-character";
 import {
+  deriveActiveCardDamageProficiencyModifiers,
   getActiveBeastform,
   resolveWeaponAttackWithCards,
   type CharacterCardInstance,
 } from "@/lib/card-runtime";
+import type { CardRollRequest } from "@/lib/card-runtime";
 import { getPlayerResourceError } from "@/lib/player-resource";
+import {
+  UNARMED_ATTACK,
+  sheetAttackRoll,
+  sheetDamageRoll,
+  sheetTraitRoll,
+} from "@/lib/sheet-rolls";
+import {
+  BreakdownButton,
+  breakdownOpenClass,
+  useBreakdown,
+} from "@/components/player-character-sheet/breakdown-context";
 import { cardActionErrorText } from "@/lib/card-ui";
 import {
   copy,
@@ -24,11 +38,14 @@ import {
   traitKeys,
 } from "@/components/player-character-sheet/copy";
 import { GoldFrame } from "@/components/ui/primitives";
+import { ConditionsBlock } from "@/components/player-character-sheet/conditions-block";
+import type { PlayerConditionKey } from "@/lib/player-conditions";
 import {
   damageRoll,
   effectSummary,
   modifierTitle,
   signed,
+  sourceShortName,
   statDelta,
   statLabel,
 } from "@/components/player-character-sheet/presentation";
@@ -39,72 +56,143 @@ import {
  */
 export function TraitsModule({
   language,
+  characterId,
   stats,
+  onRoll,
   compact = false,
 }: {
   language: Language;
+  characterId: string;
   stats: ResolvedPlayerStats;
+  /** Sends the trait's Duality Roll to the shared dice interface. */
+  onRoll: (request: CardRollRequest) => void;
   /** Phone layout: three columns, no verbs, no frame of its own. */
   compact?: boolean;
 }) {
+  // A bonus to every action and reaction roll joins the roll, not the Trait.
+  const actionBonus = stats.actionRolls.available ? stats.actionRolls.value : 0;
+  const rollProps = (key: (typeof traitKeys)[number]) => {
+    const stat = stats[key];
+    const name = t(traitCopy[key].label, language);
+    return {
+      type: "button" as const,
+      disabled: !stat.available,
+      "aria-label": `${t(copy.rollTrait, language).replace("{name}", name)} (${
+        stat.available ? signed(stat.value + actionBonus) : "—"
+      })`,
+      onClick: () =>
+        onRoll(
+          sheetTraitRoll({
+            characterId,
+            trait: key,
+            modifier: stat.value + actionBonus,
+            label: name,
+          }),
+        ),
+    };
+  };
+  const openBreakdown = useBreakdown();
+  // The bonus is named with its source: the roll is larger than the Trait.
+  const actionBonusNote =
+    actionBonus !== 0 ? (
+      <p
+        data-action-roll-bonus
+        className="mt-1.5 truncate text-[11px] leading-tight text-gold-bright"
+      >
+        {t(copy.actionRollBonus, language).replace(
+          "{list}",
+          stats.actionRolls.applied
+            .filter((modifier) => modifier.operation === "add" && modifier.value !== 0)
+            .map(
+              (modifier) =>
+                `${signed(modifier.value)} ${sourceShortName(modifier.source, language)}`,
+            )
+            .join(", "),
+        )}
+      </p>
+    ) : null;
+  const traitButtonClass =
+    "w-full min-w-0 items-center border border-edge bg-card text-left hover:border-gold-dim hover:bg-gold/8 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright disabled:hover:border-edge disabled:hover:bg-card";
   if (compact) {
     return (
+      <div className="flex-none">
       <ul
         aria-label={t(copy.traits, language)}
-        className="grid flex-none grid-cols-3 gap-1.5"
+        className="grid grid-cols-3 gap-1.5"
       >
         {traitKeys.map((key) => {
           const stat = stats[key];
           return (
-            <li
-              key={key}
-              data-stat-key={key}
-              title={modifierTitle(stat, language)}
-              className="flex min-h-[52px] min-w-0 items-center gap-1.5 rounded-[10px] border border-edge bg-card px-2 py-1.5"
-            >
-              <span className="flex-none font-mono text-[19px] font-bold leading-none text-bone">
-                {stat.available ? signed(stat.value) : "—"}
-              </span>
-              <span className="min-w-0 truncate font-display text-[8.5px] font-bold uppercase tracking-[0.08em] text-gold">
-                {t(traitCopy[key].label, language)}
-              </span>
+            <li key={key} data-stat-key={key} className="min-w-0">
+              <button
+                {...rollProps(key)}
+                title={modifierTitle(stat, language)}
+                className={`flex min-h-[52px] gap-1.5 rounded-[10px] px-2 py-1.5 ${traitButtonClass}`}
+              >
+                <span className="flex-none font-mono text-[19px] font-bold leading-none text-bone">
+                  {stat.available ? signed(stat.value) : "—"}
+                </span>
+                <span className="min-w-0 truncate font-display text-[8.5px] font-bold uppercase tracking-[0.08em] text-gold">
+                  {t(traitCopy[key].label, language)}
+                </span>
+              </button>
             </li>
           );
         })}
       </ul>
+      {actionBonusNote}
+      </div>
     );
   }
   return (
     <GoldFrame
       as="section"
       aria-label={t(copy.traits, language)}
-      className="flex-none p-[11px]"
+      className="relative flex-none p-[11px]"
     >
+      {openBreakdown ? (
+        // Each trait is a roll button, so the breakdown has a control of its
+        // own on the frame. It stays opaque (it sits on the frame's line) and
+        // glows when pointed at.
+        <button
+          type="button"
+          data-breakdown-open="traits"
+          aria-haspopup="dialog"
+          aria-label={t(copy.traitsBreakdown, language)}
+          title={t(copy.traitsBreakdown, language)}
+          onClick={() => openBreakdown("traits")}
+          className={`absolute -top-2.5 right-3 z-10 grid size-[22px] place-items-center rounded-full border border-gold-dim bg-card font-display text-[12px] font-bold leading-none text-gold transition-shadow hover:border-gold-bright hover:text-gold-bright hover:shadow-[0_0_10px_var(--color-gold)] focus-visible:shadow-[0_0_10px_var(--color-gold)] pointer-coarse:after:absolute pointer-coarse:after:-inset-[11px] pointer-coarse:after:content-[''] ${breakdownOpenClass}`}
+        >
+          <span aria-hidden="true">i</span>
+        </button>
+      ) : null}
       <ul className="grid grid-cols-2 gap-2 min-[560px]:grid-cols-3 min-[1181px]:grid-cols-6">
         {traitKeys.map((key) => {
           const stat = stats[key];
           return (
-            <li
-              key={key}
-              data-stat-key={key}
-              title={modifierTitle(stat, language)}
-              className="flex min-h-[62px] min-w-0 items-center gap-2 rounded-xl border border-edge bg-card px-2.5 py-2"
-            >
-              <span className="flex-none font-mono text-2xl font-bold leading-none text-bone">
-                {stat.available ? signed(stat.value) : "—"}
-              </span>
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-gold">
-                  {t(traitCopy[key].label, language)}
+            <li key={key} data-stat-key={key} className="min-w-0">
+              <button
+                {...rollProps(key)}
+                title={modifierTitle(stat, language)}
+                className={`flex min-h-[62px] gap-2 rounded-xl px-2.5 py-2 ${traitButtonClass}`}
+              >
+                <span className="flex-none font-mono text-2xl font-bold leading-none text-bone">
+                  {stat.available ? signed(stat.value) : "—"}
                 </span>
-                <span className="text-xs leading-[1.2] text-mist">
-                  {t(traitCopy[key].actions, language)}
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-gold">
+                    {t(traitCopy[key].label, language)}
+                  </span>
+                  <span className="text-xs leading-[1.2] text-mist">
+                    {t(traitCopy[key].actions, language)}
+                  </span>
                 </span>
-              </span>
+              </button>
             </li>
           );
         })}
       </ul>
+      {actionBonusNote}
     </GoldFrame>
   );
 }
@@ -123,7 +211,10 @@ function StatTile({
 }) {
   const delta = statDelta(stat);
   return (
-    <div
+    <BreakdownButton
+      target={stat.key}
+      name={`${label} ${stat.available ? stat.value : "—"}`}
+      language={language}
       data-stat-key={stat.key}
       title={modifierTitle(stat, language)}
       className={`flex flex-col items-center justify-center gap-0.5 rounded-[10px] border border-edge bg-field p-2 text-center ${fluid ? "min-w-0" : "w-28 flex-none"}`}
@@ -148,7 +239,7 @@ function StatTile({
           <span className="sr-only">{t(copy.unavailable, language)}</span>
         </span>
       )}
-    </div>
+    </BreakdownButton>
   );
 }
 
@@ -180,11 +271,14 @@ function ShapeTile({
 }) {
   const delta = statDelta(stat);
   return (
-    <div
+    <BreakdownButton
+      target={stat.key}
+      name={`${label} ${stat.available ? stat.value : "—"}`}
+      language={language}
       data-stat-key={stat.key}
       data-shape={shape}
       title={modifierTitle(stat, language)}
-      className={`flex flex-col items-center justify-center gap-0.5 text-center ${fluid ? "min-w-0" : "w-[84px] flex-none"}`}
+      className={`flex flex-col items-center justify-center gap-0.5 rounded-lg text-center ${fluid ? "min-w-0" : "w-[84px] flex-none"}`}
     >
       <span className="relative grid h-[62px] w-[70px] place-items-center">
         <svg
@@ -219,21 +313,51 @@ function ShapeTile({
             }`
           : t(copy.unavailable, language)}
       </span>
-    </div>
+    </BreakdownButton>
   );
 }
 
-/** A value over its label: the attack modifier or the damage dice. */
-function RollPlate({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="flex min-h-11 min-w-[64px] flex-none flex-col items-center justify-center gap-px rounded-lg border border-edge bg-card px-2">
+/**
+ * A value over its label: the attack modifier or the damage dice. With
+ * `onRoll` it is a button that prepares that roll in the dice interface.
+ */
+function RollPlate({
+  value,
+  label,
+  rollLabel,
+  onRoll,
+}: {
+  value: string;
+  label: string;
+  /** The accessible name of the roll; required with `onRoll`. */
+  rollLabel?: string;
+  onRoll?: () => void;
+}) {
+  const content = (
+    <>
       <span className="whitespace-nowrap font-mono text-[15px] font-bold leading-none text-bone">
         {value}
       </span>
       <span className="text-center font-display text-[9.5px] font-bold uppercase tracking-[0.1em] text-mist">
         {label}
       </span>
-    </div>
+    </>
+  );
+  const plateClass =
+    "flex min-h-11 min-w-[64px] flex-none flex-col items-center justify-center gap-px rounded-lg border bg-card px-2";
+  if (!onRoll) {
+    return <div className={`${plateClass} border-edge`}>{content}</div>;
+  }
+  return (
+    <button
+      type="button"
+      data-roll-plate
+      aria-label={`${rollLabel} (${value})`}
+      onClick={onRoll}
+      className={`${plateClass} border-gold-dim hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright`}
+    >
+      {content}
+    </button>
   );
 }
 
@@ -250,6 +374,7 @@ function AttackSlot({
   slot,
   name,
   detail,
+  notes,
   plates,
   stacked = false,
   children,
@@ -258,6 +383,11 @@ function AttackSlot({
   name: string;
   /** Under the name: the range, or what occupies the slot. */
   detail?: string;
+  /**
+   * What raises the damage, on the range's line. It is cut with an ellipsis
+   * when it does not fit; the breakdown lists every source.
+   */
+  notes?: ReactNode;
   plates: ReactNode;
   /** In a column (phone layout): full width instead of a share of the row. */
   stacked?: boolean;
@@ -278,9 +408,17 @@ function AttackSlot({
           >
             {name}
           </h3>
-          {detail ? (
-            <span title={detail} className="truncate text-xs leading-[1.2] text-mist">
-              {detail}
+          {detail || notes ? (
+            <span
+              data-slot-detail
+              className="flex min-w-0 items-baseline gap-x-2 text-xs leading-[1.2] text-mist"
+            >
+              {detail ? <span className="flex-none">{detail}</span> : null}
+              {notes ? (
+                <span data-slot-notes className="min-w-0 truncate">
+                  {notes}
+                </span>
+              ) : null}
             </span>
           ) : null}
         </div>
@@ -339,10 +477,16 @@ export function ActionModule({
   activeBeastform,
   onActivateResource,
   onUnavailable,
+  onRoll,
+  onConditionsChange,
   compact = false,
 }: {
+  /** Saves the character's own conditions. */
+  onConditionsChange: (next: PlayerConditionKey[]) => void;
   /** Phone layout: no frame of its own, and Proficiency beside the tiles. */
   compact?: boolean;
+  /** Sends an attack or damage roll to the shared dice interface. */
+  onRoll: (request: CardRollRequest) => void;
   language: Language;
   character: PlayerCharacterSheet;
   cards: readonly CharacterCardInstance[];
@@ -357,10 +501,106 @@ export function ActionModule({
 }) {
   const damageReady =
     stats.proficiency.available && stats.damageRolls.available;
+  // Cards that raise Proficiency for damage only (never the Proficiency stat).
+  const damageProficiencyBonuses =
+    cards.length > 0
+      ? deriveActiveCardDamageProficiencyModifiers(character, cards)
+      : [];
+  const damageProficiency =
+    stats.proficiency.value +
+    damageProficiencyBonuses.reduce((sum, entry) => sum + entry.value, 0);
   // Flat damage bonuses; the physical-only one applies to physical damage.
   const damageBonus = (type: string) =>
     stats.damageRolls.value +
     (type.toLowerCase().includes("physical") ? stats.physicalDamageRolls.value : 0);
+  const named = (entry: { en: string; es: string; pt: string }, name: string) =>
+    t(entry, language).replace("{name}", name);
+  /** The plate props that prepare an attack roll. */
+  const attackPlate = (
+    sourceId: string,
+    name: string,
+    trait: (typeof traitKeys)[number],
+    modifier: number,
+  ) => ({
+    rollLabel: named(copy.rollAttack, name),
+    onRoll: () =>
+      onRoll(
+        sheetAttackRoll({
+          characterId: character.id,
+          sourceId,
+          trait,
+          modifier,
+          label: named(copy.attackRollLabel, name),
+        }),
+      ),
+  });
+  /** The plate props that prepare a damage roll; none for unsupported dice. */
+  const damagePlate = (
+    sourceId: string,
+    name: string,
+    damage: string,
+    damageType: string,
+    /** Bonuses equipment gives this weapon alone. */
+    weaponBonus = 0,
+  ) => {
+    const request = damageReady
+      ? sheetDamageRoll({
+          characterId: character.id,
+          sourceId,
+          proficiency: damageProficiency,
+          damage,
+          bonus: damageBonus(damageType) + weaponBonus,
+          damageType,
+          label: named(copy.damageRollLabel, name),
+        })
+      : null;
+    return request
+      ? {
+          rollLabel: named(copy.rollDamage, name),
+          onRoll: () => onRoll(request),
+        }
+      : {};
+  };
+  /**
+   * What is added to a damage roll and where it comes from, so a number that
+   * grew names its reason beside it.
+   */
+  const damageBonusNotes = (
+    type: string,
+    equipment: readonly { name: string; value: number }[] = [],
+  ) => {
+    if (!damageReady) return null;
+    const fromStat = (stat: ResolvedPlayerStat) =>
+      stat.applied
+        .filter((modifier) => modifier.operation === "add" && modifier.value !== 0)
+        .map((modifier) => ({
+          name: sourceShortName(modifier.source, language),
+          value: modifier.value,
+        }));
+    const notes = [
+      ...damageProficiencyBonuses.map((entry) => ({
+        name: `${t(copy.proficiency, language)} · ${sourceShortName(
+          { ...entry.source, label: "" },
+          language,
+        )}`,
+        value: entry.value,
+      })),
+      ...fromStat(stats.damageRolls),
+      ...(type.toLowerCase().includes("physical")
+        ? fromStat(stats.physicalDamageRolls)
+        : []),
+      ...equipment,
+    ];
+    return notes.map((note, index) => (
+      <span
+        key={`bonus-${index}`}
+        data-damage-bonus
+        className="mr-2 whitespace-nowrap text-gold-bright last:mr-0"
+      >
+        {signed(note.value)} {note.name}
+      </span>
+    ));
+  };
   const damageTypeLabel = (type: string) =>
     type in damageTypeCopy
       ? t(damageTypeCopy[type as keyof typeof damageTypeCopy], language)
@@ -372,6 +612,12 @@ export function ActionModule({
 
   const tiles = (
     <>
+      <ConditionsBlock
+        language={language}
+        conditions={character.conditions ?? []}
+        onChange={onConditionsChange}
+        fluid={compact}
+      />
       <ShapeTile
         shape="evasion"
         stat={stats.evasion}
@@ -407,6 +653,44 @@ export function ActionModule({
   const weaponSlot = (slotKey: "primary" | "secondary") => {
     const slot = t(copy[slotKey], language);
     const weapon = activeWeapons.find((item) => item.equippedSlot === slotKey);
+    if (!weapon && slotKey === "primary") {
+      // With no primary weapon the character still has the unarmed attack.
+      const name = t(copy.unarmedStrike, language);
+      return (
+        <AttackSlot
+          key={slotKey}
+          stacked={compact}
+          slot={slot}
+          name={t(copy.unarmedShort, language)}
+          detail={rangeLabel(UNARMED_ATTACK.range)}
+          notes={damageBonusNotes(UNARMED_ATTACK.damageType)}
+          plates={
+            <>
+              <RollPlate
+                value={
+                  damageReady
+                    ? damageRoll(
+                        damageProficiency,
+                        UNARMED_ATTACK.damage,
+                        damageBonus(UNARMED_ATTACK.damageType),
+                      )
+                    : "—"
+                }
+                label={damageTypeLabel(UNARMED_ATTACK.damageType)}
+                {...damagePlate(
+                  UNARMED_ATTACK.sourceId,
+                  name,
+                  UNARMED_ATTACK.damage,
+                  UNARMED_ATTACK.damageType,
+                )}
+              />
+            </>
+          }
+        >
+          <span className={noteClass}>{t(copy.unarmedNote, language)}</span>
+        </AttackSlot>
+      );
+    }
     if (!weapon) {
       return (
         <IdleSlot
@@ -426,6 +710,11 @@ export function ActionModule({
       : cards.length > 0
         ? resolveWeaponAttackWithCards(character, cards, weapon)
         : resolveWeaponAttack(character, weapon);
+    const resolvedRange = attack?.item.range ?? weapon.range;
+    // What other equipment adds to this weapon's damage (Paired, Bonded).
+    const weaponDamage = damageReady
+      ? resolveWeaponDamageBonus(character, weapon, stats, resolvedRange)
+      : { bonus: 0, sources: [] };
     const resourceEffects = weapon.effects.filter(
       (effect): effect is Extract<EquipmentEffect, { kind: "resource" }> =>
         // A stat effect is already in the numbers; its feature text names it.
@@ -439,9 +728,12 @@ export function ActionModule({
         name={weapon.name}
         detail={
           // The resolved range: a card may change it (Giant's Reach).
-          (attack?.item.range ?? weapon.range)
-            ? rangeLabel((attack?.item.range ?? weapon.range)!)
-            : undefined
+          resolvedRange ? rangeLabel(resolvedRange) : undefined
+        }
+        notes={
+          weapon.damage && weapon.damageType
+            ? damageBonusNotes(weapon.damageType, weaponDamage.sources)
+            : null
         }
         plates={
           <>
@@ -452,19 +744,34 @@ export function ActionModule({
                   ? statLabel(attack.trait, language)
                   : t(copy.pendingShort, language)
               }
+              {...(attack
+                ? attackPlate(
+                    weapon.id,
+                    weapon.name,
+                    attack.trait as (typeof traitKeys)[number],
+                    attack.attackBonus,
+                  )
+                : {})}
             />
             {weapon.damage && weapon.damageType ? (
               <RollPlate
                 value={
                   damageReady
                     ? damageRoll(
-                        stats.proficiency.value,
+                        damageProficiency,
                         weapon.damage,
-                        damageBonus(weapon.damageType),
+                        damageBonus(weapon.damageType) + weaponDamage.bonus,
                       )
                     : "—"
                 }
                 label={damageTypeLabel(weapon.damageType)}
+                {...damagePlate(
+                  weapon.id,
+                  weapon.name,
+                  weapon.damage,
+                  weapon.damageType,
+                  weaponDamage.bonus,
+                )}
               />
             ) : null}
             {resourceEffects.map((effect) => {
@@ -523,7 +830,11 @@ export function ActionModule({
 
   return (
     <Frame aria-label={t(copy.actionModule, language)} {...frameProps}>
-      {compact ? <div className="grid grid-cols-3 gap-1.5">{tiles}</div> : tiles}
+      {compact ? (
+        <div className="grid grid-cols-3 gap-1.5">{tiles}</div>
+      ) : (
+        tiles
+      )}
 
       {activeBeastform && beastformTrait ? (
         <>
@@ -542,27 +853,46 @@ export function ActionModule({
                     beastformAttackReady
                       ? signed(
                           stats[beastformTrait].value +
-                            stats.attackRolls.value,
+                            stats.attackRolls.value +
+                            stats.actionRolls.value,
                         )
                       : "—"
                   }
                   label={statLabel(beastformTrait, language)}
+                  {...(beastformAttackReady
+                    ? attackPlate(
+                        activeBeastform.definitionId,
+                        activeBeastform.name,
+                        beastformTrait,
+                        stats[beastformTrait].value +
+                          stats.attackRolls.value +
+                          stats.actionRolls.value,
+                      )
+                    : {})}
                 />
                 <RollPlate
                   value={
                     damageReady
                       ? damageRoll(
-                          stats.proficiency.value,
+                          damageProficiency,
                           activeBeastform.attack.damage,
                           damageBonus(activeBeastform.attack.damageType),
                         )
                       : "—"
                   }
                   label={damageTypeLabel(activeBeastform.attack.damageType)}
+                  {...damagePlate(
+                    activeBeastform.definitionId,
+                    activeBeastform.name,
+                    activeBeastform.attack.damage,
+                    activeBeastform.attack.damageType,
+                  )}
                 />
               </>
             }
-          />
+          >
+            {damageBonusNotes(activeBeastform.attack.damageType)}
+          </AttackSlot>
           <IdleSlot
             disabled
             stacked={compact}

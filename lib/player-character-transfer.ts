@@ -7,6 +7,9 @@
  * conflict: a known selection that only violates a rule imports unchanged and
  * is reported by build assessment.
  */
+import { PLAYER_CONDITION_KEYS, isPlayerConditionList } from "@/lib/player-conditions";
+import { clampScars, isScarCount } from "@/lib/player-scars";
+import { CUSTOM_OBJECT_LIMIT, isCustomObject } from "@/lib/player-custom-objects";
 import { getCardDefinition } from "@/lib/card-catalog";
 import {
   cardStateKey,
@@ -113,6 +116,7 @@ export type CharacterRepairKind =
   | "unknown-field"
   | "unknown-card"
   | "unknown-equipment"
+  | "custom-object-rejected"
   | "dangling-reference"
   | "card-state-reset"
   | "mark-clamped"
@@ -275,6 +279,9 @@ function pruneUnknownFields(repair: Repair, record: Json) {
       "domainGrants",
       "manualModifiers",
       "marked",
+      "conditions",
+      "scars",
+      "customObjects",
       "equipment",
       "startingSupplyIds",
       "gold",
@@ -412,7 +419,7 @@ function pruneUnknownFields(repair: Repair, record: Json) {
   repair.prune(record.marked, Object.keys(MARK_BOUNDS), "marked");
   repair.prune(record.gold, ["handfuls", "bags", "chests"], "gold");
   repair.each(record.equipment, "equipment", (item, path) =>
-    repair.prune(item, ["id", "definitionId", "equippedSlot"], path),
+    repair.prune(item, ["id", "definitionId", "equippedSlot", "switchesOn"], path),
   );
   repair.each(record.cards, "cards", (item, path) => pruneCard(repair, item, path));
   repair.each(record.experiences, "experiences", (item, path) =>
@@ -450,7 +457,9 @@ function removeUnknownDefinitions(
   repair: Repair,
   record: Json,
   context?: PlayerCharacterDefinitionContext,
-) {
+): Set<string> {
+  /** Equipment this load drops, by its instance ID. */
+  const droppedEquipmentIds = new Set<string>();
   const keepKnownCards = (owner: Json, key: string, path: string) => {
     if (!Array.isArray(owner[key])) return;
     owner[key] = (owner[key] as unknown[]).filter((card, index) => {
@@ -474,6 +483,7 @@ function removeUnknownDefinitions(
     record.equipment = record.equipment.filter((item, index) => {
       if (!isObject(item) || typeof item.definitionId !== "string") return true;
       if (context.equipment[item.definitionId]) return true;
+      if (typeof item.id === "string") droppedEquipmentIds.add(item.id);
       repair.note({
         kind: "unknown-equipment",
         path: `equipment.${index}`,
@@ -483,6 +493,7 @@ function removeUnknownDefinitions(
       return false;
     });
   }
+  return droppedEquipmentIds;
 }
 
 const idsOf = (value: unknown): Set<string> =>
@@ -493,9 +504,12 @@ const idsOf = (value: unknown): Set<string> =>
   );
 
 /** Empty every slot that points to something the record does not own. */
-function clearDanglingReferences(repair: Repair, record: Json) {
+function clearDanglingReferences(
+  repair: Repair,
+  record: Json,
+  droppedEquipmentIds: ReadonlySet<string>,
+) {
   const cardIds = idsOf(record.cards);
-  const equipmentIds = idsOf(record.equipment);
   const experienceIds = idsOf(record.experiences);
 
   const clear = (owner: unknown, key: string | number, ids: Set<string>, path: string) => {
@@ -536,8 +550,14 @@ function clearDanglingReferences(repair: Repair, record: Json) {
       });
       creation.ancestry = null;
     }
+    // A starting equipment reference to an item no longer carried is kept:
+    // it says the choice was made and the item was later removed. One whose
+    // item this load dropped is emptied, so the Builder asks for it again.
+    const kept = new Set<string>();
     for (const key of ["primaryWeaponId", "secondaryWeaponId", "armorId"]) {
-      clear(creation.equipment, key, equipmentIds, `creation.equipment.${key}`);
+      const id = isObject(creation.equipment) ? creation.equipment[key] : null;
+      if (typeof id === "string" && !droppedEquipmentIds.has(id)) kept.add(id);
+      clear(creation.equipment, key, kept, `creation.equipment.${key}`);
     }
   }
 
@@ -773,6 +793,44 @@ function resetInvalidCardStates(repair: Repair, record: Json) {
   }
 }
 
+/**
+ * A custom object holds a name and a description and nothing else. One that
+ * carries any other field, lacks one, repeats an ID, or goes past a bound is
+ * not loaded: the file may not smuggle mechanics in through it.
+ */
+function removeInvalidCustomObjects(repair: Repair, record: Json) {
+  if (!Array.isArray(record.customObjects)) {
+    if (record.customObjects !== undefined) {
+      repair.note({
+        kind: "custom-object-rejected",
+        path: "customObjects",
+        original: record.customObjects,
+      });
+    }
+    record.customObjects = [];
+    return;
+  }
+  const seen = new Set<string>();
+  record.customObjects = (record.customObjects as unknown[]).filter(
+    (entry, index) => {
+      const accepted =
+        isCustomObject(entry) &&
+        !seen.has(entry.id) &&
+        seen.size < CUSTOM_OBJECT_LIMIT;
+      if (accepted) {
+        seen.add(entry.id);
+        return true;
+      }
+      repair.note({
+        kind: "custom-object-rejected",
+        path: `customObjects.${index}`,
+        original: entry,
+      });
+      return false;
+    },
+  );
+}
+
 function clampMarks(repair: Repair, record: Json) {
   if (!isObject(record.marked)) return;
   for (const [key, maximum] of Object.entries(MARK_BOUNDS)) {
@@ -782,6 +840,16 @@ function clampMarks(repair: Repair, record: Json) {
     }
     repair.note({ kind: "mark-clamped", path: `marked.${key}`, original: value });
     record.marked[key] = maximum;
+  }
+  if (!isScarCount(record.scars)) {
+    repair.note({ kind: "mark-clamped", path: "scars", original: record.scars });
+    record.scars = clampScars(typeof record.scars === "number" ? record.scars : 0);
+  }
+  // Conditions are marks too: keep the known ones, each once.
+  if (!isPlayerConditionList(record.conditions)) {
+    const listed = Array.isArray(record.conditions) ? record.conditions : [];
+    repair.note({ kind: "mark-clamped", path: "conditions", original: record.conditions });
+    record.conditions = PLAYER_CONDITION_KEYS.filter((key) => listed.includes(key));
   }
 }
 
@@ -822,12 +890,13 @@ export function planCharacterImport(
   const draft = structuredClone(upgraded) as Json;
   const repair = new Repair();
   pruneUnknownFields(repair, draft);
-  removeUnknownDefinitions(repair, draft, context);
-  clearDanglingReferences(repair, draft);
+  const droppedEquipmentIds = removeUnknownDefinitions(repair, draft, context);
+  clearDanglingReferences(repair, draft, droppedEquipmentIds);
   dropUnacceptableHomebrew(repair, draft);
   resolveUnvouchedCards(repair, draft, keep);
   resetInvalidCardStates(repair, draft);
   clampMarks(repair, draft);
+  removeInvalidCustomObjects(repair, draft);
   return {
     record: validatePlayerCharacterRecord(draft, context),
     report: repair.report,

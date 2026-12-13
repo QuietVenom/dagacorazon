@@ -41,7 +41,8 @@ export const manifest = {
             kind: "statModifier",
             stat: "majorThreshold",
             operation: "set",
-            value: tierTable(9, 11, 13, 15),
+            // Base thresholds: the Level is added, as to an armor's.
+            value: sum(tierTable(9, 11, 13, 15), reference("level")),
             condition: { kind: "armorUnequipped" },
           },
           {
@@ -49,7 +50,7 @@ export const manifest = {
             kind: "statModifier",
             stat: "severeThreshold",
             operation: "set",
-            value: tierTable(19, 24, 31, 38),
+            value: sum(tierTable(19, 24, 31, 38), reference("level")),
             condition: { kind: "armorUnequipped" },
           },
         ],

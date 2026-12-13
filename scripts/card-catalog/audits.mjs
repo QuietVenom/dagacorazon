@@ -13,7 +13,7 @@ export const CLASS_FEATURE_AUDIT = {
 };
 
 export const ANCESTRY_FEATURE_AUDIT = {
-  "ancestry.clank": { "purposeful-design": "manual", efficient: "manual" },
+  "ancestry.clank": { "purposeful-design": "structured", efficient: "manual" },
   "ancestry.drakona": { scales: "partial", "elemental-breath": "structured" },
   "ancestry.dwarf": { "thick-skin": "partial", "increased-fortitude": "partial" },
   "ancestry.elf": { "quick-reactions": "partial", "celestial-trance": "partial" },

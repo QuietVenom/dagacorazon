@@ -27,7 +27,10 @@ import { FloatingModule } from "@/components/ui/floating-module";
 import { getCard } from "@/lib/card-catalog";
 import { fixedActionCosts, isOneStepAction } from "@/lib/card-chips";
 import { resolveFeatureSwitches } from "@/lib/card-switches";
-import { switchActivation } from "@/components/character-cards/switch-activation";
+import {
+  optionActivations,
+  switchActivation,
+} from "@/components/character-cards/switch-activation";
 import {
   getCardActionAvailability,
   isCardActionConditionMet,
@@ -68,7 +71,8 @@ const statusClass = (on: boolean) =>
 type OpenModule =
   | { kind: "action"; feature: CardFeatureDefinition; action: CardActionDefinition; title?: string }
   | { kind: "useChoice"; feature: CardFeatureDefinition; actions: CardActionDefinition[]; title: string }
-  | { kind: "choice"; feature: CardFeatureDefinition; state: CardStateDefinition };
+  | { kind: "choice"; feature: CardFeatureDefinition; state: CardStateDefinition }
+  | { kind: "modes"; feature: CardFeatureDefinition; states: CardStateDefinition[]; title: string };
 
 /**
  * One card of the Sheet: its complete official text in the body, and every
@@ -478,10 +482,59 @@ export function SheetCardEntry({
       }
     }
 
+    // States changed in a floating module: the card shows what is chosen and
+    // one button that opens them together.
+    const moduleStates = feature.states.filter(
+      (state) =>
+        state.control === "module" &&
+        instance.states[`${feature.id}.${state.id}`]?.kind === "mode",
+    );
+    if (moduleStates.length > 0) {
+      const featureName =
+        card.content.features.find((item) => item.id === feature.id)?.name ??
+        humanize(feature.id);
+      controls.push(
+        <CardStateBox
+          key={`${feature.id}.module-states`}
+          label={
+            <span data-card-module-states={feature.id} className="flex flex-col gap-0.5">
+              {moduleStates.map((state) => {
+                const held = instance.states[`${feature.id}.${state.id}`];
+                return (
+                  <span key={state.id}>
+                    {state.label}:{" "}
+                    <span className="text-bone">
+                      {held?.kind === "mode" ? humanize(held.value) : "—"}
+                    </span>
+                  </span>
+                );
+              })}
+            </span>
+          }
+        >
+          {inactive ? null : (
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() =>
+                setOpen({ kind: "modes", feature, states: moduleStates, title: featureName })
+              }
+              className="min-h-9 rounded-lg border border-gold-dim pointer-coarse:min-h-11 px-2.5 text-sm text-gold-bright hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright"
+            >
+              {t(copy.changeChoice, language)}{" "}
+              <span aria-hidden="true">›</span>
+            </button>
+          )}
+        </CardStateBox>,
+      );
+    }
+
     for (const state of feature.states) {
       const key = `${feature.id}.${state.id}`;
       const value = instance.states[key];
       if (!value) continue;
+      // Changed in a module of its own, not on the card face.
+      if (state.control !== undefined) continue;
       // A permanent choice is changed in a floating module from its card.
       if (
         (state.kind === "multiSelect" && value.kind === "multiSelect") ||
@@ -534,6 +587,23 @@ export function SheetCardEntry({
             inactive
               ? undefined
               : switchActivation({
+                  language,
+                  character,
+                  cards,
+                  instance,
+                  feature,
+                  state,
+                  switches,
+                  onExecute,
+                })
+          }
+          optionChoice={switches.optionChoices.find(
+            (item) => item.stateId === state.id,
+          )}
+          optionActivation={
+            inactive
+              ? undefined
+              : optionActivations({
                   language,
                   character,
                   cards,
@@ -640,6 +710,40 @@ export function SheetCardEntry({
               setOpen(null);
             }}
           />
+        </FloatingModule>
+      ) : null}
+      {open?.kind === "modes" ? (
+        <FloatingModule
+          eyebrow={card.content.name}
+          title={open.title}
+          closeLabel={t(copy.moduleClose, language)}
+          onClose={() => setOpen(null)}
+        >
+          <div className="flex flex-col gap-2">
+            {open.states.map((state) => (
+              <CardStateControl
+                key={state.id}
+                language={language}
+                character={character}
+                cards={cards}
+                state={state}
+                source={instance}
+                feature={open.feature}
+                value={instance.states[`${open.feature.id}.${state.id}`]}
+                readOnly={false}
+                longRestWindowOpen={longRestPlanning}
+                onChange={(operation, nextValue) =>
+                  onStateChange(
+                    instance.id,
+                    open.feature.id,
+                    state.id,
+                    operation,
+                    nextValue,
+                  )
+                }
+              />
+            ))}
+          </div>
         </FloatingModule>
       ) : null}
       {open?.kind === "choice" ? (

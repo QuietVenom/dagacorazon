@@ -100,7 +100,7 @@ The prototype shows two weapons. The module also carries what the attacks sectio
 
 ### 6. Cards area and tabs
 
-Tabs: "Dominio & Características", "Inventario", "Detalles", "Bóveda", and "Compañero" for a Beastbound character. There is no Play tab: traits, attacks, vitals, and Experiences are always on screen.
+Tabs: "Dominio & Características", "Inventario", "Bóveda", "Detalles", and "Compañero" for a Beastbound character. There is no Play tab: traits, attacks, vitals, and Experiences are always on screen.
 
 The active tab stays in the URL (`?tab=`) with the keys `cards` (default), `inventory`, `details`, `vault`, `companion`. The owner was not sure this is needed. It is kept because it already exists and things depend on it: the Builder and notices link to `?tab=companion`, and a reload keeps the place. The only work is renaming the keys; `play` and unknown keys fall back to `cards`. Sub-categories and Vault filters are local state, kept while moving between tabs.
 

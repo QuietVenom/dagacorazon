@@ -10,7 +10,10 @@ import {
   type EffectiveCardFeature,
 } from "@/lib/card-runtime";
 import type { CardStateDefinition } from "@/lib/card-types";
-import { resolveBeastformSelection } from "@/lib/beastform-catalog";
+import {
+  isValidBeastformFavorites,
+  resolveBeastformSelection,
+} from "@/lib/beastform-catalog";
 import { PLAYER_DOMAIN_KEYS } from "@/lib/player-character";
 import {
   DESCRIPTION_DETAIL_KEYS,
@@ -26,6 +29,9 @@ import {
   type PlayerCharacterRecord,
 } from "@/lib/player-character-record-types";
 import { upgradePlayerCharacterRecord } from "@/lib/player-character-record-upgrade";
+import { isPlayerConditionList } from "@/lib/player-conditions";
+import { isScarCount } from "@/lib/player-scars";
+import { isCustomObjectList } from "@/lib/player-custom-objects";
 import { isPlayerStatKey } from "@/lib/player-stat";
 import { assertValidRangerCompanion } from "@/lib/ranger-companion";
 import { companionLevel } from "@/lib/player-character-builder/companion";
@@ -128,6 +134,12 @@ export function stateValueMatches(
       );
     case "beastform":
       if (value.kind !== "beastform") return false;
+      if (
+        value.favorites !== undefined &&
+        !isValidBeastformFavorites(value.favorites)
+      ) {
+        return false;
+      }
       if (value.selection === null) return true;
       try {
         resolveBeastformSelection(value.selection, 4);
@@ -614,6 +626,9 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
       "domainGrants",
       "manualModifiers",
       "marked",
+      "conditions",
+      "scars",
+      "customObjects",
       "equipment",
       "startingSupplyIds",
       "gold",
@@ -641,6 +656,9 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
     !Array.isArray(candidate.domainGrants) ||
     !Array.isArray(candidate.manualModifiers) ||
     !isRecord(candidate.marked) ||
+    !isPlayerConditionList(candidate.conditions) ||
+    !isScarCount(candidate.scars) ||
+    !isCustomObjectList(candidate.customObjects) ||
     !Array.isArray(candidate.equipment) ||
     !Array.isArray(candidate.startingSupplyIds) ||
     !isRecord(candidate.gold) ||
@@ -974,11 +992,22 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
   (candidate.equipment as unknown[]).forEach((reference, index) => {
     if (
       !isRecord(reference) ||
+      // `switchesOn` is optional: absent means no switch is on.
       !hasOnlyKeys(reference, [
         "id",
         "definitionId",
         "equippedSlot",
+        ...(reference.switchesOn === undefined ? [] : ["switchesOn"]),
       ]) ||
+      !(
+        reference.switchesOn === undefined ||
+        (Array.isArray(reference.switchesOn) &&
+          reference.switchesOn.length <= 8 &&
+          reference.switchesOn.every(
+            (id) => typeof id === "string" && id.length > 0 && id.length <= 60,
+          ) &&
+          new Set(reference.switchesOn).size === reference.switchesOn.length)
+      ) ||
       typeof reference.id !== "string" ||
       !reference.id ||
       typeof reference.definitionId !== "string" ||
@@ -1019,7 +1048,6 @@ function assertCanonicalReferences(
   context?: PlayerCharacterDefinitionContext,
 ): void {
   const cardsById = new Map(record.cards.map((card) => [card.id, card]));
-  const equipmentIds = new Set(record.equipment.map((item) => item.id));
   const experienceIds = new Set(record.experiences.map((item) => item.id));
 
   for (const card of record.cards) {
@@ -1066,16 +1094,8 @@ function assertCanonicalReferences(
     ]);
   }
 
-  const equipmentRefs = [
-    record.creation.equipment.primaryWeaponId,
-    record.creation.equipment.secondaryWeaponId,
-    record.creation.equipment.armorId,
-  ];
-  equipmentRefs.forEach((id, index) => {
-    if (id !== null && !equipmentIds.has(id)) {
-      fail("invalid-character-record", `creation.equipment.${index}`);
-    }
-  });
+  // A starting equipment reference may name an item the player later
+  // removed from the inventory: the choice was made, the item is gone.
   record.creation.experienceIds.forEach((id, index) => {
     if (id !== null && !experienceIds.has(id)) {
       fail("invalid-character-record", `creation.experienceIds.${index}`);

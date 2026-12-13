@@ -69,7 +69,10 @@ export function SheetCard({
           tag ? "pt-6" : "pt-3.5"
         }`}
       >
-        <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
+        <span
+          data-card-eyebrow
+          className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-gold"
+        >
           {eyebrow}
         </span>
         <h3

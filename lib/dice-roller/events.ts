@@ -3,8 +3,10 @@ import type {
   CardRollRequest,
 } from "@/lib/card-runtime";
 import {
+  CARD_ROLL_BONUS_EVENT,
   CARD_ROLL_REQUEST_EVENT,
   publishCardRollResult,
+  type CardRollBonusRequest,
 } from "@/lib/card-roll-bridge";
 import { RULER_ACTIVE_EVENT } from "@/lib/canvas-range";
 import { DAMAGE_ROLL_EVENT } from "@/lib/dice";
@@ -31,6 +33,12 @@ export function subscribeToCardRolls(
   listener: (request: CardRollRequest) => void,
 ): Cleanup {
   return subscribe(CARD_ROLL_REQUEST_EVENT, listener);
+}
+
+export function subscribeToCardRollBonuses(
+  listener: (request: CardRollBonusRequest) => void,
+): Cleanup {
+  return subscribe(CARD_ROLL_BONUS_EVENT, listener);
 }
 
 export function subscribeToRulerActivity(

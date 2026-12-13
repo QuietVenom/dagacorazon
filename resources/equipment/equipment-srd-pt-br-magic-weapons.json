@@ -992,6 +992,17 @@
     "features": [
       "**Vinculado:** Ganhe um bônus em suas rolagens de dano igual ao seu nível."
     ],
-    "description": "Tier 4 · Traço: Conhecimento · Alcance: Muito longe · Dano: d6+9 mágico · Carga: Duas mãos"
+    "description": "Tier 4 · Traço: Conhecimento · Alcance: Muito longe · Dano: d6+9 mágico · Carga: Duas mãos",
+    "effects": [
+      {
+        "id": "bonded-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self",
+        "valueStat": "level"
+      }
+    ]
   }
 ]

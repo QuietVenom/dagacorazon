@@ -110,6 +110,19 @@ export interface BeastformContentDocument {
   beastforms: BeastformContent[];
 }
 
+/** How many favourite builds a character keeps, and how long a name is. */
+export const BEASTFORM_FAVORITE_LIMIT = 12;
+export const BEASTFORM_FAVORITE_NAME_LENGTH = 40;
+
+/**
+ * A build the player saved to enter again: a name and the composition. It is
+ * a shortcut for the form picker and holds no state of a form in use.
+ */
+export interface BeastformFavorite {
+  name: string;
+  selection: Omit<BeastformSelection, "usedActionIds">;
+}
+
 export interface BeastformSelection {
   definitionId: string;
   sourceDefinitionIds: string[];

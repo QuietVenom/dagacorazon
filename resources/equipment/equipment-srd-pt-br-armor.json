@@ -365,6 +365,38 @@
     "features": [
       "**Reforçado:** Ao marcar seu último Espaço de armadura, aumente seus limiares de dano em +2 até limpar pelo menos 1 Espaço de armadura."
     ],
+    "effects": [
+      {
+        "id": "reinforced",
+        "kind": "switch",
+        "turnsOn": {
+          "resource": "armorSlots",
+          "event": "full"
+        },
+        "turnsOff": {
+          "resource": "armorSlots",
+          "event": "cleared"
+        }
+      },
+      {
+        "id": "reinforced-major",
+        "kind": "stat",
+        "stat": "majorThreshold",
+        "operation": "add",
+        "value": 2,
+        "scope": "character",
+        "whileSwitch": "reinforced"
+      },
+      {
+        "id": "reinforced-severe",
+        "kind": "stat",
+        "stat": "severeThreshold",
+        "operation": "add",
+        "value": 2,
+        "scope": "character",
+        "whileSwitch": "reinforced"
+      }
+    ],
     "description": "Tier 2 · Limiares base: 9 / 20 · Pontuação base: 4"
   },
   {

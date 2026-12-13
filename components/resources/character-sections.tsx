@@ -80,6 +80,11 @@ const kindCopy: Record<CharacterRepairKind, LocalizedText> = {
     es: "Equipo que no está en el catálogo, se quita",
     pt: "Equipamento que não está no catálogo, removido",
   },
+  "custom-object-rejected": {
+    en: "Custom object with fields other than a name and a description, or out of bounds, not loaded",
+    es: "Objeto personalizado con campos distintos de nombre y descripción, o fuera de límites, no se carga",
+    pt: "Objeto personalizado com campos além de nome e descrição, ou fora dos limites, não carregado",
+  },
   "dangling-reference": {
     en: "Choice pointing to something the character does not have, emptied",
     es: "Elección que apunta a algo que el personaje no tiene, se vacía",

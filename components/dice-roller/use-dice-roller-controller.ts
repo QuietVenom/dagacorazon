@@ -29,10 +29,12 @@ import {
 } from "@/lib/dice-roller/planning";
 import {
   publishSourcedRollResult,
+  subscribeToCardRollBonuses,
   subscribeToCardRolls,
   subscribeToDamageRolls,
   subscribeToRulerActivity,
 } from "@/lib/dice-roller/events";
+import { applyRollBonus, mergePreparedRoll } from "@/lib/sheet-rolls";
 import { loadVisualThrow } from "@/components/dice-roller/load-visual-throw";
 
 type DraftPurpose =
@@ -96,6 +98,15 @@ function poolFromRequest(request: CardRollRequest): DicePool {
     pool[die.sides] = (pool[die.sides] ?? 0) + 1;
   }
   return pool;
+}
+
+function draftFromRequest(request: CardRollRequest): DiceDraft {
+  const modifier = clampRollModifier(request.modifier);
+  return {
+    pool: poolFromRequest(request),
+    modifier,
+    purpose: { kind: "card", request: { ...request, modifier } },
+  };
 }
 
 function poolFromDamage(expression: string): DicePool {
@@ -426,12 +437,30 @@ export function useDiceRollerController(): DiceRollerController {
 
   useEffect(
     () =>
-      subscribeToCardRolls((request) => {
-        setDraft({
-          pool: poolFromRequest(request),
-          modifier: clampRollModifier(request.modifier),
-          purpose: { kind: "card", request },
-        });
+      subscribeToCardRolls((incoming) => {
+        setDraft((current) => draftFromRequest(
+          mergePreparedRoll(
+            current.purpose.kind === "card" ? current.purpose.request : null,
+            incoming,
+          ),
+        ));
+        setResult(null);
+        setSourceDetached(false);
+        setOpen(true);
+      }),
+    [],
+  );
+
+  useEffect(
+    () =>
+      subscribeToCardRollBonuses(({ bonus, fallback }) => {
+        setDraft((current) => draftFromRequest(
+          applyRollBonus(
+            current.purpose.kind === "card" ? current.purpose.request : null,
+            bonus,
+            fallback,
+          ),
+        ));
         setResult(null);
         setSourceDetached(false);
         setOpen(true);

@@ -66,10 +66,10 @@ describe("two-position states are one switch on a card", () => {
         "domain.arcana.rune-ward#main.charged",
         "domain.codex.banish#main.banished",
         "domain.codex.safe-haven#main.resting",
+        "domain.midnight.shadowhunter#main.in-shadow",
         "domain.sage.conjure-swarm#main.beetles-active",
         "domain.sage.force-of-nature#main.transformed",
         "domain.sage.sage-touched#main.natural-environment",
-        "subclass.rogue.nightwalker.specialization#adrenaline.vulnerable",
         "subclass.seraph.winged-sentinel.foundation#wings-of-light.flying",
         "subclass.sorcerer.primal-origin.mastery#arcane-charge.charged",
       ]
@@ -94,6 +94,9 @@ describe("two-position states are one switch on a card", () => {
         "domain.arcana.earthquake#confirm-earthquake",
         "domain.arcana.flight#spend-flight-token",
         "domain.arcana.premonition#use-premonition",
+        "domain.arcana.rift-walker#close-rift",
+        "domain.arcana.rift-walker#mark-location",
+        "domain.arcana.rift-walker#open-rift",
         "domain.arcana.rune-ward#charge",
         "domain.arcana.sensory-projection#start-projection",
         "domain.blade.battle-cry#battle-cry",
@@ -126,6 +129,10 @@ describe("two-position states are one switch on a card", () => {
         "subclass.bard.wordsmith.foundation#inspire-spellcast",
         "subclass.bard.wordsmith.foundation#inspire-trait",
         "subclass.bard.wordsmith.specialization#encourage-ally",
+        "subclass.druid.warden-of-the-elements.foundation#channel-air",
+        "subclass.druid.warden-of-the-elements.foundation#channel-earth",
+        "subclass.druid.warden-of-the-elements.foundation#channel-fire",
+        "subclass.druid.warden-of-the-elements.foundation#channel-water",
         "subclass.druid.warden-of-the-elements.specialization#assume-aura",
         "subclass.guardian.vengeance.mastery#end-prioritized",
         "subclass.guardian.vengeance.mastery#prioritize",
@@ -133,7 +140,6 @@ describe("two-position states are one switch on a card", () => {
         "subclass.rogue.nightwalker.foundation#shadow-step",
         "subclass.rogue.nightwalker.mastery#end-vanish",
         "subclass.rogue.nightwalker.mastery#vanish",
-        "subclass.rogue.nightwalker.specialization#adrenaline-damage-bonus",
         "subclass.rogue.syndicate.specialization#call-contact",
         "subclass.seraph.winged-sentinel.foundation#take-flight",
         "subclass.sorcerer.elemental-origin.foundation#elemental-damage",
@@ -201,6 +207,45 @@ describe("two-position states are one switch on a card", () => {
         "subclass.warrior.call-of-the-slayer.foundation#spend-slayer-die-damage",
       ]
     `);
+  });
+
+  it("offers a state with several positions as check boxes, each with what it runs", () => {
+    const choices: Record<string, string> = {};
+    for (const definition of CARD_DEFINITIONS) {
+      for (const feature of definition.features) {
+        for (const choice of resolveFeatureSwitches(feature).optionChoices) {
+          choices[`${definition.id}#${feature.id}.${choice.stateId}`] =
+            `${choice.empty ?? "always one"}: ` +
+            choice.options
+              .map((option) =>
+                option.activationActionId
+                  ? `${option.value}=${option.activationActionId}`
+                  : option.value,
+              )
+              .join(", ");
+        }
+      }
+    }
+    // Only a mode that actions choose: Evolution's trait, Elementalist's
+    // element, and Transcendence's benefits have no such buttons and stay
+    // drop-downs.
+    expect(choices).toEqual({
+      "domain.arcana.rift-walker#main.rift": "none: marked, rift-open",
+      "subclass.druid.warden-of-the-elements.foundation#elemental-incarnation.channeling":
+        "none: fire=channel-fire, earth=channel-earth, water=channel-water, air=channel-air",
+    });
+    const replaced = catalog().replaced;
+    for (const id of [
+      "subclass.druid.warden-of-the-elements.foundation#channel-fire",
+      "subclass.druid.warden-of-the-elements.foundation#channel-air",
+      "domain.arcana.rift-walker#mark-location",
+      "domain.arcana.rift-walker#open-rift",
+      "domain.arcana.rift-walker#close-rift",
+    ]) {
+      expect(replaced).toContain(id);
+    }
+    // The Spellcast Roll of Rift Walker is not a position of the state.
+    expect(replaced).not.toContain("domain.arcana.rift-walker#spellcast-roll");
   });
 
   it("names no card: the rule reads declarations only", async () => {

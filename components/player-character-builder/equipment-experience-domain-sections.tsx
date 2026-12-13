@@ -223,6 +223,23 @@ export function ExperiencesSection({
   commit,
 }: BuilderSectionProps) {
   const title = t(builderCopy.experiences, language);
+  // Cards that give a permanent bonus to chosen Experiences. The choice is
+  // made on the card in the Character Sheet, so the Builder says where.
+  const sheetBonuses = record.cards.flatMap((instance) => {
+    const card = getCard(instance.definitionId, resourceLanguage(language));
+    if (!card) return [];
+    return card.features
+      .filter((feature) =>
+        feature.states.some((state) => state.kind === "experienceBonus"),
+      )
+      .map((feature) => ({
+        key: `${instance.id}:${feature.id}`,
+        feature:
+          card.content.features.find((entry) => entry.id === feature.id)?.name ??
+          feature.id,
+        card: card.content.name,
+      }));
+  });
   return (
     <>
       <BuilderSectionHeading
@@ -271,6 +288,20 @@ export function ExperiencesSection({
           );
         })}
       </div>
+      {sheetBonuses.length > 0 ? (
+        <ul
+          data-experience-sheet-bonus
+          className="mt-4 space-y-1 rounded-lg border border-gold-dim bg-gold/8 p-4 text-sm leading-relaxed text-bone"
+        >
+          {sheetBonuses.map((bonus) => (
+            <li key={bonus.key}>
+              {t(builderCopy.experienceSheetBonus, language)
+                .replace("{feature}", bonus.feature)
+                .replace("{card}", bonus.card)}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <section className="mt-6 rounded-lg border border-edge bg-ink p-4">
         <h3 className="font-display text-sm font-bold tracking-wider text-gold uppercase">
           {t(builderCopy.experienceExamples, language)}

@@ -365,6 +365,38 @@
     "features": [
       "**Reforzado:** Cuando marques tu último Espacio de armadura, aumenta tus umbrales de daño en +2 hasta que limpies al menos 1 Espacio de armadura."
     ],
+    "effects": [
+      {
+        "id": "reinforced",
+        "kind": "switch",
+        "turnsOn": {
+          "resource": "armorSlots",
+          "event": "full"
+        },
+        "turnsOff": {
+          "resource": "armorSlots",
+          "event": "cleared"
+        }
+      },
+      {
+        "id": "reinforced-major",
+        "kind": "stat",
+        "stat": "majorThreshold",
+        "operation": "add",
+        "value": 2,
+        "scope": "character",
+        "whileSwitch": "reinforced"
+      },
+      {
+        "id": "reinforced-severe",
+        "kind": "stat",
+        "stat": "severeThreshold",
+        "operation": "add",
+        "value": 2,
+        "scope": "character",
+        "whileSwitch": "reinforced"
+      }
+    ],
     "description": "Tier 2 · Umbrales base: 9 / 20 · Puntuación base: 4"
   },
   {

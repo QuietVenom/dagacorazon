@@ -257,3 +257,18 @@ body {
     bottom: calc(4.75rem + env(safe-area-inset-bottom));
   }
 }
+
+/*
+ * Every dropdown draws the same arrow in the same place. The native one sits
+ * at the edge of the box, which a pill-shaped field pushes outside its curve.
+ * Unlayered on purpose: it must win over the padding utilities of each field.
+ * A select that draws its own arrow opts out with `appearance-none`.
+ */
+select:not(.appearance-none):not([multiple]) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='%23d4a843' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.125rem;
+  padding-inline-end: 2.5rem;
+}

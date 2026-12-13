@@ -1134,11 +1134,33 @@
       "features": [
         {
           "id": "main",
-          "mechanicalCoverage": "manual",
-          "states": [],
-          "mechanics": [],
-          "actions": [],
-          "manualReason": "Low light, darkness, contextual advantage, and whether the card's condition applies are table judgments."
+          "mechanicalCoverage": "partial",
+          "states": [
+            {
+              "id": "in-shadow",
+              "kind": "toggle",
+              "label": "Low Light or Darkness",
+              "default": false
+            }
+          ],
+          "mechanics": [
+            {
+              "id": "evasion-bonus",
+              "kind": "statModifier",
+              "stat": "evasion",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "in-shadow",
+                "value": true
+              }
+            }
+          ],
+          "actions": []
         }
       ]
     },

@@ -86,6 +86,41 @@ These came out of the owner's reviews. Treat them as requirements.
 9. **Floating things share one look**: `FloatingModule` for dialogs, the gold
    bordered `ink/95` bubble for popovers and toasts.
 
+10. **A number that is rolled is a control.** A trait, an attack plate, a
+   damage plate, and an Experience prepare their roll in the shared dice
+   interface (`lib/sheet-rolls.ts`); they keep the look of the value they
+   show and never resolve the result. A value the dice interface cannot
+   represent stays a plain plate.
+11. **A set of on/off marks is one block that opens a module.** The
+   Conditions block (`ConditionsBlock`) names every option, dim while off
+   and gold while on; pressing it opens a `FloatingModule` with one switch
+   per option and Save / Cancel. On a phone the block takes its own row so
+   no name is cut.
+12. **Where a number comes from is one tap away, from the number itself.**
+   A hover title is not enough. The breakdown is one `FloatingModule` with
+   a `PillGroup` of sections (`BreakdownProvider`); each number opens it at
+   its own section with its row marked: wrap the number in `BreakdownButton`,
+   lay a `BreakdownOverlay` over a block that holds a heading, or pass
+   `onInfo` to a `VitalRow` so its label and pips open it while `−/+` keep
+   working. A tile that already does something else when pressed (a Trait
+   prepares a roll) gets a small "i" control in its frame instead. The base
+   is itemized (start, class, creation, each level, armor, scars) and each
+   source is named by its localized name. A new derived number is added to
+   `buildBreakdown`, not explained in a tooltip. The module only informs;
+   the one mark it edits is the scars count, in the Hope row.
+   A bonus the Sheet adds to a roll plate is also named beside the weapon's
+   range (`+10 Adrenaline`), so the player sees it without opening anything.
+   A slot of a fixed height gives each kind of text its own line and cuts a
+   line with an ellipsis; text never wraps into a row that is clipped.
+13. **A catalogue is browsed in a picker module**: search by name, pill
+   filters, the list, and the chosen entry's complete text with its one
+   action, the detail first on a phone. `HomebrewCardPicker` and
+   `InventoryManager` are the two examples; a third reuses their shape.
+   A long catalogue is paged (ten entries, previous / next, "Page X of Y")
+   and a search or filter returns to the first page. A short owned list is
+   narrowed with one `select` beside its sub-category pills, shown only when
+   there is more than one category.
+
 ## Accessibility floor
 
 - Visible focus on every control: `focus-visible:outline-2
@@ -167,3 +202,17 @@ These came out of the owner's reviews. Treat them as requirements.
   iOS adds a `__gcrremoteframetoken` attribute to `<html>` that causes a
   harmless hydration warning in development.
 - The owner's visual review closes each stage; do not mark it done for them.
+
+### Option boxes on a card
+
+A mode whose options are chosen by buttons is one framed group in place of them: the label (with the cost every option shares, in gold), then boxes two per row, each a 36 px control (44 px for touch) with a small square mark and the option name. The box that is on takes the gold border, `bg-gold/10`, and a check. Never pair it with a button per option or a drop-down; a mode no action chooses, or with more than six options, keeps the drop-down. Derived by `resolveFeatureSwitches` (`optionChoices`) in `lib/card-switches.ts`.
+
+## Switches on an item
+
+An equipped item that declares a switch shows it as a full-width switch row among the card's controls, with the same track as a card switch: label on the left, state word and track on the right, gold border while on. It is never a button plus a status line. An unequipped item shows no switch. The breakdown lists the item as the source while the switch is on.
+
+## Dropdowns
+
+Every `select` draws the same gold arrow, 12 px from the right edge, from one
+rule in `app/globals.css`; do not style an arrow per field. A select that
+draws its own (`BuilderSelect`) opts out with `appearance-none`.

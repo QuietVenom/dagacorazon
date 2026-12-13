@@ -106,8 +106,18 @@ export function DiceRollerPanel({
 
           {cardRequest && (
             <p className="mb-3 rounded-md border border-gold-dim bg-gold/5 px-2 py-1.5 text-center text-[10px] text-gold">
-              {cardRequest.source.definitionId} ·{" "}
-              {cardRequest.source.featureId}
+              {cardRequest.label ??
+                `${cardRequest.source.definitionId} · ${cardRequest.source.featureId}`}
+              {cardRequest.bonuses?.map((bonus, index) => (
+                <span
+                  key={`${bonus.id}-${index}`}
+                  data-roll-bonus
+                  className="block text-gold-bright"
+                >
+                  {bonus.label} {bonus.value >= 0 ? "+" : "−"}
+                  {Math.abs(bonus.value)}
+                </span>
+              ))}
             </p>
           )}
           {cardRequest?.spellcastSources &&
@@ -379,7 +389,7 @@ export function DiceRollerPanel({
                   {/* The total includes the modifier; the line under it shows
                       how it adds up. */}
                   <div
-                    className="mt-1 text-xs text-mist"
+                    className="mt-2 font-display text-xl leading-tight font-bold text-gold"
                     data-duality-total={result.total}
                   >
                     {result.hope === result.fear

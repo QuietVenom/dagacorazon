@@ -10,8 +10,8 @@ export const SHEET_TABS = [
   "action",
   "cards",
   "inventory",
-  "details",
   "vault",
+  "details",
   "companion",
 ] as const;
 export type SheetTab = (typeof SHEET_TABS)[number];

@@ -1,0 +1,82 @@
+## ADDED Requirements
+
+### Requirement: Version 15 records migrate to the conditions list without change
+The canonical record SHALL be version 16, which adds a top-level `conditions` list holding the character's own conditions. Each entry SHALL be one of `hidden`, `restrained`, or `vulnerable`, without repeats. A version 15 record SHALL migrate to version 16 by gaining an empty list, with every other field unchanged. The projection SHALL expose the list to the Sheet and to card conditions.
+
+#### Scenario: Upgrade
+- **WHEN** a version 15 record is read
+- **THEN** it becomes version 16 with an empty `conditions` list and every other field equal
+
+#### Scenario: Unknown condition
+- **WHEN** a version 16 record's `conditions` list holds a value other than the three conditions, or a repeat
+- **THEN** structural validation rejects the record
+
+#### Scenario: Loaded file
+- **WHEN** a character file with an unknown or repeated condition is loaded
+- **THEN** the list is repaired to its valid entries and the load report names the change
+
+### Requirement: Record upgrade retires card states a definition no longer declares
+When a card definition stops declaring a state, the record upgrade SHALL drop that stored state from every instance of the card, and SHALL add each newly declared state with its initial value. A stored state whose definition still declares it SHALL keep its value.
+
+#### Scenario: Retired state
+- **WHEN** a stored card instance holds a state its definition no longer declares
+- **THEN** the upgraded record does not hold it and the character loads
+
+### Requirement: Equipment added on the Sheet is canonical and survives the Builder
+The record's `equipment` list SHALL accept any item of the equipment catalogue added from the Sheet, as a new unequipped reference with its own ID, up to 20 references of one item. Any unequipped reference SHALL be removable from the Sheet, starting equipment included; an equipped reference SHALL be refused with the reason. The creation section MAY keep naming a starting weapon or armor whose reference is no longer in `equipment`: that choice reads as made and then removed, it SHALL NOT make the record invalid, and the Builder SHALL NOT ask for it again. A loaded file SHALL lose a starting reference only when the load itself dropped that item because its definition is unknown. The Builder SHALL keep added references when it changes or clears starting equipment.
+
+#### Scenario: Add and validate
+- **WHEN** a catalogue item is added to a valid record
+- **THEN** the record stays valid and the projection lists the item unequipped
+
+#### Scenario: Starting equipment
+- **WHEN** the weapon chosen at creation is unequipped and removed
+- **THEN** it leaves `equipment`, the record stays valid, and the assessment of the creation choices does not change
+
+#### Scenario: Equipped item
+- **WHEN** removal is requested for an equipped item
+- **THEN** nothing changes and the reason is reported
+
+### Requirement: Version 16 records migrate to the scars count without change
+The canonical record SHALL be version 17, which adds a top-level `scars` count: a whole number from 0 to the six Hope slots. A version 16 record SHALL migrate by gaining `scars: 0`, with every other field unchanged. The projection SHALL resolve the Hope maximum as six minus the scars, never below zero, and SHALL expose the count to the Sheet. A loaded file with a count outside the range SHALL be repaired into it, and marked Hope SHALL be clamped to the resolved maximum.
+
+#### Scenario: Upgrade
+- **WHEN** a version 16 record is read
+- **THEN** it becomes version 17 with `scars` 0 and every other field equal
+
+#### Scenario: Two scars
+- **WHEN** a record holds two scars
+- **THEN** the resolved Hope maximum is 4
+
+#### Scenario: Out of range
+- **WHEN** a version 17 record holds a scars count that is not a whole number from 0 to 6
+- **THEN** structural validation rejects the record
+
+### Requirement: A character with no armor equipped uses the unarmored values
+The base Armor Score and damage thresholds SHALL come from the armor in the armor slot. With nothing in the armor slot, a character whose starting armor was chosen SHALL have a base Armor Score of 0, no Armor Slots, a Major threshold equal to the Level, and a Severe threshold equal to twice the Level, as the SRD states. A character whose starting armor was never chosen SHALL keep the pending creation choice instead.
+
+#### Scenario: Armor taken off
+- **WHEN** a Level 3 character unequips their only armor
+- **THEN** the base Armor Score is 0, the Major threshold 3, and the Severe threshold 6
+
+### Requirement: The projection names the parts of each base value
+For each base value it resolves (Evasion, Hit Points, Stress, Hope, Proficiency, and the six Traits) the projection SHALL give the parts that add up to it: the starting or class value, the value chosen at creation, each level-up that raised it with its Level, and the scars. The parts SHALL always add up to the base value.
+
+#### Scenario: Proficiency at Level 5
+- **WHEN** a Level 5 character with no Proficiency advancement is projected
+- **THEN** the Proficiency parts are a starting value of 1 and one part for each of Levels 2 and 5
+
+### Requirement: Version 17 records migrate to the custom objects list without change
+The canonical record SHALL be version 18, which adds a top-level `customObjects` list. Each entry SHALL hold exactly `id`, `kind` with the value `custom_object`, `name` (trimmed, 1 to 60 characters), and `description` (up to 500 characters), with unique IDs and at most 50 entries. An entry with any other field, a missing field, or a value out of bounds SHALL make the record structurally invalid. A version 17 record SHALL migrate by gaining an empty list. The projection SHALL list each entry in the inventory under its own category, never as equipment, and no rule SHALL read it. A loaded file SHALL lose each entry that is not valid, and the load report SHALL name each one; the rest of the character SHALL load.
+
+#### Scenario: Upgrade
+- **WHEN** a version 17 record is read
+- **THEN** it becomes version 18 with an empty `customObjects` list and every other field equal
+
+#### Scenario: Extra field
+- **WHEN** a version 18 record holds a custom object with a `damage` field
+- **THEN** structural validation rejects the record
+
+#### Scenario: Loaded file with an extra field
+- **WHEN** a character file holds one valid custom object and one with a `damage` field
+- **THEN** the valid one loads, the other does not, and the load report names it

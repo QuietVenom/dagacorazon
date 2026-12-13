@@ -925,6 +925,17 @@
     "burden": "Two-Handed",
     "features": [
       "**Bonded:** Gain a bonus to your damage rolls equal to your level."
+    ],
+    "effects": [
+      {
+        "id": "bonded-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self",
+        "valueStat": "level"
+      }
     ]
   }
 ]

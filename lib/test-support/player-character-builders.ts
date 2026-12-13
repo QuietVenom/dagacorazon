@@ -140,6 +140,7 @@ export function createTestPlayerCharacter(
       maxStress: 6,
       maxHope: 6,
       proficiency: 1,
+      actionRolls: 0,
       attackRolls: 0,
       spellcastRolls: 0,
       damageRolls: 0,
@@ -168,6 +169,8 @@ export function createTestPlayerCharacter(
       },
     ],
     marked: { hp: 2, stress: 1, hope: 2, armorSlots: 1 },
+    conditions: [],
+    scars: 0,
     equipment: createTestEquipment(),
     experiences: [
       { id: "read-the-room", name: "Read the Room", modifier: 2 },
@@ -185,6 +188,8 @@ export function createTestPlayerCharacter(
       ...overrides.unavailableStats,
     },
     marked: { ...base.marked, ...overrides.marked },
+    conditions: [],
+    scars: 0,
   };
 }
 
@@ -256,6 +261,9 @@ export function createTestPlayerCharacterRecord(
     domainGrants: [],
     manualModifiers: [],
     marked: { hp: 2, stress: 1, hope: 2, armorSlots: 1 },
+    conditions: [],
+    scars: 0,
+    customObjects: [],
     equipment: equipment.map((item) => ({
       id: item.id,
       definitionId: `equipment.test.${item.id}`,

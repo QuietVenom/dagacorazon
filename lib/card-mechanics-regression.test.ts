@@ -243,6 +243,8 @@ const regressionMatrix = {
       "all",
       "armorEquipped",
       "armorUnequipped",
+      "characterCondition",
+      "cardMode",
       "cardModeChosen",
       "characterResource",
       "damageMarks",

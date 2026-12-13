@@ -19,8 +19,26 @@ export interface FeatureSwitch {
   activationActionId?: string;
 }
 
+/**
+ * A state with three or more positions that actions of its feature choose,
+ * shown on a card as one group of check boxes in place of those buttons: one stays on, picking another replaces it, and picking the one that
+ * is on clears it when the state has an empty position.
+ */
+export interface FeatureOptionChoice {
+  stateId: string;
+  /** The position with nothing chosen; absent when one is always chosen. */
+  empty?: string;
+  options: {
+    value: string;
+    /** The action that choosing this option runs, with its cost and use. */
+    activationActionId?: string;
+  }[];
+}
+
 export interface FeatureSwitches {
   switches: FeatureSwitch[];
+  /** Multi-position states offered as check boxes, with what each runs. */
+  optionChoices: FeatureOptionChoice[];
   /**
    * Actions a state's own control already performs: the ones a switch
    * replaces, and the ones that only repeat a `−/+`. A card does not offer
@@ -39,6 +57,25 @@ export interface FeatureSwitches {
    * it. Empty when the feature has no such group.
    */
   useChoiceActionIds: readonly string[];
+}
+
+/** The declared value of a mode's default that means "nothing chosen". */
+export const EMPTY_MODE_OPTION = "none";
+/** More options than this stay a drop-down: a row of boxes would not fit. */
+export const MAX_OPTION_BOXES = 6;
+
+/**
+ * The options of a multi-position mode offered as check boxes, or undefined
+ * when the state is a switch, is not a mode, or has too many options.
+ */
+export function optionPositions(
+  state: CardStateDefinition,
+): { empty?: string; options: readonly string[] } | undefined {
+  if (state.kind !== "mode" || state.options.length < 3) return undefined;
+  const empty =
+    state.default === EMPTY_MODE_OPTION ? EMPTY_MODE_OPTION : undefined;
+  const options = state.options.filter((option) => option !== empty);
+  return options.length > MAX_OPTION_BOXES ? undefined : { empty, options };
 }
 
 /** The two positions of a state, or undefined when it is not a switch. */
@@ -110,6 +147,9 @@ const needsNothing = (
  *   keep their buttons.
  * - Turning the switch off is always a plain change: it never restores a use
  *   or a cost.
+ * - A state with more positions follows the same rule for each option: its
+ *   check box is the action that only chooses it, and runs the one action
+ *   that chooses it and does more. Clearing the choice is a plain change.
  * - An action that only moves a counter, a pool, or a step die by one (plus
  *   guidance) repeats that state's `−/+` and is replaced by it.
  * - An action that changes nothing the Sheet holds is not offered: the card's
@@ -137,35 +177,37 @@ export function resolveFeatureSwitches(
     });
 
   const switches: FeatureSwitch[] = [];
+  const optionChoices: FeatureOptionChoice[] = [];
   const replaced = new Set<string>();
 
-  for (const state of feature.states) {
-    const positions = switchPositions(state);
-    if (!positions) continue;
-    const { on, off } = positions;
-
-    const turnsOn: { action: CardActionDefinition; bare: boolean }[] = [];
+  /**
+   * What choosing one position of a state means: the actions that only move
+   * the state among `positions` are the control itself (replaced), and the
+   * single action that chooses `value` and does more is what choosing it runs.
+   */
+  const resolvePosition = (
+    stateId: string,
+    value: SwitchValue,
+    positions: readonly SwitchValue[],
+  ): CardActionDefinition | undefined => {
+    const moves = (mechanic: CardMechanic) =>
+      positions.some((position) => sets(mechanic, stateId, position));
+    const chooses: { action: CardActionDefinition; bare: boolean }[] = [];
     for (const action of feature.actions) {
       const mechanics = stepsOf(action);
-      const movesOn = mechanics.some((mechanic) => sets(mechanic, state.id, on));
-      const movesOff = mechanics.some((mechanic) => sets(mechanic, state.id, off));
-      if (!movesOn && !movesOff) continue;
-      // Bare: the switch and nothing else the Sheet holds.
+      if (!mechanics.some(moves)) continue;
+      // Bare: the state and nothing else the Sheet holds.
       const bare =
         action.usageStateId === undefined &&
         asksNothing(action, mechanics) &&
-        mechanics.every(
-          (mechanic) =>
-            sets(mechanic, state.id, on) ||
-            sets(mechanic, state.id, off) ||
-            isGuidance(mechanic),
-        );
+        mechanics.every((mechanic) => moves(mechanic) || isGuidance(mechanic));
       if (bare) replaced.add(action.id);
-      if (movesOn) turnsOn.push({ action, bare });
+      if (mechanics.some((mechanic) => sets(mechanic, stateId, value))) {
+        chooses.push({ action, bare });
+      }
     }
-
-    const paid = turnsOn.filter((entry) => !entry.bare);
-    const freeIsDeclared = turnsOn.some((entry) => entry.bare);
+    const paid = chooses.filter((entry) => !entry.bare);
+    const freeIsDeclared = chooses.some((entry) => entry.bare);
     const activation =
       !freeIsDeclared &&
       paid.length === 1 &&
@@ -173,11 +215,43 @@ export function resolveFeatureSwitches(
         ? paid[0].action
         : undefined;
     if (activation) replaced.add(activation.id);
-    switches.push({
+    return activation;
+  };
+
+  for (const state of feature.states) {
+    const positions = switchPositions(state);
+    if (positions) {
+      const { on, off } = positions;
+      const activation = resolvePosition(state.id, on, [on, off]);
+      switches.push({
+        stateId: state.id,
+        on,
+        off,
+        ...(activation ? { activationActionId: activation.id } : {}),
+      });
+      continue;
+    }
+    const choice = optionPositions(state);
+    if (!choice) continue;
+    const all = [...choice.options, ...(choice.empty ? [choice.empty] : [])];
+    // Boxes replace buttons that choose an option. A mode no action chooses
+    // keeps its drop-down: there is nothing to merge.
+    const chosenByAction = feature.actions.some((action) =>
+      stepsOf(action).some((mechanic) =>
+        all.some((position) => sets(mechanic, state.id, position)),
+      ),
+    );
+    if (!chosenByAction) continue;
+    optionChoices.push({
       stateId: state.id,
-      on,
-      off,
-      ...(activation ? { activationActionId: activation.id } : {}),
+      ...(choice.empty ? { empty: choice.empty } : {}),
+      options: choice.options.map((value) => {
+        const activation = resolvePosition(state.id, value, all);
+        return {
+          value,
+          ...(activation ? { activationActionId: activation.id } : {}),
+        };
+      }),
     });
   }
 
@@ -277,6 +351,7 @@ export function resolveFeatureSwitches(
   }
   return {
     switches,
+    optionChoices,
     replacedActionIds: replaced,
     mergedActionIds: merged,
     useChoiceActionIds: useChoice,

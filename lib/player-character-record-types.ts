@@ -1,4 +1,5 @@
 import type { CharacterCardInstance } from "@/lib/card-runtime";
+import type { PlayerCustomObject } from "@/lib/player-custom-objects";
 import type {
   PlayerDomain,
   PlayerEquipmentItem,
@@ -7,6 +8,7 @@ import type {
   PlayerStatModifier,
   PlayerTraitKey,
 } from "@/lib/player-character";
+import type { PlayerConditionKey } from "@/lib/player-conditions";
 import type { PlayerStatKey } from "@/lib/player-stat";
 import type {
   RangerCompanionRecord,
@@ -16,7 +18,7 @@ import { createId } from "@/lib/id";
 import { advancementDefinition, characterCreationCatalog } from "@/lib/character-creation-catalog";
 import type { AdvancementSourceTier } from "@/lib/character-creation-catalog";
 
-export const PLAYER_CHARACTER_RECORD_VERSION = 15 as const;
+export const PLAYER_CHARACTER_RECORD_VERSION = 18 as const;
 export const PLAYER_CHARACTER_MIN_LEVEL = 1;
 export const PLAYER_CHARACTER_MAX_LEVEL = 10;
 
@@ -24,6 +26,11 @@ export interface PlayerEquipmentReference {
   id: string;
   definitionId: string;
   equippedSlot: PlayerEquipmentSlot | null;
+  /**
+   * IDs of the item's declared switches that are on (Reinforced). A
+   * player-owned mark; absent means none.
+   */
+  switchesOn?: string[];
 }
 
 /** Guided Description prompts, in display order. Stored values stay in English keys. */
@@ -241,7 +248,19 @@ export interface PlayerCharacterRecord {
     hope: number;
     armorSlots: number;
   };
+  /** The character's own conditions, set and cleared by the player. */
+  conditions: PlayerConditionKey[];
+  /**
+   * Hope slots crossed out for good by a scar (SRD, "Death"). The player
+   * marks and restores them; each one lowers the Hope maximum by one.
+   */
+  scars: number;
   equipment: PlayerEquipmentReference[];
+  /**
+   * Objects of the table's own making: a name and a description. They sit in
+   * the inventory and no rule reads them.
+   */
+  customObjects: PlayerCustomObject[];
   startingSupplyIds: string[];
   gold: PlayerCharacterGold;
   cards: CharacterCardInstance[];
@@ -412,6 +431,9 @@ export function createEmptyPlayerCharacterRecord(
     domainGrants: [],
     manualModifiers: [],
     marked: { hp: 0, stress: 0, hope: 2, armorSlots: 0 },
+    conditions: [],
+    scars: 0,
+    customObjects: [],
     equipment: [],
     startingSupplyIds: [...characterCreationCatalog.startingSupplyIds],
     gold: { ...characterCreationCatalog.startingGold },

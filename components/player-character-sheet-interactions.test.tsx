@@ -4,7 +4,7 @@ import { cleanup, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderPlayerCharacterSheet } from "@/components/test/character-sheet-fixtures";
-import { createEmptyPlayerCharacterRecord, projectPlayerCharacterRecord } from "@/lib/player-character-record";
+import { PLAYER_CHARACTER_REFERENCE_RECORD, createEmptyPlayerCharacterRecord, projectPlayerCharacterRecord } from "@/lib/player-character-record";
 import { applyClassEquipmentPreset, selectPrimaryClass, selectStartingEquipment } from "@/lib/player-character-builder";
 import { equipmentDefinitions } from "@/lib/equipment-catalog";
 import { createTestPlayerCharacter } from "@/lib/test-support/player-character-builders";
@@ -123,13 +123,8 @@ describe("Player Character Sheet interactions", () => {
     expect(screen.queryByRole("button", { name: /Restore supply/ })).toBeNull();
     expect(screen.queryByText("Starting supplies")).toBeNull();
 
-    // The market entry is in place beside the selector; it does nothing yet.
-    const management = screen.getByRole("button", { name: "Inventory Management" });
-    expect(
-      screen.getByRole("group", { name: "Item location" }).parentElement!.contains(management),
-    ).toBe(true);
-    await user.click(management);
-    expect(screen.queryByRole("dialog")).toBeNull();
+    // Without a host that can add items, the manager is not offered.
+    expect(screen.queryByRole("button", { name: "Inventory Management" })).toBeNull();
 
     const gold = screen.getByRole("complementary", { name: "Gold" });
     const handfuls = Number(projected.character.gold?.handfuls ?? 0);
@@ -254,4 +249,131 @@ describe("Player Character Sheet interactions", () => {
   });
 
 
+
+  it("opens Inventory Management, filters the catalogue, and asks the host to add", async () => {
+    const user = userEvent.setup();
+    const onAdd = vi.fn();
+    const onRemove = vi.fn();
+    const projected = projectPlayerCharacterRecord(
+      {
+        ...PLAYER_CHARACTER_REFERENCE_RECORD,
+        equipment: [
+          ...PLAYER_CHARACTER_REFERENCE_RECORD.equipment,
+          {
+            id: "added-shortsword",
+            definitionId: "equipment.secondary-weapons.shortsword",
+            equippedSlot: null,
+          },
+        ],
+      },
+      "en",
+      { equipment: equipmentDefinitions },
+    );
+    renderPlayerCharacterSheet({
+      character: projected.character,
+      cards: [],
+      inventoryManagement: {
+        ownedCounts: new Map([["equipment.secondary-weapons.shortsword", 1]]),
+        onAdd,
+        onRemove,
+      },
+    });
+    await showCarried(user);
+
+    // An item the player added can be removed from its card.
+    await user.click(screen.getByRole("button", { name: "Remove from inventory: Shortsword" }));
+    expect(onRemove).toHaveBeenCalledWith("added-shortsword");
+
+    const management = screen.getByRole("button", { name: "Inventory Management" });
+    expect(
+      screen.getByRole("group", { name: "Item location" }).parentElement!.contains(management),
+    ).toBe(true);
+    await user.click(management);
+    const dialog = within(screen.getByRole("dialog", { name: /Inventory Management/ }));
+
+    // The whole catalogue is long: one page at a time, and a search starts
+    // again at the first page.
+    const firstPage = dialog.getAllByRole("button", { pressed: false });
+    expect(dialog.getByText(/^Page 1 of \d+$/)).not.toBeNull();
+    expect(
+      (dialog.getByRole("button", { name: "Previous page" }) as HTMLButtonElement).disabled,
+    ).toBe(true);
+    await user.click(dialog.getByRole("button", { name: "Next page" }));
+    expect(dialog.getByText(/^Page 2 of \d+$/)).not.toBeNull();
+    expect(firstPage.length).toBeGreaterThan(0);
+    await user.type(dialog.getByRole("searchbox"), "stride");
+    expect(dialog.queryByText(/^Page 2 of/)).toBeNull();
+    await user.click(dialog.getByRole("button", { name: /^Stride Potion/ }));
+    expect(dialog.getByText("You gain a +1 bonus to your next Agility Roll.")).not.toBeNull();
+    await user.click(dialog.getByRole("button", { name: "Add to inventory" }));
+    expect(onAdd).toHaveBeenCalledWith("equipment.consumables.stride-potion");
+    // It stays open, so several items can be added in a row.
+    expect(screen.queryByRole("dialog", { name: /Inventory Management/ })).not.toBeNull();
+
+    await user.clear(dialog.getByRole("searchbox"));
+    await user.click(dialog.getByRole("button", { name: "Secondary weapon" }));
+    expect(dialog.getByRole("button", { name: /^Shortsword/ }).textContent).toContain("×1");
+  });
+
+  it("adds and removes a custom object, and lists weapons before armor", async () => {
+    const user = userEvent.setup();
+    const onAddCustom = vi.fn();
+    const onRemoveCustom = vi.fn();
+    const projected = projectPlayerCharacterRecord(
+      {
+        ...PLAYER_CHARACTER_REFERENCE_RECORD,
+        equipment: [
+          // Stored armor first: the list still reads weapon, secondary, armor.
+          { id: "spare-armor", definitionId: "equipment.armor.gambeson-armor", equippedSlot: null },
+          { id: "spare-secondary", definitionId: "equipment.secondary-weapons.shortsword", equippedSlot: null },
+          ...PLAYER_CHARACTER_REFERENCE_RECORD.equipment.map((item) => ({ ...item, equippedSlot: null })),
+        ],
+        customObjects: [
+          { id: "donuts", kind: "custom_object" as const, name: "Bag of donuts", description: "Six, still warm." },
+        ],
+      },
+      "en",
+      { equipment: equipmentDefinitions },
+    );
+    renderPlayerCharacterSheet({
+      character: projected.character,
+      cards: [],
+      inventoryManagement: {
+        ownedCounts: new Map(),
+        onAdd: vi.fn(),
+        onRemove: vi.fn(),
+        onAddCustom,
+        onRemoveCustom,
+      },
+    });
+    await showCarried(user);
+
+    const ranks = [...document.querySelectorAll("[data-card-eyebrow]")].map((node) =>
+      node.textContent?.split(" · ")[0],
+    );
+    const firstOf = (label: string) => ranks.indexOf(label);
+    expect(firstOf("Secondary weapon")).toBeGreaterThan(-1);
+    expect(firstOf("Armor")).toBeGreaterThan(firstOf("Secondary weapon"));
+    expect(firstOf("Custom object")).toBeGreaterThan(firstOf("Armor"));
+    expect(ranks.findIndex((label) => /weapon$/.test(label ?? "") && label !== "Secondary weapon")).toBeLessThan(
+      firstOf("Secondary weapon"),
+    );
+
+    await user.click(screen.getByRole("button", { name: "Remove from inventory: Bag of donuts" }));
+    expect(onRemoveCustom).toHaveBeenCalledWith("donuts");
+
+    await user.click(screen.getByRole("button", { name: "Inventory Management" }));
+    const dialog = within(screen.getByRole("dialog", { name: /Inventory Management/ }));
+    await user.click(dialog.getByRole("button", { name: "New custom object" }));
+    // A name is required, and the reason is said.
+    await user.click(dialog.getByRole("button", { name: "Add to inventory" }));
+    expect(onAddCustom).not.toHaveBeenCalled();
+    expect(dialog.getByRole("alert").textContent).toBe("Write a name to add it.");
+    await user.type(dialog.getByRole("textbox", { name: "Name" }), "Rusty key");
+    await user.type(dialog.getByRole("textbox", { name: "Description" }), "Opens something.");
+    await user.click(dialog.getByRole("button", { name: "Add to inventory" }));
+    expect(onAddCustom).toHaveBeenCalledWith({ name: "Rusty key", description: "Opens something." });
+    // Ready for the next one.
+    expect((dialog.getByRole("textbox", { name: "Name" }) as HTMLInputElement).value).toBe("");
+  });
 });

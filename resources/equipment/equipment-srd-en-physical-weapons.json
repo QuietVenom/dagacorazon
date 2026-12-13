@@ -1143,6 +1143,17 @@
     "burden": "One-Handed",
     "features": [
       "**Sharpwing:** Gain a bonus to your damage rolls equal to your Agility."
+    ],
+    "effects": [
+      {
+        "id": "sharpwing-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self",
+        "valueStat": "agility"
+      }
     ]
   },
   {

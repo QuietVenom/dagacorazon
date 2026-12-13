@@ -121,6 +121,9 @@ Use these raw English values in stored data and localize only the visible label.
 | `Hope` | `Esperanza` | `Esperança` |
 | `Hope Die` | `Dado de Esperanza` | `Dado de Esperança` |
 | `Stress` | `Estrés` | `Estresse` |
+| `scar` / `Scars` | `cicatriz` / `Cicatrices` | `cicatriz` / `Cicatrizes` |
+| `unarmed attack` / `Unarmed Strike` | `ataque sin armas` / `Ataque sin armas` | `ataque desarmado` / `Ataque desarmado` |
+| `custom object` (Sheet inventory) | `objeto personalizado` | `objeto personalizado` |
 | `Restrained` | `Inmovilizado` | `Imobilizado` |
 | `Vulnerable` | `Vulnerable` | `Vulnerável` |
 | `Agility Roll` | `tirada de Agilidad` | `teste de Agilidade` |

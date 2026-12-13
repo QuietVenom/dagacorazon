@@ -35,6 +35,7 @@ export function getActiveBeastform(
 export function leaveBeastform(cards: readonly CharacterCardInstance[]): CharacterCardInstance[] {
   const source = druidCard(cards);
   if (!source) return cards.map((card) => ({ ...card, states: { ...card.states } }));
+  const held = source.states[BEASTFORM_STATE_KEY];
   return cards.map((card) =>
     card.id !== source.id
       ? { ...card, states: { ...card.states } }
@@ -42,7 +43,10 @@ export function leaveBeastform(cards: readonly CharacterCardInstance[]): Charact
           ...card,
           states: {
             ...card.states,
-            [BEASTFORM_STATE_KEY]: { kind: "beastform" as const, selection: null },
+            [BEASTFORM_STATE_KEY]: {
+              ...(held?.kind === "beastform" ? held : { kind: "beastform" as const }),
+              selection: null,
+            },
             [EVOLUTION_TRAIT_KEY]: { kind: "mode" as const, value: "none" },
           },
         },

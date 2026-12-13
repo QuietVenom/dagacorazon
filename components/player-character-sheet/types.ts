@@ -1,3 +1,4 @@
+import type { InventoryManagement } from "@/components/player-character-sheet/inventory-section";
 import type { ReactNode } from "react";
 import type { Language } from "@/lib/i18n-core";
 import type { CharacterCardInstance } from "@/lib/card-runtime";
@@ -29,5 +30,7 @@ export interface PlayerCharacterSheetProps {
   onCharacterChange?: (character: PlayerCharacterSheetData) => void;
   /** Removes a starting supply the character no longer carries. */
   onStartingSupplyRemove?: (supplyId: string) => void;
+  /** Adding and removing inventory items; omitted for a read-only Sheet. */
+  inventoryManagement?: InventoryManagement;
   onGoldChange?: (unit: "handfuls" | "bags" | "chests", value: number) => void;
 }

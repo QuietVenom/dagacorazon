@@ -133,6 +133,7 @@
               "id": "evolution-trait",
               "kind": "mode",
               "label": "Evolution Trait",
+              "control": "beastform",
               "options": [
                 "none",
                 "agility",

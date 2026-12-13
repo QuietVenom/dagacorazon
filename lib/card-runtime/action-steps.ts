@@ -12,6 +12,7 @@ import {
   type CardCompletedRollResult,
   type CardExternalInstruction,
   type CardManualRollChange,
+  type CardPassiveMechanicSource,
   type CardRollRequest,
   type CardSpellcastSource,
   type CardTriggerContext,
@@ -20,7 +21,6 @@ import {
 } from "@/lib/card-runtime/contracts";
 import {
   definitionFor,
-  resolveEffectiveCardFeatures,
   resolveAvailableSpellcastTraits,
   hasFoundationCard,
 } from "@/lib/card-runtime/collection";
@@ -216,10 +216,25 @@ export function executeActionSteps(input: {
       if (mechanic.modifier) {
         modifier += evaluateCardNumericExpression(mechanic.modifier, context);
       }
-      const gifted = cards.find((card) => card.definitionId === "transformation.demigod" &&
-        resolveEffectiveCardFeatures(card).some(({ feature }) => feature.id === "gifted"));
-      const giftedSource = gifted ? { instanceId: gifted.id, definitionId: gifted.definitionId, featureId: "gifted", mechanicId: "action-bonus" } : undefined;
-      if (gifted && (mechanic.rollType === "trait" || mechanic.rollType === "reaction")) modifier += 1;
+      // A declared bonus to every action and reaction roll, added once.
+      const actionRollSources: CardPassiveMechanicSource[] = [];
+      if (
+        mechanic.rollType === "trait" ||
+        mechanic.rollType === "reaction" ||
+        mechanic.rollType === "spellcast" ||
+        mechanic.rollType === "attack"
+      ) {
+        const actionRolls = resolvePlayerCharacterStatsWithCards(character, cards).actionRolls;
+        if (actionRolls.available) {
+          modifier += actionRolls.value;
+          for (const applied of actionRolls.applied) {
+            const { definitionId, featureId, mechanicId } = applied.source;
+            if (definitionId && featureId && mechanicId) {
+              actionRollSources.push({ instanceId: applied.source.id, definitionId, featureId, mechanicId });
+            }
+          }
+        }
+      }
       if (mechanic.rollType === "damage") {
         const stats = resolvePlayerCharacterStatsWithCards(character, cards);
         modifier += stats.damageRolls.value;
@@ -322,7 +337,7 @@ export function executeActionSteps(input: {
                   : "neutral",
         })),
         modifier,
-        modifierSources: giftedSource && (mechanic.rollType === "trait" || mechanic.rollType === "reaction") ? [giftedSource] : undefined,
+        modifierSources: actionRollSources.length > 0 ? actionRollSources : undefined,
         source: runtimeSource(source, definition, feature, action, mechanic.id),
         spellcastSources,
         selectedSpellcastSource,

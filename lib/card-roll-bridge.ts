@@ -5,6 +5,13 @@ import type {
 
 export const CARD_ROLL_REQUEST_EVENT = "dagacorazon:card-roll-request";
 export const CARD_ROLL_RESULT_EVENT = "dagacorazon:card-roll-result";
+export const CARD_ROLL_BONUS_EVENT = "dagacorazon:card-roll-bonus";
+
+/** A bonus for the roll being prepared, and the roll to prepare without one. */
+export interface CardRollBonusRequest {
+  bonus: { id: string; label: string; value: number };
+  fallback: CardRollRequest;
+}
 
 export function completeCardRollRequest(
   request: CardRollRequest,
@@ -57,6 +64,16 @@ export function requestCardRoll(request: CardRollRequest): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(
     new CustomEvent<CardRollRequest>(CARD_ROLL_REQUEST_EVENT, {
+      detail: request,
+    }),
+  );
+}
+
+/** Ask the dice interface to add a bonus to the roll it is preparing. */
+export function requestCardRollBonus(request: CardRollBonusRequest): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(
+    new CustomEvent<CardRollBonusRequest>(CARD_ROLL_BONUS_EVENT, {
       detail: request,
     }),
   );

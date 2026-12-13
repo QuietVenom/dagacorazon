@@ -65,11 +65,23 @@ The State module SHALL show, in this order: the character's name, the Class, Sub
 - **THEN** its reason is shown in the State module without changing tab
 
 ### Requirement: Traits and the Action module show what is rolled every turn
-The Traits module SHALL show the six Traits, each with its value, name, and verbs. The Action module SHALL show Evasion inside a triangle and the Armor Score inside a shield (a pentagon pointing down), each with its base value and modifiers available as a tooltip and as text for assistive technology. It SHALL always show a Primary and a Secondary weapon slot of one fixed size: an equipped weapon's slot shows the slot, name, range, attack modifier with its Trait, damage dice with their type, and feature text, and an empty slot says so. While a Beastform is active the form's attack SHALL occupy the Primary slot, with its attack modifier and damage, the Secondary slot SHALL be closed with the reason, and the equipped weapons SHALL NOT be listed. The module SHALL list only the Primary and Secondary slots: an attack an active card declares SHALL NOT appear here, because the card itself carries its roll controls. A resource effect of an equipped weapon SHALL keep its control in that weapon's slot; when the resource does not allow it the control is dimmed and activating it reports the reason as a red toast and applies nothing. A stat that receives an applied passive SHALL identify its source. Both modules SHALL remain visible on every tab from 901 pixels wide. This change SHALL NOT add roll controls to the Traits or the attacks: they display the same values the previous Sheet displayed.
+The Traits module SHALL show the six Traits, each with its value, name, and verbs. The Action module SHALL show Evasion inside a triangle and the Armor Score inside a shield (a pentagon pointing down), each with its base value and modifiers available as a tooltip and as text for assistive technology. It SHALL always show a Primary and a Secondary weapon slot of one fixed size: an equipped weapon's slot shows the slot, name, range, attack modifier with its Trait, damage dice with their type, and feature text, and an empty slot says so. While a Beastform is active the form's attack SHALL occupy the Primary slot, with its attack modifier and damage, the Secondary slot SHALL be closed with the reason, and the equipped weapons SHALL NOT be listed. The module SHALL list only the Primary and Secondary slots: an attack an active card declares SHALL NOT appear here, because the card itself carries its roll controls. A resource effect of an equipped weapon SHALL keep its control in that weapon's slot; when the resource does not allow it the control is dimmed and activating it reports the reason as a red toast and applies nothing. A stat that receives an applied passive SHALL identify its source. Both modules SHALL remain visible on every tab from 901 pixels wide. Each Trait, and each attack and damage plate of a weapon or an active Beastform, SHALL be a control that prepares its roll in the shared dice interface: a Duality Roll with the resolved modifier for a Trait or an attack, and the Proficiency dice with the flat modifier and every applied damage bonus for damage. A damage expression the dice interface cannot represent SHALL keep a plate without a control. Preparing a roll SHALL change no character state, and no roll result SHALL change it. A damage bonus that equipment gives one weapon SHALL be added to that weapon's plate when the weapon reaches no farther than the bonus's range, and SHALL otherwise be neither added nor mentioned under that weapon. Each bonus added to a damage plate by a card, a condition, or equipment SHALL be named with its value and its source on the line of the weapon's range, cut with an ellipsis when the line does not hold them all, so the feature text below keeps its line; the breakdown lists every one. With no weapon in the Primary slot and no active Beastform, the Primary slot SHALL show the unarmed attack the SRD defines as one damage plate, Melee range and Proficiency d4 physical damage with every applied physical bonus, and SHALL say that the attack is rolled from the Traits with Strength or Finesse; it SHALL NOT offer an attack plate.
 
 #### Scenario: Traits on every tab
 - **WHEN** the Details tab is active
 - **THEN** the six Traits with their values and the Action module are visible
+
+#### Scenario: No primary weapon
+- **WHEN** nothing is equipped in the Primary slot and no Beastform is active
+- **THEN** the Primary slot shows the unarmed attack with its d4 damage plate and no attack plate
+
+#### Scenario: Bonus named under the damage
+- **WHEN** a card adds a bonus equal to the Level to a weapon's damage
+- **THEN** the plate includes it and the bonus is named with its source beside the weapon's range
+
+#### Scenario: Bonus out of range
+- **WHEN** a secondary weapon gives a Melee bonus and the primary weapon reaches Far
+- **THEN** the primary weapon's plate does not include the bonus and nothing mentions it there
 
 #### Scenario: Equipped weapon
 - **WHEN** a character has a primary weapon equipped
@@ -87,8 +99,72 @@ The Traits module SHALL show the six Traits, each with its value, name, and verb
 - **WHEN** an equipped card or item changes Evasion
 - **THEN** the Evasion tile shows the base value and the modifier
 
+#### Scenario: Trait roll
+- **WHEN** the player activates the Finesse trait
+- **THEN** the dice interface opens with a Duality Roll labelled Finesse and the resolved Finesse modifier, and nothing on the Sheet changes
+
+#### Scenario: Damage roll
+- **WHEN** the player activates the damage plate of a primary weapon
+- **THEN** the dice interface opens with the Proficiency dice of that weapon, its flat modifier, and the applied damage bonuses
+
+#### Scenario: Melee bonus from the other weapon
+- **WHEN** a Melee primary weapon is equipped with a secondary weapon whose feature adds 2 to primary weapon damage within Melee range
+- **THEN** the primary weapon's damage plate includes the 2
+
+#### Scenario: Melee bonus on a longer weapon
+- **WHEN** the primary weapon's range is Far and the secondary weapon adds 2 to primary weapon damage within Melee range
+- **THEN** the plate does not include the 2 and the slot names it as a bonus within Melee with its source
+
+### Requirement: The Action module holds the character's conditions
+The Action module SHALL show, before Evasion, one block that names the conditions the SRD defines for a character — Hidden, Restrained, and Vulnerable — each dim while off and gold while on. Activating the block SHALL open a floating module with one switch per condition, a Cancel control, and a Save control; only Save SHALL apply the selection. Conditions SHALL be stored in the character record, set and cleared only by the player, and never inferred from a roll or an outside event. A card rule that depends on one of these conditions SHALL read this shared condition and apply its declared modifiers while the condition is on; the card SHALL NOT keep its own toggle for it. On the phone layout the block SHALL take its own row so no condition name is cut.
+
+#### Scenario: Turn a condition on
+- **WHEN** the player opens the block, switches Vulnerable on, and saves
+- **THEN** Vulnerable is shown in gold and the record stores it
+
+#### Scenario: Cancel
+- **WHEN** the player switches a condition and closes the module without saving
+- **THEN** nothing changes
+
+#### Scenario: A card reads the condition
+- **WHEN** a Nightwalker with the Specialization card turns Vulnerable on
+- **THEN** every damage plate adds the character's Level, and removes it when Vulnerable is turned off
+
+### Requirement: Every derived number can show where it comes from
+The Sheet SHALL offer a breakdown, usable by pointer, touch, and keyboard, as one floating module with a section for each group of derived numbers (defense, resources, Traits, rolls, Experiences), every number listed with the parts of its base value and each source with its value: Evasion, Armor Score, Armor Slots, the damage thresholds, Hit Points, Stress, Hope, Proficiency, the six Traits, the attack and damage roll modifiers, each equipped weapon's, unarmed, or active Beastform's attack and damage, and the Experiences. The base value SHALL be itemized by where it comes from: the starting or class value, the creation choice, each level-up with its Level, the equipped armor or the unarmored rule, and scars. Evasion, the Armor Score, each damage threshold, Proficiency, and the labels of Hit Points, Stress, Hope, and Armor Slots SHALL each open the module at their own section with their row marked; the Traits module SHALL carry an information control that opens the Traits section, because a Trait itself prepares a roll; a general Breakdown control SHALL open the first section. Once open, the player SHALL be free to move between sections. The module is informative: the only mark it changes is the scars count. A source that is a card SHALL be named by the card's and the feature's localized names. When a source sets a value instead of adding to it, the row SHALL start at that source and SHALL NOT list what it replaced.
+
+#### Scenario: Open from a number
+- **WHEN** the player activates the Major threshold
+- **THEN** the breakdown opens at the defense section with the Major threshold row marked, and the other sections can be chosen
+
+#### Scenario: Evasion with two sources
+- **WHEN** a card and an armor both change Evasion and the player opens the breakdown
+- **THEN** Evasion lists its base value, the card and feature by name with its value, and the armor with its value
+
+### Requirement: Scars cross out Hope slots
+The Hope row of the breakdown SHALL hold the character's scars as a player-owned count with remove and add controls, from zero to the six Hope slots, and SHALL say what a scar does. Each scar SHALL lower the Hope maximum by one everywhere the Sheet shows or enforces it; adding a scar SHALL drop marked Hope that no longer fits. The Sheet SHALL never add a scar from a roll or any other event. Only the active, saved Sheet offers the controls.
+
+#### Scenario: Mark a scar
+- **WHEN** a character with 6 Hope marks a scar
+- **THEN** the Hope maximum is 5, marked Hope is 5, and the breakdown lists the scar under Hope
+
+#### Scenario: Restore a scar
+- **WHEN** the player removes the scar
+- **THEN** the Hope maximum is 6 again and marked Hope is unchanged
+
+### Requirement: An Experience is applied to a roll from the Sheet
+Each Experience in the State module SHALL be a control that spends the 1 Hope an Experience costs and adds its projected modifier, by name, to the roll prepared in the shared dice interface; with no roll prepared it SHALL prepare a Duality Roll carrying only that modifier. Activating the control is the player's confirmation of the cost. Without Hope the control SHALL apply nothing and report the reason.
+
+#### Scenario: Experiences use Hope
+- **WHEN** the player activates an Experience with Hope available
+- **THEN** 1 Hope is spent and the Experience's modifier is added to the prepared roll, or a Duality Roll with only that modifier is prepared when none is
+
+#### Scenario: Experience without Hope
+- **WHEN** the player activates an Experience with no Hope
+- **THEN** nothing changes and the reason is shown
+
 ### Requirement: The Cards area is organized in tabs
-The Cards area SHALL present the tabs "Domain & Features", "Inventory", "Details", and "Vault", and a Companion tab only for a character with a Beastbound Companion, showing one tab's content at a time. The tab control SHALL expose tab semantics, SHALL be operable by keyboard with arrow keys, and SHALL show localized labels. The active tab SHALL be reflected in the URL with a stable English key, SHALL default to the Domain & Features tab on a desktop and to the Action view in the phone layout, and SHALL fall back to that default when the key is unknown or the tab is unavailable. Switching tabs SHALL NOT add a history entry and SHALL NOT change the character record. The sub-category of a tab and the Vault filters SHALL be kept while the player moves between tabs and SHALL NOT be stored in the URL or the character record.
+The Cards area SHALL present the tabs "Domain & Features", "Inventory", "Vault", and "Details", in that order, and a Companion tab only for a character with a Beastbound Companion, showing one tab's content at a time. The tab control SHALL expose tab semantics, SHALL be operable by keyboard with arrow keys, and SHALL show localized labels. The active tab SHALL be reflected in the URL with a stable English key, SHALL default to the Domain & Features tab on a desktop and to the Action view in the phone layout, and SHALL fall back to that default when the key is unknown or the tab is unavailable. Switching tabs SHALL NOT add a history entry and SHALL NOT change the character record. The sub-category of a tab and the Vault filters SHALL be kept while the player moves between tabs and SHALL NOT be stored in the URL or the character record.
 
 #### Scenario: Open a tab from a link
 - **WHEN** the Sheet is opened with the Vault tab key in the URL
@@ -184,7 +260,7 @@ For a Druid, the Class card in the Features carousel SHALL show the Beastform st
 - **THEN** the card shows no form and the weapons return to the Action module
 
 ### Requirement: Inventory shows items as cards with gold beside them
-The Inventory tab SHALL show equipped items under Equipped and every other item under Inventory; an equipped item SHALL NOT also be listed under Inventory. Item cards SHALL carry the controls that apply to them: unequip, equip, remove a starting supply, and open the item's detail in a floating module. A refused equip SHALL show its reason. Gold SHALL be shown beside the carousel on both sub-categories as handfuls, bags, and chests, each with its count and its remove and add controls.
+The Inventory tab SHALL show equipped items under Equipped and every other item under Inventory; an equipped item SHALL NOT also be listed under Inventory. Item cards SHALL carry the controls that apply to them: unequip, equip, remove a starting supply, and open the item's detail in a floating module. Beside the sub-category selector, an Inventory Management control SHALL open a floating module that lists every item of the equipment catalogue with a search by name and filters by category and Tier, shows the chosen item's complete text, and adds it to the inventory unequipped; the module SHALL stay open after adding and SHALL show how many copies the character carries. The module SHALL list its results one page at a time, with previous and next controls and the page count, and a search or filter SHALL return to the first page. Every item that is not equipped SHALL carry a control that removes it, starting equipment included. Equipped items SHALL be listed Primary, Secondary, Armor; carried items SHALL be listed primary weapons, secondary weapons, armor, and then the rest. The module SHALL also offer a custom object: a form with a name and a description that adds an inventory entry of its own category, which no rule reads and which carries a control that removes it; a missing name SHALL be reported and nothing added. When the inventory holds more than one category, the Inventory sub-category SHALL offer a filter by category with the count of each. The control SHALL NOT be offered when the Sheet cannot save. The armor in the armor slot SHALL give the base Armor Score and damage thresholds. A refused equip SHALL show its reason. Gold SHALL be shown beside the carousel on both sub-categories as handfuls, bags, and chests, each with its count and its remove and add controls.
 
 #### Scenario: Equip from a card
 - **WHEN** the player activates Equip on a weapon card under Inventory
@@ -197,6 +273,30 @@ The Inventory tab SHALL show equipped items under Equipped and every other item 
 #### Scenario: Change gold
 - **WHEN** the player adds a handful
 - **THEN** the handfuls count increases by one
+
+#### Scenario: Add an item
+- **WHEN** the player opens Inventory Management, chooses an armor, and adds it
+- **THEN** the armor is listed under Inventory, unequipped, and the module stays open
+
+#### Scenario: Equip an added armor
+- **WHEN** the player equips an armor added from Inventory Management
+- **THEN** the Armor Score and the damage thresholds use that armor's base values
+
+#### Scenario: Remove an item
+- **WHEN** the player removes an unequipped item, added or starting
+- **THEN** it leaves the inventory
+
+#### Scenario: Custom object
+- **WHEN** the player opens Inventory Management, writes a name and a description for a custom object, and adds it
+- **THEN** it is listed under Inventory as a custom object with its description and a remove control
+
+#### Scenario: Filter the inventory
+- **WHEN** the inventory holds weapons and supplies and the player filters by weapons
+- **THEN** only the weapons are listed
+
+#### Scenario: Pages of the catalogue
+- **WHEN** the player opens Inventory Management and activates the next page
+- **THEN** the next items are listed and the page count says so
 
 ### Requirement: The Vault has its own tab with filters and the manager
 The Vault tab SHALL show the Vault's cards as full cards without action controls, except the confirmed permanent-choice control of a card that stays in the Vault permanently. It SHALL offer a filter by domain and a filter by level, built from the Vault's own cards, that combine; the position in each card's footer SHALL count the cards shown; and a message SHALL be shown when no card matches. The control that opens the Loadout and Vault manager SHALL be offered with the Vault tab and only with it (beside the tabs on a desktop, so the filters keep one row with a full Vault; in the Vault's control row on a phone), including when the Vault is empty, and SHALL open the existing manager as a floating module with the same moves and Recall Cost rules.
@@ -234,6 +334,33 @@ The Details tab SHALL show identity and description as label and value rows, the
 #### Scenario: Unanswered question
 - **WHEN** a connection question has no answer
 - **THEN** the question is shown with a dash
+
+### Requirement: Declared switches give conditional numbers from equipment and cards
+An equipment feature that gives a number while a state of the character lasts SHALL be declared on the item as a `switch` effect with stat effects that name it in `whileSwitch`; the Sheet SHALL NOT branch on an item name. The card of an equipped item SHALL show each declared switch as one switch control, which the player can turn on or off at any time, and the effects SHALL apply only while it is on. A switch MAY declare a mark event that turns it on and one that turns it off: the last free slot of a resource being marked, or one or more being cleared. The Sheet SHALL move the switch when that change happens, whatever caused it, and SHALL NOT move it otherwise, so a manual setting stays until the next such change. The equipment reference of the record SHALL store the switches that are on in an optional `switchesOn` list. A card bonus whose condition is a table judgment SHALL be a manual switch on the card. A tier card that depends on a mode held by another active card SHALL read it with a `cardMode` condition. A permanent bonus to chosen Experiences SHALL be an `experienceBonus` state on the card that grants it.
+
+#### Scenario: Reinforced turns on with the last Armor Slot
+- **WHEN** a character wearing Irontree Breastplate Armor marks their last free Armor Slot
+- **THEN** the armor's switch turns on and both damage thresholds rise by 2
+
+#### Scenario: Clearing a slot turns it off
+- **WHEN** the switch is on and the character clears an Armor Slot
+- **THEN** the switch turns off and the thresholds lose the 2
+
+#### Scenario: The player sets the switch by hand
+- **WHEN** the player turns the switch on with free Armor Slots, or off with none
+- **THEN** it stays as set and the thresholds follow it, until an Armor Slot event moves it again
+
+#### Scenario: Shadowhunter is manual
+- **WHEN** the player turns on Shadowhunter's switch
+- **THEN** Evasion rises by 1, and no roll, mark, or rest turns the switch on
+
+#### Scenario: Elemental Dominion reads the Foundation's element
+- **WHEN** a Warden of the Elements with the Mastery card channels Air
+- **THEN** Evasion rises by 1, and channeling Fire instead adds 1 to Proficiency on damage rolls
+
+#### Scenario: A Clank chooses the Experience of Purposeful Design
+- **WHEN** a Clank confirms one Experience on the Purposeful Design feature
+- **THEN** that Experience shows 1 more, and the choice can be changed later
 
 ### Requirement: Floating modules share the Sheet's look
 Every window the Sheet opens over its content (the rest module, the Loadout and Vault manager, the Beastform form, an action's input, a permanent choice, an item's detail) SHALL be a floating module built on the shared dialog, drawn with the same frame, type, and controls as the rest of the Sheet. A floating module SHALL receive focus when it opens, SHALL close with Escape or its close control, and SHALL return focus to the control that opened it. Restyling a module SHALL NOT change what it does.
@@ -294,3 +421,74 @@ Every interactive control on the Sheet SHALL have a visible focus indicator and 
 #### Scenario: Dice control
 - **WHEN** the Inventory tab is shown at 1440 by 900 pixels
 - **THEN** the dice control does not cover the gold controls or a card's controls
+
+### Requirement: Roll bonuses are declared once and named where they apply
+The Sheet SHALL add a declared bonus to every action and reaction roll (the `actionRolls` stat) once to each Duality Roll it prepares, and SHALL add a damage-only Proficiency bonus to every damage it shows without changing the Proficiency stat. Each SHALL be named with its source beside the control it changes. The Builder SHALL name each card that gives a bonus to Experiences and say that the choice is made on that card in the Sheet.
+
+#### Scenario: A bonus to action and reaction rolls reaches the Trait buttons
+- **WHEN** the character holds a card that declares `actionRolls` +1
+- **THEN** each Trait button prepares its roll with the Trait plus 1
+- **AND** the Traits module names the bonus and its source
+- **AND** an attack or a Spellcast Roll includes the bonus exactly once
+
+#### Scenario: A damage-only Proficiency bonus reaches a weapon
+- **WHEN** an active card gives +1 Proficiency for damage
+- **THEN** each weapon damage plate rolls one more die and names the source
+- **AND** the Proficiency track shows the unchanged Proficiency
+
+#### Scenario: The Builder points to the Sheet for an Experience bonus
+- **WHEN** the character holds a card with an Experience bonus to choose
+- **THEN** the Builder's Experiences section names that card and says the choice is made in the Character Sheet
+
+### Requirement: A state with several positions is one row of check boxes
+A card SHALL show a mode with three or more positions and at most six options besides its empty position, whose options are chosen by actions of its feature, as one group of check boxes two per row, with no button per option and no drop-down. A mode that no action chooses SHALL keep its drop-down. Picking a box SHALL run the single action that chooses that option and does more, or otherwise change the state; picking the box that is on SHALL clear the choice when the mode has an empty position, as a plain change. A cost shared by every option SHALL be stated once beside the label. The control SHALL be derived from the feature's declarations.
+
+#### Scenario: Choosing an option applies its cost
+- **WHEN** the player picks Air on Elemental Incarnation with a free Stress slot
+- **THEN** 1 Stress is marked and Air is the only box that is on
+
+#### Scenario: Picking the chosen option clears it
+- **WHEN** the player picks the box that is on
+- **THEN** the mode returns to its empty position and no Stress is cleared
+
+#### Scenario: An option the player cannot pay names the reason
+- **WHEN** the Stress track is full
+- **THEN** the boxes that are off are unavailable and the control names the reason
+
+#### Scenario: A mode without option buttons stays a drop-down
+- **WHEN** no action of the feature chooses an option of the mode, or it has more than six options
+- **THEN** the card shows it as a drop-down
+
+### Requirement: A state may be changed in a module instead of on the card face
+A mode state MAY declare that its control is not on the card face. With `module`, the card SHALL show each such state's current value as text and one button that opens a floating module holding their selectors. With `beastform`, the card SHALL show no control for the state: the Beastform module SHALL set it on entry and offer its correction while the form lasts. The Beastform module SHALL offer the Evolution entry, with the feature's official text, only to a character whose cards include that feature.
+
+#### Scenario: Transcendence's benefits are changed in a module
+- **WHEN** the player opens Elemental Origin — Mastery
+- **THEN** the card names the first and second benefit chosen and shows one Change button
+- **AND** the button opens a module with both selectors
+
+#### Scenario: The Evolution trait is chosen on entry
+- **WHEN** a Druid opens the Beastform module and picks the Evolution entry
+- **THEN** the module shows Evolution's official text and the trait selector
+- **AND** the Druid card shows no trait control
+
+#### Scenario: A second-class Druid has no Evolution entry
+- **WHEN** the character took Druid as a second class
+- **THEN** the Beastform module offers only the normal entry
+
+### Requirement: The Beastform module describes the form and keeps saved builds
+The Beastform module SHALL show, under its form list, the description of the option picked: its examples, trait and Evasion bonuses, attack, advantages, and the official text of each feature. For a composed form it SHALL also show the resolved profile, advantages, and features of what is chosen so far. The module SHALL let the player save the build in the picker under a name on the character, load a saved build into the picker, and remove one. A saved build SHALL hold only a name and a composition, SHALL NOT enter a form or apply a cost when loaded, and SHALL survive entering, resting in, and leaving a form. The character SHALL keep at most twelve, uniquely named; saving under an existing name SHALL replace that build.
+
+#### Scenario: Picking a form shows its entry
+- **WHEN** the player picks Mythic Hybrid in the form list
+- **THEN** the module shows its examples, "Strength +3 | Evasion +2", its attack, and the Hybrid Features text
+
+#### Scenario: A saved build fills the picker
+- **WHEN** the player presses a saved build
+- **THEN** the picker holds that form, its source forms, advantages, and features
+- **AND** no Stress or Hope changes until the player enters the form
+
+#### Scenario: A stored build with another field is invalid
+- **WHEN** a record's saved build carries a field besides its name and composition
+- **THEN** the record is invalid
+

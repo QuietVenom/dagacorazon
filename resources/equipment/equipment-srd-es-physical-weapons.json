@@ -1213,7 +1213,18 @@
     "features": [
       "**Alafilo:** Gana una bonificación a tus tiradas de daño igual a tu Agilidad."
     ],
-    "description": "Tier 3 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+5 físico · Carga: Una mano"
+    "description": "Tier 3 · Atributo: Agilidad · Rango: Cuerpo a cuerpo · Daño: d8+5 físico · Carga: Una mano",
+    "effects": [
+      {
+        "id": "sharpwing-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self",
+        "valueStat": "agility"
+      }
+    ]
   },
   {
     "id": "equipment.physical-weapons.bravesword",

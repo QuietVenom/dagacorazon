@@ -1,3 +1,4 @@
+import type { PlayerConditionKey } from "@/lib/player-conditions";
 import type { PlayerDomain, PlayerTraitKey } from "@/lib/player-character";
 import {
   PLAYER_RESOURCES,
@@ -204,6 +205,8 @@ export type CardCondition =
   | { kind: "armorEquipped" }
   | { kind: "armorUnequipped" }
   | { kind: "resourceAtCapacity"; resource: CardResource }
+  /** One of the character's own conditions is on (set on the Sheet). */
+  | { kind: "characterCondition"; condition: PlayerConditionKey }
   | { kind: "toggle"; stateId: string; value: boolean }
   | { kind: "mode"; stateId: string; value: string }
   | { kind: "selectionIncludes"; stateId: string; optionId: string }
@@ -217,6 +220,18 @@ export type CardCondition =
       featureId: string;
       stateId: string;
       unset: string;
+    }
+  | {
+      /**
+       * A mode the player keeps on another of their active cards has this
+       * value. Sheet-owned state: a tier card reads the choice its Foundation
+       * holds (Elemental Dominion reads the Channeling element).
+       */
+      kind: "cardMode";
+      definitionId: string;
+      featureId: string;
+      stateId: string;
+      value: string;
     }
   | { kind: "triggerTrait"; value: PlayerTraitKey }
   | { kind: "dualityOutcome"; value: "hope" | "fear" | "critical" }

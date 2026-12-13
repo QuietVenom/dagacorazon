@@ -1213,7 +1213,18 @@
     "features": [
       "**Asa afiada:** Ganhe um bônus em suas rolagens de dano igual à sua Agilidade."
     ],
-    "description": "Tier 3 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+5 físico · Carga: Uma mão"
+    "description": "Tier 3 · Traço: Agilidade · Alcance: Corpo a corpo · Dano: d8+5 físico · Carga: Uma mão",
+    "effects": [
+      {
+        "id": "sharpwing-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self",
+        "valueStat": "agility"
+      }
+    ]
   },
   {
     "id": "equipment.physical-weapons.bravesword",

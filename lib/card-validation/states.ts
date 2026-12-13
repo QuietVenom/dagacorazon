@@ -56,6 +56,13 @@ export function validateFeatureStates(
     if (typeof state.label !== "string" || !state.label.trim()) {
       issues.push({ path: `${statePath}.label`, message: "State label is required." });
     }
+    if (
+      state.control !== undefined &&
+      (state.kind !== "mode" ||
+        (state.control !== "module" && state.control !== "beastform"))
+    ) {
+      issues.push({ path: `${statePath}.control`, message: "Expected `module` or `beastform` on a mode state." });
+    }
     if (Array.isArray(state.transitions)) {
       state.transitions.forEach((transition, transitionIndex) => {
         const transitionPath = `${statePath}.transitions[${transitionIndex}]`;

@@ -433,6 +433,21 @@
               "stateId": "focused",
               "operation": "set",
               "value": true
+            },
+            {
+              "id": "proficiency-bonus",
+              "kind": "statModifier",
+              "stat": "proficiency",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "focused",
+                "value": true
+              }
             }
           ],
           "actions": [

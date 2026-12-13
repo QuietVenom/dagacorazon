@@ -9,6 +9,8 @@ export const PLAYER_STAT_KEYS = [
   "maxStress",
   "maxHope",
   "proficiency",
+  // Every action and reaction roll: a Trait, an attack, a Spellcast Roll.
+  "actionRolls",
   "attackRolls",
   "spellcastRolls",
   "damageRolls",

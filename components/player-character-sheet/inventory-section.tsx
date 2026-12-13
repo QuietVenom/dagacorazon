@@ -1,5 +1,6 @@
 "use client";
 
+import { CUSTOM_OBJECT_CATEGORY } from "@/lib/player-character-projection";
 import { useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import { CardCarousel } from "@/components/character-cards/card-carousel";
@@ -13,6 +14,7 @@ import {
   rangeCopy,
 } from "@/components/player-character-sheet/copy";
 import { FloatingModule } from "@/components/ui/floating-module";
+import { InventoryManager } from "@/components/player-character-sheet/inventory-manager";
 import {
   PillGroup,
   SectionTitle,
@@ -44,7 +46,21 @@ const categoryCopy = {
   Wheelchair: copy.wheelchair,
   Loot: copy.loot,
   Other: copy.loot,
+  [CUSTOM_OBJECT_CATEGORY]: copy.customObject,
 } as const;
+
+/**
+ * The order of a list of items: what goes in the Primary slot, then the
+ * Secondary slot, then the armor, then everything else as it was.
+ */
+const CATEGORY_RANK: Record<string, number> = {
+  "Physical Weapon": 0,
+  "Magic Weapon": 0,
+  "Secondary Weapon": 1,
+  Armor: 2,
+};
+const SLOT_RANK: Record<string, number> = { primary: 0, secondary: 1, armor: 2 };
+const LAST_RANK = 3;
 
 const categoryLabel = (category: string, language: Language) =>
   category in categoryCopy
@@ -240,16 +256,32 @@ function EmptySlotCard({ slot, text }: { slot: string; text: string }) {
  * items as cards in a carousel, with gold beside it. An equipped item appears
  * only under Equipped.
  */
+/** What the host gives the Inventory so the player can add and remove items. */
+export interface InventoryManagement {
+  /** Copies the character carries, by catalogue item. */
+  ownedCounts: ReadonlyMap<string, number>;
+  onAdd: (definitionId: string) => void;
+  onRemove: (itemId: string) => void;
+  /** Custom objects: a name and a description, nothing else. */
+  onAddCustom?: (object: { name: string; description: string }) => void;
+  onRemoveCustom?: (customObjectId: string) => void;
+  customObjectsFull?: boolean;
+}
+
 export function InventorySection({
   language,
   character,
   equipment,
   onEquip,
   onUnequip,
+  onSwitchChange,
   onStartingSupplyRemove,
   onGoldChange,
+  management,
   narrow = false,
 }: {
+  /** Adding and removing items; without it the manager is not offered. */
+  management?: InventoryManagement;
   /** Phone layout: gold is a strip above the carousel. */
   narrow?: boolean;
   language: Language;
@@ -257,11 +289,15 @@ export function InventorySection({
   equipment: readonly PlayerEquipmentItem[];
   onEquip: (item: PlayerEquipmentItem) => void;
   onUnequip: (item: PlayerEquipmentItem) => void;
+  /** Turns a declared switch of an equipped item on or off. */
+  onSwitchChange?: (item: PlayerEquipmentItem, switchId: string, on: boolean) => void;
   onStartingSupplyRemove?: (supplyId: string) => void;
   onGoldChange?: (unit: GoldUnit, value: number) => void;
 }) {
   const [view, setView] = useState<InventoryView>("equipped");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [managing, setManaging] = useState(false);
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const inventory: InventoryEntry[] =
     character.inventory ??
     equipment.map((item) => ({
@@ -283,8 +319,27 @@ export function InventorySection({
     Boolean(entry.description) ||
     entry.features.length > 0 ||
     (itemOf(entry)?.effects.length ?? 0) > 0;
-  const equipped = inventory.filter(isEquipped);
-  const carried = inventory.filter((entry) => !isEquipped(entry));
+  // Always Primary, Secondary, Armor, then the rest; the sort is stable.
+  const slotRank = (entry: InventoryEntry) =>
+    SLOT_RANK[itemOf(entry)?.equippedSlot ?? entry.equippedSlot ?? ""] ??
+    LAST_RANK;
+  const categoryRank = (entry: InventoryEntry) =>
+    CATEGORY_RANK[entry.category] ?? LAST_RANK;
+  const equipped = inventory
+    .filter(isEquipped)
+    .sort((a, b) => slotRank(a) - slotRank(b));
+  const carried = inventory
+    .filter((entry) => !isEquipped(entry))
+    .sort((a, b) => categoryRank(a) - categoryRank(b));
+  // The categories the character actually carries, in the order they appear.
+  const carriedCategories = [...new Set(carried.map((entry) => entry.category))];
+  const activeCategory = carriedCategories.includes(categoryFilter)
+    ? categoryFilter
+    : "all";
+  const listed =
+    activeCategory === "all"
+      ? carried
+      : carried.filter((entry) => entry.category === activeCategory);
   const opened = inventory.find((entry) => entry.id === openId);
   const openedItem = opened ? itemOf(opened) : undefined;
   const slotLabel = (slot: string | null | undefined) => {
@@ -351,6 +406,39 @@ export function InventorySection({
       .filter(Boolean)
       .join(" · ");
     const controls: ReactNode[] = [];
+    // A switch an equipped item declares is the player's own: a mark event
+    // may move it, and they can always set it by hand.
+    if (item && active && onSwitchChange) {
+      for (const effect of item.effects) {
+        if (effect.kind !== "switch") continue;
+        const isOn = item.switchesOn?.includes(effect.id) ?? false;
+        controls.push(
+          <button
+            key={`switch-${effect.id}`}
+            type="button"
+            role="switch"
+            aria-checked={isOn}
+            aria-label={`${t(copy.itemSwitch, language)}: ${entry.name}`}
+            data-item-switch={effect.id}
+            onClick={() => onSwitchChange(item, effect.id, !isOn)}
+            className={`flex min-h-11 flex-[1_1_100%] items-center justify-between gap-2 rounded-lg border bg-field py-1.5 pl-3 pr-2 text-left text-sm hover:border-gold-dim focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright ${isOn ? "border-gold text-gold-bright" : "border-edge text-bone"}`}
+          >
+            <span>{t(copy.itemSwitch, language)}</span>
+            <span className="flex flex-none items-center gap-2">
+              <span aria-hidden="true" className="text-xs text-mist">
+                {t(isOn ? copy.itemSwitchOn : copy.itemSwitchOff, language)}
+              </span>
+              <span
+                aria-hidden="true"
+                className={`grid h-5 w-9 flex-none items-center rounded-full border px-0.5 ${isOn ? "justify-end border-gold" : "justify-start border-edge"}`}
+              >
+                <span className={`size-3.5 rounded-full ${isOn ? "bg-gold" : "bg-pip-empty"}`} />
+              </span>
+            </span>
+          </button>,
+        );
+      }
+    }
     if (canEquip && item) {
       controls.push(
         <CardActionButton
@@ -358,6 +446,32 @@ export function InventorySection({
           onClick={() => (active ? onUnequip(item) : onEquip(item))}
         >
           {t(active ? copy.unequip : copy.equip, language)}
+        </CardActionButton>,
+      );
+    }
+    // Any item the character is not using can go: none is special.
+    if (item && !active && management) {
+      controls.push(
+        <CardActionButton
+          key="remove"
+          data-inventory-remove
+          aria-label={`${t(copy.removeItem, language)}: ${entry.name}`}
+          onClick={() => management.onRemove(item.id)}
+        >
+          {t(copy.removeItem, language)}
+        </CardActionButton>,
+      );
+    }
+    if (entry.customObjectId && management?.onRemoveCustom) {
+      const customObjectId = entry.customObjectId;
+      controls.push(
+        <CardActionButton
+          key="remove-custom"
+          data-inventory-remove
+          aria-label={`${t(copy.removeItem, language)}: ${entry.name}`}
+          onClick={() => management.onRemoveCustom?.(customObjectId)}
+        >
+          {t(copy.removeItem, language)}
         </CardActionButton>,
       );
     }
@@ -434,7 +548,7 @@ export function InventorySection({
           view === "equipped" ? copy.trackEquipped : copy.trackInventory,
           language,
         )}
-        resetKey={view}
+        resetKey={`${view}:${activeCategory}`}
         leading={
           <>
             <PillGroup
@@ -454,13 +568,37 @@ export function InventorySection({
                 },
               ]}
             />
-            {/* Where the player will obtain items (the market). No behavior yet. */}
+            {view === "inventory" && carriedCategories.length > 1 ? (
+              // One control, so it does not take the cards' height on a phone.
+              <select
+                data-inventory-filter
+                aria-label={t(copy.inventoryFilter, language)}
+                value={activeCategory}
+                onChange={(event) => setCategoryFilter(event.target.value)}
+                className="min-h-10 max-w-full rounded-full border border-gold-dim bg-field px-3.5 font-display text-[11px] font-bold uppercase tracking-[0.1em] text-gold hover:border-gold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright pointer-coarse:min-h-11"
+              >
+                <option value="all">
+                  {t(copy.inventoryAll, language)} ({carried.length})
+                </option>
+                {carriedCategories.map((category) => (
+                  <option key={category} value={category}>
+                    {categoryLabel(category, language)} (
+                    {carried.filter((entry) => entry.category === category).length})
+                  </option>
+                ))}
+              </select>
+            ) : null}
+            {management ? (
             <button
               type="button"
+              data-inventory-manager
+              aria-haspopup="dialog"
+              onClick={() => setManaging(true)}
               className="min-h-10 rounded-full border border-gold-dim px-[18px] font-display text-[11px] font-bold uppercase tracking-[0.12em] text-gold hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright"
             >
               {t(copy.inventoryManagement, language)}
             </button>
+            ) : null}
           </>
         }
         aside={
@@ -490,8 +628,8 @@ export function InventorySection({
                 />
               )),
             ]
-          : carried.map((entry, index) =>
-              itemCard(entry, index, carried.length),
+          : listed.map((entry, index) =>
+              itemCard(entry, index, listed.length),
             )}
       </CardCarousel>
 
@@ -519,9 +657,9 @@ export function InventorySection({
                 <ReactMarkdown>{feature}</ReactMarkdown>
               </div>
             ))}
-            {openedItem && openedItem.effects.length > 0 ? (
+            {openedItem && openedItem.effects.some((effect) => effect.kind !== "switch") ? (
               <ul className="flex flex-wrap gap-1.5">
-                {openedItem.effects.map((effect) => (
+                {openedItem.effects.filter((effect) => effect.kind !== "switch").map((effect) => (
                   <li
                     key={effect.id}
                     className="rounded-lg border border-gold-dim bg-gold/10 px-2 py-1 text-xs text-gold-bright"
@@ -533,6 +671,16 @@ export function InventorySection({
             ) : null}
           </div>
         </FloatingModule>
+      ) : null}
+      {managing && management ? (
+        <InventoryManager
+          language={language}
+          ownedCounts={management.ownedCounts}
+          onAdd={management.onAdd}
+          onAddCustom={management.onAddCustom}
+          customObjectsFull={management.customObjectsFull}
+          onClose={() => setManaging(false)}
+        />
       ) : null}
     </>
   );

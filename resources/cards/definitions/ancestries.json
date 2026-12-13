@@ -13,12 +13,23 @@
       "features": [
         {
           "id": "purposeful-design",
-          "mechanicalCoverage": "manual",
-          "states": [],
+          "mechanicalCoverage": "structured",
+          "states": [
+            {
+              "id": "experience-bonus",
+              "kind": "experienceBonus",
+              "label": "Purposeful Design",
+              "tiers": [
+                {
+                  "count": 1,
+                  "bonus": 1
+                }
+              ]
+            }
+          ],
           "mechanics": [],
           "actions": [],
-          "position": "top",
-          "manualReason": "The permanent Experience choice belongs to character creation and the core Experience editor; duplicating it on the card would create competing state."
+          "position": "top"
         },
         {
           "id": "efficient",

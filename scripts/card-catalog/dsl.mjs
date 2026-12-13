@@ -20,6 +20,13 @@ export const cardModeChosenCondition = (definitionId, featureId, stateId, unset)
   stateId,
   unset,
 });
+export const cardModeCondition = (definitionId, featureId, stateId, value) => ({
+  kind: "cardMode",
+  definitionId,
+  featureId,
+  stateId,
+  value,
+});
 export const modeCondition = (stateId, value) => ({ kind: "mode", stateId, value });
 export const toggleCondition = (stateId, value = true) => ({ kind: "toggle", stateId, value });
 export const usage = (id, label, refresh, consume = "manual") => ({

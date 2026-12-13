@@ -104,7 +104,9 @@ export {
   applyBeastformCharacterEvent,
   enterBeastform,
   executeBeastformFeatureAction,
+  removeBeastformFavorite,
   restoreBeastformActionUse,
+  saveBeastformFavorite,
 } from "@/lib/card-runtime/beastforms";
 export type {
   EnterBeastformInput,

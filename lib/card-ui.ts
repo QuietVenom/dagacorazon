@@ -1,3 +1,4 @@
+import type { PlayerConditionKey } from "@/lib/player-conditions";
 import type { CardActionErrorCode, CardManualRollChange } from "@/lib/card-runtime";
 import { getCardDefinition } from "@/lib/card-catalog";
 import type { CardFeatureDefinition } from "@/lib/card-types/features";
@@ -125,7 +126,7 @@ function unmetConditionText(
       { count: condition.value, domain: condition.domain },
     );
   }
-  if (condition.kind === "cardModeChosen") {
+  if (condition.kind === "cardModeChosen" || condition.kind === "cardMode") {
     const label =
       getCardDefinition(condition.definitionId)
         ?.features.find((candidate) => candidate.id === condition.featureId)
@@ -174,11 +175,25 @@ function unmetConditionText(
   if (condition.kind === "armorEquipped") {
     return t({ en: "Needs Armor equipped.", es: "Requiere Armadura equipada.", pt: "Requer Armadura equipada." }, language);
   }
+  if (condition.kind === "characterCondition") {
+    return fill(
+      { en: "Applies while you are {condition}.", es: "Se aplica mientras tengas la condición {condition}.", pt: "Aplica-se enquanto você tiver a condição {condition}." },
+      language,
+      { condition: t(playerConditionLabel[condition.condition], language) },
+    );
+  }
   if (condition.kind === "armorUnequipped") {
     return t({ en: "Needs no Armor equipped.", es: "Requiere no tener Armadura equipada.", pt: "Requer não ter Armadura equipada." }, language);
   }
   return undefined;
 }
+
+/** Displayed names of the player conditions; stored values stay in English. */
+export const playerConditionLabel: Record<PlayerConditionKey, { en: string; es: string; pt: string }> = {
+  hidden: { en: "Hidden", es: "Oculto", pt: "Oculto" },
+  restrained: { en: "Restrained", es: "Inmovilizado", pt: "Imobilizado" },
+  vulnerable: { en: "Vulnerable", es: "Vulnerable", pt: "Vulnerável" },
+};
 
 export function cardActionErrorText(
   code: CardActionErrorCode,

@@ -54,6 +54,7 @@ function cloneRequest(request: CardRollRequest): CardRollRequest {
     selectedSpellcastSource: request.selectedSpellcastSource
       ? { ...request.selectedSpellcastSource }
       : undefined,
+    bonuses: request.bonuses?.map((bonus) => ({ ...bonus })),
   };
 }
 

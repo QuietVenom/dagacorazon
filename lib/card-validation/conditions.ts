@@ -1,4 +1,5 @@
 import { CARD_RESOURCES } from "@/lib/card-types/primitives";
+import { isPlayerConditionKey } from "@/lib/player-conditions";
 import { PLAYER_DOMAIN_KEYS } from "@/lib/player-character";
 import {
   TRAIT_KEYS,
@@ -27,6 +28,12 @@ export function validateCondition(
   if (value.kind === "resourceAtCapacity") {
     if (!isOneOf(value.resource, CARD_RESOURCES)) {
       issues.push({ path: `${path}.resource`, message: "Unknown character resource." });
+    }
+    return;
+  }
+  if (value.kind === "characterCondition") {
+    if (!isPlayerConditionKey(value.condition)) {
+      issues.push({ path: `${path}.condition`, message: "Unknown character condition." });
     }
     return;
   }
@@ -113,6 +120,14 @@ export function validateCondition(
     }
     if (!isFiniteNumber(value.armorSlots) || Number(value.armorSlots) < 0) {
       issues.push({ path: `${path}.armorSlots`, message: "Expected non-negative marked Armor Slots." });
+    }
+    return;
+  }
+  if (value.kind === "cardMode") {
+    for (const field of ["definitionId", "featureId", "stateId", "value"] as const) {
+      if (typeof value[field] !== "string" || value[field] === "") {
+        issues.push({ path: `${path}.${field}`, message: "Expected a non-empty string." });
+      }
     }
     return;
   }

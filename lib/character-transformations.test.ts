@@ -133,8 +133,11 @@ describe("Heritage Transformations", () => {
   it("projects Demigod bonuses and Vampire Fangs from canonical sources", () => {
     const demigod = alwaysCard("transformation.demigod");
     const stats = resolvePlayerCharacterStatsWithCards(character(), [demigod]);
-    expect(stats.attackRolls.value).toBe(1);
-    expect(stats.spellcastRolls.value).toBe(1);
+    // One bonus for every action and reaction roll, never one per roll kind:
+    // a Spellcast attack must not count it twice.
+    expect(stats.actionRolls.value).toBe(1);
+    expect(stats.attackRolls.value).toBe(0);
+    expect(stats.spellcastRolls.value).toBe(0);
     expect(stats.damageRolls.value).toBe(1);
     expect(resolvePlayerCharacterStatsWithCards(character(), []).damageRolls.value).toBe(0);
     const fangs = deriveCardAttackProfiles(character(), [alwaysCard("transformation.vampire")]);

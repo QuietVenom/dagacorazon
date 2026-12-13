@@ -45,6 +45,8 @@ override("class.druid", "hope-evolution", {
     id: "evolution-trait",
     kind: "mode",
     label: "Evolution Trait",
+    // Chosen when entering a Beastform with Evolution, never on the card.
+    control: "beastform",
     options: ["none", "agility", "strength", "finesse", "instinct", "presence", "knowledge"],
     default: "none",
   }],

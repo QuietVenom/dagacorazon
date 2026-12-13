@@ -38,6 +38,13 @@ export type CardStateTransition =
 interface CardStateBase {
   id: string;
   label: string;
+  /**
+   * Where the player changes the state when it is not a control on the card
+   * face: `module` shows its value on the card with one button that opens a
+   * floating module; `beastform` belongs to the Beastform module, which sets
+   * and corrects it, and the card shows nothing for it.
+   */
+  control?: "module" | "beastform";
   transitions?: CardStateTransition[];
 }
 

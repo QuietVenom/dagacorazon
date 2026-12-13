@@ -9,7 +9,6 @@ import {
 } from "../dsl.mjs";
 
 const manualAncestryFeatures = {
-  "ancestry.clank#purposeful-design": "The permanent Experience choice belongs to character creation and the core Experience editor; duplicating it on the card would create competing state.",
   "ancestry.clank#efficient": "Downtime move selection and counting are resolved by the table during a rest.",
   "ancestry.faun#caprine-leap": "Movement permission, obstacles, gaps, and barriers are narrative table facts.",
   "ancestry.firbolg#unshakable": "The player can roll the d6 generically and omit the Stress mark on a 6; no persistent card state changes.",
@@ -51,6 +50,13 @@ override("ancestry.galapa", "shell", {
     { id: "major-threshold", kind: "statModifier", stat: "majorThreshold", operation: "add", value: reference("proficiency") },
     { id: "severe-threshold", kind: "statModifier", stat: "severeThreshold", operation: "add", value: reference("proficiency") },
   ], actions: [],
+});
+// The Builder fixes every starting Experience at +2, so the chosen Experience
+// is the player's mark on this card; the Sheet derives the +1 from it.
+override("ancestry.clank", "purposeful-design", {
+  mechanicalCoverage: "structured",
+  states: [{ id: "experience-bonus", kind: "experienceBonus", label: "Purposeful Design", tiers: [{ count: 1, bonus: 1 }] }],
+  mechanics: [], actions: [],
 });
 override("ancestry.giant", "endurance", { mechanicalCoverage: "structured", states: [], mechanics: [{ id: "max-hp", kind: "statModifier", stat: "maxHp", operation: "add", value: constant(1) }], actions: [] });
 override("ancestry.human", "high-stamina", { mechanicalCoverage: "structured", states: [], mechanics: [{ id: "max-stress", kind: "statModifier", stat: "maxStress", operation: "add", value: constant(1) }], actions: [] });

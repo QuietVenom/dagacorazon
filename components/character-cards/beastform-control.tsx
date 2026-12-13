@@ -18,8 +18,28 @@ import {
   getEligibleBeastforms,
   resolveBeastformSelection,
 } from "@/lib/beastform-catalog";
-import type { BeastformSelection } from "@/lib/beastform-types";
+import {
+  BEASTFORM_FAVORITE_LIMIT,
+  BEASTFORM_FAVORITE_NAME_LENGTH,
+} from "@/lib/beastform-types";
+import type {
+  BeastformContent,
+  BeastformDefinition,
+  BeastformSelection,
+  ResolvedBeastform,
+} from "@/lib/beastform-types";
 import { copy, humanize } from "@/components/character-cards/copy";
+
+const EVOLUTION_TRAITS = [
+  "agility",
+  "strength",
+  "finesse",
+  "instinct",
+  "presence",
+  "knowledge",
+] as const satisfies readonly PlayerTraitKey[];
+const isEvolutionTrait = (value: string): value is PlayerTraitKey =>
+  (EVOLUTION_TRAITS as readonly string[]).includes(value);
 
 const fieldClass =
   "mt-1 min-h-11 w-full rounded-[10px] border border-edge bg-field px-3 text-bone focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright";
@@ -40,8 +60,26 @@ export function BeastformControl({
   onLeave,
   onExecuteAction,
   onRestoreAction,
+  onSaveFavorite,
+  onRemoveFavorite,
+  evolution,
   embedded = false,
 }: {
+  /** Saves the build in the picker under a name, on the character. */
+  onSaveFavorite?: (name: string, selection: BeastformSelection) => void;
+  onRemoveFavorite?: (name: string) => void;
+  /**
+   * The Evolution feature, when this character has it: its official text,
+   * the trait it holds, and the call that corrects that trait. Absent for a
+   * character without the feature (a Druid taken as a second class), who is
+   * not offered the Evolution entry.
+   */
+  evolution?: {
+    name: string;
+    rulesText: string;
+    trait: string;
+    onTraitChange: (trait: string) => void;
+  };
   /** Inside a floating module, which already frames and titles the control. */
   embedded?: boolean;
   language: Language;
@@ -62,8 +100,9 @@ export function BeastformControl({
   const [advantageIds, setAdvantageIds] = useState<string[]>([]);
   const [featureIds, setFeatureIds] = useState<string[]>([]);
   const [entryMode, setEntryMode] = useState<"normal" | "evolution">("normal");
-  const [evolutionTrait, setEvolutionTrait] =
-    useState<PlayerTraitKey>("agility");
+  const [evolutionTrait, setEvolutionTrait] = useState<PlayerTraitKey>(
+    evolution && isEvolutionTrait(evolution.trait) ? evolution.trait : "agility",
+  );
   const active = getActiveBeastform(cards, character);
   const beastformState = cards.find(
     (card) => card.definitionId === "class.druid",
@@ -72,6 +111,9 @@ export function BeastformControl({
     beastformState?.kind === "beastform"
       ? (beastformState.selection?.usedActionIds ?? [])
       : [];
+  const favorites =
+    beastformState?.kind === "beastform" ? (beastformState.favorites ?? []) : [];
+  const [favoriteName, setFavoriteName] = useState("");
   const definition = getBeastformDefinition(definitionId);
   const composition = definition?.composition;
   const sourceLimit =
@@ -140,6 +182,28 @@ export function BeastformControl({
     setAdvantageIds([]);
     setFeatureIds([]);
   };
+  // A saved build the character's Tier no longer reaches cannot be loaded.
+  const savedBuilds = favorites.map((favorite) => {
+    let loadable = true;
+    try {
+      resolveBeastformSelection(favorite.selection, tier);
+    } catch {
+      loadable = false;
+    }
+    return { ...favorite, loadable };
+  });
+  const isLoaded = (saved: BeastformSelection) =>
+    saved.definitionId === definitionId &&
+    saved.sourceDefinitionIds.join() === sourceDefinitionIds.join() &&
+    saved.advantageIds.join() === advantageIds.join() &&
+    saved.featureIds.join() === featureIds.join();
+  const buildName = (favoriteName.trim() || preview?.name || "").slice(
+    0,
+    BEASTFORM_FAVORITE_NAME_LENGTH,
+  );
+  const replaces = favorites.some((item) => item.name === buildName);
+  const favoritesFull =
+    favorites.length >= BEASTFORM_FAVORITE_LIMIT && !replaces;
 
   return (
     <section
@@ -168,6 +232,23 @@ export function BeastformControl({
             {humanize(active.attack.trait)} · {active.attack.damage}{" "}
             {active.attack.damageType}
           </p>
+          {evolution ? (
+            // The trait Evolution raised, set on entry and corrected here.
+            <label className={`mt-3 block ${legendClass}`}>
+              {t(copy.evolutionTrait, language)}
+              <select
+                value={evolution.trait}
+                onChange={(event) => evolution.onTraitChange(event.target.value)}
+                className={`${fieldClass} font-body text-base font-normal normal-case tracking-normal`}
+              >
+                {["none", ...EVOLUTION_TRAITS].map((trait) => (
+                  <option key={trait} value={trait}>
+                    {humanize(trait)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
           {active.advantages.length > 0 ? (
             <p className="mt-2 text-sm text-ash">
               {t(copy.formAdvantages, language)}:{" "}
@@ -236,6 +317,48 @@ export function BeastformControl({
         </div>
       ) : (
         <div className={`grid gap-4 ${embedded ? "" : "mt-3"}`}>
+          {savedBuilds.length > 0 ? (
+            <div role="group" aria-label={t(copy.savedBuilds, language)} data-beastform-favorites>
+              <p className={legendClass}>{t(copy.savedBuilds, language)}</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {savedBuilds.map((favorite) => (
+                  <li
+                    key={favorite.name}
+                    className={`flex items-stretch overflow-hidden rounded-[10px] border ${
+                      isLoaded(favorite.selection)
+                        ? "border-gold bg-gold/10"
+                        : "border-edge bg-field"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      disabled={!favorite.loadable}
+                      aria-pressed={isLoaded(favorite.selection)}
+                      onClick={() => {
+                        setDefinitionId(favorite.selection.definitionId);
+                        setSourceDefinitionIds([...favorite.selection.sourceDefinitionIds]);
+                        setAdvantageIds([...favorite.selection.advantageIds]);
+                        setFeatureIds([...favorite.selection.featureIds]);
+                      }}
+                      className="min-h-11 px-3 text-left text-sm text-bone hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright disabled:cursor-not-allowed disabled:text-ash"
+                    >
+                      {favorite.name}
+                    </button>
+                    {onRemoveFavorite ? (
+                      <button
+                        type="button"
+                        aria-label={t(copy.removeBuild, language).replace("{name}", favorite.name)}
+                        onClick={() => onRemoveFavorite(favorite.name)}
+                        className="min-h-11 min-w-11 border-l border-edge px-2 text-ash hover:bg-gold/10 hover:text-gold-bright focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright"
+                      >
+                        <span aria-hidden="true">×</span>
+                      </button>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <label className={legendClass}>
             {t(copy.beastform, language)}
             <select
@@ -251,6 +374,13 @@ export function BeastformControl({
               ))}
             </select>
           </label>
+          {definition ? (
+            <BeastformDescription
+              language={language}
+              definition={definition}
+              resolved={preview}
+            />
+          ) : null}
           {sourceLimit > 0 ? (
             <fieldset>
               <legend className={legendClass}>
@@ -328,18 +458,31 @@ export function BeastformControl({
                 {t(copy.normalEntry, language)} ·{" "}
                 {1 + (preview?.additionalStress ?? 0)} Stress
               </label>
-              <label className={optionClass}>
-                <input
-                  type="radio"
-                  name="beastform-entry-mode"
-                  checked={entryMode === "evolution"}
-                  onChange={() => setEntryMode("evolution")}
-                />
-                {t(copy.evolution, language)}
-              </label>
+              {evolution ? (
+                <label className={optionClass}>
+                  <input
+                    type="radio"
+                    name="beastform-entry-mode"
+                    checked={entryMode === "evolution"}
+                    onChange={() => setEntryMode("evolution")}
+                  />
+                  {t(copy.evolution, language)}
+                </label>
+              ) : null}
             </div>
           </fieldset>
-          {entryMode === "evolution" ? (
+          {evolution && entryMode === "evolution" ? (
+            <div
+              data-evolution-rule
+              className="rounded-[10px] border border-gold-dim bg-gold/8 px-3 py-2 text-[14.5px] leading-[1.35] text-vellum"
+            >
+              <strong className="block font-display text-[13px] tracking-[0.06em] text-gold">
+                {evolution.name}
+              </strong>
+              {evolution.rulesText}
+            </div>
+          ) : null}
+          {evolution && entryMode === "evolution" ? (
             <label className={legendClass}>
               {t(copy.evolutionTrait, language)}
               <select
@@ -349,16 +492,7 @@ export function BeastformControl({
                 }
                 className={`${fieldClass} font-body text-base font-normal normal-case tracking-normal`}
               >
-                {(
-                  [
-                    "agility",
-                    "strength",
-                    "finesse",
-                    "instinct",
-                    "presence",
-                    "knowledge",
-                  ] satisfies PlayerTraitKey[]
-                ).map((trait) => (
+                {EVOLUTION_TRAITS.map((trait) => (
                   <option key={trait} value={trait}>
                     {humanize(trait)}
                   </option>
@@ -366,12 +500,39 @@ export function BeastformControl({
               </select>
             </label>
           ) : null}
-          {preview ? (
-            <p className="rounded-[10px] border border-edge bg-field px-3 py-2 text-sm text-ash">
-              {preview.name}: {humanize(preview.trait)} +{preview.traitBonus} ·
-              Evasion +{preview.evasionBonus} · {preview.attack.damage}{" "}
-              {preview.attack.damageType}
-            </p>
+          {onSaveFavorite ? (
+            <div className="flex flex-wrap items-end gap-2">
+              <label className={`min-w-0 flex-[1_1_12rem] ${legendClass}`}>
+                {t(copy.buildName, language)}
+                <input
+                  type="text"
+                  value={favoriteName}
+                  maxLength={BEASTFORM_FAVORITE_NAME_LENGTH}
+                  placeholder={preview?.name ?? ""}
+                  onChange={(event) => setFavoriteName(event.target.value)}
+                  className={`${fieldClass} font-body text-base font-normal normal-case tracking-normal`}
+                />
+              </label>
+              <button
+                type="button"
+                disabled={!preview || !buildName || favoritesFull}
+                onClick={() => {
+                  onSaveFavorite(buildName, selection);
+                  setFavoriteName("");
+                }}
+                className={plainActionClass}
+              >
+                {t(replaces ? copy.replaceBuild : copy.saveBuild, language)}
+              </button>
+              {favoritesFull ? (
+                <p className="basis-full text-sm text-ash">
+                  {t(copy.savedBuildsFull, language).replace(
+                    "{count}",
+                    String(BEASTFORM_FAVORITE_LIMIT),
+                  )}
+                </p>
+              ) : null}
+            </div>
           ) : null}
           <button
             type="button"
@@ -379,7 +540,7 @@ export function BeastformControl({
             onClick={() =>
               onEnter(
                 selection,
-                entryMode === "evolution" ? evolutionTrait : undefined,
+                evolution && entryMode === "evolution" ? evolutionTrait : undefined,
               )
             }
             className={actionClass}
@@ -389,6 +550,77 @@ export function BeastformControl({
         </div>
       )}
     </section>
+  );
+}
+
+/**
+ * The option picked in the form list as its Beastform entry reads: examples,
+ * trait and Evasion, attack, advantages, and each feature's official text.
+ * A composed form shows the profile and the parts of what is chosen so far.
+ */
+function BeastformDescription({
+  language,
+  definition,
+  resolved,
+}: {
+  language: Language;
+  definition: BeastformDefinition;
+  resolved?: ResolvedBeastform;
+}) {
+  const content: BeastformContent | undefined = getBeastformContent(definition.id);
+  if (!content) return null;
+  const profile =
+    resolved ??
+    (definition.trait &&
+    definition.traitBonus !== undefined &&
+    definition.evasionBonus !== undefined &&
+    definition.attack
+      ? {
+          trait: definition.trait,
+          traitBonus: definition.traitBonus,
+          evasionBonus: definition.evasionBonus,
+          attack: definition.attack,
+        }
+      : undefined);
+  const composed = definition.composition.kind !== "standard";
+  const advantages = resolved?.advantages ?? content.advantages;
+  const chosenFeatures = composed ? (resolved?.features ?? []) : [];
+  return (
+    <div
+      data-beastform-description
+      className="grid gap-1.5 rounded-[10px] border border-edge bg-field px-3 py-2.5 text-[14.5px] leading-[1.35] text-vellum"
+    >
+      {content.examples.length > 0 ? (
+        <p className="italic text-ash">
+          ({content.examples.join(", ")}
+          {/* Creature examples are open-ended; an evolved form names its source Tier. */}
+          {definition.composition.kind === "evolved" ? "" : ", etc."})
+        </p>
+      ) : null}
+      {profile ? (
+        <>
+          <p className="text-bone">
+            {humanize(profile.trait)} +{profile.traitBonus} |{" "}
+            {t(copy.companionEvasion, language)} +{profile.evasionBonus}
+          </p>
+          <p className="text-bone">
+            {humanize(profile.attack.trait)} {profile.attack.range}{" "}
+            {profile.attack.damage} {profile.attack.damageType === "Physical" ? "phy" : profile.attack.damageType}
+          </p>
+        </>
+      ) : null}
+      {advantages.length > 0 ? (
+        <p>
+          <strong className="text-gold">{t(copy.gainAdvantageOn, language)}:</strong>{" "}
+          {advantages.map((item) => item.label).join(", ")}
+        </p>
+      ) : null}
+      {[...content.features, ...chosenFeatures].map((feature) => (
+        <p key={feature.id} className="whitespace-pre-line">
+          <strong className="text-gold">{feature.name}:</strong> {feature.rulesText}
+        </p>
+      ))}
+    </div>
   );
 }
 

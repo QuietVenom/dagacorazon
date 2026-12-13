@@ -20,12 +20,15 @@ import {
   requirementStatus,
   selectedFoundationDefinitions,
 } from "@/lib/player-character-assessment";
+import { HOPE_SLOTS } from "@/lib/player-scars";
 import {
   PLAYER_STAT_KEYS,
   type PlayerStatKey,
 } from "@/lib/player-stat";
 import {
   PLAYER_CAPACITY_MAXIMUM,
+  type PlayerBaseStatPart,
+  type PlayerBaseStatParts,
   type PlayerBaseStats,
   type PlayerCharacterSheet,
   type PlayerDomain,
@@ -97,7 +100,13 @@ function completeAdvancementModifiers(
   evasion: number;
   proficiency: number;
   experiences: Record<string, number>;
+  /** Each completed advancement as a part of the base value it raises. */
+  parts: PlayerBaseStatParts;
 } {
+  const parts: PlayerBaseStatParts = {};
+  const raised = (stat: PlayerStatKey, level: number) => {
+    (parts[stat] ??= []).push({ kind: "level", level, value: 1 });
+  };
   const result = {
     traits: {} as Partial<Record<PlayerTraitKey, number>>,
     maxHp: 0,
@@ -105,6 +114,7 @@ function completeAdvancementModifiers(
     evasion: 0,
     proficiency: 0,
     experiences: {} as Record<string, number>,
+    parts,
   };
   for (const entry of record.progression.levels) {
     entry.advancements.forEach((selection, index) => {
@@ -119,16 +129,23 @@ function completeAdvancementModifiers(
       }
       if (selection.kind === "traits") {
         for (const trait of selection.traits) {
-          if (trait) result.traits[trait] = (result.traits[trait] ?? 0) + 1;
+          if (trait) {
+            result.traits[trait] = (result.traits[trait] ?? 0) + 1;
+            raised(trait, entry.level);
+          }
         }
       } else if (selection.kind === "hitPoints") {
         result.maxHp += 1;
+        raised("maxHp", entry.level);
       } else if (selection.kind === "stress") {
         result.maxStress += 1;
+        raised("maxStress", entry.level);
       } else if (selection.kind === "evasion") {
         result.evasion += 1;
+        raised("evasion", entry.level);
       } else if (selection.kind === "proficiency") {
         result.proficiency += 1;
+        raised("proficiency", entry.level);
       } else if (selection.kind === "experiences") {
         for (const experienceId of selection.experienceIds) {
           if (experienceId) {
@@ -142,8 +159,86 @@ function completeAdvancementModifiers(
   return result;
 }
 
+/** Stress slots of every character before advancements. */
+const STARTING_STRESS_SLOTS = 6;
+
+const TRAIT_KEYS: readonly PlayerTraitKey[] = [
+  "agility",
+  "strength",
+  "finesse",
+  "instinct",
+  "presence",
+  "knowledge",
+];
+
+/** Levels whose achievement raises Proficiency for every character. */
+const PROFICIENCY_ACHIEVEMENT_LEVELS = [2, 5, 8];
+
 function automaticProficiency(level: number): number {
-  return 1 + [2, 5, 8].filter((achievement) => level >= achievement).length;
+  return (
+    1 +
+    PROFICIENCY_ACHIEVEMENT_LEVELS.filter((achievement) => level >= achievement)
+      .length
+  );
+}
+
+/**
+ * The parts of every base value with more than one source, in reading
+ * order: the starting value, then each level that raised it, then scars.
+ */
+export function projectBaseStatParts(
+  record: PlayerCharacterRecord,
+  assessment: PlayerCharacterAssessment,
+): PlayerBaseStatParts {
+  const advancements = completeAdvancementModifiers(record, assessment).parts;
+  const classDefinition = cardDefinitionFor(
+    record,
+    record.creation.classCardInstanceId,
+  );
+  const selectedClass =
+    classDefinition?.family === "class" ? classDefinition : undefined;
+  const byLevel = (stat: PlayerStatKey, extra: PlayerBaseStatPart[] = []) =>
+    [...extra, ...(advancements[stat] ?? [])].sort(
+      (a, b) => (a.level ?? 0) - (b.level ?? 0),
+    );
+  const parts: PlayerBaseStatParts = {
+    maxStress: [
+      { kind: "start", value: STARTING_STRESS_SLOTS },
+      ...byLevel("maxStress"),
+    ],
+    maxHope: [
+      { kind: "start", value: HOPE_SLOTS },
+      ...(record.scars > 0
+        ? [{ kind: "scars" as const, value: -record.scars }]
+        : []),
+    ],
+    proficiency: [
+      { kind: "start", value: 1 },
+      ...byLevel(
+        "proficiency",
+        PROFICIENCY_ACHIEVEMENT_LEVELS.filter(
+          (level) => record.level >= level,
+        ).map((level) => ({ kind: "level" as const, level, value: 1 })),
+      ),
+    ],
+  };
+  if (selectedClass) {
+    parts.evasion = [
+      { kind: "class", value: selectedClass.startingEvasion },
+      ...byLevel("evasion"),
+    ];
+    parts.maxHp = [
+      { kind: "class", value: selectedClass.startingHitPoints },
+      ...byLevel("maxHp"),
+    ];
+  }
+  for (const trait of TRAIT_KEYS) {
+    const value = record.creation.traits[trait];
+    if (value !== null) {
+      parts[trait] = [{ kind: "creation", value }, ...byLevel(trait)];
+    }
+  }
+  return parts;
 }
 
 function resolveEquipment(
@@ -160,11 +255,20 @@ function resolveEquipment(
             ...(getEquipment(reference.definitionId, language) ?? {}),
             id: reference.id,
             equippedSlot: reference.equippedSlot,
+            // Only switches the item still declares count.
+            switchesOn: (reference.switchesOn ?? []).filter((id) =>
+              definition.effects.some(
+                (effect) => effect.kind === "switch" && effect.id === id,
+              ),
+            ),
           },
         ]
       : [];
   });
 }
+
+/** The inventory category of a custom object; the Sheet localizes it. */
+export const CUSTOM_OBJECT_CATEGORY = "Custom object";
 
 function resolveInventory(record: PlayerCharacterRecord, equipment: readonly PlayerEquipmentItem[], language: ResourceLanguage): PlayerInventoryEntry[] {
   const entries: PlayerInventoryEntry[] = record.startingSupplyIds.map((id) => ({
@@ -190,6 +294,9 @@ function resolveInventory(record: PlayerCharacterRecord, equipment: readonly Pla
   for (const item of equipment) {
     entries.push({ id: item.id, name: item.name, category: item.category, description: item.description, features: item.features, equipmentInstanceId: item.id, equippedSlot: item.equippedSlot });
   }
+  for (const object of record.customObjects) {
+    entries.push({ id: object.id, name: object.name, category: CUSTOM_OBJECT_CATEGORY, description: object.description || undefined, features: [], customObjectId: object.id });
+  }
   return entries;
 }
 
@@ -206,10 +313,10 @@ function projectStats(
     classDefinition?.family === "class" ? classDefinition : undefined;
   const advancements = completeAdvancementModifiers(record, assessment);
   const initialTraits = record.creation.traits;
-  const hasSelectedArmor = record.creation.equipment.armorId !== null;
-  const armor = hasSelectedArmor
-    ? equipment.find((item) => item.id === record.creation.equipment.armorId)
-    : undefined;
+  // The armor in the armor slot gives the base values. With the slot empty
+  // the character is unarmored, once the starting armor has been chosen.
+  const armor = equipment.find((item) => item.equippedSlot === "armor");
+  const armorChosen = record.creation.equipment.armorId !== null;
   const thresholds = armor?.baseThresholds
     ?.split("/")
     .map((part) => Number(part.trim()));
@@ -223,12 +330,16 @@ function projectStats(
   ) as PlayerCharacterProjectedStats;
   values.level = available(record.level);
   values.maxStress = available(
-    Math.min(PLAYER_CAPACITY_MAXIMUM, 6 + advancements.maxStress),
+    Math.min(
+      PLAYER_CAPACITY_MAXIMUM,
+      STARTING_STRESS_SLOTS + advancements.maxStress,
+    ),
   );
-  values.maxHope = available(6);
+  values.maxHope = available(Math.max(0, HOPE_SLOTS - record.scars));
   values.proficiency = available(
     automaticProficiency(record.level) + advancements.proficiency,
   );
+  values.actionRolls = available(0);
   values.attackRolls = available(0);
   values.spellcastRolls = available(0);
   values.damageRolls = available(0);
@@ -262,7 +373,13 @@ function projectStats(
       )
     : unavailable("missing-class");
 
-  if (!hasSelectedArmor || !armor) {
+  if (!armor && armorChosen) {
+    // Unarmored (SRD, "Armor").
+    values.armorScore = available(0);
+    values.armorSlots = available(0);
+    values.majorThreshold = available(record.level);
+    values.severeThreshold = available(record.level * 2);
+  } else if (!armor) {
     values.armorScore = unavailable("missing-equipment");
     values.armorSlots = unavailable("missing-equipment");
     values.majorThreshold = unavailable("missing-equipment");
@@ -781,9 +898,12 @@ export function projectPlayerCharacterRecord(
         ? { recommendedSpellcastSourceId }
         : {}),
       baseStats,
+      baseStatParts: projectBaseStatParts(record, assessment),
       unavailableStats,
       modifiers,
+      scars: record.scars,
       marked: { ...record.marked },
+      conditions: [...record.conditions],
       equipment,
       inventory,
       gold: { ...record.gold },

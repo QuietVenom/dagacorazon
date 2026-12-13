@@ -161,7 +161,14 @@ export const manifest = {
       actions: [manualAction("mark-stress", [{ mechanicId: "mark-stress", role: "cost" }])],
     }) },
     { cardId: "domain.midnight.vanishing-dodge", featureId: "main", build: ({ constant, manualAction }) => spendHope(constant, manualAction) },
-    { cardId: "domain.midnight.shadowhunter", featureId: "main", build: ({ manualFeature }) => manualFeature("Low light, darkness, contextual advantage, and whether the card's condition applies are table judgments.") },
+    // Whether the character is in low light is a table judgment, so the switch
+    // is the player's alone; the advantage on attack rolls stays in the text.
+    { cardId: "domain.midnight.shadowhunter", featureId: "main", build: ({ constant, toggleCondition }) => ({
+      mechanicalCoverage: "partial",
+      states: [{ id: "in-shadow", kind: "toggle", label: "Low Light or Darkness", default: false }],
+      mechanics: [{ id: "evasion-bonus", kind: "statModifier", stat: "evasion", operation: "add", value: constant(1), condition: toggleCondition("in-shadow") }],
+      actions: [],
+    }) },
     {
       cardId: "domain.midnight.spellcharge", featureId: "main",
       build: ({ constant, reference, manualAction, input }) => ({

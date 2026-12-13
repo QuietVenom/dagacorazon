@@ -15,7 +15,7 @@ import type {
 } from "@/lib/card-types";
 import type { PlayerCharacterSheet } from "@/lib/player-character";
 import { copy, humanize } from "@/components/character-cards/copy";
-import { switchPositions } from "@/lib/card-switches";
+import { switchPositions, type FeatureOptionChoice } from "@/lib/card-switches";
 import { TraitsNeededNotice } from "@/components/character-cards/controls";
 
 /** A state on a card: a full-width box in the card's readout style. */
@@ -316,6 +316,8 @@ export function CardStateControl({
   readOnly,
   longRestWindowOpen,
   activation,
+  optionChoice,
+  optionActivation,
   showUseLabel,
   showUsePeriod,
   onChange,
@@ -335,6 +337,13 @@ export function CardStateControl({
    * text, why it cannot run now, and the call that runs it.
    */
   activation?: { cost?: string; disabledReason?: string; onActivate: () => void };
+  /** Set when the state is offered as check boxes in place of its buttons. */
+  optionChoice?: FeatureOptionChoice;
+  /** For a state shown as check boxes: the same, by option that runs an action. */
+  optionActivation?: Record<
+    string,
+    { cost?: string; disabledReason?: string; onActivate: () => void }
+  >;
   /** For a limited use: name it beside its window (a card with several). */
   showUseLabel?: boolean;
   /** For a limited use: off when the card states the shared window once. */
@@ -489,6 +498,96 @@ export function CardStateControl({
         {blocked ? (
           <p id={reasonId} className="px-1 text-sm text-ash">
             {blocked}
+          </p>
+        ) : null}
+      </div>
+    );
+  }
+  const choice = optionChoice
+    ? {
+        empty: optionChoice.empty,
+        options: optionChoice.options.map((option) => option.value),
+      }
+    : undefined;
+  if (choice && state.kind === "mode" && value.kind === "mode") {
+    // One row of check boxes: one stays on, another replaces it, and the one
+    // that is on clears the choice when the state has an empty position.
+    const costs = choice.options.map(
+      (option) => optionActivation?.[option]?.cost,
+    );
+    const sharedCost =
+      costs[0] !== undefined && costs.every((cost) => cost === costs[0])
+        ? costs[0]
+        : undefined;
+    const reasons = [
+      ...new Set(
+        choice.options.flatMap((option) =>
+          option !== value.value && optionActivation?.[option]?.disabledReason
+            ? [optionActivation[option].disabledReason as string]
+            : [],
+        ),
+      ),
+    ];
+    const reasonId = `${source.id}-${feature.id}-${state.id}-option-reason`;
+    return (
+      <div
+        role="group"
+        aria-label={state.label}
+        data-card-options={state.id}
+        className={`${boxClass} flex flex-[1_1_100%] flex-col gap-1.5 px-3 py-2`}
+      >
+        <span>
+          {state.label}
+          {sharedCost ? <span className="text-gold"> · {sharedCost}</span> : null}
+        </span>
+        <div className="grid grid-cols-2 gap-1.5">
+          {choice.options.map((option) => {
+            const selected = value.value === option;
+            const run = optionActivation?.[option];
+            const blocked = !selected ? run?.disabledReason : undefined;
+            const fixed = selected && choice.empty === undefined;
+            return (
+              <button
+                key={option}
+                type="button"
+                role="checkbox"
+                aria-checked={selected}
+                aria-disabled={blocked ? true : undefined}
+                aria-describedby={blocked ? reasonId : undefined}
+                data-card-option={option}
+                onClick={() => {
+                  if (blocked || fixed) return;
+                  if (selected) onChange("set", choice.empty as string);
+                  else if (run) run.onActivate();
+                  else onChange("set", option);
+                }}
+                className={`flex min-h-9 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-sm pointer-coarse:min-h-11 hover:border-gold-dim focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright aria-disabled:opacity-40 aria-disabled:hover:border-edge ${
+                  selected
+                    ? "border-gold bg-gold/10 text-gold-bright"
+                    : "border-edge text-bone"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`grid size-3.5 flex-none place-items-center rounded-[3px] border text-[10px] leading-none ${
+                    selected ? "border-gold bg-gold text-ink" : "border-gold-dim"
+                  }`}
+                >
+                  {selected ? "✓" : ""}
+                </span>
+                <span className="whitespace-nowrap">
+                  {humanize(option)}
+                  {!selected && run?.cost && !sharedCost ? (
+                    <span className="text-gold"> · {run.cost}</span>
+                  ) : null}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {reasons.length > 0 ? (
+          <p id={reasonId} className="text-sm text-ash">
+            {reasons.join(" ")}
           </p>
         ) : null}
       </div>

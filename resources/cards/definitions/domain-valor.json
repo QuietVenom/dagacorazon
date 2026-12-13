@@ -53,14 +53,23 @@
               "stat": "majorThreshold",
               "operation": "set",
               "value": {
-                "kind": "table",
-                "source": "tier",
-                "values": {
-                  "1": 9,
-                  "2": 11,
-                  "3": 13,
-                  "4": 15
-                }
+                "kind": "sum",
+                "terms": [
+                  {
+                    "kind": "table",
+                    "source": "tier",
+                    "values": {
+                      "1": 9,
+                      "2": 11,
+                      "3": 13,
+                      "4": 15
+                    }
+                  },
+                  {
+                    "kind": "reference",
+                    "source": "level"
+                  }
+                ]
               },
               "condition": {
                 "kind": "armorUnequipped"
@@ -72,14 +81,23 @@
               "stat": "severeThreshold",
               "operation": "set",
               "value": {
-                "kind": "table",
-                "source": "tier",
-                "values": {
-                  "1": 19,
-                  "2": 24,
-                  "3": 31,
-                  "4": 38
-                }
+                "kind": "sum",
+                "terms": [
+                  {
+                    "kind": "table",
+                    "source": "tier",
+                    "values": {
+                      "1": 19,
+                      "2": 24,
+                      "3": 31,
+                      "4": 38
+                    }
+                  },
+                  {
+                    "kind": "reference",
+                    "source": "level"
+                  }
+                ]
               },
               "condition": {
                 "kind": "armorUnequipped"

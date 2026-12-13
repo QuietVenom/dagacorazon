@@ -15,7 +15,7 @@ import { ManageDomainLoadoutButton } from "@/components/domain-loadout/manager";
 import { Fragment, useId, useMemo, useRef, useState } from "react";
 import { BeastformControl } from "@/components/character-cards/beastform-control";
 import { CharacterCardArticle } from "@/components/character-cards/card-article";
-import { copy } from "@/components/character-cards/copy";
+import { copy, humanize } from "@/components/character-cards/copy";
 import { RangerCompanionPanel } from "@/components/character-cards/ranger-companion-panel";
 import {
   SHEET_VAULT_SLOT_ID,
@@ -162,6 +162,28 @@ export function CharacterCardsWorkspace({
           />
   );
 
+  // The feature whose trait the Beastform module sets (Evolution), when the
+  // character has it. A second class does not bring its Hope Feature.
+  const evolution = (() => {
+    for (const [index, instance] of cards.entries()) {
+      const card = resolvedCards[index];
+      for (const feature of card?.features ?? []) {
+        const state = feature.states.find((item) => item.control === "beastform");
+        if (!state) continue;
+        const content = card.content.features.find((item) => item.id === feature.id);
+        const held = instance.states[`${feature.id}.${state.id}`];
+        return {
+          name: content?.name ?? feature.id,
+          rulesText: content?.rulesText ?? "",
+          trait: held?.kind === "mode" ? held.value : "none",
+          onTraitChange: (trait: string) =>
+            commands.changeState(instance.id, feature.id, state.id, "set", trait),
+        };
+      }
+    }
+    return undefined;
+  })();
+
   if (compact) {
     const druid = cards.some((card) => card.definitionId === "class.druid");
     const beastformButtonClass =
@@ -181,6 +203,10 @@ export function CharacterCardsWorkspace({
         <CardStateBox
           label={`${t(copy.beastform, language)}: ${
             activeForm ? activeForm.name : t(copy.noForm, language)
+          }${
+            activeForm && evolution && evolution.trait !== "none"
+              ? ` · ${evolution.name}: ${humanize(evolution.trait)}`
+              : ""
           }`}
         >
           {activeForm ? (
@@ -566,6 +592,9 @@ export function CharacterCardsWorkspace({
               onLeave={beastform.leave}
               onExecuteAction={beastform.executeAction}
               onRestoreAction={beastform.restoreAction}
+              onSaveFavorite={beastform.saveFavorite}
+              onRemoveFavorite={beastform.removeFavorite}
+              evolution={evolution}
             />
           </FloatingModule>
         ) : null}
@@ -608,6 +637,9 @@ export function CharacterCardsWorkspace({
           onLeave={beastform.leave}
           onExecuteAction={beastform.executeAction}
           onRestoreAction={beastform.restoreAction}
+          onSaveFavorite={beastform.saveFavorite}
+          onRemoveFavorite={beastform.removeFavorite}
+          evolution={evolution}
         />
       ) : null}
 

@@ -325,25 +325,52 @@ function completeHomebrewVault(
   return { ...value, cards, homebrew: { ...value.homebrew, vault } };
 }
 
+/**
+ * Version 16 adds the character's own conditions, none set. Nothing else
+ * changes.
+ */
+export function upgradePlayerCharacterRecordV15(value: unknown): unknown {
+  if (!isRecord(value) || value.schemaVersion !== 15) return value;
+  return { ...structuredClone(value), schemaVersion: 16, conditions: [] };
+}
+
+/**
+ * Version 17 adds the scars count, none marked. Nothing else changes.
+ */
+export function upgradePlayerCharacterRecordV16(value: unknown): unknown {
+  if (!isRecord(value) || value.schemaVersion !== 16) return value;
+  return { ...structuredClone(value), schemaVersion: 17, scars: 0 };
+}
+
+/**
+ * Version 18 adds the list of custom objects, empty. Nothing else changes.
+ */
+export function upgradePlayerCharacterRecordV17(value: unknown): unknown {
+  if (!isRecord(value) || value.schemaVersion !== 17) return value;
+  return { ...structuredClone(value), schemaVersion: 18, customObjects: [] };
+}
+
 function upgradeRecordSchema(
   value: unknown,
   createIdentifier: () => string = createId,
 ): unknown {
-  return upgradePlayerCharacterRecordV14(upgradePlayerCharacterRecordV13(upgradePlayerCharacterRecordV12(upgradePlayerCharacterRecordV11(upgradePlayerCharacterRecordV10(upgradePlayerCharacterRecordV9(upgradePlayerCharacterRecordV8(upgradePlayerCharacterRecordV7(upgradePlayerCharacterRecordV6(upgradePlayerCharacterRecordV5(
+  return upgradePlayerCharacterRecordV17(upgradePlayerCharacterRecordV16(upgradePlayerCharacterRecordV15(upgradePlayerCharacterRecordV14(upgradePlayerCharacterRecordV13(upgradePlayerCharacterRecordV12(upgradePlayerCharacterRecordV11(upgradePlayerCharacterRecordV10(upgradePlayerCharacterRecordV9(upgradePlayerCharacterRecordV8(upgradePlayerCharacterRecordV7(upgradePlayerCharacterRecordV6(upgradePlayerCharacterRecordV5(
     upgradePlayerCharacterRecordV4(
       upgradePlayerCharacterRecordV3(value, createIdentifier),
       createIdentifier,
     ),
-  ))))))))));
+  )))))))))))));
 }
 
 /**
  * A card definition can gain a state after a character was saved (a new use
- * mark, a new toggle). The saved card then simply lacks it: add it at its
- * initial value. Nothing the player marked is touched, and a state whose
- * stored value is wrong is still left for validation to report.
+ * mark, a new toggle) or stop declaring one (a toggle that became a shared
+ * condition). The saved card then lacks the first and still holds the second:
+ * add the missing one at its initial value and drop the retired one, which
+ * nothing reads any more. No other mark is touched, and a state whose stored
+ * value is wrong is still left for validation to report.
  */
-function addMissingCardStates(value: unknown): unknown {
+function reconcileCardStates(value: unknown): unknown {
   if (!isRecord(value)) return value;
   let changed = false;
   const complete = (cards: unknown): unknown => {
@@ -363,17 +390,21 @@ function addMissingCardStates(value: unknown): unknown {
         return card;
       }
       const missing: Record<string, unknown> = {};
+      const declared = new Set<string>();
       for (const { feature } of features) {
         for (const state of feature.states) {
           const key = cardStateKey(feature.id, state.id);
+          declared.add(key);
           if (card.states[key] === undefined) {
             missing[key] = initialStateValue(state);
           }
         }
       }
-      if (Object.keys(missing).length === 0) return card;
+      const kept = Object.entries(card.states).filter(([key]) => declared.has(key));
+      const retired = kept.length !== Object.keys(card.states).length;
+      if (Object.keys(missing).length === 0 && !retired) return card;
       changed = true;
-      return { ...card, states: { ...card.states, ...missing } };
+      return { ...card, states: { ...Object.fromEntries(kept), ...missing } };
     });
   };
   const cards = complete(value.cards);
@@ -395,13 +426,13 @@ function addMissingCardStates(value: unknown): unknown {
 
 /**
  * Brings any supported saved record up to date: the schema upgrades, then the
- * states its cards have gained since it was written.
+ * states its cards have gained or stopped declaring since it was written.
  */
 export function upgradePlayerCharacterRecord(
   value: unknown,
   createIdentifier: () => string = createId,
 ): unknown {
-  return addMissingCardStates(
+  return reconcileCardStates(
     completeHomebrewVault(
       upgradeRecordSchema(value, createIdentifier),
       createIdentifier,

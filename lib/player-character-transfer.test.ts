@@ -170,9 +170,10 @@ describe("repair report on load", () => {
       }),
       context,
     );
+    // A state no card declares is dropped by the upgrade, without a report:
+    // it is what a retired state of an older version looks like.
     expect(plan.report.map((entry) => [entry.kind, entry.path])).toEqual([
       ["card-state-reset", `cards.${index}.states.${key}`],
-      ["card-state-reset", `cards.${index}.states.ghost.state`],
     ]);
     expect(plan.record.cards[index].states).toEqual(base.cards[index].states);
   });

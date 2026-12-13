@@ -637,11 +637,44 @@
       "features": [
         {
           "id": "elemental-dominion",
-          "mechanicalCoverage": "manual",
+          "mechanicalCoverage": "partial",
           "states": [],
-          "mechanics": [],
-          "actions": [],
-          "manualReason": "Its benefits depend on the Channeling element owned by the Foundation card and on dice the player rolls; the player applies them while Channeling."
+          "mechanics": [
+            {
+              "id": "air-evasion",
+              "kind": "statModifier",
+              "stat": "evasion",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "cardMode",
+                "definitionId": "subclass.druid.warden-of-the-elements.foundation",
+                "featureId": "elemental-incarnation",
+                "stateId": "channeling",
+                "value": "air"
+              }
+            },
+            {
+              "id": "fire-damage-proficiency",
+              "kind": "damageProficiencyModifier",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "cardMode",
+                "definitionId": "subclass.druid.warden-of-the-elements.foundation",
+                "featureId": "elemental-incarnation",
+                "stateId": "channeling",
+                "value": "fire"
+              }
+            }
+          ],
+          "actions": []
         }
       ]
     },
@@ -1713,49 +1746,24 @@
         {
           "id": "adrenaline",
           "mechanicalCoverage": "partial",
-          "states": [
-            {
-              "id": "vulnerable",
-              "kind": "toggle",
-              "label": "Vulnerable",
-              "default": false
-            }
-          ],
+          "states": [],
           "mechanics": [
             {
               "id": "damage-bonus",
-              "kind": "rollModifier",
-              "rollType": "damage",
+              "kind": "statModifier",
+              "stat": "damageRolls",
               "operation": "add",
               "value": {
                 "kind": "reference",
                 "source": "level"
               },
-              "appliesTo": "triggeringRoll",
               "condition": {
-                "kind": "toggle",
-                "stateId": "vulnerable",
-                "value": true
+                "kind": "characterCondition",
+                "condition": "vulnerable"
               }
             }
           ],
-          "actions": [
-            {
-              "id": "adrenaline-damage-bonus",
-              "trigger": {
-                "kind": "roll",
-                "rollType": "damage",
-                "timing": "unresolved"
-              },
-              "selections": [],
-              "steps": [
-                {
-                  "mechanicId": "damage-bonus",
-                  "role": "effect"
-                }
-              ]
-            }
-          ]
+          "actions": []
         }
       ]
     },
@@ -2572,6 +2580,7 @@
               "id": "first-benefit",
               "kind": "mode",
               "label": "First benefit",
+              "control": "module",
               "options": [
                 "none",
                 "severe-threshold",
@@ -2596,6 +2605,7 @@
               "id": "second-benefit",
               "kind": "mode",
               "label": "Second benefit",
+              "control": "module",
               "options": [
                 "none",
                 "severe-threshold",

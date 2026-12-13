@@ -992,6 +992,17 @@
     "features": [
       "**Vinculado:** Gana una bonificación a tus tiradas de daño igual a tu nivel."
     ],
-    "description": "Tier 4 · Atributo: Conocimiento · Rango: Muy lejos · Daño: d6+9 mágico · Carga: Dos manos"
+    "description": "Tier 4 · Atributo: Conocimiento · Rango: Muy lejos · Daño: d6+9 mágico · Carga: Dos manos",
+    "effects": [
+      {
+        "id": "bonded-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "self",
+        "valueStat": "level"
+      }
+    ]
   }
 ]

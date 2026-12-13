@@ -112,6 +112,7 @@ export function deriveCardAttackProfiles(
             attackBonus:
               stats[trait].value +
               stats.attackRolls.value +
+              stats.actionRolls.value +
               (profile.trait === "spellcast"
                 ? stats.spellcastRolls.value
                 : 0),

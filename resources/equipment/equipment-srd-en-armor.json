@@ -346,6 +346,16 @@
     "baseScore": "4",
     "features": [
       "**Reinforced:** When you mark your last Armor Slot, increase your damage thresholds by +2 until you clear at least 1 Armor Slot."
+    ],
+    "effects": [
+      {
+        "id": "reinforced",
+        "kind": "switch",
+        "turnsOn": { "resource": "armorSlots", "event": "full" },
+        "turnsOff": { "resource": "armorSlots", "event": "cleared" }
+      },
+      { "id": "reinforced-major", "kind": "stat", "stat": "majorThreshold", "operation": "add", "value": 2, "scope": "character", "whileSwitch": "reinforced" },
+      { "id": "reinforced-severe", "kind": "stat", "stat": "severeThreshold", "operation": "add", "value": 2, "scope": "character", "whileSwitch": "reinforced" }
     ]
   },
   {

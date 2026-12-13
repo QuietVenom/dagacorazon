@@ -1,7 +1,7 @@
 "use client";
 
 import { InventorySection } from "@/components/player-character-sheet/inventory-section";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { EquipmentEffect } from "@/lib/equipment-effects";
 import {
   resolvePlayerCharacterStats,
@@ -11,7 +11,19 @@ import {
   getActiveBeastform,
   resolvePlayerCharacterStatsWithCards,
 } from "@/lib/card-runtime";
-import { applyPlayerResourceChange } from "@/lib/player-resource";
+import {
+  applyPlayerResourceChange,
+  getPlayerResourceError,
+} from "@/lib/player-resource";
+import { requestCardRoll, requestCardRollBonus } from "@/lib/card-roll-bridge";
+import { sheetExperienceRoll } from "@/lib/sheet-rolls";
+import {
+  BreakdownControl,
+  BreakdownProvider,
+} from "@/components/player-character-sheet/breakdown-module";
+import { clampScars } from "@/lib/player-scars";
+import type { PlayerConditionKey } from "@/lib/player-conditions";
+import { cardActionErrorText } from "@/lib/card-ui";
 import { t } from "@/lib/i18n-core";
 import {
   ActionModule,
@@ -67,18 +79,32 @@ export function PlayerCharacterSheet({
   editHref,
   onCharacterChange,
   onStartingSupplyRemove,
+  inventoryManagement,
   onGoldChange,
 }: PlayerCharacterSheetProps) {
   const [localEquipment, setLocalEquipment] = useState(character.equipment);
   const [localMarked, setLocalMarked] = useState(character.marked);
+  const [localConditions, setLocalConditions] = useState(character.conditions ?? []);
+  const [localScars, setLocalScars] = useState(character.scars ?? 0);
   const [equipmentError, setEquipmentError] = useState<string | null>(null);
   const controlled = onCharacterChange !== undefined;
   const equipment = controlled ? character.equipment : localEquipment;
   const marked = controlled ? character.marked : localMarked;
+  const controlledConditions = character.conditions;
   const currentCharacter = useMemo(
-    () => ({ ...character, equipment, marked }),
-    [character, equipment, marked],
+    () => ({
+      ...character,
+      equipment,
+      marked,
+      conditions: controlled ? (controlledConditions ?? []) : localConditions,
+      scars: controlled ? (character.scars ?? 0) : localScars,
+    }),
+    [character, equipment, marked, controlled, controlledConditions, localConditions, localScars],
   );
+  const changeConditions = (next: PlayerConditionKey[]) => {
+    if (onCharacterChange) onCharacterChange({ ...currentCharacter, conditions: next });
+    else setLocalConditions(next);
+  };
   const stats = useMemo(
     () =>
       cards.length > 0
@@ -86,6 +112,25 @@ export function PlayerCharacterSheet({
         : resolvePlayerCharacterStats(currentCharacter),
     [cards, currentCharacter],
   );
+  /** A scar crosses out a Hope slot: Hope held in that slot is lost. */
+  const changeScars = (next: number) => {
+    const scars = clampScars(next);
+    const lost = scars - currentCharacter.scars;
+    const hope = Math.min(
+      marked.hope,
+      Math.max(0, stats.maxHope.value - Math.max(0, lost)),
+    );
+    if (onCharacterChange) {
+      onCharacterChange({
+        ...currentCharacter,
+        scars,
+        marked: { ...marked, hope },
+      });
+    } else {
+      setLocalScars(scars);
+      setLocalMarked({ ...marked, hope });
+    }
+  };
   const activeWeapons = equipment.filter(
     (item) =>
       item.equippedSlot === "primary" || item.equippedSlot === "secondary",
@@ -138,6 +183,18 @@ export function PlayerCharacterSheet({
       ),
     );
   };
+  const changeItemSwitch = (
+    item: PlayerEquipmentItem,
+    switchId: string,
+    on: boolean,
+  ) =>
+    updateEquipment((current) =>
+      current.map((candidate) => {
+        if (candidate.id !== item.id) return candidate;
+        const others = (candidate.switchesOn ?? []).filter((id) => id !== switchId);
+        return { ...candidate, switchesOn: on ? [...others, switchId] : others };
+      }),
+    );
   const activateResource = (
     effect: Extract<EquipmentEffect, { kind: "resource" }>,
   ) => {
@@ -150,6 +207,31 @@ export function PlayerCharacterSheet({
     );
     if (onCharacterChange) onCharacterChange(next);
     else setLocalMarked(next.marked);
+  };
+  const hopeAvailable =
+    getPlayerResourceError(currentCharacter, "hope", "spend", 1, stats) === undefined;
+  /** Spends the Hope an Experience costs and adds it to the prepared roll. */
+  const applyExperience = (
+    experience: (typeof currentCharacter)["experiences"][number],
+  ) => {
+    const error = getPlayerResourceError(currentCharacter, "hope", "spend", 1, stats);
+    if (error) {
+      setEquipmentError(cardActionErrorText(error, language));
+      return;
+    }
+    setEquipmentError(null);
+    const next = applyPlayerResourceChange(currentCharacter, "hope", "spend", 1, stats);
+    if (onCharacterChange) onCharacterChange(next);
+    else setLocalMarked(next.marked);
+    const bonus = {
+      id: experience.id,
+      label: experience.name,
+      value: experience.modifier,
+    };
+    requestCardRollBonus({
+      bonus,
+      fallback: sheetExperienceRoll({ characterId: currentCharacter.id, bonus }),
+    });
   };
   const changeVital = (
     resource: PlayerResource,
@@ -179,8 +261,8 @@ export function PlayerCharacterSheet({
     ...(narrow ? (["action"] as const) : []),
     "cards",
     "inventory",
-    "details",
     "vault",
+    "details",
     ...(hasCompanion ? (["companion"] as const) : []),
   ];
   // A tab picked here wins until the URL names a different one.
@@ -240,7 +322,13 @@ export function PlayerCharacterSheet({
     </details>
   );
   const traits = (
-    <TraitsModule language={language} stats={stats} compact={narrow} />
+    <TraitsModule
+      language={language}
+      characterId={currentCharacter.id}
+      stats={stats}
+      onRoll={requestCardRoll}
+      compact={narrow}
+    />
   );
   const action = (
     <ActionModule
@@ -252,8 +340,13 @@ export function PlayerCharacterSheet({
       activeBeastform={activeBeastform}
       onActivateResource={activateResource}
       onUnavailable={setEquipmentError}
+      onRoll={requestCardRoll}
+      onConditionsChange={changeConditions}
       compact={narrow}
     />
+  );
+  const breakdown = (
+    <BreakdownControl language={language} className="w-full justify-center" />
   );
   // The tab panels are the same in both layouts.
   const panels = (
@@ -272,8 +365,10 @@ export function PlayerCharacterSheet({
           equipment={equipment}
           onEquip={equip}
           onUnequip={unequip}
+          onSwitchChange={changeItemSwitch}
           onStartingSupplyRemove={onStartingSupplyRemove}
           onGoldChange={onGoldChange}
+          management={inventoryManagement}
           narrow={narrow}
         />
       </section>
@@ -316,6 +411,20 @@ export function PlayerCharacterSheet({
       ) : null}
     </ToastRegion>
   );
+  /** Every number of the Sheet opens the same breakdown module. */
+  const withBreakdown = (sheet: ReactNode) => (
+    <BreakdownProvider
+      language={language}
+      character={currentCharacter}
+      cards={cards}
+      stats={stats}
+      activeWeapons={activeWeapons}
+      activeBeastform={activeBeastform}
+      onScarsChange={changeScars}
+    >
+      {sheet}
+    </BreakdownProvider>
+  );
   const shellClass =
     "flex flex-col bg-abyss text-bone sheet-fixed:h-[calc(100dvh-var(--spacing-site-nav))] sheet-fixed:overflow-hidden";
 
@@ -333,7 +442,7 @@ export function PlayerCharacterSheet({
         { view: "more", tab: activeTab === "companion" ? "companion" : "details" },
       ] as const
     ).map((item) => ({ ...item }));
-    return (
+    return withBreakdown(
       <div id="sheet" data-layout="phone" className={shellClass}>
         <div className="flex-none px-2.5 pt-2.5">
           <CompactStateModule
@@ -362,7 +471,13 @@ export function PlayerCharacterSheet({
             >
               {traits}
               {action}
-              <ExperiencesBox language={language} character={currentCharacter} />
+              <ExperiencesBox
+                language={language}
+                character={currentCharacter}
+                onUse={applyExperience}
+                hopeAvailable={hopeAvailable}
+              />
+              <div className="flex-none">{breakdown}</div>
             </section>
             {view === "more" && hasCompanion ? (
               <div className="flex-none">
@@ -387,11 +502,11 @@ export function PlayerCharacterSheet({
           onSelect={selectTab}
         />
         {toasts}
-      </div>
+      </div>,
     );
   }
 
-  return (
+  return withBreakdown(
     <div id="sheet" data-layout="desktop" className={shellClass}>
       {/* 20 px between frames: their corner diamonds reach 6 px past each
           edge, so a smaller gap makes neighbours touch. */}
@@ -406,7 +521,9 @@ export function PlayerCharacterSheet({
             editHref={editHref}
             assessment={assessment}
             onVitalChange={changeVital}
+            onUseExperience={applyExperience}
             restControl={rest}
+            breakdownControl={breakdown}
           />
         </aside>
 
@@ -429,6 +546,6 @@ export function PlayerCharacterSheet({
         </main>
       </div>
       {toasts}
-    </div>
+    </div>,
   );
 }

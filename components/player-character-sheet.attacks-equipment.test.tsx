@@ -53,4 +53,49 @@ describe("PlayerCharacterSheet attacks, effects, and equipment", () => {
     expect(markup).toContain("Very Close");
     expect(markup).toContain("wrap-break-word");
   });
+
+  it("adds a damage-only Proficiency bonus to a weapon's damage and names it", () => {
+    const character = {
+      ...createTestPlayerCharacter(),
+      baseStats: { ...createTestPlayerCharacter().baseStats, proficiency: 3 },
+      equipment: [{
+        id: "sword", name: "Sword", category: "Physical Weapon" as const,
+        equippedSlot: "primary" as const, trait: "strength" as const,
+        range: "Melee" as const, damage: "d10", damageType: "Physical" as const,
+        features: [], effects: [],
+      }],
+    };
+    const foundation = createCharacterCardInstance({ id: "foundation", definitionId: "subclass.druid.warden-of-the-elements.foundation", location: { kind: "always" } });
+    const mastery = createCharacterCardInstance({ id: "mastery", definitionId: "subclass.druid.warden-of-the-elements.mastery", location: { kind: "always" } });
+    const channeling = (value: string) => [
+      { ...foundation, states: { ...foundation.states, "elemental-incarnation.channeling": { kind: "mode" as const, value } } },
+      mastery,
+    ];
+    const render = (value: string) =>
+      renderToStaticMarkup(
+        <PlayerCharacterSheet language="en" character={character} cards={channeling(value)} />,
+      );
+    expect(render("none")).toContain("3d10");
+    expect(render("none")).not.toContain("4d10");
+    // Fire: +1 Proficiency for damage only; the Proficiency stat stays at 3.
+    expect(render("fire")).toContain("4d10");
+    expect(render("fire")).toContain("+1 Proficiency · Elemental Dominion");
+  });
+
+  it("adds a bonus to every action roll to the Trait buttons, once, with its source", () => {
+    const character = createTestPlayerCharacter();
+    const demigod = createCharacterCardInstance({ id: "demigod", definitionId: "transformation.demigod", location: { kind: "always" } });
+    const plain = renderToStaticMarkup(
+      <PlayerCharacterSheet language="en" character={character} cards={[]} />,
+    );
+    const gifted = renderToStaticMarkup(
+      <PlayerCharacterSheet language="en" character={character} cards={[demigod]} />,
+    );
+    const agility = character.baseStats.agility;
+    const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`);
+    expect(plain).toContain(`Roll Agility (${signed(agility)})`);
+    expect(plain).not.toContain("Added to every roll");
+    expect(gifted).toContain(`Roll Agility (${signed(agility + 1)})`);
+    expect(gifted).toContain("Added to every roll: +1 Gifted");
+  });
 });

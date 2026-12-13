@@ -497,4 +497,48 @@ describe("Character card interactions", () => {
       (screen.getByRole("checkbox", { name: "Luckbringer: use 1 of 1" }) as HTMLButtonElement).disabled,
     ).toBe(false);
   });
+
+  it("offers Channeling as check boxes: choosing runs its action, the chosen one clears", async () => {
+    const user = userEvent.setup();
+    const warden = createCharacterCardInstance({
+      id: "warden",
+      definitionId: "subclass.druid.warden-of-the-elements.foundation",
+      location: { kind: "always" },
+    });
+    const channeling = {
+      ...warden,
+      states: {
+        ...warden.states,
+        "elemental-incarnation.channeling": { kind: "mode" as const, value: "fire" },
+      },
+    };
+    const onExecute = vi.fn();
+    const onStateChange = vi.fn();
+    renderCharacterCardsPanel({
+      cards: [channeling],
+      resolvedCards: [getCard(warden.definitionId, "en")!],
+      onExecute,
+      onStateChange,
+    });
+    const group = screen.getByRole("group", { name: "Channeling" });
+    // The four buttons and the drop-down are gone: one control, cost stated once.
+    expect(screen.queryByRole("button", { name: /Channel Fire/ })).toBeNull();
+    expect(screen.queryByRole("combobox", { name: "Channeling" })).toBeNull();
+    expect(group.textContent).toContain("1 Stress");
+    expect(
+      within(group).getByRole("checkbox", { name: "Fire" }).getAttribute("aria-checked"),
+    ).toBe("true");
+    // Another element runs its own action, with its Stress.
+    await user.click(within(group).getByRole("checkbox", { name: "Air" }));
+    expect(onExecute).toHaveBeenCalledWith(
+      expect.objectContaining({ featureId: "elemental-incarnation", actionId: "channel-air" }),
+    );
+    expect(onStateChange).not.toHaveBeenCalled();
+    // The chosen one clears the choice: a plain change, nothing refunded.
+    await user.click(within(group).getByRole("checkbox", { name: "Fire" }));
+    expect(onStateChange).toHaveBeenCalledWith(
+      warden.id, "elemental-incarnation", "channeling", "set", "none",
+    );
+    expect(onExecute).toHaveBeenCalledTimes(1);
+  });
 });

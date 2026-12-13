@@ -1,10 +1,12 @@
 import type { Language } from "@/lib/i18n-core";
-import { t } from "@/lib/i18n-core";
+import { resourceLanguage, t } from "@/lib/i18n-core";
+import { getCard } from "@/lib/card-catalog";
 import type { EquipmentEffect } from "@/lib/equipment-effects";
 import type {
   PlayerEquipmentItem,
   PlayerEquipmentSlot,
   PlayerStatKey,
+  PlayerStatModifier,
   ResolvedPlayerStat,
 } from "@/lib/player-character";
 import {
@@ -31,6 +33,7 @@ export function effectSummary(
   if (effect.kind === "stat") {
     return `${statLabel(effect.stat, language)} ${signed(effect.value)}`;
   }
+  if (effect.kind === "switch") return "";
   const action = effect.resource === "stress" ? copy.markStress : copy.spendHope;
   return `${t(action, language)} ${effect.amount}`;
 }
@@ -69,6 +72,41 @@ export function damageRoll(
   return total === 0 ? dice : `${dice}${total > 0 ? "+" : ""}${total}`;
 }
 
+/** The localized name of what gives a modifier: the card and its feature. */
+export function sourceName(
+  source: PlayerStatModifier["source"],
+  language: Language,
+): string {
+  if (source.definitionId) {
+    const card = getCard(source.definitionId, resourceLanguage(language));
+    if (card) {
+      const feature = card.content.features.find(
+        (item) => item.id === source.featureId,
+      );
+      return feature?.name
+        ? `${card.content.name} · ${feature.name}`
+        : card.content.name;
+    }
+  }
+  return source.label;
+}
+
+/** The shortest name that identifies a source: its feature, else itself. */
+export function sourceShortName(
+  source: Pick<PlayerStatModifier["source"], "label" | "definitionId" | "featureId">,
+  language: Language,
+): string {
+  if (source.definitionId) {
+    const card = getCard(source.definitionId, resourceLanguage(language));
+    const feature = card?.content.features.find(
+      (item) => item.id === source.featureId,
+    );
+    if (feature?.name) return feature.name;
+    if (card) return card.content.name;
+  }
+  return source.label;
+}
+
 export function modifierTitle(
   stat: ResolvedPlayerStat,
   language: Language,
@@ -83,7 +121,7 @@ export function modifierTitle(
   return `${base}. ${stat.applied.length} ${t(copy.activeModifiers, language)}: ${stat.applied
     .map(
       (modifier) =>
-        `${modifier.source.label}${modifier.source.featureId ? ` · ${modifier.source.featureId}` : ""} ${signed(modifier.value)}${modifier.expires ? ` (${modifier.expires})` : ""}`,
+        `${sourceName(modifier.source, language)} ${signed(modifier.value)}${modifier.expires ? ` (${modifier.expires})` : ""}`,
     )
     .join(", ")}.`;
 }

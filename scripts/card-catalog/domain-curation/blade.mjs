@@ -16,7 +16,9 @@ export const manifest = {
     resourceEntry("reckless", "stress", "mark", 1),
     entry("scramble", ({ usage, manualAction }) => ({ mechanicalCoverage: "partial", states: [usage("scramble-use", "Scramble", "rest", "onActivation")], mechanics: [], actions: [manualAction("scramble", [], { usageStateId: "scramble-use" })] })),
     resourceEntry("versatile-fighter", "stress", "mark", 1),
-    entry("deadly-focus", ({ usage, manualAction }) => ({ mechanicalCoverage: "partial", states: [usage("focus-use", "Deadly Focus", "rest", "onActivation"), { id: "focused", kind: "toggle", label: "Focused target reminder", default: false, transitions: [{ event: "rest", operation: "clear" }] }], mechanics: [{ id: "focus", kind: "state", stateId: "focused", operation: "set", value: true }], actions: [manualAction("focus-target", steps(["focus"]), { usageStateId: "focus-use" })] })),
+    entry("deadly-focus", ({ constant, usage, toggleCondition, manualAction }) => ({ mechanicalCoverage: "partial", states: [usage("focus-use", "Deadly Focus", "rest", "onActivation"), { id: "focused", kind: "toggle", label: "Focused target reminder", default: false, transitions: [{ event: "rest", operation: "clear" }] }], mechanics: [{ id: "focus", kind: "state", stateId: "focused", operation: "set", value: true },
+      // The +1 to Proficiency lasts while the focus does: the player's own switch.
+      { id: "proficiency-bonus", kind: "statModifier", stat: "proficiency", operation: "add", value: constant(1), condition: toggleCondition("focused") }], actions: [manualAction("focus-target", steps(["focus"]), { usageStateId: "focus-use" })] })),
     entry("fortified-armor", ({ constant }) => ({ mechanicalCoverage: "structured", states: [], mechanics: [
       { id: "major-threshold", kind: "statModifier", stat: "majorThreshold", operation: "add", value: constant(2), condition: { kind: "armorEquipped" } },
       { id: "severe-threshold", kind: "statModifier", stat: "severeThreshold", operation: "add", value: constant(2), condition: { kind: "armorEquipped" } },

@@ -1,8 +1,10 @@
 import {
   getBeastformDefinition,
+  isValidBeastformFavorites,
   resolveBeastformSelection,
 } from "@/lib/beastform-catalog";
 import type {
+  BeastformFavorite,
   BeastformSelection,
   ResolvedBeastform,
 } from "@/lib/beastform-types";
@@ -90,7 +92,7 @@ export function enterBeastform(input: EnterBeastformInput): {
           ...card,
           states: {
             ...card.states,
-            [BEASTFORM_STATE_KEY]: { kind: "beastform" as const, selection: structuredClone(input.selection) },
+            [BEASTFORM_STATE_KEY]: { ...state, selection: structuredClone(input.selection) },
             [EVOLUTION_TRAIT_KEY]: {
               kind: "mode" as const,
               value: input.evolutionTrait ?? "none",
@@ -196,7 +198,7 @@ export function executeBeastformFeatureAction(input: {
       states: {
         ...card.states,
         [BEASTFORM_STATE_KEY]: {
-          kind: "beastform" as const,
+          ...state,
           selection: { ...selection, usedActionIds: [...(selection.usedActionIds ?? []), actionKey] },
         },
       },
@@ -228,7 +230,7 @@ export function restoreBeastformActionUse(
           states: {
             ...card.states,
             [BEASTFORM_STATE_KEY]: {
-              kind: "beastform",
+              ...state,
               selection: {
                 ...selection,
                 usedActionIds: usedActionIds.filter((key) => key !== actionKey),
@@ -238,4 +240,63 @@ export function restoreBeastformActionUse(
         }
       : card,
   );
+}
+
+function withBeastformFavorites(
+  cards: readonly CharacterCardInstance[],
+  change: (favorites: BeastformFavorite[]) => BeastformFavorite[],
+): CharacterCardInstance[] {
+  const druid = druidCard(cards);
+  const state = druid?.states[BEASTFORM_STATE_KEY];
+  if (!druid || state?.kind !== "beastform") throw new CardActionError("invalid-state");
+  const favorites = change(structuredClone(state.favorites ?? []));
+  if (!isValidBeastformFavorites(favorites)) throw new CardActionError("invalid-state");
+  return cards.map((card) =>
+    card.id === druid.id
+      ? {
+          ...card,
+          states: {
+            ...card.states,
+            [BEASTFORM_STATE_KEY]: { ...state, favorites },
+          },
+        }
+      : { ...card, states: { ...card.states } },
+  );
+}
+
+/**
+ * Saves a build under a name for the form picker. A build already saved under
+ * that name is replaced. It costs nothing and enters no form.
+ */
+export function saveBeastformFavorite(
+  cards: readonly CharacterCardInstance[],
+  name: string,
+  selection: BeastformSelection,
+): CharacterCardInstance[] {
+  const favorite: BeastformFavorite = {
+    name: name.trim(),
+    selection: {
+      definitionId: selection.definitionId,
+      sourceDefinitionIds: [...selection.sourceDefinitionIds],
+      advantageIds: [...selection.advantageIds],
+      featureIds: [...selection.featureIds],
+    },
+  };
+  return withBeastformFavorites(cards, (favorites) =>
+    favorites.some((item) => item.name === favorite.name)
+      ? favorites.map((item) => (item.name === favorite.name ? favorite : item))
+      : [...favorites, favorite],
+  );
+}
+
+export function removeBeastformFavorite(
+  cards: readonly CharacterCardInstance[],
+  name: string,
+): CharacterCardInstance[] {
+  return withBeastformFavorites(cards, (favorites) => {
+    if (!favorites.some((item) => item.name === name)) {
+      throw new CardActionError("invalid-state");
+    }
+    return favorites.filter((item) => item.name !== name);
+  });
 }

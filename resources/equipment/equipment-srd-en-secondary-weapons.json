@@ -11,6 +11,17 @@
     "burden": "One-Handed",
     "features": [
       "**Paired:** +2 to primary weapon damage to targets within Melee range"
+    ],
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 2,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
     ]
   },
   {
@@ -81,6 +92,17 @@
     "burden": "One-Handed",
     "features": [
       "**Paired:** +2 to primary weapon damage to targets within Melee range"
+    ],
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 2,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
     ]
   },
   {
@@ -143,6 +165,17 @@
     "burden": "One-Handed",
     "features": [
       "**Paired:** +3 to primary weapon damage to targets within Melee range"
+    ],
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 3,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
     ]
   },
   {
@@ -213,6 +246,17 @@
     "burden": "One-Handed",
     "features": [
       "**Paired:** +3 to primary weapon damage to targets within Melee range"
+    ],
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 3,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
     ]
   },
   {
@@ -275,6 +319,17 @@
     "burden": "One-Handed",
     "features": [
       "**Paired:** +4 to primary weapon damage to targets within Melee range"
+    ],
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 4,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
     ]
   },
   {
@@ -345,6 +400,17 @@
     "burden": "One-Handed",
     "features": [
       "**Paired:** +4 to primary weapon damage to targets within Melee range"
+    ],
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 4,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
     ]
   },
   {
@@ -407,6 +473,17 @@
     "burden": "One-Handed",
     "features": [
       "**Paired:** +5 to primary weapon damage to targets within Melee range"
+    ],
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 5,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
     ]
   },
   {
@@ -477,6 +554,17 @@
     "burden": "One-Handed",
     "features": [
       "**Paired:** +5 to primary weapon damage to targets within Melee range"
+    ],
+    "effects": [
+      {
+        "id": "paired-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 5,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
+      }
     ]
   },
   {
@@ -548,6 +636,15 @@
         "operation": "add",
         "value": 1,
         "scope": "character"
+      },
+      {
+        "id": "double-duty-damage",
+        "kind": "stat",
+        "stat": "damageRolls",
+        "operation": "add",
+        "value": 1,
+        "scope": "primaryWeapon",
+        "withinRange": "Melee"
       }
     ]
   },

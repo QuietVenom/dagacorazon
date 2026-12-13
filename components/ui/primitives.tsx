@@ -197,7 +197,13 @@ export function VitalRow({
   onIncrease,
   unavailableText,
   dense = false,
+  onInfo,
+  infoLabel,
 }: {
+  /** Makes the label and the pips a button, for the detail of this mark. */
+  onInfo?: () => void;
+  /** Accessible name of that button; required with `onInfo`. */
+  infoLabel?: string;
   /** Phone layout: no side lines, smaller label and pips. */
   dense?: boolean;
   label: string;
@@ -221,8 +227,19 @@ export function VitalRow({
         onClick={onDecrease}
       />
       <div
-        className={`flex min-w-0 flex-1 flex-col ${dense ? "gap-1" : "gap-1.5"}`}
+        className={`relative flex min-w-0 flex-1 flex-col ${dense ? "gap-1" : "gap-1.5"}`}
       >
+        {onInfo ? (
+          // Over the label and the pips, which are not controls themselves.
+          <button
+            type="button"
+            data-vital-info
+            aria-haspopup="dialog"
+            aria-label={infoLabel}
+            onClick={onInfo}
+            className="absolute -inset-x-1 -inset-y-1.5 z-10 cursor-pointer rounded-md hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-gold-bright"
+          />
+        ) : null}
         <div
           className={`flex items-center ${dense ? "justify-center gap-1" : "gap-2"}`}
         >

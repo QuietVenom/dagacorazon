@@ -628,7 +628,7 @@ export function conditionMatches(
       condition.value
     );
   }
-  if (condition.kind === "cardModeChosen") {
+  if (condition.kind === "cardModeChosen" || condition.kind === "cardMode") {
     return context.cards.some((instance) => {
       if (
         instance.definitionId !== condition.definitionId ||
@@ -638,13 +638,19 @@ export function conditionMatches(
       }
       const state =
         instance.states[cardStateKey(condition.featureId, condition.stateId)];
-      return state?.kind === "mode" && state.value !== condition.unset;
+      if (state?.kind !== "mode") return false;
+      return condition.kind === "cardMode"
+        ? state.value === condition.value
+        : state.value !== condition.unset;
     });
   }
   // Conditions on a roll, an attack, or damage describe when the rule applies.
   // The Sheet cannot know them, so they never gate an action: invoking the
   // action is the player's confirmation.
   if (isTriggerDescribingCondition(condition)) return true;
+  if (condition.kind === "characterCondition") {
+    return context.character.conditions?.includes(condition.condition) ?? false;
+  }
   if (condition.kind === "characterResource") {
     const current = context.character.marked[condition.resource];
     if (condition.operator === "eq") return current === condition.value;

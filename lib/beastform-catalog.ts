@@ -1,10 +1,15 @@
 import definitionsDocument from "@/resources/cards/definitions/beastforms.json";
 import contentDocument from "@/resources/cards/content/en/beastforms.json";
+import {
+  BEASTFORM_FAVORITE_LIMIT,
+  BEASTFORM_FAVORITE_NAME_LENGTH,
+} from "@/lib/beastform-types";
 import type {
   BeastformContent,
   BeastformContentDocument,
   BeastformDefinition,
   BeastformDefinitionDocument,
+  BeastformFavorite,
   BeastformSelection,
   BeastformTier,
   ResolvedBeastform,
@@ -158,6 +163,55 @@ export function resolveBeastformSelection(
     additionalStress: definition.composition.additionalStress,
     sourceDefinitionIds: selection.sourceDefinitionIds,
   };
+}
+
+const FAVORITE_KEYS = ["name", "selection"];
+const FAVORITE_SELECTION_KEYS = [
+  "definitionId",
+  "sourceDefinitionIds",
+  "advantageIds",
+  "featureIds",
+];
+const isStringList = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === "string");
+const hasExactly = (value: object, keys: readonly string[]) =>
+  Object.keys(value).length === keys.length &&
+  keys.every((key) => key in value);
+
+/**
+ * Whether a stored list of saved builds is valid: bounded, uniquely named,
+ * and each one a composition the catalog can resolve. A build holds no state
+ * of a form in use, so it carries no used actions.
+ */
+export function isValidBeastformFavorites(value: unknown): value is BeastformFavorite[] {
+  if (!Array.isArray(value) || value.length > BEASTFORM_FAVORITE_LIMIT) return false;
+  const names = new Set<string>();
+  for (const item of value) {
+    if (typeof item !== "object" || item === null || !hasExactly(item, FAVORITE_KEYS)) return false;
+    const { name, selection } = item as { name: unknown; selection: unknown };
+    if (
+      typeof name !== "string" ||
+      name !== name.trim() ||
+      name.length === 0 ||
+      name.length > BEASTFORM_FAVORITE_NAME_LENGTH ||
+      names.has(name)
+    ) return false;
+    names.add(name);
+    if (typeof selection !== "object" || selection === null || !hasExactly(selection, FAVORITE_SELECTION_KEYS)) return false;
+    const candidate = selection as Record<string, unknown>;
+    if (
+      typeof candidate.definitionId !== "string" ||
+      !isStringList(candidate.sourceDefinitionIds) ||
+      !isStringList(candidate.advantageIds) ||
+      !isStringList(candidate.featureIds)
+    ) return false;
+    try {
+      resolveBeastformSelection(candidate as unknown as BeastformSelection, 4);
+    } catch {
+      return false;
+    }
+  }
+  return true;
 }
 
 export function assertValidBeastformCatalog(): void {

@@ -96,6 +96,11 @@ const effectErrorLabel = (
       es: "El valor debe ser distinto de cero",
       pt: "O valor deve ser diferente de zero",
     },
+    "invalid-switch": {
+      en: "Invalid switch",
+      es: "Interruptor inválido",
+      pt: "Interruptor inválido",
+    },
     "invalid-scope": {
       en: "Invalid scope",
       es: "Alcance inválido",
@@ -237,7 +242,7 @@ export function EquipmentEffectsEditor({
                       </select>
                     </label>
                   </>
-                ) : (
+                ) : effect.kind === "resource" ? (
                   <>
                     <label className="block">
                       <span className={fieldLabel}>
@@ -291,7 +296,7 @@ export function EquipmentEffectsEditor({
                       />
                     </label>
                   </>
-                )}
+                ) : null}
               </div>
 
               <div className="mt-3 flex items-start justify-between gap-3">

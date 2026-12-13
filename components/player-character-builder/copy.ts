@@ -294,6 +294,11 @@ export const builderCopy = {
     es: "Dos palabras o frases concretas de la vida de tu personaje, cada una con +2. Gasta una Esperanza para sumar una pertinente a una tirada de acción o de Reacción. Una Experiencia nunca otorga conjuros ni habilidades.",
     pt: "Duas palavras ou frases específicas da vida do seu personagem, cada uma com +2. Gaste uma Esperança para somar uma relevante a um teste de ação ou de Reação. Uma Experiência nunca concede feitiços nem habilidades.",
   },
+  experienceSheetBonus: {
+    en: "{feature} ({card}) gives a bonus to Experiences. Choose which ones on that card in the Character Sheet.",
+    es: "{feature} ({card}) da un bono a Experiencias. Elige cuáles en esa carta, dentro de la Hoja de personaje.",
+    pt: "{feature} ({card}) concede um bônus a Experiências. Escolha quais nessa carta, na Ficha de personagem.",
+  },
   experienceNameHelp: {
     en: "A specific word or phrase: a past trade, a trait, a saying.",
     es: "Una palabra o frase concreta: un oficio pasado, un rasgo, un dicho.",

@@ -20,6 +20,11 @@ import {
   completeShortRest,
 } from "@/lib/card-runtime";
 import { getCardDefinition } from "@/lib/card-catalog";
+import {
+  removeBeastformFavorite,
+  saveBeastformFavorite,
+} from "@/lib/card-runtime";
+import { isValidBeastformFavorites } from "@/lib/beastform-catalog";
 import type { BeastformSelection } from "@/lib/beastform-types";
 
 const standard = (definitionId: string): BeastformSelection => ({
@@ -302,5 +307,69 @@ describe("Beastform runtime", () => {
       character: { ...grazer.character, marked: { ...grazer.character.marked, stress: 10 } },
       cards: grazer.cards, featureId: "elusive-prey", actionId: "elusive-prey",
     })).toThrow("stress-limit");
+  });
+});
+
+describe("saved Beastform builds", () => {
+  const favoritesOf = (cards: ReturnType<typeof druidCards>) => {
+    const state = cards[0].states["beastform.beastform"];
+    return state.kind === "beastform" ? (state.favorites ?? []) : [];
+  };
+  const evolved: BeastformSelection = {
+    ...standard("beastform.legendary-beast"),
+    sourceDefinitionIds: ["beastform.agile-scout"],
+  };
+
+  it("saves, replaces by name, and removes a build on the character", () => {
+    let cards = saveBeastformFavorite(druidCards(), "  Fox  ", {
+      ...standard("beastform.agile-scout"),
+      usedActionIds: [],
+    });
+    cards = saveBeastformFavorite(cards, "Big fox", evolved);
+    expect(favoritesOf(cards)).toEqual([
+      { name: "Fox", selection: standard("beastform.agile-scout") },
+      { name: "Big fox", selection: evolved },
+    ]);
+    cards = saveBeastformFavorite(cards, "Fox", standard("beastform.household-friend"));
+    expect(favoritesOf(cards).map((item) => item.selection.definitionId)).toEqual([
+      "beastform.household-friend",
+      "beastform.legendary-beast",
+    ]);
+    cards = removeBeastformFavorite(cards, "Fox");
+    expect(favoritesOf(cards).map((item) => item.name)).toEqual(["Big fox"]);
+    expect(() => removeBeastformFavorite(cards, "Fox")).toThrow(CardActionError);
+  });
+
+  it("rejects a build the catalog cannot resolve, an empty name, and a thirteenth", () => {
+    expect(() => saveBeastformFavorite(druidCards(), "Broken", standard("beastform.legendary-beast"))).toThrow(CardActionError);
+    expect(() => saveBeastformFavorite(druidCards(), "   ", standard("beastform.agile-scout"))).toThrow(CardActionError);
+    let cards = druidCards();
+    for (let index = 0; index < 12; index += 1) {
+      cards = saveBeastformFavorite(cards, `Build ${index}`, standard("beastform.agile-scout"));
+    }
+    expect(() => saveBeastformFavorite(cards, "One more", standard("beastform.agile-scout"))).toThrow(CardActionError);
+    expect(() => saveBeastformFavorite(cards, "Build 3", evolved)).not.toThrow();
+  });
+
+  it("keeps saved builds through entering, using, resting, and leaving a form", () => {
+    const saved = saveBeastformFavorite(druidCards(), "Bird", standard("beastform.winged-beast"));
+    const entered = enterBeastform({ character: characterAtLevel(2), cards: saved, selection: standard("beastform.winged-beast") });
+    const used = executeBeastformFeatureAction({
+      character: entered.character, cards: entered.cards, featureId: "birds-eye-view", actionId: "birds-eye-view",
+    });
+    const rested = completeShortRest(used.cards, used.character);
+    for (const cards of [entered.cards, used.cards, rested, leaveBeastform(rested)]) {
+      expect(favoritesOf(cards as ReturnType<typeof druidCards>).map((item) => item.name)).toEqual(["Bird"]);
+    }
+  });
+
+  it("accepts only a name and a composition in a stored build", () => {
+    const build = { name: "Fox", selection: standard("beastform.agile-scout") };
+    expect(isValidBeastformFavorites([build])).toBe(true);
+    expect(isValidBeastformFavorites([build, build])).toBe(false);
+    expect(isValidBeastformFavorites([{ ...build, note: "x" }])).toBe(false);
+    expect(isValidBeastformFavorites([{ ...build, selection: { ...build.selection, usedActionIds: [] } }])).toBe(false);
+    expect(isValidBeastformFavorites([{ ...build, name: " Fox" }])).toBe(false);
+    expect(isValidBeastformFavorites([{ ...build, selection: standard("beastform.nope") }])).toBe(false);
   });
 });

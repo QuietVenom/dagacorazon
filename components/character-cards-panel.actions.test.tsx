@@ -219,7 +219,7 @@ describe("CharacterCardsPanel actions and rolls", () => {
     );
     expect(inactive).toContain("Automatic unarmored benefits are active.");
     expect(inactive).toContain(
-      "Damage Roll Proficiency +1 is active while Stress is full.",
+      "Damage Roll Proficiency +1 is active.",
     );
     expect(inactive).toContain("Mark Stress");
     expect(inactive).not.toContain(">Spend Hope</legend>");

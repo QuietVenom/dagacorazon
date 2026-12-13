@@ -42,9 +42,58 @@ export function switchActivation({
   switches: FeatureSwitches;
   onExecute: (input: ExecuteCardActionInput) => void;
 }) {
-  const actionId = switches.switches.find(
+  return actionActivation({
+    language,
+    character,
+    cards,
+    instance,
+    feature,
+    onExecute,
+    actionId: switches.switches.find((item) => item.stateId === state.id)
+      ?.activationActionId,
+  });
+}
+
+/**
+ * The same for a state offered as check boxes: what choosing each option
+ * runs, by option. An option with no entry is a plain change of the state.
+ */
+export function optionActivations({
+  state,
+  switches,
+  ...rest
+}: Parameters<typeof switchActivation>[0]) {
+  const choice = switches.optionChoices.find(
     (item) => item.stateId === state.id,
-  )?.activationActionId;
+  );
+  if (!choice) return undefined;
+  const entries = choice.options.flatMap((option) => {
+    const activation = actionActivation({
+      ...rest,
+      actionId: option.activationActionId,
+    });
+    return activation ? [[option.value, activation] as const] : [];
+  });
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+}
+
+function actionActivation({
+  language,
+  character,
+  cards,
+  instance,
+  feature,
+  actionId,
+  onExecute,
+}: {
+  language: Language;
+  character: PlayerCharacterSheet;
+  cards: readonly CharacterCardInstance[];
+  instance: CharacterCardInstance;
+  feature: CardFeatureDefinition;
+  actionId: string | undefined;
+  onExecute: (input: ExecuteCardActionInput) => void;
+}) {
   const action = feature.actions.find((item) => item.id === actionId);
   if (!action) return undefined;
   const input: ExecuteCardActionInput = {

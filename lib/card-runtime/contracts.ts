@@ -1,4 +1,4 @@
-import type { BeastformSelection } from "@/lib/beastform-types";
+import type { BeastformFavorite, BeastformSelection } from "@/lib/beastform-types";
 import type { CardCondition } from "@/lib/card-types/primitives";
 import type {
   CardResource,
@@ -24,7 +24,12 @@ export type CharacterCardStateValue =
   | { kind: "toggle"; value: boolean }
   | { kind: "mode"; value: string }
   | { kind: "selectedValue"; value: number }
-  | { kind: "beastform"; selection: BeastformSelection | null }
+  | {
+      kind: "beastform";
+      selection: BeastformSelection | null;
+      /** Builds the player saved; kept across entering and leaving a form. */
+      favorites?: BeastformFavorite[];
+    }
   | { kind: "usage"; used: number }
   | { kind: "textNote"; value: string }
   | { kind: "multiSelect"; values: string[] }
@@ -86,6 +91,12 @@ export interface CardRollRequest {
    */
   spellcastSources?: CardSpellcastSource[];
   selectedSpellcastSource?: CardSpellcastSource;
+  /** A name to show for the roll in place of its source IDs. */
+  label?: string;
+  /** Bonuses the player added to this roll, already in `modifier`. */
+  bonuses?: Array<{ id: string; label: string; value: number }>;
+  /** The roll holds only its bonuses; the next Duality Roll takes them. */
+  bonusOnly?: boolean;
 }
 
 export interface CardSpellcastSource {

@@ -158,8 +158,18 @@ describe("Character Sheet shell", () => {
     const action = screen.getByRole("region", {
       name: "Action module: defenses and active weapons",
     });
-    // Both weapon slots stay, empty.
-    expect(within(action).getAllByText("No item equipped")).toHaveLength(2);
+    // The Secondary slot stays, empty; the Primary one offers the unarmed
+    // attack every character has (SRD: Strength or Finesse, [Proficiency]d4).
+    expect(within(action).getAllByText("No item equipped")).toHaveLength(1);
+    expect(action.textContent).toContain("Unarmed");
+    // Only its damage: the attack is rolled from the Traits, with the Trait
+    // the GM allows.
+    expect(
+      within(action).queryByRole("button", { name: /^Attack roll: Unarmed/ }),
+    ).toBeNull();
+    expect(
+      within(action).getByRole("button", { name: /^Damage roll: Unarmed Strike/ }),
+    ).toBeTruthy();
     expect(action.textContent).toContain("Primary");
     expect(action.textContent).toContain("Secondary");
   });
@@ -300,7 +310,7 @@ describe("Character Sheet shell", () => {
     const tabs = within(area).getByRole("tablist");
     expect(
       within(tabs).getAllByRole("tab").map((tab) => tab.textContent),
-    ).toEqual(["Domain & Features", "Inventory", "Details", "Vault"]);
+    ).toEqual(["Domain & Features", "Inventory", "Vault", "Details"]);
     expect(active("vault")).toBe(true);
     const card = within(panel("vault")).getByRole("article", { name: "Whirlwind" });
     expect(card.textContent).toMatch(/^.*Vault · Level \d+ · Recall \d+ · 1\/1$/);
