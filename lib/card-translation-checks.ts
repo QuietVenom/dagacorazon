@@ -167,6 +167,18 @@ export function mechanicalTokens(text: string): string[] {
   return [...placeholders, ...dice, ...numbers].sort();
 }
 
+const METRIC_BEFORE_IMPERIAL =
+  /\d+(?:[.,]\d+)?(?:\s*(?:a|e|y|o|ou|–|-)\s*\d+(?:[.,]\d+)?)?\s*(?:metros?|cent[ií]metros?)(?=\s*\((?:[^()]*\s)?(?:pies?|pés?|pulgadas?|polegadas?)\))/gi;
+
+/**
+ * A translation gives a measure in metres with the source's own figure after
+ * it in parentheses (`de 1,5 a 2,1 metros (de 5 a 7 pies)`). The metric figure
+ * is the translator's conversion, so parity counts only the figure the source has.
+ */
+export function withoutMetricEquivalents(text: string): string {
+  return text.replace(METRIC_BEFORE_IMPERIAL, " ");
+}
+
 /** Texts whose dice, numbers, or placeholders differ from their English source. */
 export function parityErrors(
   families: readonly TranslationFamily[],
@@ -181,7 +193,7 @@ export function parityErrors(
           const source = textOf(english.get(item.id), entry.key);
           if (source === undefined) continue;
           const expected = mechanicalTokens(source).join(" ");
-          const found = mechanicalTokens(entry.text).join(" ");
+          const found = mechanicalTokens(withoutMetricEquivalents(entry.text)).join(" ");
           if (expected === found) continue;
           if (allowed.some((rule) => rule.language === language && rule.id === item.id && rule.key === entry.key)) continue;
           errors.push(`${language}/${item.id} ${entry.key}: English has [${expected}], translation has [${found}]`);

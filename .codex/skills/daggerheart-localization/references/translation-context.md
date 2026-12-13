@@ -113,6 +113,13 @@ Words whose everyday sense differs from their sense in this game. Add a row when
 | `ruffian` | Thug, troublemaker | `rufián` | `arruaceiro` | `rufião` (pimp, in Brazil) |
 | `consort with` (nobles) | Keep company with, socialize | `codearse con` | `circular entre` | `consorte`; `conviver` (live alongside) |
 | `lay down one's head` | Sleep for the night | `descansar` | `dormir` | `descansar a cabeça` (rest the mind) |
+| `retract` (into a shell) | To pull back in, not to recant | `replegarse` | `recolher-se` | `retractarse`, `retratar-se` |
+| `shell` (a turtle's) | The carapace | `caparazón` | `carapaça` | `concha`, `casco` (a hoof in Portuguese) |
+| `tusks` | A boar's teeth; not the Vampire's Fangs as a name | `colmillos` in prose | `presas` in prose | a feature name with `Colmillos` / `Presas` |
+| `long tongue` (as a name) | The organ | `lengua prensil` | `língua preênsil` | `lengua larga`, `língua comprida` (a gossip) |
+| `bend` luck | To turn it | `torcer` | `virar` | `dobrar` (also to double) |
+| `traits`, `attributes`, `features` of a body | Ordinary words in a description | `características`, `particularidades`, `facciones` | `particularidades`, `feições` | `rasgos`, `atributos`, `traços` |
+| `agility`, `strength`, `resilient` in a description | Ordinary words | `soltura`, `fortaleza física`, `duro` | `destreza`, `vigor físico`, `robusto` | `Agilidad`, `Fuerza`, `Resistente` and their Portuguese forms |
 | `high-ground advantage` | A tactical position, not the mechanic | `posición elevada` | `posição elevada` | `ventaja`, `vantagem` |
 | `encounter` (a creature, verb) | Come across | `toparse con` | `topar com` | `enfrentarse a` (adds a fight) |
 | `Major` (potion or damage tier) | Greater | `mayor` | `maior` | `principal` |

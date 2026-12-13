@@ -29,6 +29,8 @@ Before the first batch of a stage, the orchestrator reads the stage's English te
 
 When the names of a family share a pattern (the nine `-borne` Communities), the orchestrator asks the owner about the pattern before the first batch, with its alternatives side by side (a phrase, a compound, a single word) and a recommendation. It is the one question that comes first: every description depends on it.
 
+Before the translator starts, the orchestrator lists in "Fixed for this batch" the names already taken by cards a character can hold with these, checks the scout's card names against the pack, and, when two batches run at once, reapplies a form fixed later to the candidates already written.
+
 ## Order inside a batch
 
 1. **Pack**: `CARDS_I18N_BATCH=<family>[:<card id>,…] CARDS_I18N_PACK=<child change>/work/pack-<n>.md pnpm cards:i18n:pack`. The script writes the glossary rows the batch uses and the phrasing conventions, the sentences already translated in other cards, the names already published in other resources, and the English source with its control labels. `CARDS_I18N_GUIDES=without` leaves the guides out and `only` packs them alone (the Class guides are their own stage).

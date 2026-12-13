@@ -1,5 +1,175 @@
 {
   "es": {
+    "ancestry.clank": {
+      "name": "ac3722e04be0b5e2",
+      "description": "1b3c499d8346dfc6",
+      "feature.purposeful-design.name": "657dcb00fed3cc4c",
+      "feature.purposeful-design.rulesText": "9db84e65babde2f4",
+      "feature.purposeful-design.label.state.experience-bonus": "657dcb00fed3cc4c",
+      "feature.efficient.name": "9bd2448fa5cf6d62",
+      "feature.efficient.rulesText": "38416c87a6185b3b"
+    },
+    "ancestry.drakona": {
+      "name": "9719e5e6eba5742b",
+      "description": "0ebd9cbddec78fe2",
+      "feature.scales.name": "42a0052bf1b6fb01",
+      "feature.scales.rulesText": "c8e06eff91f858a6",
+      "feature.scales.label.action.use-scales": "e13a1f0be8cd4036",
+      "feature.elemental-breath.name": "d1f327824111b293",
+      "feature.elemental-breath.rulesText": "dee22916f30f1211",
+      "feature.elemental-breath.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "ancestry.dwarf": {
+      "name": "b528f9d1a283287e",
+      "description": "6a145ad24b151580",
+      "feature.thick-skin.name": "a57da6677cdb9bb5",
+      "feature.thick-skin.rulesText": "3521fd897dcee0fb",
+      "feature.thick-skin.label.action.use-thick-skin": "f63c4bbab99efa0f",
+      "feature.increased-fortitude.name": "b04f0ffab72c5874",
+      "feature.increased-fortitude.rulesText": "01f4ed7848969a75",
+      "feature.increased-fortitude.label.action.use-increased-fortitude": "a618b159470d8848"
+    },
+    "ancestry.elf": {
+      "name": "698d9ad03b1af5f1",
+      "description": "407c4650fe5ba3f0",
+      "feature.quick-reactions.name": "9ffd1cc663c55aaf",
+      "feature.quick-reactions.rulesText": "1ed9228a1e81b7c0",
+      "feature.quick-reactions.label.action.use-quick-reactions": "21ddb77f6c3ca555",
+      "feature.celestial-trance.name": "0fe73853757ef7a3",
+      "feature.celestial-trance.rulesText": "79cb830081ee3a6a",
+      "feature.celestial-trance.label.state.trance": "b00df52b1434627f"
+    },
+    "ancestry.faerie": {
+      "name": "46115a9bf3dd9c84",
+      "description": "daf95e38583d1d6a",
+      "feature.luckbender.name": "c32b52f044328fc3",
+      "feature.luckbender.rulesText": "7f2d6c6339cc9f6c",
+      "feature.luckbender.label.state.luckbender-use": "c32b52f044328fc3",
+      "feature.luckbender.label.action.use-luckbender": "31b02c13826c1547",
+      "feature.wings.name": "d80f7da094e11c89",
+      "feature.wings.rulesText": "a4f66c4863d22797",
+      "feature.wings.label.action.use-wings": "e5c588996e427849"
+    },
+    "ancestry.faun": {
+      "name": "0307c5de7d1d6832",
+      "description": "36304139d203a002",
+      "feature.caprine-leap.name": "21e5987a01efaec6",
+      "feature.caprine-leap.rulesText": "f5bb69adf5f4d381",
+      "feature.kick.name": "37ca3cfb5d8522c2",
+      "feature.kick.rulesText": "d692fb0cbcc5face",
+      "feature.kick.label.action.use-kick": "1e27ca80114e323e"
+    },
+    "ancestry.firbolg": {
+      "name": "3f90636697bc665a",
+      "description": "57b76e155aa70a71",
+      "feature.charge.name": "ff9f88ce353a2228",
+      "feature.charge.rulesText": "6b1f4787616f504b",
+      "feature.charge.label.action.use-charge": "7ac9e3da0b778b05",
+      "feature.charge.label.action.damage-roll": "cbbfc632c5c21f5f",
+      "feature.unshakable.name": "4e7a8d6e47f63472",
+      "feature.unshakable.rulesText": "9d62cb2bee1a11cf"
+    },
+    "ancestry.fungril": {
+      "name": "1786b17471cfe35f",
+      "description": "13a56ace52247bbc",
+      "feature.fungril-network.name": "8c23f11f73729bed",
+      "feature.fungril-network.rulesText": "f9cff57efa254db1",
+      "feature.death-connection.name": "a1a98fb7bd7c7723",
+      "feature.death-connection.rulesText": "2384fc399fcd493c",
+      "feature.death-connection.label.action.use-death-connection": "e3fd76b1543d5361"
+    },
+    "ancestry.galapa": {
+      "name": "59abcfb543c9e18f",
+      "description": "7a493a2df0a70e3d",
+      "feature.shell.name": "a733285486d54383",
+      "feature.shell.rulesText": "c8df7ed957632a2a",
+      "feature.retract.name": "7ba62598b4209c09",
+      "feature.retract.rulesText": "683d4970cf677820",
+      "feature.retract.label.state.retracted": "e03c82b60f621708",
+      "feature.retract.label.action.retract": "7ba62598b4209c09"
+    },
+    "ancestry.giant": {
+      "name": "db5bea376a0dc01a",
+      "description": "2833b54c0f9ebdfd",
+      "feature.endurance.name": "98c8abf84e23ff3f",
+      "feature.endurance.rulesText": "622dd00f46ffe3f7",
+      "feature.reach.name": "2068b81b75d4b2b1",
+      "feature.reach.rulesText": "f4c566985de47465"
+    },
+    "ancestry.goblin": {
+      "name": "47b56f5cc6399dfb",
+      "description": "28d8180be2ab18fe",
+      "feature.surefooted.name": "b5a1fa196ba01aa0",
+      "feature.surefooted.rulesText": "2b6ccff7861938d3",
+      "feature.danger-sense.name": "5e9d5a32f237b147",
+      "feature.danger-sense.rulesText": "e1d47839794dc065",
+      "feature.danger-sense.label.state.danger-sense-use": "5e9d5a32f237b147",
+      "feature.danger-sense.label.action.use-danger-sense": "32adc11246209dce"
+    },
+    "ancestry.halfling": {
+      "name": "5806c79980acdd8e",
+      "description": "269c31b78278d144",
+      "feature.luckbringer.name": "33a312bdf77aac2c",
+      "feature.luckbringer.rulesText": "3cbf78dd053337c8",
+      "feature.luckbringer.label.state.luckbringer-use": "33a312bdf77aac2c",
+      "feature.luckbringer.label.action.gain-session-hope": "5b42a5954fa5ae05",
+      "feature.internal-compass.name": "c73849ab0f132e26",
+      "feature.internal-compass.rulesText": "c2888a9dc470d109"
+    },
+    "ancestry.human": {
+      "name": "9ffa865f2bc6e850",
+      "description": "f40d75db4b267a38",
+      "feature.high-stamina.name": "e75916eb6e437377",
+      "feature.high-stamina.rulesText": "f7e4a97c4ea6ce2b",
+      "feature.adaptability.name": "d7ed8be43961749c",
+      "feature.adaptability.rulesText": "ee5e6944783fe3a7",
+      "feature.adaptability.label.action.use-adaptability": "108282b02e22d4ba"
+    },
+    "ancestry.infernis": {
+      "name": "8377030ddd4af2ae",
+      "description": "b8eea0fd9b9ee853",
+      "feature.fearless.name": "bf019a6dc0e6d585",
+      "feature.fearless.rulesText": "14c86949a8c8f6c2",
+      "feature.fearless.label.action.use-fearless": "a5baeb86b5cd911e",
+      "feature.dread-visage.name": "b9306ae76446e880",
+      "feature.dread-visage.rulesText": "285cb512864a7203"
+    },
+    "ancestry.katari": {
+      "name": "b7823534165e34ac",
+      "description": "1236ad9fb0faa025",
+      "feature.feline-instincts.name": "e076d5f0c3d46f06",
+      "feature.feline-instincts.rulesText": "d32dbde24cf0b6f9",
+      "feature.feline-instincts.label.action.use-feline-instincts": "c84ae77748e6d0c1",
+      "feature.retracting-claws.name": "dc69462b232dc5f0",
+      "feature.retracting-claws.rulesText": "5338e67de3138682"
+    },
+    "ancestry.orc": {
+      "name": "3907af2e3409c873",
+      "description": "c228cbd502334891",
+      "feature.sturdy.name": "75ffe7a2e29ef56a",
+      "feature.sturdy.rulesText": "d06f45a6666d8245",
+      "feature.tusks.name": "eb08e291a629bc8e",
+      "feature.tusks.rulesText": "ab4f4c99fd14d84d",
+      "feature.tusks.label.action.use-tusks": "b683e17e84d4e583"
+    },
+    "ancestry.ribbet": {
+      "name": "9910f78f44cb408f",
+      "description": "d1637964fa762422",
+      "feature.amphibious.name": "4b0ec7b60b5cef02",
+      "feature.amphibious.rulesText": "b777c0fd71c69e43",
+      "feature.long-tongue.name": "55717f0165e939d3",
+      "feature.long-tongue.rulesText": "160ffe85a19d8cce",
+      "feature.long-tongue.label.action.use-long-tongue": "2922dc5d50b0b6da",
+      "feature.long-tongue.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "ancestry.simiah": {
+      "name": "779f5f9d3ab3cd50",
+      "description": "b0d54d51f995e54e",
+      "feature.natural-climber.name": "ca8b26aaff1a88ea",
+      "feature.natural-climber.rulesText": "82f9d0f34ab24994",
+      "feature.nimble.name": "3db79629f58f9503",
+      "feature.nimble.rulesText": "a88932cf6735e241"
+    },
     "community.highborne": {
       "name": "c4c7401cbac6e093",
       "description": "0ede9d92a3f9c2da",
@@ -120,6 +290,176 @@
     }
   },
   "pt-br": {
+    "ancestry.clank": {
+      "name": "ac3722e04be0b5e2",
+      "description": "1b3c499d8346dfc6",
+      "feature.purposeful-design.name": "657dcb00fed3cc4c",
+      "feature.purposeful-design.rulesText": "9db84e65babde2f4",
+      "feature.purposeful-design.label.state.experience-bonus": "657dcb00fed3cc4c",
+      "feature.efficient.name": "9bd2448fa5cf6d62",
+      "feature.efficient.rulesText": "38416c87a6185b3b"
+    },
+    "ancestry.drakona": {
+      "name": "9719e5e6eba5742b",
+      "description": "0ebd9cbddec78fe2",
+      "feature.scales.name": "42a0052bf1b6fb01",
+      "feature.scales.rulesText": "c8e06eff91f858a6",
+      "feature.scales.label.action.use-scales": "e13a1f0be8cd4036",
+      "feature.elemental-breath.name": "d1f327824111b293",
+      "feature.elemental-breath.rulesText": "dee22916f30f1211",
+      "feature.elemental-breath.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "ancestry.dwarf": {
+      "name": "b528f9d1a283287e",
+      "description": "6a145ad24b151580",
+      "feature.thick-skin.name": "a57da6677cdb9bb5",
+      "feature.thick-skin.rulesText": "3521fd897dcee0fb",
+      "feature.thick-skin.label.action.use-thick-skin": "f63c4bbab99efa0f",
+      "feature.increased-fortitude.name": "b04f0ffab72c5874",
+      "feature.increased-fortitude.rulesText": "01f4ed7848969a75",
+      "feature.increased-fortitude.label.action.use-increased-fortitude": "a618b159470d8848"
+    },
+    "ancestry.elf": {
+      "name": "698d9ad03b1af5f1",
+      "description": "407c4650fe5ba3f0",
+      "feature.quick-reactions.name": "9ffd1cc663c55aaf",
+      "feature.quick-reactions.rulesText": "1ed9228a1e81b7c0",
+      "feature.quick-reactions.label.action.use-quick-reactions": "21ddb77f6c3ca555",
+      "feature.celestial-trance.name": "0fe73853757ef7a3",
+      "feature.celestial-trance.rulesText": "79cb830081ee3a6a",
+      "feature.celestial-trance.label.state.trance": "b00df52b1434627f"
+    },
+    "ancestry.faerie": {
+      "name": "46115a9bf3dd9c84",
+      "description": "daf95e38583d1d6a",
+      "feature.luckbender.name": "c32b52f044328fc3",
+      "feature.luckbender.rulesText": "7f2d6c6339cc9f6c",
+      "feature.luckbender.label.state.luckbender-use": "c32b52f044328fc3",
+      "feature.luckbender.label.action.use-luckbender": "31b02c13826c1547",
+      "feature.wings.name": "d80f7da094e11c89",
+      "feature.wings.rulesText": "a4f66c4863d22797",
+      "feature.wings.label.action.use-wings": "e5c588996e427849"
+    },
+    "ancestry.faun": {
+      "name": "0307c5de7d1d6832",
+      "description": "36304139d203a002",
+      "feature.caprine-leap.name": "21e5987a01efaec6",
+      "feature.caprine-leap.rulesText": "f5bb69adf5f4d381",
+      "feature.kick.name": "37ca3cfb5d8522c2",
+      "feature.kick.rulesText": "d692fb0cbcc5face",
+      "feature.kick.label.action.use-kick": "1e27ca80114e323e"
+    },
+    "ancestry.firbolg": {
+      "name": "3f90636697bc665a",
+      "description": "57b76e155aa70a71",
+      "feature.charge.name": "ff9f88ce353a2228",
+      "feature.charge.rulesText": "6b1f4787616f504b",
+      "feature.charge.label.action.use-charge": "7ac9e3da0b778b05",
+      "feature.charge.label.action.damage-roll": "cbbfc632c5c21f5f",
+      "feature.unshakable.name": "4e7a8d6e47f63472",
+      "feature.unshakable.rulesText": "9d62cb2bee1a11cf"
+    },
+    "ancestry.fungril": {
+      "name": "1786b17471cfe35f",
+      "description": "13a56ace52247bbc",
+      "feature.fungril-network.name": "8c23f11f73729bed",
+      "feature.fungril-network.rulesText": "f9cff57efa254db1",
+      "feature.death-connection.name": "a1a98fb7bd7c7723",
+      "feature.death-connection.rulesText": "2384fc399fcd493c",
+      "feature.death-connection.label.action.use-death-connection": "e3fd76b1543d5361"
+    },
+    "ancestry.galapa": {
+      "name": "59abcfb543c9e18f",
+      "description": "7a493a2df0a70e3d",
+      "feature.shell.name": "a733285486d54383",
+      "feature.shell.rulesText": "c8df7ed957632a2a",
+      "feature.retract.name": "7ba62598b4209c09",
+      "feature.retract.rulesText": "683d4970cf677820",
+      "feature.retract.label.state.retracted": "e03c82b60f621708",
+      "feature.retract.label.action.retract": "7ba62598b4209c09"
+    },
+    "ancestry.giant": {
+      "name": "db5bea376a0dc01a",
+      "description": "2833b54c0f9ebdfd",
+      "feature.endurance.name": "98c8abf84e23ff3f",
+      "feature.endurance.rulesText": "622dd00f46ffe3f7",
+      "feature.reach.name": "2068b81b75d4b2b1",
+      "feature.reach.rulesText": "f4c566985de47465"
+    },
+    "ancestry.goblin": {
+      "name": "47b56f5cc6399dfb",
+      "description": "28d8180be2ab18fe",
+      "feature.surefooted.name": "b5a1fa196ba01aa0",
+      "feature.surefooted.rulesText": "2b6ccff7861938d3",
+      "feature.danger-sense.name": "5e9d5a32f237b147",
+      "feature.danger-sense.rulesText": "e1d47839794dc065",
+      "feature.danger-sense.label.state.danger-sense-use": "5e9d5a32f237b147",
+      "feature.danger-sense.label.action.use-danger-sense": "32adc11246209dce"
+    },
+    "ancestry.halfling": {
+      "name": "5806c79980acdd8e",
+      "description": "269c31b78278d144",
+      "feature.luckbringer.name": "33a312bdf77aac2c",
+      "feature.luckbringer.rulesText": "3cbf78dd053337c8",
+      "feature.luckbringer.label.state.luckbringer-use": "33a312bdf77aac2c",
+      "feature.luckbringer.label.action.gain-session-hope": "5b42a5954fa5ae05",
+      "feature.internal-compass.name": "c73849ab0f132e26",
+      "feature.internal-compass.rulesText": "c2888a9dc470d109"
+    },
+    "ancestry.human": {
+      "name": "9ffa865f2bc6e850",
+      "description": "f40d75db4b267a38",
+      "feature.high-stamina.name": "e75916eb6e437377",
+      "feature.high-stamina.rulesText": "f7e4a97c4ea6ce2b",
+      "feature.adaptability.name": "d7ed8be43961749c",
+      "feature.adaptability.rulesText": "ee5e6944783fe3a7",
+      "feature.adaptability.label.action.use-adaptability": "108282b02e22d4ba"
+    },
+    "ancestry.infernis": {
+      "name": "8377030ddd4af2ae",
+      "description": "b8eea0fd9b9ee853",
+      "feature.fearless.name": "bf019a6dc0e6d585",
+      "feature.fearless.rulesText": "14c86949a8c8f6c2",
+      "feature.fearless.label.action.use-fearless": "a5baeb86b5cd911e",
+      "feature.dread-visage.name": "b9306ae76446e880",
+      "feature.dread-visage.rulesText": "285cb512864a7203"
+    },
+    "ancestry.katari": {
+      "name": "b7823534165e34ac",
+      "description": "1236ad9fb0faa025",
+      "feature.feline-instincts.name": "e076d5f0c3d46f06",
+      "feature.feline-instincts.rulesText": "d32dbde24cf0b6f9",
+      "feature.feline-instincts.label.action.use-feline-instincts": "c84ae77748e6d0c1",
+      "feature.retracting-claws.name": "dc69462b232dc5f0",
+      "feature.retracting-claws.rulesText": "5338e67de3138682"
+    },
+    "ancestry.orc": {
+      "name": "3907af2e3409c873",
+      "description": "c228cbd502334891",
+      "feature.sturdy.name": "75ffe7a2e29ef56a",
+      "feature.sturdy.rulesText": "d06f45a6666d8245",
+      "feature.tusks.name": "eb08e291a629bc8e",
+      "feature.tusks.rulesText": "ab4f4c99fd14d84d",
+      "feature.tusks.label.action.use-tusks": "b683e17e84d4e583"
+    },
+    "ancestry.ribbet": {
+      "name": "9910f78f44cb408f",
+      "description": "d1637964fa762422",
+      "feature.amphibious.name": "4b0ec7b60b5cef02",
+      "feature.amphibious.rulesText": "b777c0fd71c69e43",
+      "feature.long-tongue.name": "55717f0165e939d3",
+      "feature.long-tongue.rulesText": "160ffe85a19d8cce",
+      "feature.long-tongue.label.action.use-long-tongue": "2922dc5d50b0b6da",
+      "feature.long-tongue.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "ancestry.simiah": {
+      "name": "779f5f9d3ab3cd50",
+      "description": "b0d54d51f995e54e",
+      "feature.natural-climber.name": "ca8b26aaff1a88ea",
+      "feature.natural-climber.rulesText": "82f9d0f34ab24994",
+      "feature.nimble.name": "3db79629f58f9503",
+      "feature.nimble.rulesText": "a88932cf6735e241"
+    },
     "community.highborne": {
       "name": "c4c7401cbac6e093",
       "description": "0ede9d92a3f9c2da",

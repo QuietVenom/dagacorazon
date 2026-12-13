@@ -26,7 +26,7 @@
 - [x] 4.3 Stage 2 — `localize-cards-transformations` (pilot; archived 2026-12-13)
 - [x] 4.4 Pilot retrospective (2026-12-13): owner questions only for disputed items; script-built context pack with phrase memory and published names (`pnpm cards:i18n:pack`), precedent scout removed; required-renderings check; evidence before severity; conventions pass per stage; Portuguese translator one tier lower; learning loop with `references/lessons.md`. Batch limit unchanged at ~1,500 words
 - [x] 4.5 Stage 3 — `localize-cards-communities` (archived 2026-12-13)
-- [ ] 4.6 Stage 4 — `localize-cards-ancestries`
+- [x] 4.6 Stage 4 — `localize-cards-ancestries` (archived 2026-12-13)
 - [ ] 4.7 Stage 5 — `localize-cards-beastforms`
 - [ ] 4.8 Stage 6 — `localize-cards-classes`
 - [ ] 4.9 Stage 7 — `localize-cards-subclasses`

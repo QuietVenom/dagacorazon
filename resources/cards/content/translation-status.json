@@ -1,5 +1,5 @@
 {
-  "complete": { "es": ["communities", "transformations"], "pt-br": ["communities", "transformations"] },
+  "complete": { "es": ["ancestries", "communities", "transformations"], "pt-br": ["ancestries", "communities", "transformations"] },
   "guidesComplete": { "es": ["transformations"], "pt-br": ["transformations"] },
   "allowedParityDifferences": []
 }

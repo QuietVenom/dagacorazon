@@ -221,10 +221,15 @@ export function getCard(
     ...definition,
     contentLanguage: localized.language,
     content: localized.content,
-    ...(localized.language === "en"
-      ? {}
-      : { englishName: englishContentById.get(id)?.name }),
+    ...englishNameOf(id, localized),
   };
+}
+
+/** The English name, for a card shown in another language under a different name. */
+function englishNameOf(id: string, localized: { language: ResourceLanguage; content: { name: string } }) {
+  const englishName = englishContentById.get(id)?.name;
+  // A name the language keeps as it is (Clank, Katari) is not shown twice.
+  return localized.language === "en" || englishName === localized.content.name ? {} : { englishName };
 }
 
 function matchesFilters(

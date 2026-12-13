@@ -1143,12 +1143,12 @@ describe("character-specific initial Builder", () => {
     expect((await screen.findAllByText("Giantfoot")).length).toBeGreaterThan(0);
     await openSheetCard("Giantfoot");
     expect(screen.getByText("Orígenes de Ascendencia")).not.toBeNull();
-    expect(screen.getByText(/Rasgo superior: Giant/)).not.toBeNull();
-    expect(screen.getByText(/Rasgo inferior: Halfling/)).not.toBeNull();
-    expect(screen.getAllByText("Endurance").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Internal Compass").length).toBeGreaterThan(0);
-    expect(screen.queryByText("Reach")).toBeNull();
-    expect(screen.queryByText("Luckbringer")).toBeNull();
+    expect(screen.getByText(/Rasgo superior: Gigante/)).not.toBeNull();
+    expect(screen.getByText(/Rasgo inferior: Mediano/)).not.toBeNull();
+    expect(screen.getAllByText("Aguante").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Brújula interna").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Envergadura")).toBeNull();
+    expect(screen.queryByText("Traesuertes")).toBeNull();
   });
 
   it("labels a Shapeshifter's selected bottom Mixed Ancestry feature correctly", async () => {

@@ -24,6 +24,8 @@ interface GlossaryRow {
 }
 
 const CONVENTIONS = "## Canonical Rules Phrasing";
+// A card or feature name is a term only where it is written as a name (Corpse, Dedicated).
+const CARD_NAMES = "## Card Names";
 // Sections whose terms are ordinary words in a sentence (a Social adversary, to Control).
 const ORDINARY_WORDS = new Set(["## Canonical Adversary Roles", "## Canonical Scene Types", "## Canonical Trait Action Examples"]);
 const plain = (text: string) => text.replace(/[’‘]/g, "'");
@@ -49,7 +51,7 @@ export function glossaryRows(markdown: string): GlossaryRow[] {
       ? [...first.matchAll(/`([^`]+)`/g)].map((match) => plain(match[1]!))
       : [];
     const always = terms.length === 0 && section === CONVENTIONS && line.includes("`");
-    return terms.length > 0 || always ? [{ terms, always, strict: ORDINARY_WORDS.has(section), line }] : [];
+    return terms.length > 0 || always ? [{ terms, always, strict: ORDINARY_WORDS.has(section) || section.startsWith(CARD_NAMES), line }] : [];
   });
 }
 

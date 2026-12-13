@@ -1,5 +1,378 @@
 {
   "schemaVersion": 2,
   "language": "pt-br",
-  "cards": []
+  "cards": [
+    {
+      "id": "ancestry.clank",
+      "name": "Clank",
+      "description": "Os clanks são seres mecânicos sencientes construídos com diversos materiais, como metal, madeira e pedra. Eles podem se parecer com humanoides, com animais ou até com objetos inanimados. Assim como os seres orgânicos, seus corpos variam muito de tamanho. Por serem construídos sob medida, muitos clanks têm configurações físicas altamente especializadas. Alguns exemplos são mãos com garras para agarrar, rodas para se locomover ou armas embutidas.\n\nMuitos clanks adotam modificações corporais tanto por estilo quanto por função, e membros de outras Ancestralidades costumam recorrer a artesãos clank para construir auxílios de mobilidade e adornos corporais personalizados. Outras Ancestralidades podem criar clanks, inclusive se inspirando nas próprias características físicas, mas também é comum que os clanks construam uns aos outros. A vida de um clank se estende enquanto ele conseguir obter ou fabricar peças novas, o que torna sua forma física praticamente imortal. Dito isso, suas mentes estão sujeitas aos efeitos do tempo e se deterioram à medida que a magia que os anima perde a potência.",
+      "features": [
+        {
+          "id": "purposeful-design",
+          "name": "Design com propósito",
+          "rulesText": "Decida quem criou você e com qual propósito. Na criação do personagem, escolha uma das suas Experiências, a que melhor se alinhe a esse propósito, e receba um bônus permanente de +1 nela.",
+          "labels": {
+            "state.experience-bonus": "Design com propósito"
+          }
+        },
+        {
+          "id": "efficient",
+          "name": "Eficiência",
+          "rulesText": "Quando você fizer um descanso curto, pode escolher um movimento de descanso longo em vez de um movimento de descanso curto."
+        }
+      ]
+    },
+    {
+      "id": "ancestry.drakona",
+      "name": "Drakona",
+      "description": "Os drakona se parecem com dragões sem asas em forma humanoide e possuem um poderoso sopro elemental. Todos os drakona têm escamas grossas que oferecem uma excelente armadura natural tanto contra ataques quanto contra as forças da natureza. São grandes, medindo em média de 1,5 a 2,1 metros (de 5 a 7 pés), e têm dentes longos e afiados. Dentes novos crescem durante toda a vida de um drakona, que dura cerca de 350 anos, então eles nunca correm o risco de perder um incisivo para sempre. Diferentemente de seus ancestrais dragões, os drakona não têm asas e não conseguem voar sem ajuda mágica. Os membros desta Ancestralidade transmitem o elemento de seu sopro de geração em geração, embora, em casos raros, o poder elemental de um drakona seja diferente do poder do resto da família.",
+      "features": [
+        {
+          "id": "scales",
+          "name": "Escamas",
+          "rulesText": "Suas escamas funcionam como proteção natural. Quando você for sofrer dano severo, pode marcar um Estresse para marcar 1 Ponto de Vida a menos.",
+          "labels": {
+            "action.use-scales": "Usar Escamas"
+          }
+        },
+        {
+          "id": "elemental-breath",
+          "name": "Sopro elemental",
+          "rulesText": "Escolha um elemento para o seu sopro (como eletricidade, fogo ou gelo). Você pode usar esse sopro contra um alvo ou grupo de alvos dentro do alcance Muito perto, tratando-o como uma arma de Instinto que causa d8 de dano mágico usando sua Proficiência.",
+          "labels": {
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.dwarf",
+      "name": "Anão",
+      "description": "Os anões são reconhecidos com mais facilidade como humanoides baixos, de constituição quadrada, musculatura densa e cabelos grossos. Sua altura média vai de 1,2 a 1,7 metros (de 4 a 5 ½ pés), e eles costumam ser largos em proporção à estatura. A pele e as unhas dos anões contêm uma grande quantidade de queratina, o que os torna naturalmente robustos. Isso permite que eles incrustem pedras preciosas no corpo e se enfeitem com tatuagens ou piercings. O cabelo deles cresce farto — geralmente na cabeça, mas alguns anões também têm pelos grossos pelo corpo todo. Anões de todos os gêneros podem ter pelos faciais, que muitas vezes arrumam em penteados elaborados. Normalmente, os anões vivem até 250 anos e mantêm a massa muscular até uma idade bem avançada.",
+      "features": [
+        {
+          "id": "thick-skin",
+          "name": "Pele grossa",
+          "rulesText": "Quando você sofrer dano menor, pode marcar 2 Estresses em vez de marcar um Ponto de Vida.",
+          "labels": {
+            "action.use-thick-skin": "Usar Pele grossa"
+          }
+        },
+        {
+          "id": "increased-fortitude",
+          "name": "Fortitude aumentada",
+          "rulesText": "Gaste 3 Esperanças para reduzir pela metade o dano físico que você for sofrer.",
+          "labels": {
+            "action.use-increased-fortitude": "Usar Fortitude aumentada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.elf",
+      "name": "Elfo",
+      "description": "Os elfos costumam ser humanoides altos, com orelhas pontudas e sentidos extremamente aguçados. As orelhas variam em tamanho e no formato da ponta e, à medida que os elfos envelhecem, as pontas começam a pender. Embora os elfos tenham uma grande variedade de tipos físicos, todos são bem altos, com estaturas de aproximadamente 1,8 a 2 metros (de 6 a 6 ½ pés). Todos os elfos têm a capacidade de entrar em um transe celestial em vez de dormir. Isso permite que descansem de forma eficaz em pouco tempo.\n\nAlguns elfos possuem o que é conhecido como uma \"forma mística\", que surge quando um elfo se dedica tão profundamente ao estudo ou à proteção do mundo natural que sua forma física muda. Essas características podem incluir sardas celestiais, folhas, trepadeiras ou flores no cabelo, olhos que tremeluzem como fogo, entre outras. Às vezes essas particularidades são herdadas dos pais, mas, se um elfo muda de ambiente ou de foco mágico, sua aparência muda com o tempo. Como os elfos vivem cerca de 350 anos, essas particularidades podem mudar mais de uma vez ao longo da vida.",
+      "features": [
+        {
+          "id": "quick-reactions",
+          "name": "Reflexos rápidos",
+          "rulesText": "Marque um Estresse para ter vantagem em um teste de reação.",
+          "labels": {
+            "action.use-quick-reactions": "Usar Reflexos rápidos"
+          }
+        },
+        {
+          "id": "celestial-trance",
+          "name": "Transe celestial",
+          "rulesText": "Durante um descanso, você pode entrar em transe para escolher um movimento de descanso adicional.",
+          "labels": {
+            "state.trance": "Transe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.faerie",
+      "name": "Fada",
+      "description": "As fadas são criaturas humanoides aladas com feições de inseto. Essas características abrangem um amplo espectro, do humanoide ao insetoide — algumas têm braços adicionais, olhos compostos, órgãos luminosos, exoesqueletos quitinosos ou ferrões. Por causa de seus laços estreitos com o mundo natural, elas também costumam ter qualidades que lhes permitem se camuflar entre diversas plantas. A altura média de uma fada vai de cerca de 0,6 a 1,5 metros (de 2 a 5 pés), mas algumas fadas chegam a 2,1 metros (7 pés) de altura. Todas as fadas têm asas membranosas e cada uma passa por um processo de metamorfose. O processo e as mudanças variam de fada para fada, mas, durante essa metamorfose, cada uma manifesta a aparência única que terá pelo resto da vida, que dura cerca de 50 anos.",
+      "features": [
+        {
+          "id": "luckbender",
+          "name": "Vira-sorte",
+          "rulesText": "Uma vez por sessão, depois que você ou um aliado disposto dentro do alcance Perto fizer um teste de ação, você pode gastar 3 Esperanças para rolar novamente os Dados de Dualidade.",
+          "labels": {
+            "state.luckbender-use": "Vira-sorte",
+            "action.use-luckbender": "Usar Vira-sorte"
+          }
+        },
+        {
+          "id": "wings",
+          "name": "Asas",
+          "rulesText": "Você pode voar. Enquanto estiver voando, depois que um adversário fizer um ataque contra você, você pode marcar um Estresse para receber um bônus de +2 na sua Evasão contra esse ataque.",
+          "labels": {
+            "action.use-wings": "Usar Asas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.faun",
+      "name": "Fauno",
+      "description": "Os faunos se parecem com cabras humanoides de chifres curvos, pupilas quadradas e cascos fendidos. Embora a aparência possa variar, a maioria dos faunos tem um torso humanoide e a parte inferior do corpo de cabra, coberta de pelagem densa. O rosto de um fauno pode ser mais caprino ou mais humano, e eles têm uma grande variedade de formatos de orelhas e chifres. Os chifres dos faunos vão de curtos e pouco curvados a muito maiores e com uma espiral bem marcada. O fauno médio mede de 1,2 a 2 metros (de 4 a 6 ½ pés), mas sua altura pode mudar drasticamente de um momento para outro, dependendo da postura. A maioria dos faunos tem membros proporcionalmente longos, seja qual for o tamanho ou a forma, e eles são conhecidos pela capacidade de desferir golpes poderosos com seus cascos partidos. Os faunos vivem cerca de 225 anos e, à medida que envelhecem, sua aparência pode ficar cada vez mais caprina.",
+      "features": [
+        {
+          "id": "caprine-leap",
+          "name": "Salto caprino",
+          "rulesText": "Você pode saltar para qualquer lugar dentro do alcance Perto como se estivesse usando o movimento normal, o que permite que você pule por cima de obstáculos, atravesse vãos com um salto ou escale barreiras com facilidade."
+        },
+        {
+          "id": "kick",
+          "name": "Coice",
+          "rulesText": "Quando você tiver sucesso em um ataque contra um alvo dentro do alcance Corpo a corpo, pode marcar um Estresse para tomar impulso nele com um coice, causando 2d6 de dano adicional e lançando para trás você ou o alvo até o alcance Muito perto.",
+          "labels": {
+            "action.use-kick": "Usar Coice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.firbolg",
+      "name": "Firbolg",
+      "description": "Os firbolgs são humanoides bovinos geralmente reconhecidos pelo nariz largo e pelas orelhas longas e caídas. Alguns têm rostos que misturam o humanoide com o bisão, o boi, a vaca ou outras criaturas bovinas. Outros, muitas vezes chamados de minotauros, têm cabeças que lembram por completo as do gado. São criaturas altas e musculosas, com estaturas de cerca de 1,5 a 2,1 metros (de 5 a 7 pés), e têm um vigor físico notável, seja qual for a idade. Sabe-se que alguns firbolgs usam esse vigor para investir contra seus inimigos, uma tática especialmente eficaz para quem tem um dos muitos estilos de chifres comuns nesta Ancestralidade. Embora suas características particulares possam variar, todos os firbolgs são cobertos de pelagem, que pode ter tons apagados e terrosos ou vir em diversas cores pastel, como rosas e azuis suaves. Em média, os firbolgs vivem cerca de 150 anos.",
+      "features": [
+        {
+          "id": "charge",
+          "name": "Investida",
+          "rulesText": "Quando você tiver sucesso em um teste de Agilidade para se mover do alcance Longe ou Muito longe até o alcance Corpo a corpo de um ou mais alvos, pode marcar um Estresse para causar 1d12 de dano físico a todos os alvos dentro do alcance Corpo a corpo.",
+          "labels": {
+            "action.use-charge": "Usar Investida",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        },
+        {
+          "id": "unshakable",
+          "name": "Aprumo",
+          "rulesText": "Quando você for marcar um Estresse, role um d6. Se o resultado for 6, não o marque."
+        }
+      ]
+    },
+    {
+      "id": "ancestry.fungril",
+      "name": "Fungril",
+      "description": "Os fungril se parecem com cogumelos humanoides. Eles podem ter uma aparência mais humanoide ou mais fúngica e têm uma variedade de cores, de tons terrosos a vermelhos, amarelos, roxos e azuis vibrantes. Os fungril apresentam uma variedade incrível de corpos, rostos e membros, já que não existe uma forma comum a todos eles. Até a estatura deles vai de minúsculos 0,6 metros (2 pés) a impressionantes 2,1 metros (7 pés). Embora a vida típica de um fungril seja de cerca de 300 anos, há relatos de alguns que vivem muito mais. Eles conseguem se comunicar de forma não verbal, e muitos membros desta Ancestralidade usam uma rede micelial para trocar informações quimicamente com outros fungril a longas distâncias.",
+      "features": [
+        {
+          "id": "fungril-network",
+          "name": "Rede fungril",
+          "rulesText": "Faça um teste de Instinto (12) para usar sua rede micelial e entrar em contato com outros da sua Ancestralidade. Em caso de sucesso, você pode se comunicar a qualquer distância."
+        },
+        {
+          "id": "death-connection",
+          "name": "Vínculo com os mortos",
+          "rulesText": "Enquanto estiver tocando um cadáver recente, você pode marcar um Estresse para extrair dele uma lembrança relacionada a uma emoção ou sensação específica à sua escolha.",
+          "labels": {
+            "action.use-death-connection": "Usar Vínculo com os mortos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.galapa",
+      "name": "Galapa",
+      "description": "Os galapa se parecem com tartarugas antropomórficas de grandes carapaças abauladas, para dentro das quais podem se recolher. Em média, medem de 1,2 a 1,8 metros (de 4 a 6 pés) de altura, e o formato da cabeça e do corpo pode lembrar qualquer tipo de tartaruga. Os galapa têm diversos tons terrosos — na maioria das vezes, matizes de verde e marrom — e possuem padrões únicos nas carapaças. Os membros desta Ancestralidade podem recolher a cabeça, os braços e as pernas para dentro da carapaça para se proteger e usá-la como um escudo natural quando precisam se defender. Alguns reforçam a dureza ou a aparência da carapaça fixando armaduras nela ou entalhando desenhos únicos, mas o processo é extremamente doloroso. A maioria dos galapa se move devagar, seja qual for a idade, e eles podem viver cerca de 150 anos.",
+      "features": [
+        {
+          "id": "shell",
+          "name": "Carapaça",
+          "rulesText": "Receba um bônus nos seus limiares de dano igual à sua Proficiência."
+        },
+        {
+          "id": "retract",
+          "name": "Recolhimento",
+          "rulesText": "Marque um Estresse para se recolher para dentro da sua carapaça. Enquanto estiver dentro da carapaça, você tem resistência a dano físico, tem desvantagem em testes de ação e não pode se mover.",
+          "labels": {
+            "state.retracted": "Dentro da carapaça",
+            "action.retract": "Recolher-se"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.giant",
+      "name": "Gigante",
+      "description": "Os gigantes são humanoides imponentes de ombros largos, braços longos e de um a três olhos. Os gigantes adultos medem de 2 a 2,6 metros (de 6 ½ a 8 ½ pés) e são naturalmente musculosos, seja qual for o tipo físico. São facilmente reconhecidos pela compleição larga e pelos braços e pescoços alongados. Embora possam ter até três olhos, todos os gigantes nascem sem nenhum e permanecem cegos durante o primeiro ano de vida. Até que um gigante complete 10 anos e suas feições se desenvolvam por completo, a formação dos olhos pode variar. Os que têm um só olho são comumente chamados de ciclopes. A vida média de um gigante é de cerca de 75 anos.",
+      "features": [
+        {
+          "id": "endurance",
+          "name": "Vigor",
+          "rulesText": "Receba um espaço de Ponto de Vida adicional na criação do personagem."
+        },
+        {
+          "id": "reach",
+          "name": "Envergadura",
+          "rulesText": "Trate qualquer arma, habilidade, feitiço ou outra característica que tenha alcance Corpo a corpo como se tivesse alcance Muito perto em vez disso."
+        }
+      ]
+    },
+    {
+      "id": "ancestry.goblin",
+      "name": "Goblin",
+      "description": "Os goblins são humanoides pequenos, facilmente reconhecíveis pelos olhos grandes e pelas enormes orelhas membranosas. Com audição apurada e visão aguçada, eles percebem detalhes tanto a grandes distâncias quanto no escuro, o que lhes permite se mover com facilidade por ambientes pouco favoráveis. As cores da pele e dos olhos são incrivelmente variadas, e nenhum tom, seja vibrante ou discreto, predomina sobre outro. Um goblin típico mede entre 0,9 e 1,2 metros (entre 3 e 4 pés), e cada uma de suas orelhas tem mais ou menos o tamanho da cabeça. Os goblins são conhecidos por usar a posição das orelhas com efeitos muito específicos ao se comunicar de forma não verbal. A vida de um goblin dura cerca de 100 anos, e muitos mantêm a audição apurada e a visão aguçada até uma idade bem avançada.",
+      "features": [
+        {
+          "id": "surefooted",
+          "name": "Equilíbrio natural",
+          "rulesText": "Você ignora a desvantagem em testes de Agilidade."
+        },
+        {
+          "id": "danger-sense",
+          "name": "Sentido de perigo",
+          "rulesText": "Uma vez por descanso, marque um Estresse para obrigar um adversário a rolar novamente um ataque contra você ou contra um aliado dentro do alcance Muito perto.",
+          "labels": {
+            "state.danger-sense-use": "Sentido de perigo",
+            "action.use-danger-sense": "Usar Sentido de perigo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.halfling",
+      "name": "Halfling",
+      "description": "Os halflings são humanoides pequenos de pés grandes e peludos e orelhas arredondadas e proeminentes. Em média, os halflings medem de 0,9 a 1,2 metros (de 3 a 4 pés) de altura, e suas orelhas, nariz e pés são maiores em proporção ao resto do corpo. Os membros desta Ancestralidade vivem cerca de 150 anos, e a aparência de um halfling tende a continuar jovem mesmo quando ele passa da idade adulta para a velhice. Os halflings são naturalmente sintonizados com os campos magnéticos do Reino Mortal, o que lhes dá uma forte bússola interna. Eles também têm audição e olfato aguçados e muitas vezes conseguem detectar quem lhes é familiar pelo som de seus movimentos.",
+      "features": [
+        {
+          "id": "luckbringer",
+          "name": "Traz-sorte",
+          "rulesText": "No início de cada sessão, todos no seu grupo ganham uma Esperança.",
+          "labels": {
+            "state.luckbringer-use": "Traz-sorte",
+            "action.gain-session-hope": "Ganhar Esperança da sessão"
+          }
+        },
+        {
+          "id": "internal-compass",
+          "name": "Bússola interna",
+          "rulesText": "Quando você tirar 1 no seu Dado de Esperança, pode rolá-lo novamente."
+        }
+      ]
+    },
+    {
+      "id": "ancestry.human",
+      "name": "Humano",
+      "description": "Os humanos são reconhecidos com mais facilidade pelas mãos hábeis, pelas orelhas arredondadas e pelos corpos feitos para resistir. Sua altura média vai de pouco menos de 1,5 metros (5 pés) a cerca de 2 metros (6 ½ pés). Eles têm uma grande variedade de tipos físicos: alguns são bem largos, outros esguios, e muitos ficam em algum ponto intermediário. Os humanos são fisicamente adaptáveis e se ajustam a climas rigorosos com relativa facilidade. Em geral, os humanos vivem até cerca de 100 anos, e seus corpos mudam drasticamente entre a juventude e a velhice.",
+      "features": [
+        {
+          "id": "high-stamina",
+          "name": "Fôlego de sobra",
+          "rulesText": "Receba um espaço de Estresse adicional na criação do personagem."
+        },
+        {
+          "id": "adaptability",
+          "name": "Adaptabilidade",
+          "rulesText": "Quando você falhar em um teste em que usou uma das suas Experiências, pode marcar um Estresse para rolar novamente.",
+          "labels": {
+            "action.use-adaptability": "Usar Adaptabilidade"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.infernis",
+      "name": "Infernis",
+      "description": "Os infernis são humanoides que possuem caninos afiados, orelhas pontudas e chifres. São descendentes de demônios dos Círculos Inferiores. Em média, os infernis medem de 1,5 a 2,1 metros (de 5 a 7 pés) e são conhecidos por ter dedos longos e unhas pontudas. Alguns têm caudas longas, finas e lisas que terminam em ponta, em forquilha ou em ponta de flecha. É comum que os infernis tenham dois ou quatro chifres — embora alguns tenham coroas de muitos chifres, ou apenas um. Esses chifres também podem crescer de forma assimétrica, formando desenhos únicos, muitas vezes curvos, que os infernis realçam com entalhes e ornamentos. A pele, o cabelo e os chifres deles têm uma variedade de cores que pode incluir tons pastel suaves, tons austeros ou matizes vibrantes, como escarlate rosado, roxo profundo e preto-azeviche.\n\nOs infernis possuem um \"aspecto temível\" que se manifesta tanto de forma involuntária, como quando sentem medo ou outras emoções fortes, quanto de forma intencional, como quando querem intimidar um adversário. Esse aspecto pode modificar brevemente a aparência deles de várias maneiras, como alongar os dentes e as unhas, mudar a cor dos olhos, torcer os chifres ou aumentar a altura. Em média, os infernis vivem até 350 anos, e alguns atribuem essa longevidade à sua linhagem demoníaca.",
+      "features": [
+        {
+          "id": "fearless",
+          "name": "Destemor",
+          "rulesText": "Quando você rolar com Medo, pode marcar 2 Estresses para transformar o teste em um teste com Esperança em vez disso.",
+          "labels": {
+            "action.use-fearless": "Usar Destemor"
+          }
+        },
+        {
+          "id": "dread-visage",
+          "name": "Aspecto temível",
+          "rulesText": "Você tem vantagem em testes para intimidar criaturas hostis."
+        }
+      ]
+    },
+    {
+      "id": "ancestry.katari",
+      "name": "Katari",
+      "description": "Os katari são humanoides felinos de garras retráteis, pupilas em fenda vertical e orelhas altas e triangulares. Eles também podem ter caninos pequenos e pontudos, pelagem macia e bigodes longos que ajudam na percepção e na orientação. Suas orelhas podem girar quase 180 graus para detectar sons, o que reforça seus sentidos aguçados. Os katari podem parecer mais ou menos felinos ou humanoides, com atributos de gato na forma de pelos, bigodes e focinho. Cerca de metade da população katari tem cauda. A pele e a pelagem deles vêm em uma ampla gama de tons e padrões, incluindo cores sólidas, tons tricolores, listras tigradas e uma variedade de manchas, malhas, marmorizados ou faixas. Sua altura vai de cerca de 0,9 a 2 metros (de 3 a 6 ½ pés), e eles vivem por volta de 150 anos.",
+      "features": [
+        {
+          "id": "feline-instincts",
+          "name": "Graça felina",
+          "rulesText": "Quando você fizer um teste de Agilidade, pode gastar 2 Esperanças para rolar novamente seu Dado de Esperança.",
+          "labels": {
+            "action.use-feline-instincts": "Usar Graça felina"
+          }
+        },
+        {
+          "id": "retracting-claws",
+          "name": "Garras retráteis",
+          "rulesText": "Faça um teste de Agilidade para arranhar um alvo dentro do alcance Corpo a corpo. Em caso de sucesso, o alvo fica temporariamente Vulnerável."
+        }
+      ]
+    },
+    {
+      "id": "ancestry.orc",
+      "name": "Orc",
+      "description": "Os orcs são humanoides reconhecidos com mais facilidade pelas feições quadradas e pelas presas, semelhantes às de um javali, que se projetam da mandíbula inferior. As presas têm vários tamanhos e, embora saiam da boca, não são usadas para comer. Em vez disso, muitos orcs decidem decorar as presas com ornamentação abundante. Os orcs costumam viver 125 anos e, a menos que sejam alteradas, suas presas continuam crescendo ao longo de toda a vida. Suas orelhas são pontudas, e o cabelo e a pele costumam ter tons verdes, azuis, rosados ou cinzentos. Os orcs tendem a ter um físico musculoso, e sua altura média vai de 1,5 a 2 metros (de 5 a 6 ½ pés).",
+      "features": [
+        {
+          "id": "sturdy",
+          "name": "Robustez",
+          "rulesText": "Quando você tiver 1 Ponto de Vida restante, os ataques contra você têm desvantagem."
+        },
+        {
+          "id": "tusks",
+          "name": "Estocada selvagem",
+          "rulesText": "Quando você tiver sucesso em um ataque contra um alvo dentro do alcance Corpo a corpo, pode gastar uma Esperança para cravar suas presas no alvo, causando 1d6 de dano adicional.",
+          "labels": {
+            "action.use-tusks": "Usar Estocada selvagem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.ribbet",
+      "name": "Ribbet",
+      "description": "Os ribbets se parecem com rãs antropomórficas de olhos saltados e mãos e pés palmados. Eles têm a pele lisa (embora às vezes verrugosa) e úmida, e olhos posicionados dos dois lados da cabeça. Alguns ribbets têm pernas traseiras com mais do dobro do comprimento do torso, enquanto outros têm membros curtos. Seja qual for o tamanho, que vai de cerca de 0,9 a 1,4 metros (de 3 a 4 ½ pés), os ribbets se deslocam principalmente aos saltos. Todos os ribbets têm membros palmados, o que lhes permite nadar com facilidade. Alguns ribbets têm uma camuflagem natural verde e marrom, enquanto outros têm cores vibrantes com padrões chamativos. Independentemente da aparência, todos os ribbets nascem de ovos postos na água, eclodem como girinos e, depois de uns 6 ou 7 anos, se tornam anfíbios capazes de se deslocar em terra firme. Os ribbets vivem aproximadamente 100 anos.",
+      "features": [
+        {
+          "id": "amphibious",
+          "name": "Natureza anfíbia",
+          "rulesText": "Você pode respirar e se mover naturalmente debaixo d'água."
+        },
+        {
+          "id": "long-tongue",
+          "name": "Língua preênsil",
+          "rulesText": "Você pode usar sua longa língua para agarrar coisas dentro do alcance Perto. Marque um Estresse para usar sua língua como uma arma de Finesse de alcance Perto que causa d12 de dano físico usando sua Proficiência.",
+          "labels": {
+            "action.use-long-tongue": "Usar Língua preênsil",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ancestry.simiah",
+      "name": "Simiah",
+      "description": "Os simiah se parecem com macacos e símios antropomórficos de membros longos e pés preênseis. Embora sua aparência reflita todas as criaturas símias, do maior gorila ao menor sagui, seu tamanho não corresponde ao de seus equivalentes animais, e eles podem medir de 0,6 a 1,8 metros (de 2 a 6 pés). Todos os simiah podem usar os pés hábeis para a comunicação não verbal, o trabalho e o combate. Além disso, alguns também têm caudas preênseis que podem segurar objetos ou ajudar no equilíbrio durante manobras difíceis. Essas particularidades dão aos membros desta Ancestralidade uma destreza de movimentos única, que os ajuda em diversas tarefas físicas. Em particular, os simiah são exímios escaladores e conseguem passar com facilidade do andar bípede para o andar apoiado nos nós dos dedos e a escalada, e vice-versa. Em média, os simiah vivem cerca de 100 anos.",
+      "features": [
+        {
+          "id": "natural-climber",
+          "name": "Escalada inata",
+          "rulesText": "Você tem vantagem em testes de Agilidade que envolvam se equilibrar e escalar."
+        },
+        {
+          "id": "nimble",
+          "name": "Ligeireza",
+          "rulesText": "Receba um bônus permanente de +1 na sua Evasão na criação do personagem."
+        }
+      ]
+    }
+  ]
 }

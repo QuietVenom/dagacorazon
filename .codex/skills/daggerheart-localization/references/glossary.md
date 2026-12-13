@@ -342,6 +342,74 @@ Stage 3 (2026-12-13). "-borne" is "born of"; the name is a people, headed by a c
 
 A feature name is a noun or a noun phrase where the English is an adjective for the character (`Dedicated` → `Devoción`), so it never agrees with the reader.
 
+## Card Names: Ancestries
+
+Stage 4 (2026-12-13). Owner decisions, asked before translating: the nine names the game invented stay as in English (`Clank`, `Drakona`, `Firbolg`, `Fungril`, `Galapa`, `Infernis`, `Katari`, `Ribbet`, `Simiah`); the classic ones are translated; a people is written in the generic masculine plural (`los enanos`, `os anões`; `las hadas`, `as fadas`). In prose the name is lowercase where the English is; `Drakona`, `Fungril`, `Galapa`, `Infernis`, `Katari`, and `Simiah` do not change in the plural. `ancestry` as the game category keeps its capital in a description (`miembros de esta Ascendencia`, `membros desta Ancestralidade`).
+
+A height is given in metres first, with the source's figure after it in parentheses (`de 1,5 a 2,1 metros (de 5 a 7 pies)`), one decimal with a comma: 2 ft = 0,6; 3 = 0,9; 4 = 1,2; 4 ½ = 1,4; 5 = 1,5; 5 ½ = 1,7; 6 = 1,8; 6 ½ = 2; 7 = 2,1; 8 ½ = 2,6. Portuguese keeps the plural `metros` after any decimal figure. The parity check counts only the source's figure.
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Clank` | `Clank` | `Clank` |
+| `Drakona` | `Drakona` | `Drakona` |
+| `Dwarf` | `Enano` | `Anão` |
+| `Elf` | `Elfo` | `Elfo` |
+| `Faerie` | `Hada` | `Fada` |
+| `Faun` | `Fauno` | `Fauno` |
+| `Firbolg` | `Firbolg` | `Firbolg` |
+| `Fungril` | `Fungril` | `Fungril` |
+| `Galapa` | `Galapa` | `Galapa` |
+| `Giant` | `Gigante` | `Gigante` |
+| `Goblin` | `Goblin` | `Goblin` |
+| `Halfling` | `Mediano` | `Halfling` |
+| `Human` | `Humano` | `Humano` |
+| `Infernis` | `Infernis` | `Infernis` |
+| `Katari` | `Katari` | `Katari` |
+| `Orc` | `Orco` | `Orc` |
+| `Ribbet` | `Ribbet` | `Ribbet` |
+| `Simiah` | `Simiah` | `Simiah` |
+
+Feature names. A name is a noun or a noun phrase, never an adjective that would agree with the reader, and it does not share its head word with a name the same character can hold (a Community, a Transformation, or the other feature of a Mixed Ancestry). The owner confirmed on 2026-12-13 the six that a validator disputed: `Aplomo` / `Aprumo` (not `Firmeza`), `Equilibrio natural` (not `Paso seguro`), `Gracia felina` (not `Reflejos felinos`), `Lengua prensil` / `Língua preênsil` (not `Lengua larga`, a gossip), `Estocada salvaje` / `Estocada selvagem` for Tusks (the Vampire's Feed is triggered by an attack of `Colmillos` / `Presas`), and `Vira-sorte` (not `Dobra-sorte`).
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Purposeful Design` (Clank) | `Diseño con propósito` | `Design com propósito` |
+| `Efficient` (Clank) | `Eficiencia` | `Eficiência` |
+| `Scales` (Drakona) | `Escamas` | `Escamas` |
+| `Elemental Breath` (Drakona) | `Aliento elemental` | `Sopro elemental` |
+| `Thick Skin` (Dwarf) | `Piel gruesa` | `Pele grossa` |
+| `Increased Fortitude` (Dwarf) | `Fortaleza aumentada` | `Fortitude aumentada` |
+| `Quick Reactions` (Elf) | `Reflejos rápidos` | `Reflexos rápidos` |
+| `Celestial Trance` (Elf) | `Trance celestial` | `Transe celestial` |
+| `Luckbender` (Faerie) | `Tuercesuertes` | `Vira-sorte` |
+| `Wings` (Faerie) | `Alas` | `Asas` |
+| `Caprine Leap` (Faun) | `Salto caprino` | `Salto caprino` |
+| `Kick` (Faun) | `Patada` | `Coice` |
+| `Charge` (Firbolg) | `Embestida` | `Investida` |
+| `Unshakable` (Firbolg) | `Aplomo` | `Aprumo` |
+| `Fungril Network` (Fungril) | `Red fungril` | `Rede fungril` |
+| `Death Connection` (Fungril) | `Vínculo con los muertos` | `Vínculo com os mortos` |
+| `Shell` (Galapa) | `Caparazón` | `Carapaça` |
+| `Retract` (Galapa) | `Repliegue` | `Recolhimento` |
+| `Endurance` (Giant) | `Aguante` | `Vigor` |
+| `Reach` (Giant) | `Envergadura` | `Envergadura` |
+| `Surefooted` (Goblin) | `Equilibrio natural` | `Equilíbrio natural` |
+| `Danger Sense` (Goblin) | `Sentido del peligro` | `Sentido de perigo` |
+| `Luckbringer` (Halfling) | `Traesuertes` | `Traz-sorte` |
+| `Internal Compass` (Halfling) | `Brújula interna` | `Bússola interna` |
+| `High Stamina` (Human) | `Gran vigor` | `Fôlego de sobra` |
+| `Adaptability` (Human) | `Adaptabilidad` | `Adaptabilidade` |
+| `Fearless` (Infernis) | `Intrepidez` | `Destemor` |
+| `Dread Visage` (Infernis) | `Aspecto temible` | `Aspecto temível` |
+| `Feline Instincts` (Katari) | `Gracia felina` | `Graça felina` |
+| `Retracting Claws` (Katari) | `Garras retráctiles` | `Garras retráteis` |
+| `Sturdy` (Orc) | `Robustez` | `Robustez` |
+| `Tusks` (Orc) | `Estocada salvaje` | `Estocada selvagem` |
+| `Amphibious` (Ribbet) | `Naturaleza anfibia` | `Natureza anfíbia` |
+| `Long Tongue` (Ribbet) | `Lengua prensil` | `Língua preênsil` |
+| `Natural Climber` (Simiah) | `Escalada innata` | `Escalada inata` |
+| `Nimble` (Simiah) | `Ligereza` | `Ligeireza` |
+
 ## Level Up Terms
 
 | English | Spanish | Portuguese (Brazil) |
@@ -369,6 +437,14 @@ Decided by the project owner on 2026-11-17 for card text; use these forms in eve
 | English | Spanish | Portuguese (Brazil) |
 | --- | --- | --- |
 | `You have advantage on rolls to …` | `Tienes ventaja en las tiradas para …` | `Você tem vantagem em testes para …` |
+| `Duality Dice` / `Hope Die` | `Dados de Dualidad` / `Dado de Esperanza` | `Dados de Dualidade` / `Dado de Esperança` |
+| `reroll` | `volver a tirar` | `rolar novamente` |
+| `Minor damage` | `daño menor` | `dano menor` |
+| `Hit Point slot` / `Stress slot` | `espacio de Punto de Vida` / `espacio de Estrés` | `espaço de Ponto de Vida` / `espaço de Estresse` |
+| `at character creation` | `al crear el personaje` | `na criação do personagem` |
+| `ability` / `spell` (kinds of card or feature) | `habilidad` / `conjuro` | `habilidade` / `feitiço` (never `magia`, which is magic in general) |
+| `your party` | `tu grupo` | `seu grupo` |
+| `incoming damage` | `daño entrante` | `dano que você for sofrer` (never `recebido`, which reads as already taken) |
 | `clear all unspent tokens` (tokens are removed, not cleared) | `retira todas las fichas que no hayas gastado` | `remova todas as fichas não gastas` |
 | `your community card` / `your level` | `tu carta de Comunidad` / `tu Nivel` | `sua carta de Comunidade` / `seu Nível` |
 | `mark a Stress` / `mark a Hit Point` | `marca un Estrés` / `marca un Punto de Vida` | `marque um Estresse` / `marque um Ponto de Vida` |

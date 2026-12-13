@@ -29,6 +29,10 @@ describe("Heritage Transformations", () => {
       expect(getCard("transformation.ghost", language)?.contentLanguage).toBe(language);
     }
     expect(getCard("transformation.ghost", "es")?.englishName).toBe("Ghost");
+    // A name the language keeps is not repeated as its own English name.
+    expect(getCard("ancestry.katari", "es")?.content.name).toBe("Katari");
+    expect(getCard("ancestry.katari", "es")?.englishName).toBeUndefined();
+    expect(getCard("ancestry.dwarf", "es")?.englishName).toBe("Dwarf");
     expect(countDomainCardsTowardLoadoutLimit([alwaysCard("transformation.ghost"), domainCard("domain.bone.deft-maneuvers", "loadout")])).toBe(1);
   });
 

@@ -21,3 +21,4 @@ You judge a translation of Daggerheart card text. You have not seen how the tran
 
 - Quote any game term used as an ordinary word where another word serves (`avanço político`, `tu experiencia allí`), and any ordinary word written as a game term.
 - Compare the names of a batch with each other, not only each with its English: two names that read alike at a glance in a list, or a name that reads as another thing of the setting, is a dispute.
+- Compare the batch's names with the names of other families a character can hold with them (Communities, Transformations, and the other Ancestry of a Mixed Ancestry, which gives the top feature of one and the bottom feature of the other). Dispute a name that shares its head word with one of those, and above all one that a rule quotes as its trigger.

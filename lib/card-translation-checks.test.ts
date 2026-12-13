@@ -24,6 +24,7 @@ import {
   type TranslationFamily,
   type TranslationStamp,
   type TranslationStatus,
+  withoutMetricEquivalents,
 } from "@/lib/card-translation-checks";
 import {
   batchTexts,
@@ -190,6 +191,15 @@ describe("translation checks", () => {
     expect(mechanicalTokens("Mark 3 Stress to deal\n1d12+2 damage to {target}.")).toEqual(["1d12+2", "3", "{target}"]);
     expect(mechanicalTokens("Roll a d6 and 2d10 − 1")).toEqual(["2d10-1", "d6"]);
     expect(mechanicalTokens("hand2 and1")).toEqual(["1", "2"]);
+  });
+
+  it("counts only the source's figure when a measure is given in metres first", () => {
+    const tokens = (text: string) => mechanicalTokens(withoutMetricEquivalents(text));
+    expect(tokens("de 1,5 a 2,1 metros (de 5 a 7 pies) de media")).toEqual(mechanicalTokens("from 5 feet to 7 feet on average"));
+    expect(tokens("cerca de 1,8 metro (6 pés)")).toEqual(["6"]);
+    // A metric figure with no imperial figure after it is the text's own number.
+    expect(tokens("a 3 metros de distancia")).toEqual(["3"]);
+    expect(tokens("gasta 2 Esperanzas (5 pies)")).toEqual(["2", "5"]);
   });
 
   it("flags a number that differs, unless a reviewer allowed it", () => {
