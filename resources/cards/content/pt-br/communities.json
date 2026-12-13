@@ -1,5 +1,125 @@
 {
   "schemaVersion": 2,
   "language": "pt-br",
-  "cards": []
+  "cards": [
+    {
+      "id": "community.highborne",
+      "name": "Povo de berço nobre",
+      "description": "Fazer parte de uma comunidade do povo de berço nobre significa que a elegância, a opulência e o prestígio das camadas mais altas da sociedade fazem parte do seu dia a dia. Tradicionalmente, os membros de uma comunidade do povo de berço nobre possuem uma riqueza material incrível. Embora ela possa assumir diversas formas conforme a comunidade — incluindo ouro e outros minerais, terras ou o controle dos meios de produção —, esse status sempre vem acompanhado de poder e influência. O povo de berço nobre dá grande valor a títulos e posses, e há pouca mobilidade social em suas fileiras. Os membros de uma comunidade do povo de berço nobre costumam controlar a situação política e econômica das regiões onde vivem, graças à capacidade de influenciar pessoas e a economia com sua riqueza considerável. A saúde e a segurança das pessoas menos abastadas que vivem nesses lugares muitas vezes dependem de que essa classe dominante de berço nobre seja capaz de priorizar o bem-estar de seus súditos em vez do lucro.\n\n*O povo de berço nobre costuma ser afável, franco, intrigante, empreendedor, ostentoso e imperturbável.*",
+      "features": [
+        {
+          "id": "privilege",
+          "name": "Privilégio",
+          "rulesText": "Você tem vantagem em testes para circular entre nobres, negociar preços ou usar sua reputação para conseguir o que quer."
+        }
+      ]
+    },
+    {
+      "id": "community.loreborne",
+      "name": "Povo do saber",
+      "description": "Fazer parte de uma comunidade do povo do saber significa que você vem de uma sociedade que valoriza uma forte habilidade acadêmica ou política. As comunidades do povo do saber valorizam muito o conhecimento, com frequência na forma de preservação histórica, progresso político, estudo científico, desenvolvimento de habilidades ou compilação de tradições e mitologia. A maioria dos membros dessas comunidades pesquisa em instituições construídas em bastiões da civilização, enquanto alguns poucos ecléticos prosperam reunindo informações do mundo natural. Alguns podem ser isolacionistas, atuando em enclaves, escolas ou guildas menores e seguindo seu próprio ethos singular. Outros, ainda, empregam seu conhecimento em escala maior, fazendo hábeis manobras políticas em diferentes cenários governamentais.\n\n*O povo do saber costuma ser direto, eloquente, curioso, paciente, efusivo e espirituoso.*",
+      "features": [
+        {
+          "id": "well-read",
+          "name": "Erudição",
+          "rulesText": "Você tem vantagem em testes que envolvam a história, a cultura ou a política de uma pessoa ou lugar de destaque."
+        }
+      ]
+    },
+    {
+      "id": "community.orderborne",
+      "name": "Povo da ordem",
+      "description": "Fazer parte de uma comunidade do povo da ordem significa que você vem de um coletivo voltado à disciplina ou à fé e defende um conjunto de princípios que refletem a sua vivência ali. O povo da ordem costuma estar entre as comunidades mais poderosas da região. Ao alinhar os membros de sua sociedade em torno de um valor ou objetivo comum, como um deus, uma doutrina, um ethos ou até um negócio ou ofício compartilhado, os órgãos governantes desses enclaves conseguem mobilizar populações maiores com menos esforço. Embora as comunidades do povo da ordem assumam diversas formas — algumas até profundamente pacifistas —, talvez as mais temidas sejam as que se estruturam em torno da força militar. Nesse caso, não é raro que o povo da ordem forneça soldados de aluguel a outras cidades ou países.\n\n*O povo da ordem costuma ser ambicioso, benevolente, reflexivo, prudente, sardônico e estoico.*",
+      "features": [
+        {
+          "id": "dedicated",
+          "name": "Devoção",
+          "rulesText": "Anote três ditados ou valores que sua criação incutiu em você. Uma vez por descanso, quando você descrever como está encarnando um desses princípios com sua ação atual, você pode rolar um d20 como seu Dado de Esperança.",
+          "labels": {
+            "state.dedicated-use": "Devoção",
+            "action.use-dedicated": "Usar Devoção"
+          }
+        }
+      ]
+    },
+    {
+      "id": "community.ridgeborne",
+      "name": "Povo das montanhas",
+      "description": "Fazer parte de uma comunidade do povo das montanhas significa que você fez dos picos rochosos e dos penhascos escarpados das montanhas o seu lar. Quem viveu nas montanhas costuma se considerar mais resistente que a maioria, pois prosperou nos terrenos mais perigosos que muitos continentes têm a oferecer. Esses grupos são mestres da adaptação, desenvolvendo tecnologias e equipamentos únicos para transportar pessoas e mercadorias por terrenos difíceis. Por isso, o povo das montanhas cresce escalando e se agarrando às rochas, o que o torna robusto e de vontade firme. As localidades do povo das montanhas assumem diversas formas — algumas cidades esculpem paredões inteiros, outras constroem castelos de pedra e outras ainda vivem em casas pequenas em picos castigados pelo vento. Forças externas costumam ter dificuldade para atacar os grupos do povo das montanhas, pois as pequenas milícias e as grandes forças militares das montanhas sabem aproveitar muito bem sua posição elevada.\n\n*O povo das montanhas costuma ser audaz, resistente, indomável, leal, reservado e teimoso.*",
+      "features": [
+        {
+          "id": "steady",
+          "name": "Pé firme",
+          "rulesText": "Você tem vantagem em testes para atravessar penhascos e saliências perigosos, se orientar em ambientes hostis e usar seus conhecimentos de sobrevivência."
+        }
+      ]
+    },
+    {
+      "id": "community.seaborne",
+      "name": "Povo do mar",
+      "description": "Fazer parte de uma comunidade do povo do mar significa que você viveu sobre uma grande extensão de água ou perto dela. As comunidades do povo do mar são construídas, tanto física quanto culturalmente, em torno das águas específicas que chamam de lar. Alguns desses grupos vivem ao longo da costa, construindo portos para moradores locais e viajantes. Esses portos funcionam como centros de comércio, atrações turísticas ou até apenas um lugar seguro para dormir após semanas de viagem. Outros vivem sobre a água, em pequenos barcos ou grandes navios, com uma ideia de “lar” formada por um navio e sua tripulação, e não por uma porção de terra. Qualquer que seja sua localização exata, as comunidades do povo do mar são intimamente ligadas às marés do oceano e às criaturas que as habitam. O povo do mar aprende a pescar desde cedo e treina desde o nascimento para prender a respiração e nadar até nas águas mais tumultuosas. Os indivíduos desses grupos são muito procurados por suas habilidades de navegação, e muitos se tornam capitães de embarcações, seja dentro da própria comunidade, trabalhando para outra ou até no comando de uma poderosa operação naval.\n\n*O povo do mar costuma ser franco, cooperativo, exuberante, feroz, resoluto e calejado.*",
+      "features": [
+        {
+          "id": "know-the-tide",
+          "name": "Sentido da maré",
+          "rulesText": "Você sente o fluxo e o refluxo da vida. Quando você rolar com Medo, coloque uma ficha na sua carta de Comunidade. Você pode ter um número de fichas igual ao seu Nível. Antes de fazer um teste de ação, você pode gastar qualquer quantidade dessas fichas para receber um bônus de +1 no teste por ficha gasta. No fim de cada sessão, remova todas as fichas não gastas.",
+          "labels": {
+            "state.tide-tokens": "Fichas de Sentido da maré"
+          }
+        }
+      ]
+    },
+    {
+      "id": "community.slyborne",
+      "name": "Povo da trapaça",
+      "description": "Fazer parte de uma comunidade do povo da trapaça significa que você vem de um grupo que atua à margem da lei, reunindo todo tipo de criminosos, trapaceiros e vigaristas. Os membros das comunidades do povo da trapaça são unidos por seus objetivos escusos e pelos meios engenhosos de alcançá-los. Muita gente dessas comunidades tem um leque de habilidades inescrupulosas: falsificação, furto, contrabando e violência. Pessoas de qualquer classe social podem pertencer ao povo da trapaça, desde as que acumularam vasta riqueza e influência até as que não têm uma moeda sequer. Aos olhos de quem é de fora, o povo da trapaça pode parecer um bando de arruaceiros sem lealdade alguma, mas essas comunidades possuem alguns dos códigos de honra mais rígidos, que, quando quebrados, podem resultar em um fim aterrorizante para o transgressor.\n\n*O povo da trapaça costuma ser calculista, esperto, formidável, perspicaz, astuto e tenaz.*",
+      "features": [
+        {
+          "id": "scoundrel",
+          "name": "Malandragem",
+          "rulesText": "Você tem vantagem em testes para negociar com criminosos, detectar mentiras ou encontrar um lugar seguro para se esconder."
+        }
+      ]
+    },
+    {
+      "id": "community.underborne",
+      "name": "Povo do subterrâneo",
+      "description": "Fazer parte de uma comunidade do povo do subterrâneo significa que você vem de uma sociedade subterrânea. Muitos membros do povo do subterrâneo vivem logo abaixo das cidades e vilas de outros coletivos, enquanto outros vivem bem mais fundo. Essas comunidades vão de pequenos grupos familiares em tocas a imensas metrópoles em cavernas de pedra. Em muitos lugares, o povo do subterrâneo é reconhecido por sua ousadia e habilidade incríveis, que permitem grandes feitos de arquitetura e engenharia. O povo do subterrâneo costuma ser contratado por sua bravura, pois até os menos ousados desse povo provavelmente já toparam com temíveis feras do subsolo, e aprender a abater essas criaturas é prática comum nessas sociedades. Por causa dos perigos do ambiente, muitas comunidades do povo do subterrâneo desenvolvem linguagens não verbais únicas, igualmente úteis na superfície.\n\n*O povo do subterrâneo costuma ser sereno, esquivo, indomável, inovador, engenhoso e despretensioso.*",
+      "features": [
+        {
+          "id": "low-light-living",
+          "name": "Vida na penumbra",
+          "rulesText": "Quando você está em uma área com pouca luz ou sombras densas, tem vantagem em testes para se esconder, investigar ou perceber detalhes dentro dessa área."
+        }
+      ]
+    },
+    {
+      "id": "community.wanderborne",
+      "name": "Povo da estrada",
+      "description": "Fazer parte de uma comunidade do povo da estrada significa que você viveu como nômade, abrindo mão de um lar permanente e conhecendo uma grande variedade de culturas. Diferentemente de muitas comunidades definidas pelo lugar onde estão, o povo da estrada é definido por seu estilo de vida itinerante. Por causa das migrações frequentes, o povo da estrada dá menos valor ao acúmulo de posses materiais e prefere adquirir informações, habilidades e contatos. Enquanto alguns membros do povo da estrada se unem em torno de um ethos comum, como uma religião ou um conjunto de valores políticos ou econômicos, outros se juntam após uma tragédia compartilhada, como a perda do lar ou das terras. Seja qual for o motivo, os perigos da vida na estrada e a escolha de seguir juntos por ela fazem com que o povo da estrada seja conhecido por sua lealdade inabalável.\n\n*O povo da estrada costuma ser inescrutável, magnânimo, alegre, confiável, escolado e pouco ortodoxo.*",
+      "features": [
+        {
+          "id": "nomadic-pack",
+          "name": "Mochila nômade",
+          "rulesText": "Adicione uma Mochila nômade ao seu inventário. Uma vez por sessão, você pode gastar uma Esperança para enfiar a mão nessa mochila e tirar um item comum que seja útil para a sua situação. Trabalhe com o MJ para definir qual item você tira.",
+          "labels": {
+            "state.nomadic-pack-use": "Mochila nômade",
+            "action.use-nomadic-pack": "Usar Mochila nômade"
+          }
+        }
+      ]
+    },
+    {
+      "id": "community.wildborne",
+      "name": "Povo da floresta",
+      "description": "Fazer parte de uma comunidade do povo da floresta significa que você viveu no coração da floresta. As comunidades do povo da floresta são definidas por sua dedicação à conservação de suas terras natais, e muitas têm fortes laços religiosos ou culturais com a fauna entre a qual vivem. Isso resulta em inovações arquitetônicas e tecnológicas únicas, que favorecem a sustentabilidade em vez de resultados imediatos de alto rendimento. É marca registrada das sociedades do povo da floresta integrar suas vilas e cidades ao ambiente natural e evitar perturbar a vida de plantas e animais. Enquanto alguns constroem suas moradias no alto dos galhos das árvores, outros erguem seus lares no chão, sob o dossel da floresta. Não é raro que o povo da floresta se mantenha recluso e escondido em seus lares na mata.\n\n*O povo da floresta costuma ser resistente, leal, acolhedor, recluso, sábio e vibrante.*",
+      "features": [
+        {
+          "id": "lightfoot",
+          "name": "Passo sigiloso",
+          "rulesText": "Seu movimento é naturalmente silencioso. Você tem vantagem em testes para se mover sem que ninguém ouça você."
+        }
+      ]
+    }
+  ]
 }

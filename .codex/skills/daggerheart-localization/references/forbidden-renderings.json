@@ -236,6 +236,14 @@
       {
         "pattern": "([Tt]estes? de (ação(,| e| ou| nem) (de )?)?(Ataque|Ação|Reação|Conjuração|Traço|Dualidade)|[Rr]olage(m|ns) de (Dano|Característica))\\b",
         "reason": "every roll name is lowercase after 'teste de' / 'rolagem de': ataque, ação, reação, conjuração, traço, dualidade, dano, característica"
+      },
+      {
+        "pattern": "\\brufi(ão|ões)\\b",
+        "reason": "ruffian is arruaceiro; rufião reads as pimp in Brazil"
+      },
+      {
+        "pattern": "descans\\w+ a cabeça",
+        "reason": "lay down one's head is to sleep (dormir), not to rest the mind"
       }
     ]
   },

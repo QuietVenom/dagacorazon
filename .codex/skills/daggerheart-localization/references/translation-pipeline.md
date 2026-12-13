@@ -9,7 +9,7 @@ How one batch of Daggerheart card text is translated. The rules are in [translat
 | Pack script | `pnpm cards:i18n:pack` | none | writes one file |
 | Scout: sense | [roles/scout-sense.md](roles/scout-sense.md) | fast | read-only |
 | Spanish translator | [roles/translator-es.md](roles/translator-es.md) | most capable | read-only |
-| Portuguese translator | [roles/translator-pt-br.md](roles/translator-pt-br.md) | balanced | read-only |
+| Portuguese translator | [roles/translator-pt-br.md](roles/translator-pt-br.md) | most capable (the balanced tier returned two majors in each of two batches, Stages 2 and 3) | read-only |
 | Validator (per language) | [roles/validator.md](roles/validator.md) | most capable | read-only |
 | Orchestrator | this file | main session | the only writer |
 
@@ -27,10 +27,12 @@ Before translating a family, the orchestrator confirms where its English text co
 
 Before the first batch of a stage, the orchestrator reads the stage's English text once for forms that will repeat across it (capitalization, plurals, a phrase pattern, names quoted inside other features) and that the glossary does not fix yet. It fixes one form for Spanish and one for Portuguese, records it in the glossary, and adds a check for it when a pattern can express it. A convention decided after text is published costs a correction across every file; decide it first.
 
+When the names of a family share a pattern (the nine `-borne` Communities), the orchestrator asks the owner about the pattern before the first batch, with its alternatives side by side (a phrase, a compound, a single word) and a recommendation. It is the one question that comes first: every description depends on it.
+
 ## Order inside a batch
 
 1. **Pack**: `CARDS_I18N_BATCH=<family>[:<card id>,…] CARDS_I18N_PACK=<child change>/work/pack-<n>.md pnpm cards:i18n:pack`. The script writes the glossary rows the batch uses and the phrasing conventions, the sentences already translated in other cards, the names already published in other resources, and the English source with its control labels. `CARDS_I18N_GUIDES=without` leaves the guides out and `only` packs them alone (the Class guides are their own stage).
-2. **Sense scout** → the pack's "Sense notes". The orchestrator then fills "Fixed for this batch": one form per recurring phrase with no glossary row, per name the scout flagged as misleading in its literal sense, and per wording a rule depends on ("that much", "that many" after a dice count).
+2. **Sense scout** → the pack's "Sense notes". Names the orchestrator fixes are written in sentence case, as they will be stored. The orchestrator then fills "Fixed for this batch": one form per recurring phrase with no glossary row, per name the scout flagged as misleading in its literal sense, and per wording a rule depends on ("that much", "that many" after a dice count).
 3. **Spanish translator** → translation, D2 proposals, doubts, names.
 4. **Spanish validator** (fresh context, no translator notes) → findings.
 5. Orchestrator applies clear fixes; for a real disagreement, **one arbitration round**: the item goes back to translator and validator with each other's argument. Still unresolved → D3.

@@ -1,5 +1,64 @@
 {
   "es": {
+    "community.highborne": {
+      "name": "c4c7401cbac6e093",
+      "description": "0ede9d92a3f9c2da",
+      "feature.privilege.name": "d4d7c3497b02bc55",
+      "feature.privilege.rulesText": "5a39dc340a7d0ae3"
+    },
+    "community.loreborne": {
+      "name": "3ac770c3b1ff6939",
+      "description": "2e28c753fca10964",
+      "feature.well-read.name": "ea8fbc1dc1dabf4f",
+      "feature.well-read.rulesText": "a0e2fa070dc6ad9f"
+    },
+    "community.orderborne": {
+      "name": "8d0718a0fb9fd62d",
+      "description": "96fee47f6e723074",
+      "feature.dedicated.name": "26bfe563b8f9459f",
+      "feature.dedicated.rulesText": "dab10df1633651d8",
+      "feature.dedicated.label.state.dedicated-use": "26bfe563b8f9459f",
+      "feature.dedicated.label.action.use-dedicated": "cecc1294576de1df"
+    },
+    "community.ridgeborne": {
+      "name": "c63eb6370c050fc6",
+      "description": "d937afc81641e5f1",
+      "feature.steady.name": "b3ee96c93ce5de1c",
+      "feature.steady.rulesText": "d222d9e496fb126b"
+    },
+    "community.seaborne": {
+      "name": "b8376c10b16e291f",
+      "description": "cf65c6a3f02709a0",
+      "feature.know-the-tide.name": "745cb1bb86885791",
+      "feature.know-the-tide.rulesText": "d459b9717b53fb29",
+      "feature.know-the-tide.label.state.tide-tokens": "b84fb1344e725b87"
+    },
+    "community.slyborne": {
+      "name": "9b92c8f9810012d7",
+      "description": "2dbc3aefdcc08a41",
+      "feature.scoundrel.name": "316d580fd4c35ecc",
+      "feature.scoundrel.rulesText": "bc0a1f9537e442f2"
+    },
+    "community.underborne": {
+      "name": "5328808c4bad7812",
+      "description": "56479db79f20e5b4",
+      "feature.low-light-living.name": "47ee917534007c06",
+      "feature.low-light-living.rulesText": "e76e76b69ae6f80a"
+    },
+    "community.wanderborne": {
+      "name": "1461e40b81b3e119",
+      "description": "a740afb7746c3d91",
+      "feature.nomadic-pack.name": "92087b84543eed50",
+      "feature.nomadic-pack.rulesText": "b1308a5a0e696d7d",
+      "feature.nomadic-pack.label.state.nomadic-pack-use": "92087b84543eed50",
+      "feature.nomadic-pack.label.action.use-nomadic-pack": "b6e6c59d517d798d"
+    },
+    "community.wildborne": {
+      "name": "6587c39c44b8e4f8",
+      "description": "ca173ad454b6cb8e",
+      "feature.lightfoot.name": "fef6374780eabf71",
+      "feature.lightfoot.rulesText": "619b3a174e7a09e7"
+    },
     "transformation.demigod": {
       "name": "149318a2ded7932e",
       "description": "af07534f7067e7a7",
@@ -61,6 +120,65 @@
     }
   },
   "pt-br": {
+    "community.highborne": {
+      "name": "c4c7401cbac6e093",
+      "description": "0ede9d92a3f9c2da",
+      "feature.privilege.name": "d4d7c3497b02bc55",
+      "feature.privilege.rulesText": "5a39dc340a7d0ae3"
+    },
+    "community.loreborne": {
+      "name": "3ac770c3b1ff6939",
+      "description": "2e28c753fca10964",
+      "feature.well-read.name": "ea8fbc1dc1dabf4f",
+      "feature.well-read.rulesText": "a0e2fa070dc6ad9f"
+    },
+    "community.orderborne": {
+      "name": "8d0718a0fb9fd62d",
+      "description": "96fee47f6e723074",
+      "feature.dedicated.name": "26bfe563b8f9459f",
+      "feature.dedicated.rulesText": "dab10df1633651d8",
+      "feature.dedicated.label.state.dedicated-use": "26bfe563b8f9459f",
+      "feature.dedicated.label.action.use-dedicated": "cecc1294576de1df"
+    },
+    "community.ridgeborne": {
+      "name": "c63eb6370c050fc6",
+      "description": "d937afc81641e5f1",
+      "feature.steady.name": "b3ee96c93ce5de1c",
+      "feature.steady.rulesText": "d222d9e496fb126b"
+    },
+    "community.seaborne": {
+      "name": "b8376c10b16e291f",
+      "description": "cf65c6a3f02709a0",
+      "feature.know-the-tide.name": "745cb1bb86885791",
+      "feature.know-the-tide.rulesText": "d459b9717b53fb29",
+      "feature.know-the-tide.label.state.tide-tokens": "b84fb1344e725b87"
+    },
+    "community.slyborne": {
+      "name": "9b92c8f9810012d7",
+      "description": "2dbc3aefdcc08a41",
+      "feature.scoundrel.name": "316d580fd4c35ecc",
+      "feature.scoundrel.rulesText": "bc0a1f9537e442f2"
+    },
+    "community.underborne": {
+      "name": "5328808c4bad7812",
+      "description": "56479db79f20e5b4",
+      "feature.low-light-living.name": "47ee917534007c06",
+      "feature.low-light-living.rulesText": "e76e76b69ae6f80a"
+    },
+    "community.wanderborne": {
+      "name": "1461e40b81b3e119",
+      "description": "a740afb7746c3d91",
+      "feature.nomadic-pack.name": "92087b84543eed50",
+      "feature.nomadic-pack.rulesText": "b1308a5a0e696d7d",
+      "feature.nomadic-pack.label.state.nomadic-pack-use": "92087b84543eed50",
+      "feature.nomadic-pack.label.action.use-nomadic-pack": "b6e6c59d517d798d"
+    },
+    "community.wildborne": {
+      "name": "6587c39c44b8e4f8",
+      "description": "ca173ad454b6cb8e",
+      "feature.lightfoot.name": "fef6374780eabf71",
+      "feature.lightfoot.rulesText": "619b3a174e7a09e7"
+    },
     "transformation.demigod": {
       "name": "149318a2ded7932e",
       "description": "af07534f7067e7a7",

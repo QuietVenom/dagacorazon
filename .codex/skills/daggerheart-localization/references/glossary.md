@@ -315,6 +315,33 @@ Owner rulings on these cards, recorded for the table and not written into the ca
 These rulings are notes. They never change the card text in any language, a mechanic, or a control: the translation keeps each ambiguity the English has.
 - Ghost's "cross through" and Reanimated's "pass through the veil of death" are one event and use one verb.
 
+## Card Names: Communities
+
+Stage 3 (2026-12-13). "-borne" is "born of"; the name is a people, headed by a collective noun so that nothing agrees with the reader: `Gente …` / `Povo …`. Card names are in sentence case. In prose the name is lowercase, as in the English (`una comunidad de gente del mar`, `o povo do mar aprende a pescar`), and adjectives and verbs agree with `gente` (feminine singular) / `povo` (masculine singular). The owner chose this pattern on 2026-12-13 over a literal compound (`Mar-nacido`) and over single words (`Noble`); the feature names were agreed by the validators.
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Highborne` | `Gente de alta cuna` | `Povo de berço nobre` |
+| `Loreborne` | `Gente del saber` | `Povo do saber` |
+| `Orderborne` | `Gente de la orden` | `Povo da ordem` |
+| `Ridgeborne` | `Gente de las cumbres` | `Povo das montanhas` |
+| `Seaborne` | `Gente del mar` | `Povo do mar` |
+| `Slyborne` | `Gente del hampa` | `Povo da trapaça` (never `Povo do submundo`: reads as the land of the dead and too close to Underborne) |
+| `Underborne` | `Gente del subsuelo` | `Povo do subterrâneo` |
+| `Wanderborne` | `Gente del camino` | `Povo da estrada` |
+| `Wildborne` | `Gente del bosque` | `Povo da floresta` |
+| `Privilege` | `Privilegio` | `Privilégio` |
+| `Well-Read` | `Erudición` | `Erudição` |
+| `Dedicated` | `Devoción` | `Devoção` |
+| `Steady` | `Pie firme` | `Pé firme` |
+| `Know the Tide` | `Sentido de la marea` | `Sentido da maré` |
+| `Scoundrel` (never `Canalla`) | `Picardía` | `Malandragem` |
+| `Low-Light Living` | `Vida en penumbra` | `Vida na penumbra` |
+| `Nomadic Pack` | `Morral nómada` | `Mochila nômade` |
+| `Lightfoot` (silent, not nimble) | `Paso sigiloso` | `Passo sigiloso` |
+
+A feature name is a noun or a noun phrase where the English is an adjective for the character (`Dedicated` → `Devoción`), so it never agrees with the reader.
+
 ## Level Up Terms
 
 | English | Spanish | Portuguese (Brazil) |
@@ -341,6 +368,9 @@ Decided by the project owner on 2026-11-17 for card text; use these forms in eve
 
 | English | Spanish | Portuguese (Brazil) |
 | --- | --- | --- |
+| `You have advantage on rolls to …` | `Tienes ventaja en las tiradas para …` | `Você tem vantagem em testes para …` |
+| `clear all unspent tokens` (tokens are removed, not cleared) | `retira todas las fichas que no hayas gastado` | `remova todas as fichas não gastas` |
+| `your community card` / `your level` | `tu carta de Comunidad` / `tu Nivel` | `sua carta de Comunidade` / `seu Nível` |
 | `mark a Stress` / `mark a Hit Point` | `marca un Estrés` / `marca un Punto de Vida` | `marque um Estresse` / `marque um Ponto de Vida` |
 | `clear` (a Stress, a Hit Point, an Armor Slot, a condition) | `limpiar`: `limpia un Estrés`, `hasta que esta condición se limpie` | `limpar`: `limpe um Estresse`, `até que essa condição seja limpa` |
 | `gain a Hope` / `the GM gains a Fear` | `ganas una Esperanza` / `el MJ gana un Miedo` | `você ganha uma Esperança` / `o MJ ganha um Medo` |

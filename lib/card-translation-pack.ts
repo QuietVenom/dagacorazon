@@ -202,6 +202,8 @@ export function renderContextPack({ batch, items, glossary, memory, published }:
     "",
     "## Glossary rows this batch uses",
     "",
+    "A row applies where the English uses the word as the game term. Where it is an ordinary word (\"social class\", \"survival knowledge\", \"communities range from\"), translate the ordinary word, in lowercase.",
+    "",
     ...table("| English | Spanish | Portuguese |", glossary.map((row) => row.line)),
     "",
     "## Sentences already translated in other cards",

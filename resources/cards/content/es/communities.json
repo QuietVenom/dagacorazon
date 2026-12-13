@@ -1,5 +1,125 @@
 {
   "schemaVersion": 2,
   "language": "es",
-  "cards": []
+  "cards": [
+    {
+      "id": "community.highborne",
+      "name": "Gente de alta cuna",
+      "description": "Formar parte de una comunidad de gente de alta cuna significa que la elegancia, la opulencia y el prestigio de las altas esferas de la sociedad son lo habitual en tu vida. Tradicionalmente, los miembros de una comunidad de gente de alta cuna poseen una riqueza material increíble. Aunque esta puede adoptar diversas formas según la comunidad —incluidos el oro y otros minerales, las tierras o el control de los medios de producción—, este estatus siempre conlleva poder e influencia. La gente de alta cuna da gran valor a los títulos y las posesiones, y en sus filas hay poca movilidad social. Los miembros de una comunidad de gente de alta cuna a menudo controlan la situación política y económica de las zonas donde viven, gracias a su capacidad de influir en las personas y en la economía con su considerable riqueza. La salud y la seguridad de los habitantes menos acaudalados de esos lugares a menudo dependen de que esta clase gobernante de alta cuna sea capaz de anteponer el bienestar de sus súbditos a las ganancias.\n\n*La gente de alta cuna suele ser afable, franca, intrigante, emprendedora, ostentosa e imperturbable.*",
+      "features": [
+        {
+          "id": "privilege",
+          "name": "Privilegio",
+          "rulesText": "Tienes ventaja en las tiradas para codearte con la nobleza, negociar precios o aprovechar tu reputación para conseguir lo que quieres."
+        }
+      ]
+    },
+    {
+      "id": "community.loreborne",
+      "name": "Gente del saber",
+      "description": "Formar parte de una comunidad de gente del saber significa que provienes de una sociedad que favorece una gran destreza académica o política. Las comunidades de gente del saber valoran mucho el conocimiento, a menudo en forma de preservación histórica, avance político, estudio científico, desarrollo de habilidades o recopilación de tradiciones y mitos. La mayoría de los miembros de estas comunidades investiga en instituciones construidas en bastiones de la civilización, mientras que unos pocos eclécticos prosperan reuniendo información del mundo natural. Algunos pueden ser aislacionistas, que operan en enclaves, escuelas o gremios más pequeños y siguen su propio ethos singular. Otros, en cambio, ejercen su conocimiento a mayor escala, con hábiles maniobras políticas en distintos panoramas gubernamentales.\n\n*La gente del saber suele ser directa, elocuente, curiosa, paciente, efusiva e ingeniosa.*",
+      "features": [
+        {
+          "id": "well-read",
+          "name": "Erudición",
+          "rulesText": "Tienes ventaja en las tiradas que involucren la historia, la cultura o la política de una persona o un lugar destacados."
+        }
+      ]
+    },
+    {
+      "id": "community.orderborne",
+      "name": "Gente de la orden",
+      "description": "Formar parte de una comunidad de gente de la orden significa que provienes de un colectivo centrado en la disciplina o la fe, y que defiendes un conjunto de principios que reflejan tu vivencia allí. La gente de la orden suele contarse entre las comunidades más poderosas de su entorno. Al alinear a los miembros de su sociedad en torno a un valor o un objetivo común, como un dios, una doctrina, un ethos o incluso un negocio u oficio compartido, los órganos de gobierno de estos enclaves pueden movilizar poblaciones más grandes con menos esfuerzo. Aunque las comunidades de gente de la orden adoptan diversas formas —algunas incluso profundamente pacifistas—, quizá las más temidas sean las que se estructuran en torno a la destreza militar. En esos casos, no es raro que la gente de la orden proporcione soldados a sueldo a otras ciudades o países.\n\n*La gente de la orden suele ser ambiciosa, benevolente, reflexiva, prudente, sardónica y estoica.*",
+      "features": [
+        {
+          "id": "dedicated",
+          "name": "Devoción",
+          "rulesText": "Anota tres dichos o valores que te inculcó tu crianza. Una vez por descanso, cuando describas cómo encarnas uno de estos principios con tu acción actual, puedes tirar un d20 como tu Dado de Esperanza.",
+          "labels": {
+            "state.dedicated-use": "Devoción",
+            "action.use-dedicated": "Usar Devoción"
+          }
+        }
+      ]
+    },
+    {
+      "id": "community.ridgeborne",
+      "name": "Gente de las cumbres",
+      "description": "Formar parte de una comunidad de gente de las cumbres significa que has hecho tu hogar en los picos rocosos y los afilados acantilados de las montañas. Quienes han vivido en las montañas a menudo se consideran más resistentes que la mayoría, porque han prosperado en los terrenos más peligrosos que pueden ofrecer muchos continentes. Estos grupos son expertos en adaptarse y desarrollan tecnologías y equipos únicos para trasladar tanto personas como mercancías por terrenos difíciles. Por eso, la gente de las cumbres crece trepando y escalando, lo que la vuelve robusta y de voluntad firme. Las poblaciones de la gente de las cumbres adoptan diversas formas —algunas ciudades excavan paredes enteras de acantilado, otras construyen castillos de piedra, y hay quienes viven en pequeñas casas sobre picos azotados por el viento—. A las fuerzas externas a menudo les cuesta atacar a los grupos de gente de las cumbres, ya que las pequeñas milicias y los grandes ejércitos de las montañas saben aprovechar su posición elevada.\n\n*La gente de las cumbres suele ser audaz, recia, indomable, leal, reservada y terca.*",
+      "features": [
+        {
+          "id": "steady",
+          "name": "Pie firme",
+          "rulesText": "Tienes ventaja en las tiradas para atravesar cornisas y acantilados peligrosos, orientarte en entornos inhóspitos y usar tus conocimientos de supervivencia."
+        }
+      ]
+    },
+    {
+      "id": "community.seaborne",
+      "name": "Gente del mar",
+      "description": "Formar parte de una comunidad de gente del mar significa que viviste sobre una gran masa de agua o cerca de ella. Las comunidades de gente del mar se construyen, tanto física como culturalmente, en torno a las aguas concretas que consideran su hogar. Algunos de estos grupos viven a lo largo de la costa y construyen puertos tanto para los lugareños como para los viajeros. Estos puertos funcionan como centros de comercio, atracciones turísticas o incluso simplemente como un lugar seguro donde descansar tras semanas de viaje. Otros viven sobre el agua en pequeñas barcas o grandes barcos, con una idea de “hogar” formada por un barco y su tripulación más que por cualquier masa de tierra. Sin importar su ubicación exacta, las comunidades de gente del mar están estrechamente ligadas a las mareas del océano y a las criaturas que las habitan. La gente del mar aprende a pescar desde temprana edad y se entrena desde el nacimiento para contener la respiración y nadar incluso en las aguas más turbulentas. Los individuos de estos grupos son muy solicitados por sus habilidades de navegación, y muchos llegan a capitanear embarcaciones, ya sea dentro de su propia comunidad, trabajando para otra o incluso al mando de una poderosa operación naval.\n\n*La gente del mar suele ser franca, cooperativa, exuberante, feroz, resuelta y curtida.*",
+      "features": [
+        {
+          "id": "know-the-tide",
+          "name": "Sentido de la marea",
+          "rulesText": "Puedes percibir el flujo y reflujo de la vida. Cuando tiras con Miedo, coloca una ficha en tu carta de Comunidad. Puedes tener un número de fichas igual a tu Nivel. Antes de hacer una tirada de acción, puedes gastar cualquier número de estas fichas para obtener una bonificación de +1 a la tirada por cada ficha gastada. Al final de cada sesión, retira todas las fichas que no hayas gastado.",
+          "labels": {
+            "state.tide-tokens": "Fichas de Sentido de la marea"
+          }
+        }
+      ]
+    },
+    {
+      "id": "community.slyborne",
+      "name": "Gente del hampa",
+      "description": "Formar parte de una comunidad de gente del hampa significa que provienes de un grupo que opera al margen de la ley e incluye a toda clase de criminales, timadores y estafadores. A los miembros de las comunidades de gente del hampa los unen sus turbios objetivos y los ingeniosos medios con que los alcanzan. Muchas personas de estas comunidades tienen un repertorio de habilidades poco escrupulosas: falsificación, robo, contrabando y violencia. Personas de cualquier clase social pueden pertenecer a la gente del hampa, desde quienes han amasado grandes riquezas e influencia hasta quienes no tienen ni una moneda a su nombre. A ojos de los forasteros, la gente del hampa podría parecer una banda de rufianes sin lealtad alguna, pero estas comunidades tienen algunos de los códigos de honor más estrictos, y romperlos puede acarrear un final aterrador para quien los viola.\n\n*La gente del hampa suele ser calculadora, astuta, formidable, perspicaz, sagaz y tenaz.*",
+      "features": [
+        {
+          "id": "scoundrel",
+          "name": "Picardía",
+          "rulesText": "Tienes ventaja en las tiradas para negociar con criminales, detectar mentiras o encontrar un lugar seguro donde esconderte."
+        }
+      ]
+    },
+    {
+      "id": "community.underborne",
+      "name": "Gente del subsuelo",
+      "description": "Formar parte de una comunidad de gente del subsuelo significa que provienes de una sociedad subterránea. Mucha gente del subsuelo vive justo debajo de las ciudades y aldeas de otros colectivos, y hay quien vive a mucha más profundidad. Estas comunidades van desde pequeños grupos familiares en madrigueras hasta enormes metrópolis en cavernas de piedra. En muchos lugares, la gente del subsuelo es reconocida por su increíble audacia y destreza, que permiten grandes hazañas de arquitectura e ingeniería. La gente del subsuelo es contratada con frecuencia por su valentía, ya que incluso quienes menos se atreven probablemente se han topado con temibles bestias de las profundidades, y aprender a acabar con esas criaturas es una práctica común en estas sociedades. Debido a los peligros de su entorno, muchas comunidades de gente del subsuelo desarrollan lenguajes no verbales únicos que resultan igual de útiles en la superficie.\n\n*La gente del subsuelo suele ser serena, escurridiza, indomable, innovadora, ingeniosa y sencilla.*",
+      "features": [
+        {
+          "id": "low-light-living",
+          "name": "Vida en penumbra",
+          "rulesText": "Cuando estás en una zona con poca luz o sombras densas, tienes ventaja en las tiradas para esconderte, investigar o percibir detalles dentro de esa zona."
+        }
+      ]
+    },
+    {
+      "id": "community.wanderborne",
+      "name": "Gente del camino",
+      "description": "Formar parte de una comunidad de gente del camino significa que has vivido como nómada, renunciando a un hogar permanente y conociendo una gran variedad de culturas. A diferencia de muchas comunidades que se definen por su ubicación, la gente del camino se define por su estilo de vida itinerante. Debido a sus frecuentes migraciones, la gente del camino da menos valor a acumular posesiones materiales y prefiere adquirir información, habilidades y contactos. Aunque una parte de la gente del camino se une en torno a un ethos común, como una religión o un conjunto de valores políticos o económicos, otra se reúne tras una tragedia compartida, como la pérdida de su hogar o de su tierra. Sea cual sea el motivo, los peligros de la vida en el camino y la decisión de seguir juntos por ese camino hacen que la gente del camino sea conocida por su lealtad inquebrantable.\n\n*La gente del camino suele ser inescrutable, magnánima, alegre, confiable, avispada y poco convencional.*",
+      "features": [
+        {
+          "id": "nomadic-pack",
+          "name": "Morral nómada",
+          "rulesText": "Añade un Morral nómada a tu inventario. Una vez por sesión, puedes gastar una Esperanza para meter la mano en este morral y sacar un objeto corriente que te sea útil en tu situación. Trabaja con el MJ para decidir qué objeto sacas.",
+          "labels": {
+            "state.nomadic-pack-use": "Morral nómada",
+            "action.use-nomadic-pack": "Usar Morral nómada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "community.wildborne",
+      "name": "Gente del bosque",
+      "description": "Formar parte de una comunidad de gente del bosque significa que viviste en lo más profundo del bosque. Las comunidades de gente del bosque se definen por su dedicación a la conservación de sus tierras natales, y muchas tienen fuertes lazos religiosos o culturales con la fauna entre la que viven. Esto da lugar a avances arquitectónicos y tecnológicos únicos que favorecen la sostenibilidad por encima de los resultados a corto plazo y de alto rendimiento. Un sello distintivo de las sociedades de gente del bosque es integrar sus aldeas y ciudades en el entorno natural y evitar alterar la vida de las plantas y los animales. Mientras que unos construyen sus moradas en lo alto de las ramas de los árboles, otros establecen sus hogares en el suelo, bajo el dosel del bosque. No es raro que la gente del bosque permanezca recluida y oculta en sus hogares en la espesura.\n\n*La gente del bosque suele ser recia, leal, cuidadora, retraída, sabia y vital.*",
+      "features": [
+        {
+          "id": "lightfoot",
+          "name": "Paso sigiloso",
+          "rulesText": "Tu movimiento es silencioso por naturaleza. Tienes ventaja en las tiradas para moverte sin que te oigan."
+        }
+      ]
+    }
+  ]
 }

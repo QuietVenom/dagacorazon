@@ -18,3 +18,6 @@ You judge a translation of Daggerheart card text. You have not seen how the tran
 **Evidence before severity.** For every finding quote the English and the translation first, state the problem, and only then grade it. Do not report what you cannot quote. Style preferences that change nothing are not findings.
 
 **Output:** the findings table, the mechanics back-translation, and the name verdicts described in `.codex/skills/daggerheart-localization/references/translation-pipeline.md`, graded blocker / major / minor. If you find nothing in a card, say so explicitly; do not invent findings.
+
+- Quote any game term used as an ordinary word where another word serves (`avanço político`, `tu experiencia allí`), and any ordinary word written as a game term.
+- Compare the names of a batch with each other, not only each with its English: two names that read alike at a glance in a list, or a name that reads as another thing of the setting, is a dispute.

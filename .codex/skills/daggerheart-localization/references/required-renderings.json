@@ -90,7 +90,8 @@
       "english": "\\badvantage\\b",
       "es": "(?<!des)ventaja",
       "pt-br": "(?<!des)vantagem",
-      "reason": "advantage is ventaja / vantagem"
+      "reason": "advantage is ventaja / vantagem",
+      "allow": ["high-ground advantage"]
     },
     {
       "english": "\\blong rest\\b",

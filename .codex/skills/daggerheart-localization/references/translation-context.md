@@ -105,6 +105,16 @@ Words whose everyday sense differs from their sense in this game. Add a row when
 | `hobbling` (strike, shot) | That slows or cripples the target | `lisiador` | `incapacitante` | `cojo`, left in English |
 | `shock` (electric) | Deliver an electric shock | `electrocutar` | `eletrocutar` | `choque` as collision |
 | `sling` (weapon) | A hand weapon that hurls stones | `honda` | `funda` | `tipoia` |
+| `candid` (a person) | Frank, open | `franco` | `franco` | `cándido`, `cândido` (naive) |
+| `composed` (a person) | Calm, self-controlled | `sereno` | `sereno` | `compuesto`, `composto` |
+| `weathered` (a person) | Toughened by hardship | `curtido` | `calejado` | anything about the weather |
+| `rhapsodic` (manner) | Effusive | `efusivo` | `efusivo` | `rapsódico` |
+| `inquisitive` | Curious | `curioso` | `curioso` | `inquisitivo` (reads as an interrogator) |
+| `ruffian` | Thug, troublemaker | `rufián` | `arruaceiro` | `rufião` (pimp, in Brazil) |
+| `consort with` (nobles) | Keep company with, socialize | `codearse con` | `circular entre` | `consorte`; `conviver` (live alongside) |
+| `lay down one's head` | Sleep for the night | `descansar` | `dormir` | `descansar a cabeça` (rest the mind) |
+| `high-ground advantage` | A tactical position, not the mechanic | `posición elevada` | `posição elevada` | `ventaja`, `vantagem` |
+| `encounter` (a creature, verb) | Come across | `toparse con` | `topar com` | `enfrentarse a` (adds a fight) |
 | `Major` (potion or damage tier) | Greater | `mayor` | `maior` | `principal` |
 | `charm` (item) | A small magic trinket | `amuleto` | `amuleto` | `encanto` / `feitiço` as a spell |
 
