@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   CardActionChoice,
   CardActionControl,
@@ -230,7 +232,9 @@ export function SheetCardEntry({
             <summary className="flex min-h-11 cursor-pointer items-center text-bone focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright">
               {t(copy.rulesStory, language)}
             </summary>
-            <p className="pb-2">{card.content.guide}</p>
+            <div className="info-prose pb-2">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{card.content.guide}</ReactMarkdown>
+            </div>
           </details>
         ) : null}
         <p className="text-xs text-mist">

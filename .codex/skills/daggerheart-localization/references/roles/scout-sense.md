@@ -13,4 +13,4 @@ Read-only. Fast. You do not translate and you do not edit files.
 
 6. List every card or feature name whose literal sense differs from what the feature does (Ephemeral: a body that stops being solid, not something short-lived), with the sense it has. Do not propose a translation.
 
-**Output:** the "Sense notes" section of the pack (`translation-pipeline.md`). Do not propose translations.
+**Output:** the "Sense notes" section of the pack (`translation-pipeline.md`). Do not propose translations. Keep it shorter than the source: one line per feature, and a word only when its sense here is not the obvious one. Do not explain a term the pack's glossary rows already carry (mark, clear, Hope, Stress), and do not list a name whose literal sense is not misleading.

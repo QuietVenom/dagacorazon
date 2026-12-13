@@ -6,7 +6,7 @@
       "id": "transformation.demigod",
       "name": "Semideus",
       "description": "Semideuses são criaturas mortais em cujas veias corre o sangue dos deuses.",
-      "guide": "Sua herança divina pode se manifestar na sua aparência e nas expectativas que recaem sobre você. Que deidade concedeu a você seu poder? Que dever veio com ele? Quando sua divindade se tornou visível pela primeira vez?",
+      "guide": "- Sua divindade afetou um aspecto da sua aparência. De que maneira você parece diferente dos outros?\n- Quem concedeu a você o status de semideus, e que provação você superou para merecer esse dom?\n- Zombavam de você na infância por causa da sua linhagem divina. Por quê?\n- Por que esconderam de você por muitos anos que você é semideus? Quem guardou esse segredo?\n- Você tem uma obrigação a cumprir por causa do sangue imortal que corre em suas veias. Qual é esse dever?\n- De que maneira sua divindade se manifestou no início? Por que isso surpreendeu você?",
       "features": [
         {
           "id": "gifted",
@@ -24,7 +24,7 @@
       "id": "transformation.ghost",
       "name": "Fantasma",
       "description": "Fantasmas são os espíritos dos que um dia viveram e que permanecem presos ao Reino Mortal.",
-      "guide": "Como você morreu? O que mantém você preso a este reino? Quem você ainda precisa encontrar, e que propósito pode enfim deixar você partir?",
+      "guide": "- Como você morreu, e que medo sua morte instilou em você?\n- O que fez você voltar do além do véu da morte?\n- Em vida, você amava alguém profundamente. Por que precisa reencontrar essa pessoa?\n- O que você precisa realizar agora que voltou ao Reino Mortal? Como vai alcançar seu objetivo?\n- Quem fez mal a você na sua primeira vida? Como pretende lidar com essa pessoa agora que voltou?\n- Você precisou sacrificar algo muito querido para voltar ao Reino Mortal. Do que você abriu mão, e a quem entregou isso?",
       "features": [
         {
           "id": "unfinished-business",
@@ -45,7 +45,7 @@
       "id": "transformation.reanimated",
       "name": "Reanimado",
       "description": "Reanimados são cadáveres que foram trazidos de volta à vida.",
-      "guide": "Quem trouxe você de volta? Como você conserva seu corpo? Quais memórias restam da sua primeira vida, e como a morte mudou seus objetivos?",
+      "guide": "- Como você morreu da primeira vez, e como essa morte afetou sua visão da vida?\n- Um fragmento de memória da sua primeira vida assombra você. Qual é essa memória, e por que você acha que ela é importante?\n- Você tinha um sonho para a sua vida que agora acredita nunca poder alcançar. Qual era o seu sonho, e por que acha que a reanimação torna impossível realizá-lo?\n- Como fizeram você voltar dos mortos, e de que maneira esse processo mudou seu corpo?\n- Alguém trouxe você de volta da morte. Quem foi essa pessoa, e o que você sente por ela e pelo que ela fez com você?\n- No breve tempo em que atravessou o véu da morte, você viu algo que mudou você para sempre. O que foi?",
       "features": [
         {
           "id": "corpse",
@@ -63,7 +63,7 @@
       "id": "transformation.shapeshifter",
       "name": "Metamorfo",
       "description": "Metamorfos são criaturas que podem mudar sua forma física.",
-      "guide": "O que nunca muda entre suas formas? Qual Ancestralidade você habita com mais frequência? Como os outros reconhecem você ou se enganam a seu respeito?",
+      "guide": "- Você acredita ter uma “forma verdadeira”, mas ainda não a viu. Qual você acha que é, e como sabe que ela existe?\n- Que truque você desenvolveu para identificar outros metamorfos?\n- Alguém que você amava profundamente abandonou você ao descobrir sua capacidade de mudar de forma. Quem foi, e o que aconteceu?\n- Qual forma você jurou nunca assumir, e por quê?\n- Qual Ancestralidade você assume mais do que as outras? Por que passa tanto tempo nessa forma?\n- Alguém que você conhece consegue reconhecer você na hora, não importa a sua forma. Como essa pessoa diz identificar você, e o que essa familiaridade significa para você?",
       "features": [
         {
           "id": "change-shape",
@@ -81,7 +81,7 @@
       "id": "transformation.vampire",
       "name": "Vampiro",
       "description": "Vampiros são criaturas mortas-vivas com presas afiadas que se alimentam do sangue dos vivos.",
-      "guide": "Quem você deixou para trás? Como sua fome muda você? O que liga você ao vampiro que transformou você?",
+      "guide": "- Quem você precisou deixar para trás ao se tornar vampiro, e por que foi tão difícil se desapegar?\n- Você já matou uma pessoa inocente pelo sangue dela. Que característica dela você mais nota nos outros?\n- A que seu vampirismo deixa você particularmente vulnerável?\n- Quem você conseguiu salvar usando seu poder vampírico? O que aconteceu, e o que essa pessoa sente por você agora?\n- Como sua sede de sangue muda você?\n- O vampiro que transformou você ainda exerce domínio sobre você. Qual é o nome dele, e o que ele quer que você faça por ele?",
       "features": [
         {
           "id": "fangs",
@@ -105,7 +105,7 @@
       "id": "transformation.werewolf",
       "name": "Lobisomem",
       "description": "Lobisomens são criaturas que se transformam em grandes lobos sobrenaturais.",
-      "guide": "Quem conhece seu segredo? O que você teme na sua forma de lobo? O que aconteceu durante um frenesi do passado?",
+      "guide": "- Alguém está caçando você. Quem é, e por que quer a sua morte?\n- Do que você tinha medo antes de se tornar lobisomem, e como seu novo poder mudou esse medo?\n- Você ouve sua forma de lobo na cabeça como se fosse outra entidade. Que mentira ela conta sobre você, e por que você está começando a acreditar nela?\n- O que levou você a matar alguém que você ama durante seu frenesi?\n- Quem amaldiçoou você para que se tornasse lobisomem?\n- Certa vez, imploraram para você se juntar a uma matilha de outros lobisomens. Como você respondeu?",
       "features": [
         {
           "id": "wolf-form",

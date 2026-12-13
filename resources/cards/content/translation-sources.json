@@ -3,7 +3,7 @@
     "transformation.demigod": {
       "name": "149318a2ded7932e",
       "description": "af07534f7067e7a7",
-      "guide": "3c1864a954d1e96f",
+      "guide": "c779569206c633e9",
       "feature.gifted.name": "06642139cec9e7fd",
       "feature.gifted.rulesText": "8a4444fa078cbff6",
       "feature.weight-of-divinity.name": "f2a27c34821983e0",
@@ -12,7 +12,7 @@
     "transformation.ghost": {
       "name": "df1bc4984a055e10",
       "description": "0b5c850cb6bd6afd",
-      "guide": "0ab92531697dc8ef",
+      "guide": "b19b4d862e0d59e5",
       "feature.unfinished-business.name": "adfd805dc48d230b",
       "feature.unfinished-business.rulesText": "be8471e5cc23279c",
       "feature.ephemeral.name": "fc48cf36e94f6b32",
@@ -22,7 +22,7 @@
     "transformation.reanimated": {
       "name": "328dace503f3ba06",
       "description": "27c7dc9e33d2002d",
-      "guide": "25d7e865dd33c355",
+      "guide": "23d2f7f829aa97d0",
       "feature.corpse.name": "f48889357806eadf",
       "feature.corpse.rulesText": "e8ecdd7ff18ca898",
       "feature.wont-stay-dead.name": "25df4093827a5ef7",
@@ -31,7 +31,7 @@
     "transformation.shapeshifter": {
       "name": "a0ef2547a15d1f30",
       "description": "b59d9b1447b8c4fd",
-      "guide": "ff5c230d490b80b4",
+      "guide": "0d82f1da67af9fa3",
       "feature.change-shape.name": "ab4ab0421d60bce7",
       "feature.change-shape.rulesText": "45b4157704f8e55e",
       "feature.only-skin-deep.name": "ddcc1c198f1ad661",
@@ -40,7 +40,7 @@
     "transformation.vampire": {
       "name": "ef177717b2d61a6a",
       "description": "af972aaab827680d",
-      "guide": "7a55f24e3626ba44",
+      "guide": "c87efade164edb5d",
       "feature.fangs.name": "0b1a1097d6611d1f",
       "feature.fangs.rulesText": "0c1edb40570bf740",
       "feature.fangs.label.action.damage-roll": "cbbfc632c5c21f5f",
@@ -51,7 +51,7 @@
     "transformation.werewolf": {
       "name": "a2a5639765ce5eeb",
       "description": "adfd34e3b0c90f1f",
-      "guide": "95a6c2aa55f47554",
+      "guide": "627a876762dec89e",
       "feature.wolf-form.name": "cbf31e7925b7cf36",
       "feature.wolf-form.rulesText": "55bd5f6a89c71868",
       "feature.wolf-form.label.state.wolf-form-active": "cbf31e7925b7cf36",
@@ -64,7 +64,7 @@
     "transformation.demigod": {
       "name": "149318a2ded7932e",
       "description": "af07534f7067e7a7",
-      "guide": "3c1864a954d1e96f",
+      "guide": "c779569206c633e9",
       "feature.gifted.name": "06642139cec9e7fd",
       "feature.gifted.rulesText": "8a4444fa078cbff6",
       "feature.weight-of-divinity.name": "f2a27c34821983e0",
@@ -73,7 +73,7 @@
     "transformation.ghost": {
       "name": "df1bc4984a055e10",
       "description": "0b5c850cb6bd6afd",
-      "guide": "0ab92531697dc8ef",
+      "guide": "b19b4d862e0d59e5",
       "feature.unfinished-business.name": "adfd805dc48d230b",
       "feature.unfinished-business.rulesText": "be8471e5cc23279c",
       "feature.ephemeral.name": "fc48cf36e94f6b32",
@@ -83,7 +83,7 @@
     "transformation.reanimated": {
       "name": "328dace503f3ba06",
       "description": "27c7dc9e33d2002d",
-      "guide": "25d7e865dd33c355",
+      "guide": "23d2f7f829aa97d0",
       "feature.corpse.name": "f48889357806eadf",
       "feature.corpse.rulesText": "e8ecdd7ff18ca898",
       "feature.wont-stay-dead.name": "25df4093827a5ef7",
@@ -92,7 +92,7 @@
     "transformation.shapeshifter": {
       "name": "a0ef2547a15d1f30",
       "description": "b59d9b1447b8c4fd",
-      "guide": "ff5c230d490b80b4",
+      "guide": "0d82f1da67af9fa3",
       "feature.change-shape.name": "ab4ab0421d60bce7",
       "feature.change-shape.rulesText": "45b4157704f8e55e",
       "feature.only-skin-deep.name": "ddcc1c198f1ad661",
@@ -101,7 +101,7 @@
     "transformation.vampire": {
       "name": "ef177717b2d61a6a",
       "description": "af972aaab827680d",
-      "guide": "7a55f24e3626ba44",
+      "guide": "c87efade164edb5d",
       "feature.fangs.name": "0b1a1097d6611d1f",
       "feature.fangs.rulesText": "0c1edb40570bf740",
       "feature.fangs.label.action.damage-roll": "cbbfc632c5c21f5f",
@@ -112,7 +112,7 @@
     "transformation.werewolf": {
       "name": "a2a5639765ce5eeb",
       "description": "adfd34e3b0c90f1f",
-      "guide": "95a6c2aa55f47554",
+      "guide": "627a876762dec89e",
       "feature.wolf-form.name": "cbf31e7925b7cf36",
       "feature.wolf-form.rulesText": "55bd5f6a89c71868",
       "feature.wolf-form.label.state.wolf-form-active": "cbf31e7925b7cf36",

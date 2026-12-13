@@ -269,6 +269,8 @@ describe("context pack", () => {
   it("finds the glossary rows a text uses: whole words, plurals, either apostrophe, and conventions", () => {
     const rows = glossaryRows(
       [
+        "## Canonical Adversary Roles",
+        "| `Social` | `Social` |",
         "## Terms",
         "| English | Spanish |",
         "| --- | --- |",
@@ -276,7 +278,7 @@ describe("context pack", () => {
         "| `Fear` / `Fear Die` | `Miedo` |",
         "| `Domain Card` | `Carta de Dominio` |",
         "| `Won't Stay Dead` | `Se niega a morir` |",
-        "| `Social` | `Social` |",
+        "| `Trait` | `Atributo` |",
         "| Not a term row | `x` |",
         "## Canonical Rules Phrasing",
         "| Roll names | lowercase after `tirada de` |",
@@ -284,8 +286,8 @@ describe("context pack", () => {
     );
     const used = (text: string) => glossaryRowsIn(text, rows).map((row) => row.terms[0] ?? "convention");
     expect(used("Spend a Hope, fearless.")).toEqual(["Hope", "convention"]);
-    expect(used("Two domain cards and social mobility.")).toEqual(["Domain Card", "convention"]);
-    expect(used("Won’t Stay Dead, a Social adversary.")).toEqual(["Won't Stay Dead", "Social", "convention"]);
+    expect(used("Two domain cards, a trait, and social mobility.")).toEqual(["Domain Card", "Trait", "convention"]);
+    expect(used("Won’t Stay Dead, a Social adversary.")).toEqual(["Social", "Won't Stay Dead", "convention"]);
   });
 
   it("remembers a sentence another card already carries, and never from the batch itself", () => {

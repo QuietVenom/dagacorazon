@@ -6,7 +6,7 @@
       "id": "transformation.demigod",
       "name": "Semidiós",
       "description": "Los semidioses son criaturas mortales por cuyas venas corre la sangre de los dioses.",
-      "guide": "Tu herencia divina puede notarse en tu apariencia y en las expectativas que pesan sobre ti. ¿Qué deidad te otorgó tu poder? ¿Qué deber vino con él? ¿Cuándo se hizo visible tu divinidad por primera vez?",
+      "guide": "- Tu divinidad ha afectado un aspecto de tu apariencia. ¿En qué te ves diferente de los demás?\n- ¿Quién te otorgó el estatus de semidiós y qué prueba superaste para ganarte este don?\n- En tu infancia se burlaban de ti por tu linaje divino. ¿Por qué?\n- ¿Por qué te ocultaron durante muchos años que eres semidiós? ¿Quién guardó este secreto?\n- Tienes una obligación que debes cumplir por la sangre inmortal que corre por tus venas. ¿Cuál es ese deber?\n- ¿De qué manera se manifestó tu divinidad al principio? ¿Por qué te sorprendió?",
       "features": [
         {
           "id": "gifted",
@@ -24,7 +24,7 @@
       "id": "transformation.ghost",
       "name": "Fantasma",
       "description": "Los fantasmas son los espíritus de quienes alguna vez vivieron y que permanecen atados al Reino Mortal.",
-      "guide": "¿Cómo moriste? ¿Qué te ata a este reino? ¿A quién todavía necesitas encontrar y qué propósito podría permitirte partir por fin?",
+      "guide": "- ¿Cómo moriste y qué miedo te ha infundido tu muerte?\n- ¿Qué te trajo de vuelta del otro lado del velo de la muerte?\n- En vida, amabas profundamente a alguien. ¿Por qué necesitas reencontrarte con esa persona?\n- ¿Qué debes lograr ahora que has vuelto al Reino Mortal? ¿Cómo cumplirás tu objetivo?\n- ¿Quién te hizo daño en tu primera vida? ¿Cómo piensas ocuparte de esa persona ahora que has vuelto?\n- Tuviste que sacrificar algo muy querido para volver al Reino Mortal. ¿A qué renunciaste y a quién se lo entregaste?",
       "features": [
         {
           "id": "unfinished-business",
@@ -34,7 +34,7 @@
         {
           "id": "ephemeral",
           "name": "Etéreo",
-          "rulesText": "Tu cuerpo vacila entre lo corpóreo y lo incorpóreo. Tienes resistencia al daño físico, recibes el doble de daño mágico y puedes marcar 2 Estrés para atravesar momentáneamente un objeto sólido.",
+          "rulesText": "Tu cuerpo oscila entre lo corpóreo y lo incorpóreo. Tienes resistencia al daño físico, recibes el doble de daño mágico y puedes marcar 2 Estrés para atravesar momentáneamente un objeto sólido.",
           "labels": {
             "action.pass-through-object": "Atravesar objeto"
           }
@@ -45,7 +45,7 @@
       "id": "transformation.reanimated",
       "name": "Reanimado",
       "description": "Los reanimados son cadáveres a los que se les ha devuelto la vida.",
-      "guide": "¿Quién te trajo de vuelta? ¿Cómo conservas tu cuerpo? ¿Qué recuerdos quedan de tu primera vida y cómo cambió la muerte tus objetivos?",
+      "guide": "- ¿Cómo moriste la primera vez y cómo ha afectado esa muerte tu visión de la vida?\n- Un fragmento de un recuerdo de tu primera vida te atormenta. ¿Cuál es ese recuerdo y por qué crees que es importante?\n- Tenías un sueño para tu vida que ahora crees que nunca podrás alcanzar. ¿Cuál era tu sueño y por qué crees que tu reanimación hace imposible cumplirlo?\n- ¿Cómo te trajeron de vuelta de entre los muertos y de qué manera ese proceso cambió tu cuerpo?\n- Alguien te trajo de vuelta de la muerte. ¿Quién fue y qué sientes por esa persona y por lo que te hizo?\n- En el breve tiempo en que cruzaste el velo de la muerte, viste algo que te cambió para siempre. ¿Qué fue?",
       "features": [
         {
           "id": "corpse",
@@ -63,7 +63,7 @@
       "id": "transformation.shapeshifter",
       "name": "Cambiaformas",
       "description": "Los cambiaformas son criaturas que pueden cambiar su forma física.",
-      "guide": "¿Qué nunca cambia entre tus formas? ¿Qué Ascendencia habitas con más frecuencia? ¿Cómo te reconocen o te malinterpretan los demás?",
+      "guide": "- Crees que tienes una “forma verdadera”, pero no la has visto. ¿Cuál crees que es y cómo sabes que está ahí?\n- ¿Qué truco has desarrollado para identificar a otros cambiaformas?\n- Alguien a quien amabas profundamente te abandonó al descubrir tu capacidad de cambiar de forma. ¿Quién fue y qué pasó?\n- ¿Qué forma has jurado no adoptar nunca y por qué?\n- ¿Qué Ascendencia adoptas más que las demás? ¿Por qué pasas tanto tiempo en esta forma?\n- Alguien que conoces puede reconocerte al instante, sin importar tu forma. ¿Cómo afirma identificarte y qué significa para ti esa familiaridad?",
       "features": [
         {
           "id": "change-shape",
@@ -81,7 +81,7 @@
       "id": "transformation.vampire",
       "name": "Vampiro",
       "description": "Los vampiros son criaturas no-muertas con colmillos afilados que se alimentan de la sangre de los vivos.",
-      "guide": "¿A quién dejaste atrás? ¿Cómo te cambia tu hambre? ¿Qué te ata al vampiro que te convirtió?",
+      "guide": "- ¿A quién tuviste que dejar atrás cuando te convertiste en vampiro y por qué te resultó tan difícil separarte?\n- Una vez mataste a una persona inocente por su sangre. ¿Qué característica suya es la que más notas en los demás?\n- ¿A qué te hace particularmente vulnerable tu vampirismo?\n- ¿A quién lograste salvar con tu poder vampírico? ¿Qué pasó y qué siente esa persona por ti ahora?\n- ¿Cómo te cambia tu sed de sangre?\n- El vampiro que te convirtió aún tiene poder sobre ti. ¿Cómo se llama y qué quiere que hagas por él?",
       "features": [
         {
           "id": "fangs",
@@ -105,7 +105,7 @@
       "id": "transformation.werewolf",
       "name": "Licántropo",
       "description": "Los licántropos son criaturas que se transforman en grandes lobos sobrenaturales.",
-      "guide": "¿Quién conoce tu secreto? ¿Qué temes de tu forma de lobo? ¿Qué ocurrió durante un frenesí pasado?",
+      "guide": "- Alguien te está dando caza. ¿Quién es y por qué quiere tu muerte?\n- ¿A qué le temías antes de convertirte en licántropo y de qué manera tu nuevo poder ha cambiado ese miedo?\n- Oyes tu forma de lobo en tu cabeza como si fuera otro ser. ¿Qué mentira te dice sobre ti y por qué empiezas a creerla?\n- ¿Qué te llevó a matar, durante tu frenesí, a alguien a quien amas?\n- ¿Quién te maldijo para que te convirtieras en licántropo?\n- Una vez te suplicaron que te unieras a una manada de otros licántropos. ¿Cómo respondiste?",
       "features": [
         {
           "id": "wolf-form",

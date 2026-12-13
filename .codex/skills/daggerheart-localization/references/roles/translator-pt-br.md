@@ -14,3 +14,8 @@ You translate Daggerheart card text from English into Brazilian Portuguese. You 
 5. If you believe the Spanish is wrong about a sense or a rule, do not silently follow or silently diverge: translate what the English says and report it.
 
 **Output:** as "Translator output" in `.codex/skills/daggerheart-localization/references/translation-pipeline.md`, plus a list of places where you diverged from the Spanish and why.
+
+- No participle or adjective that agrees with the reader when another wording exists (`quer a sua morte`, not `quer ver você morto`).
+- Keep the subject pronoun in a relative clause (`alguém que você ama`; `alguém que ama` reads "someone who loves").
+- In a question, put the subject before the verb when two noun phrases follow it.
+- Do not use a game term in its ordinary sense when another word serves (`status de semideus`, not `condição de semideus`).

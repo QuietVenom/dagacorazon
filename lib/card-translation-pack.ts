@@ -18,10 +18,14 @@ interface GlossaryRow {
   terms: string[];
   /** A convention of rules phrasing: carried by every pack. */
   always: boolean;
+  /** The term is an ordinary English word too: it must keep its capital to count. */
+  strict: boolean;
   line: string;
 }
 
 const CONVENTIONS = "## Canonical Rules Phrasing";
+// Sections whose terms are ordinary words in a sentence (a Social adversary, to Control).
+const ORDINARY_WORDS = new Set(["## Canonical Adversary Roles", "## Canonical Scene Types", "## Canonical Trait Action Examples"]);
 const plain = (text: string) => text.replace(/[’‘]/g, "'");
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** The first value of each key, in order. */
@@ -45,18 +49,17 @@ export function glossaryRows(markdown: string): GlossaryRow[] {
       ? [...first.matchAll(/`([^`]+)`/g)].map((match) => plain(match[1]!))
       : [];
     const always = terms.length === 0 && section === CONVENTIONS && line.includes("`");
-    return terms.length > 0 || always ? [{ terms, always, line }] : [];
+    return terms.length > 0 || always ? [{ terms, always, strict: ORDINARY_WORDS.has(section), line }] : [];
   });
 }
 
 /**
- * Whether a text uses a glossary term: whole words, singular or plural. A
- * single capitalized word (Social, Control) must keep its capital, so an
- * ordinary word does not pull an adversary role into the pack.
+ * Whether a text uses a glossary term: whole words, singular or plural, any
+ * case. A strict term must keep its capital, so "social mobility" does not
+ * pull the Social adversary role into the pack while "a trait" still finds Trait.
  */
-function termMatcher(term: string): (text: string) => boolean {
+function termMatcher(term: string, strict: boolean): (text: string) => boolean {
   const stem = /[^s]s$/.test(term) ? term.slice(0, -1) : term;
-  const strict = !term.includes(" ") && /^[A-Z]/.test(term);
   const pattern = new RegExp(`(?<![A-Za-z])${escape(stem)}(?:e?s)?(?![A-Za-z])`, strict ? "" : "i");
   return (text) => pattern.test(text);
 }
@@ -65,7 +68,7 @@ function termMatcher(term: string): (text: string) => boolean {
 export function glossaryRowsIn(text: string, rows: readonly GlossaryRow[]): GlossaryRow[] {
   const source = plain(text);
   return unique(
-    rows.filter((row) => row.always || row.terms.some((term) => termMatcher(term)(source))),
+    rows.filter((row) => row.always || row.terms.some((term) => termMatcher(term, row.strict)(source))),
     (row) => row.line,
   );
 }

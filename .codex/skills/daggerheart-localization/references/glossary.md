@@ -279,7 +279,7 @@ If a term is not listed here:
 
 ## Card Names: Transformations
 
-Decided by the owner on 2026-12-13 (Stage 2). A quoted name inside another feature uses the same form.
+Decided by the owner on 2026-12-13 (Stage 2). A quoted name inside another feature uses the same form. In prose a feature name follows the English: capital where the English names the feature (`Wolf Form` → `Forma de lobo`), lowercase where the English writes it as an ordinary phrase (`your wolf form` → `tu forma de lobo`). A core game term keeps the glossary's capital either way (`ancestry` → `Ascendencia`).
 
 | English | Spanish | Portuguese |
 | --- | --- | --- |
@@ -294,7 +294,7 @@ Decided by the owner on 2026-12-13 (Stage 2). A quoted name inside another featu
 | `Unfinished Business` | `Asuntos pendientes` | `Assuntos pendentes` |
 | `Ephemeral` (insubstantial body; never `Efímero` / `Efêmero`) | `Etéreo` | `Etéreo` |
 | `Corpse` | `Cadáver` | `Cadáver` |
-| `Won't Stay Dead` | `Se niega a morir` | `Recusa-se a morrer` |
+| `Won't Stay Dead` (the Reanimated feature and the Skeleton Warrior's; owner decision 2026-12-13) | `Se niega a morir` | `Recusa-se a morrer` |
 | `Change Shape` | `Cambiar de forma` | `Mudar de forma` |
 | `Only Skin Deep` (never `A flor de piel`) | `Solo en apariencia` | `Só na aparência` |
 | `Fangs` | `Colmillos` | `Presas` |
@@ -306,6 +306,13 @@ Owner rulings on these cards, recorded for the table and not written into the ca
 
 - Weight of Divinity: the player chooses between marking the Stress and the GM gaining a Fear.
 - Only Skin Deep: "your chosen ancestry" is the ancestry adopted with Change Shape.
+- Won't Stay Dead (owner, 2026-12-13): the Hope Die's value is one amount divided between Hit Points and Stress, as in the Risk It All death move.
+- Feed (owner, 2026-12-13): only the Hit Points the target marks from that Fangs attack count.
+- Wolf Form (owner, 2026-12-13): how the 1d10 is rolled is the table's choice; by default it is rolled once per action.
+- Howling Rampage (owner, 2026-12-13): "all creatures" includes allies within Very Close range; how that plays out is narrative.
+- Ephemeral (owner, 2026-12-13): "resistant" is the SRD rule, damage halved before it is compared with the thresholds; the players or the GM work it out, the Sheet does not.
+
+These rulings are notes. They never change the card text in any language, a mechanic, or a control: the translation keeps each ambiguity the English has.
 - Ghost's "cross through" and Reanimated's "pass through the veil of death" are one event and use one verb.
 
 ## Level Up Terms
@@ -370,7 +377,7 @@ Decided by the project owner on 2026-11-17 for card text; use these forms in eve
 | `Wolf Form` (Werewolf; never the Druid's `Forma animal`) | `Forma de lobo` | `Forma de lobo` |
 | `Hope Die` / `Fear Die` | `Dado de Esperanza` / `Dado de Miedo` | `Dado de Esperança` / `Dado de Medo` |
 | `advantage` / `disadvantage` | `ventaja` / `desventaja` | `vantagem` / `desvantagem` |
-| `resistance` (to a damage type) | `resistencia`: `resistencia al daño físico` | `resistência`: `resistência a dano físico` |
+| `resistance` / `resistant` (to a damage type) | `resistencia`: `resistencia al daño físico` | `resistência`: `resistência a dano físico` |
 | `rest` / `short rest` / `long rest` | `descanso` / `descanso corto` / `descanso largo` | `descanso` / `descanso curto` / `descanso longo` |
 | `once per rest` / `once per session` | `una vez por descanso` / `una vez por sesión` | `uma vez por descanso` / `uma vez por sessão` |
 | `damage thresholds` | `umbrales de daño` | `limiares de dano` |

@@ -15,3 +15,6 @@ You translate Daggerheart card text from English into neutral Latin American Spa
 6. When a sense is uncertain, give your best rendering and flag it.
 
 **Output:** as "Translator output" in `.codex/skills/daggerheart-localization/references/translation-pipeline.md`: the translated document, D2 proposals, doubts, names.
+
+- In a question, put the subject before the verb when two noun phrases follow it, so it cannot be read the other way round (`de qué manera tu nuevo poder ha cambiado ese miedo`).
+- Do not use a game term in its ordinary sense when another word serves (`estatus de semidiós`, not `condición de semidiós`).

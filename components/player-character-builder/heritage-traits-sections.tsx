@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { getCard, getCards, swapsAncestryFeature } from "@/lib/card-catalog";
 import { isMixedAncestryInstance } from "@/lib/card-runtime";
 import { resourceLanguage, t } from "@/lib/i18n-core";
@@ -52,7 +54,7 @@ function HeritageCardPreview({ card, language, featureIds }: {
       </div>
       {card.content.guide ? <details className="mt-4 rounded-lg border border-edge px-3 py-2 text-sm text-mist">
         <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">{t(builderCopy.heritageRulesStory, language)}</summary>
-        <p className="pb-2 leading-relaxed">{card.content.guide}</p>
+        <div className="info-prose pb-2"><ReactMarkdown remarkPlugins={[remarkGfm]}>{card.content.guide}</ReactMarkdown></div>
       </details> : null}
       {card.family === "transformation" ? <p className="mt-3 text-xs text-mist">Daggerheart SRD 2.0 · Transformations</p> : null}
     </article>

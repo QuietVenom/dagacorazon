@@ -19,6 +19,10 @@ Subagents return their output as their answer. They never edit the repository. T
 
 A batch is one family file or at most ~1,500 English source words, whichever is smaller; the pack states the batch's word count. Subclasses: one batch per Class. Domains: split a Domain into batches under the limit. Class guides: one batch per Class.
 
+## Before a stage: source check
+
+Before translating a family, the orchestrator confirms where its English text comes from. A family generated from `content/daggerheart-srd/v1.0/` is the SRD's text by construction. A family written by hand (the Transformations, from the SRD 2.0 PDF, which is not in the repository) is compared with its official source first: feature text, description, and guide. Text that is not the source's is corrected in English before anyone translates it, or reported to the owner as ours.
+
 ## Before a stage: conventions pass
 
 Before the first batch of a stage, the orchestrator reads the stage's English text once for forms that will repeat across it (capitalization, plurals, a phrase pattern, names quoted inside other features) and that the glossary does not fix yet. It fixes one form for Spanish and one for Portuguese, records it in the glossary, and adds a check for it when a pattern can express it. A convention decided after text is published costs a correction across every file; decide it first.

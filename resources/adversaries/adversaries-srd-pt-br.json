@@ -1123,7 +1123,7 @@
         "description": "O Guerreiro é resistente a dano físico."
       },
       {
-        "title": "Não permanecerá morto",
+        "title": "Recusa-se a morrer",
         "type": "Reaction",
         "description": "Quando o Guerreiro for derrotado, você pode colocá-lo em foco e rolar um d6. Com um resultado 6, se houver outros adversários no campo de batalha, o Guerreiro volta a se formar sem nenhum PV marcado."
       }
