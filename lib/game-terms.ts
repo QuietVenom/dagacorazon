@@ -1,3 +1,4 @@
+import type { CardFamily, DomainCardType } from "@/lib/card-types/primitives";
 import type { LocalizedText } from "@/lib/i18n-core";
 
 /** Ranges and damage types as the glossary gives them, keyed by their English value. */
@@ -14,6 +15,23 @@ export const damageTypeCopy = {
   Magical: { en: "Magical", es: "Mágico", pt: "Mágico" },
   "Physical & Magical": { en: "Physical & Magical", es: "Físico y mágico", pt: "Físico e mágico" },
 } satisfies Record<string, LocalizedText>;
+
+/** The kind of a card, as the Sheet and the Builder name it over the card. */
+export const cardFamilyCopy = {
+  ancestry: { en: "Ancestry", es: "Ascendencia", pt: "Ancestralidade" },
+  community: { en: "Community", es: "Comunidad", pt: "Comunidade" },
+  transformation: { en: "Transformation", es: "Transformación", pt: "Transformação" },
+  class: { en: "Class", es: "Clase", pt: "Classe" },
+  subclass: { en: "Subclass", es: "Subclase", pt: "Subclasse" },
+  domain: { en: "Domain", es: "Dominio", pt: "Domínio" },
+} satisfies Record<CardFamily, LocalizedText>;
+
+/** The type of a Domain Card. */
+export const domainCardTypeCopy = {
+  ability: { en: "Ability", es: "Habilidad", pt: "Habilidade" },
+  spell: { en: "Spell", es: "Conjuro", pt: "Feitiço" },
+  grimoire: { en: "Grimoire", es: "Grimorio", pt: "Grimório" },
+} satisfies Record<DomainCardType, LocalizedText>;
 
 /**
  * Roll names, written once. Each entry is the name as it reads inside a

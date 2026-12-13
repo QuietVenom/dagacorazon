@@ -1,3 +1,4 @@
+import { domainCardTypeCopy } from "@/lib/game-terms";
 import ReactMarkdown from "react-markdown";
 import { getCard } from "@/lib/card-catalog";
 import { resourceLanguage, t, type Language } from "@/lib/i18n-core";
@@ -5,12 +6,6 @@ import type { InitialDomainCardOption } from "@/lib/initial-domain-cards";
 import { builderCopy } from "@/components/player-character-builder/copy";
 import { domainCopy } from "@/components/player-character-sheet/copy";
 import { CardEnglishName } from "@/components/ui/card-english-name";
-
-const domainCardTypeCopy = {
-  ability: builderCopy.cardTypeAbility,
-  spell: builderCopy.cardTypeSpell,
-  grimoire: builderCopy.cardTypeGrimoire,
-} as const;
 
 export function domainCardMeta(
   card: InitialDomainCardOption,

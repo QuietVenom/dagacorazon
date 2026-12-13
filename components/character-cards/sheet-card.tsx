@@ -1,5 +1,7 @@
 "use client";
 
+import { cardFamilyCopy, domainCardTypeCopy } from "@/lib/game-terms";
+import { domainCopy } from "@/components/player-character-sheet/copy";
 import { useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -159,10 +161,10 @@ export function SheetCardEntry({
 
   const eyebrow =
     card.family === "domain"
-      ? `${card.domain} · ${card.cardType}`
+      ? `${t(domainCopy[card.domain], language)} · ${t(domainCardTypeCopy[card.cardType], language)}`
       : card.family === "transformation"
         ? t(copy.transformationCategory, language)
-        : card.family;
+        : t(cardFamilyCopy[card.family], language);
   const place = `${position}/${total}`;
   const footer =
     card.family === "domain"

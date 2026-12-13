@@ -1,5 +1,6 @@
 "use client";
 
+import { domainCardTypeCopy } from "@/lib/game-terms";
 import { foldText } from "@/lib/text-search";
 import { useId, useMemo, useState } from "react";
 import { copy } from "@/components/character-cards/copy";
@@ -7,7 +8,6 @@ import {
   DomainCardDetails,
   domainCardMeta,
 } from "@/components/player-character-builder/domain-card-details";
-import { builderCopy } from "@/components/player-character-builder/copy";
 import { domainCopy } from "@/components/player-character-sheet/copy";
 import { FloatingModule } from "@/components/ui/floating-module";
 import { PillGroup } from "@/components/ui/primitives";
@@ -17,12 +17,6 @@ import { resourceLanguage, t, type Language } from "@/lib/i18n-core";
 import type { InitialDomainCardOption } from "@/lib/initial-domain-cards";
 import { PLAYER_DOMAIN_KEYS, type PlayerDomain } from "@/lib/player-character";
 import { CardEnglishName, cardOptionName } from "@/components/ui/card-english-name";
-
-const typeCopy = {
-  ability: builderCopy.cardTypeAbility,
-  spell: builderCopy.cardTypeSpell,
-  grimoire: builderCopy.cardTypeGrimoire,
-} as const;
 
 const filterLabelClass =
   "w-16 flex-none font-display text-[11px] font-bold uppercase tracking-[0.14em] text-gold";
@@ -145,7 +139,7 @@ export function ExtraCardPicker({
               { value: "all", label: t(copy.vaultAll, language) },
               ...DOMAIN_CARD_TYPES.map((value) => ({
                 value,
-                label: t(typeCopy[value], language),
+                label: t(domainCardTypeCopy[value], language),
               })),
             ]}
           />

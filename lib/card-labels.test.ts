@@ -103,6 +103,18 @@ describe("shared terms", () => {
     expect(cardVocabulary("es").target("gm")).toBe("MJ");
     expect(cardVocabulary("en").trait("agility")).toBe("Agility");
   });
+  it("names every card family and Domain Card type in the three languages", async () => {
+    const { cardFamilyCopy, domainCardTypeCopy } = await import("@/lib/game-terms");
+    const { CARD_FAMILIES, DOMAIN_CARD_TYPES } = await import("@/lib/card-types/primitives");
+    for (const family of CARD_FAMILIES) {
+      for (const language of ["en", "es", "pt"] as const) expect(cardFamilyCopy[family][language]).toBeTruthy();
+    }
+    for (const type of DOMAIN_CARD_TYPES) {
+      for (const language of ["en", "es", "pt"] as const) expect(domainCardTypeCopy[type][language]).toBeTruthy();
+    }
+    expect(cardFamilyCopy.ancestry.es).toBe("Ascendencia");
+    expect(domainCardTypeCopy.spell.pt).toBe("Feitiço");
+  });
 });
 
 describe("labels in a language version", () => {

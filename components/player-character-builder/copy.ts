@@ -1,3 +1,4 @@
+import { cardFamilyCopy } from "@/lib/game-terms";
 import type { LocalizedText } from "@/lib/i18n-core";
 import type { PlayerCharacterDescriptionDetailKey } from "@/lib/player-character-record-types";
 
@@ -5,7 +6,7 @@ export const builderCopy = {
   shapeshifterOnSheet: { en: "You start in your original form with your full Ancestry. Use Change Shape on the Character Sheet to assume another Ancestry form.", es: "Empiezas en tu forma original, con tu Ascendencia completa. Usa Cambiar de forma en la Hoja de personaje para asumir la forma de otra Ascendencia.", pt: "Você começa na sua forma original, com sua Ancestralidade completa. Use Mudar de forma na Ficha de personagem para assumir a forma de outra Ancestralidade." },
   title: { en: "Character Builder", es: "Creador de personaje", pt: "Criador de personagem" },
   start: { en: "Getting Started", es: "Primeros pasos", pt: "Primeiros passos" },
-  class: { en: "Class", es: "Clase", pt: "Classe" },
+  class: cardFamilyCopy.class,
   heritage: { en: "Heritage", es: "Herencia", pt: "Herança" },
   traits: { en: "Traits", es: "Atributos", pt: "Traços" },
   downloadJson: { en: "Download JSON", es: "Descargar JSON", pt: "Baixar JSON" },
@@ -176,8 +177,8 @@ export const builderCopy = {
   inspectSubclass: { en: "Review complete features", es: "Revisar rasgos completos", pt: "Revisar características completas" },
   selectSubclass: { en: "Choose this Subclass", es: "Elegir esta Subclase", pt: "Escolher esta Subclasse" },
   selectedSubclass: { en: "Selected Subclass", es: "Subclase seleccionada", pt: "Subclasse selecionada" },
-  ancestry: { en: "Ancestry", es: "Ascendencia", pt: "Ancestralidade" },
-  community: { en: "Community", es: "Comunidad", pt: "Comunidade" },
+  ancestry: cardFamilyCopy.ancestry,
+  community: cardFamilyCopy.community,
   heritageTransformation: { en: "Transformation", es: "Transformación", pt: "Transformação" },
   heritageOptional: { en: "(optional)", es: "(opcional)", pt: "(opcional)" },
   heritageTransformationHelp: {
@@ -345,9 +346,6 @@ export const builderCopy = {
     pt: "O texto oficial da carta é exibido em inglês.",
   },
   recallCost: { en: "Recall Cost", es: "Coste de recuperación", pt: "Custo de recuperação" },
-  cardTypeAbility: { en: "Ability", es: "Habilidad", pt: "Habilidade" },
-  cardTypeSpell: { en: "Spell", es: "Conjuro", pt: "Feitiço" },
-  cardTypeGrimoire: { en: "Grimoire", es: "Grimorio", pt: "Grimório" },
   presetApplied: { en: "Suggestion applied. Turn it off to customize the saved values.", es: "Sugerencia aplicada. Desactívala para personalizar los valores guardados.", pt: "Sugestão aplicada. Desative para personalizar os valores salvos." },
   noAttainedLevels: { en: "Level 2 progression becomes available when the character reaches Level 2.", es: "La progresión de nivel 2 estará disponible cuando el personaje alcance el nivel 2.", pt: "A progressão do nível 2 fica disponível quando o personagem alcança o nível 2." },
   levelChoice: { en: "Attained Levels", es: "Niveles alcanzados", pt: "Níveis alcançados" },
@@ -408,7 +406,7 @@ export const builderCopy = {
   stress: { en: "Stress", es: "Estrés", pt: "Estresse" },
   evasion: { en: "Evasion", es: "Evasión", pt: "Evasão" },
   proficiency: { en: "Proficiency", es: "Competencia", pt: "Proficiência" },
-  subclass: { en: "Subclass", es: "Subclase", pt: "Subclasse" },
+  subclass: cardFamilyCopy.subclass,
   multiclass: { en: "Multiclass", es: "Multiclase", pt: "Multiclasse" },
   sourceTier: { en: "Source Tier", es: "Tier de origen", pt: "Tier de origem" },
   secondaryClass: { en: "Secondary Class", es: "Clase secundaria", pt: "Classe secundária" },
