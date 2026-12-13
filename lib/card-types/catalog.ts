@@ -77,6 +77,13 @@ export interface CardFeatureContent {
   id: string;
   name: string;
   rulesText: string;
+  /**
+   * The label of each control the feature declares, by key
+   * (`lib/card-labels.ts`). English is built from the definition when the
+   * catalog loads and is not in the English file; a language version writes
+   * one text per key.
+   */
+  labels?: Record<string, string>;
 }
 
 export interface CardContent {
@@ -103,6 +110,8 @@ export interface CardContentDocument {
 export type ResolvedCard = CardDefinition & {
   contentLanguage: ResourceLanguage;
   content: CardContent;
+  /** The English name, only when the card is served in another language. */
+  englishName?: string;
 };
 
 export interface CardCatalogFilters {

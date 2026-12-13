@@ -14,6 +14,7 @@ import {
   restResourceCopy,
 } from "@/components/player-character-sheet/rest-copy";
 import { getCard } from "@/lib/card-catalog";
+import { cardLabeler } from "@/lib/card-labeler";
 import {
   cardStateKey,
   isCardInstanceActive,
@@ -735,7 +736,7 @@ function describeChange(change: RestChange, language: Language): string {
             : state.kind === "beastform"
               ? t(restCopy.formActions, language)
               : numeric(before) !== undefined && numeric(after) !== undefined
-                ? `${state.label} ${numeric(before)} → ${numeric(after)}`
+                ? `${cardLabeler(change.definitionId, language).state(change.featureId, state)} ${numeric(before)} → ${numeric(after)}`
                 : t(restCopy.changes, language);
   return `${subject}: ${what}`;
 }

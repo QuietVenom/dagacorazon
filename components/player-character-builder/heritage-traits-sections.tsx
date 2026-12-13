@@ -21,6 +21,7 @@ import {
   fieldClass,
 } from "@/components/player-character-builder/shell";
 import type { BuilderSectionProps } from "@/components/player-character-builder/types";
+import { CardEnglishName, cardOptionName } from "@/components/ui/card-english-name";
 
 function selectedDefinitionId(
   record: BuilderSectionProps["record"],
@@ -36,7 +37,10 @@ function HeritageCardPreview({ card, language, featureIds }: {
 }) {
   return (
     <article className="min-w-0 rounded-xl border border-edge bg-ink p-4">
-      <h4 className="font-display text-xl text-gold">{card.content.name}</h4>
+      <h4 className="font-display text-xl text-gold">
+        {card.content.name}
+        <CardEnglishName card={card} />
+      </h4>
       {card.content.description ? <p className="mt-2 text-sm leading-relaxed text-mist">{card.content.description}</p> : null}
       <div className="mt-4 grid gap-3">
         {card.content.features.filter((feature) => !featureIds || featureIds.includes(feature.id)).map((feature) => (
@@ -162,7 +166,7 @@ export function HeritageSection({
               <Field label={t(builderCopy.singleAncestry, language)}>
                 <BuilderSelect value={previewAncestryId} onChange={(event) => setPreviewAncestryId(event.target.value)}>
                   <option value="">{t(builderCopy.none, language)}</option>
-                  {ancestries.map((card) => <option key={card.id} value={card.id}>{card.content.name}</option>)}
+                  {ancestries.map((card) => <option key={card.id} value={card.id}>{cardOptionName(card)}</option>)}
                 </BuilderSelect>
               </Field>
               <ChoiceStatus saved={savedAncestryName} preview={previewAncestry?.content.name ?? ""} language={language} />
@@ -277,7 +281,7 @@ export function HeritageSection({
               <Field label={t(builderCopy.community, language)}>
                 <BuilderSelect value={previewCommunityId} onChange={(event) => setPreviewCommunityId(event.target.value)}>
                   <option value="">{t(builderCopy.none, language)}</option>
-                  {communities.map((card) => <option key={card.id} value={card.id}>{card.content.name}</option>)}
+                  {communities.map((card) => <option key={card.id} value={card.id}>{cardOptionName(card)}</option>)}
                 </BuilderSelect>
               </Field>
               <ChoiceStatus saved={communityId ? getCard(communityId, locale)?.content.name ?? "" : ""} preview={previewCommunity?.content.name ?? ""} language={language} />
@@ -294,7 +298,7 @@ export function HeritageSection({
               <Field label={t(builderCopy.heritageTransformation, language)}>
                 <BuilderSelect value={previewTransformationId} onChange={(event) => setPreviewTransformationId(event.target.value)}>
                   <option value="">{t(builderCopy.none, language)}</option>
-                  {transformations.map((card) => <option key={card.id} value={card.id}>{card.content.name}</option>)}
+                  {transformations.map((card) => <option key={card.id} value={card.id}>{cardOptionName(card)}</option>)}
                 </BuilderSelect>
               </Field>
               <ChoiceStatus saved={transformationId ? getCard(transformationId, locale)?.content.name ?? "" : ""} preview={previewTransformation?.content.name ?? ""} language={language} />

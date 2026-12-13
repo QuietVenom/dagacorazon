@@ -1,6 +1,8 @@
 import type { PlayerConditionKey } from "@/lib/player-conditions";
 import type { CardActionErrorCode, CardManualRollChange } from "@/lib/card-runtime";
 import { getCardDefinition } from "@/lib/card-catalog";
+import { cardLabeler, type LabelledCard } from "@/lib/card-labeler";
+import { humanizeId } from "@/lib/card-labels";
 import type { CardFeatureDefinition } from "@/lib/card-types/features";
 import type { CardCondition } from "@/lib/card-types/primitives";
 import {
@@ -110,15 +112,22 @@ const fill = (text: LocalizedText, language: Language, values: Record<string, st
  * Names the Sheet-owned requirement that keeps an action unavailable. A roll,
  * an attack, or damage is never such a requirement, so none is described here.
  */
-/** An option's identifier as words: "rift-open" reads "Rift Open". */
-const humanizeId = (value: string) =>
-  value.replace(/[-_]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
-
 function unmetConditionText(
   condition: CardCondition,
   language: Language,
   feature: CardFeatureDefinition | undefined,
+  card: LabelledCard | undefined,
 ): string | undefined {
+  // A state is named as its card labels it, in the language the card is in.
+  const stateLabel = (
+    cardId: LabelledCard | undefined,
+    owner: CardFeatureDefinition | undefined,
+    stateId: string,
+  ) => {
+    const state = owner?.states.find((candidate) => candidate.id === stateId);
+    if (!state) return stateId;
+    return cardId && owner ? cardLabeler(cardId, language).state(owner.id, state) : state.label;
+  };
   if (condition.kind === "loadoutDomainCount") {
     return fill(
       {
@@ -131,11 +140,13 @@ function unmetConditionText(
     );
   }
   if (condition.kind === "cardModeChosen" || condition.kind === "cardMode") {
-    const label =
-      getCardDefinition(condition.definitionId)
-        ?.features.find((candidate) => candidate.id === condition.featureId)
-        ?.states.find((state) => state.id === condition.stateId)?.label ??
-      condition.stateId;
+    const label = stateLabel(
+      condition.definitionId,
+      getCardDefinition(condition.definitionId)?.features.find(
+        (candidate) => candidate.id === condition.featureId,
+      ),
+      condition.stateId,
+    );
     return fill(
       { en: "Choose your {label} first.", es: "Elige primero tu {label}.", pt: "Escolha primeiro seu {label}." },
       language,
@@ -143,9 +154,7 @@ function unmetConditionText(
     );
   }
   if (condition.kind === "toggle" || condition.kind === "mode") {
-    const label =
-      feature?.states.find((state) => state.id === condition.stateId)?.label ??
-      condition.stateId;
+    const label = stateLabel(card, feature, condition.stateId);
     if (condition.kind === "toggle" && condition.value === false) {
       return fill(
         { en: "Turn off {label} first.", es: "Desactiva primero {label}.", pt: "Desative primeiro {label}." },
@@ -159,7 +168,17 @@ function unmetConditionText(
       return fill(
         { en: "Set {label} to {option} first.", es: "Pon primero {label} en {option}.", pt: "Ponha primeiro {label} em {option}." },
         language,
-        { label, option: humanizeId(String(condition.value)) },
+        {
+          label,
+          option:
+            card && feature
+              ? cardLabeler(card, language).option(
+                  feature.id,
+                  condition.stateId,
+                  String(condition.value),
+                )
+              : humanizeId(String(condition.value)),
+        },
       );
     }
     return fill(
@@ -211,10 +230,20 @@ export const playerConditionLabel: Record<PlayerConditionKey, { en: string; es: 
 export function cardActionErrorText(
   code: CardActionErrorCode,
   language: Language,
-  detail?: { condition?: CardCondition; feature?: CardFeatureDefinition },
+  detail?: {
+    condition?: CardCondition;
+    feature?: CardFeatureDefinition;
+    /** The card the feature belongs to, so its states are named as it labels them. */
+    card?: LabelledCard;
+  },
 ): string {
   if (code === "condition-not-met" && detail?.condition) {
-    const specific = unmetConditionText(detail.condition, language, detail.feature);
+    const specific = unmetConditionText(
+      detail.condition,
+      language,
+      detail.feature,
+      detail.card,
+    );
     if (specific) return specific;
   }
   return t(messages[code] ?? fallback, language);

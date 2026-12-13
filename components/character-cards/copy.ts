@@ -258,6 +258,7 @@ export const copy = {
     es: "Elige la fuente de Fundación en el lanzador compartido para esta tirada de Conjuro.",
     pt: "Escolha a fonte de Fundação no lançador compartilhado para este teste de Conjuração.",
   },
+  inputNoneAvailable: { en: "0 available", es: "0 disponibles", pt: "0 disponíveis" },
 } satisfies Record<string, LocalizedText>;
 
 export const coverageCopy = {
@@ -265,6 +266,3 @@ export const coverageCopy = {
   partial: copy.partial,
   manual: copy.manual,
 };
-
-export const humanize = (value: string) =>
-  value.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());

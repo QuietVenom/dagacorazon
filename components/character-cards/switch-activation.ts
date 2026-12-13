@@ -117,6 +117,7 @@ function actionActivation({
       : cardActionErrorText(availability.reason, language, {
           condition: availability.condition,
           feature,
+          card: instance,
         }),
     onActivate: () => onExecute(input),
   };

@@ -37,6 +37,10 @@ export function cardTextEntries(card: CardContent): TextEntry[] {
     ...card.features.flatMap((feature) => [
       { key: `feature.${feature.id}.name`, text: feature.name },
       { key: `feature.${feature.id}.rulesText`, text: feature.rulesText },
+      ...Object.entries(feature.labels ?? {}).map(([key, text]) => ({
+        key: `feature.${feature.id}.label.${key}`,
+        text,
+      })),
     ]),
   ];
 }
@@ -54,9 +58,28 @@ export function beastformTextEntries(form: BeastformContent): TextEntry[] {
   ];
 }
 
+/** A feature's control labels: one non-empty text per key of the English feature. */
+function labelErrors(at: string, english: Record<string, string> | undefined, labels: unknown): string[] {
+  const keys = Object.keys(english ?? {});
+  if (labels === undefined) return keys.map((key) => `${at}: label "${key}" missing`);
+  if (!isRecord(labels)) return [`${at}: labels must be an object`];
+  return [
+    ...Object.keys(labels)
+      .filter((key) => !keys.includes(key))
+      .map((key) => `${at}: label "${key}" is not a control of the feature`),
+    ...keys.flatMap((key) =>
+      !(key in labels)
+        ? [`${at}: label "${key}" missing`]
+        : isText(labels[key])
+          ? []
+          : [`${at}: label "${key}" is empty`],
+    ),
+  ];
+}
+
 function featureErrors(
   where: string,
-  english: ReadonlyArray<{ id: string }>,
+  english: ReadonlyArray<{ id: string; labels?: Record<string, string> }>,
   translated: unknown,
 ): string[] {
   if (!Array.isArray(translated)) return [`${where}: features must be a list`];
@@ -71,11 +94,13 @@ function featureErrors(
     if (!english.some((candidate) => candidate.id === feature.id)) errors.push(`${at}: unknown feature`);
     if (seen.has(feature.id)) errors.push(`${at}: feature repeated`);
     seen.add(feature.id);
-    for (const key of extraKeys(feature, ["id", "name", "rulesText"])) {
+    for (const key of extraKeys(feature, ["id", "name", "rulesText", "labels"])) {
       errors.push(`${at}: field "${key}" is not text of the English document`);
     }
     if (!isText(feature.name)) errors.push(`${at}: name is empty`);
     if (!isText(feature.rulesText)) errors.push(`${at}: rulesText is empty`);
+    const source = english.find((candidate) => candidate.id === feature.id);
+    if (source) errors.push(...labelErrors(at, source.labels, feature.labels));
   }
   for (const feature of english) {
     if (!seen.has(feature.id)) errors.push(`${where}#${feature.id}: feature missing`);

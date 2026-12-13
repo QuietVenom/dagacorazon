@@ -20,7 +20,7 @@ import { getCard } from "@/lib/card-catalog";
 import type { CardStateOperation } from "@/lib/card-runtime";
 import { CardUseMarks } from "@/components/character-cards/state-control";
 import { findGuideSection } from "@/lib/card-guide-section";
-import { RANGER_COMPANION_SOURCE_REF } from "@/lib/ranger-companion";
+import { LOYAL_FRIEND_USE, RANGER_COMPANION_SOURCE_REF } from "@/lib/ranger-companion";
 import { FloatingModule } from "@/components/ui/floating-module";
 import { InfoButton } from "@/components/ui/info-button";
 import ReactMarkdown from "react-markdown";
@@ -214,9 +214,12 @@ export function RangerCompanionPanel({
     resourceLanguage(language),
     RANGER_COMPANION_SOURCE_REF.heading,
   );
-  const loyalFriendText = masteryCard?.content.features.find(
-    (feature) => feature.name === "Loyal Friend",
-  )?.rulesText;
+  // Found by its identifier, so its name and text follow the card's language.
+  const loyalFriend = masteryCard?.content.features.find(
+    (feature) => feature.id === LOYAL_FRIEND_USE.featureId,
+  );
+  const loyalFriendText = loyalFriend?.rulesText;
+  const loyalFriendName = loyalFriend?.name ?? "Loyal Friend";
   const trainingCount = trainingRows.length + (hasMastery ? 1 : 0);
   const attackDie =
     companion.attack.damageDie > 0 ? `d${companion.attack.damageDie}` : "—";
@@ -565,12 +568,12 @@ export function RangerCompanionPanel({
             {hasMastery ? (
               <SheetCard
                 key="loyal-friend"
-                name="Loyal Friend"
+                name={loyalFriendName}
                 uses={
                   loyalFriendUse ? (
                     <CardUseMarks
                       language={language}
-                      label="Loyal Friend"
+                      label={loyalFriendName}
                       showLabel={false}
                       refresh="longRest"
                       used={loyalFriendUse.used}

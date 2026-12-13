@@ -21,6 +21,7 @@ import {
   type TranslationStamp,
   type TranslationStatus,
 } from "@/lib/card-translation-checks";
+import { getCardContent } from "@/lib/card-catalog";
 import type { CardContent } from "@/lib/card-types";
 import { assembleArtifacts } from "@/scripts/card-catalog/assembly.mjs";
 import { createCatalog } from "@/scripts/card-catalog/pipeline.mjs";
@@ -31,7 +32,13 @@ const readJson = <T,>(path: string) => JSON.parse(readFileSync(path, "utf8")) as
 function items(language: string, file: string): TextItem[] {
   const document = readJson<{ cards?: CardContent[]; beastforms?: BeastformContent[] }>(join(root, language, file));
   return [
-    ...(document.cards ?? []).map((card) => ({ id: card.id, texts: cardTextEntries(card) })),
+    ...(document.cards ?? []).map((card) => ({
+      id: card.id,
+      // English labels are derived, not written: read them as the catalog serves them.
+      texts: cardTextEntries(
+        language === "en" ? (getCardContent(card.id, "en")?.content ?? card) : card,
+      ),
+    })),
     ...(document.beastforms ?? []).map((form) => ({ id: form.id, texts: beastformTextEntries(form) })),
   ];
 }

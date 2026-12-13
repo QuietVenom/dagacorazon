@@ -128,6 +128,20 @@ siempre permanecen en inglés.
   traducción. `pnpm cards:i18n:stamp` lo reescribe después de traducir o de
   revisar una traducción contra un texto inglés que cambió.
 
+Las etiquetas de los controles de una carta (acciones, estados, opciones,
+entradas, alternativas y resultados externos) son texto con clave por
+identificador dentro de cada rasgo: `action.<id>`, `state.<id>`,
+`option.<estado>.<valor>`, `input.<acción>.<entrada>`,
+`alternative.<acción>.<alternativa>` y `effect.<efecto>`. Las inglesas no se
+escriben en `content/en/`: se derivan de las definiciones al cargar el catálogo
+(`lib/card-labels.ts`). Una versión traducida lleva `labels` en cada rasgo, con
+exactamente esas claves. `CARDS_I18N_LABELS=<archivo> pnpm cards:i18n:labels`
+escribe las inglesas para el traductor. Los componentes leen toda etiqueta con
+`cardLabeler` (`lib/card-labeler.ts`), que también da los términos compartidos
+del glosario en el idioma en que se sirve la carta; ningún componente convierte
+un identificador en palabras. `getCard` agrega `englishName` cuando la carta se
+sirve en otro idioma, y `CardEnglishName` lo muestra bajo el nombre traducido.
+
 Un documento traducido se valida al cargar el catálogo
 (`lib/card-content-localization.ts`): idioma de su carpeta, IDs conocidos,
 ninguna carta sin un rasgo, una descripción o un detalle que la inglesa tenga,

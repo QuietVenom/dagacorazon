@@ -30,7 +30,8 @@ import type {
   ResolvedBeastform,
 } from "@/lib/beastform-types";
 import { TRAIT_KEYS } from "@/lib/card-validation/primitives";
-import { copy, humanize } from "@/components/character-cards/copy";
+import { copy } from "@/components/character-cards/copy";
+import { beastformVocabulary } from "@/lib/card-labeler";
 
 const isTraitKey = (value: string): value is PlayerTraitKey =>
   (TRAIT_KEYS as readonly string[]).includes(value);
@@ -106,6 +107,9 @@ export function BeastformControl({
   const favorites = beastformState?.favorites ?? [];
   const [favoriteName, setFavoriteName] = useState("");
   const definition = getBeastformDefinition(definitionId);
+  // Shared terms follow the language each form's text is served in.
+  const activeTerms = beastformVocabulary(active?.definitionId, language);
+  const pickedTerms = beastformVocabulary(definitionId, language);
   const composition = definition?.composition;
   const sourceLimit =
     composition?.kind === "hybrid"
@@ -218,10 +222,11 @@ export function BeastformControl({
         <div className={embedded ? "" : "mt-3"}>
           <h4 className="font-display text-[19px] font-bold tracking-[0.03em] text-bone">{active.name}</h4>
           <p className="mt-1 text-sm text-ash">
-            {humanize(active.trait)} +{active.traitBonus} · Evasion +
-            {active.evasionBonus} · {active.attack.range}{" "}
-            {humanize(active.attack.trait)} · {active.attack.damage}{" "}
-            {active.attack.damageType}
+            {activeTerms.trait(active.trait)} +{active.traitBonus} ·{" "}
+            {activeTerms.term("evasion")} +{active.evasionBonus} ·{" "}
+            {activeTerms.range(active.attack.range)} {activeTerms.trait(active.attack.trait)} ·{" "}
+            {active.attack.damage}{" "}
+            {activeTerms.damageType(active.attack.damageType)}
           </p>
           {evolution ? (
             // The trait Evolution raised, set on entry and corrected here.
@@ -234,7 +239,7 @@ export function BeastformControl({
               >
                 {evolution.options.map((trait) => (
                   <option key={trait} value={trait}>
-                    {humanize(trait)}
+                    {activeTerms.trait(trait)}
                   </option>
                 ))}
               </select>
@@ -487,7 +492,7 @@ export function BeastformControl({
               >
                 {evolution.options.filter(isTraitKey).map((trait) => (
                   <option key={trait} value={trait}>
-                    {humanize(trait)}
+                    {pickedTerms.trait(trait)}
                   </option>
                 ))}
               </select>
@@ -562,6 +567,7 @@ function BeastformDescription({
 }) {
   const content: BeastformContent | undefined = getBeastformContent(definition.id, resourceLanguage(language));
   if (!content) return null;
+  const terms = beastformVocabulary(definition.id, language);
   const profile =
     resolved ??
     (definition.trait &&
@@ -593,12 +599,16 @@ function BeastformDescription({
       {profile ? (
         <>
           <p className="text-bone">
-            {humanize(profile.trait)} +{profile.traitBonus} |{" "}
-            {t(copy.companionEvasion, language)} +{profile.evasionBonus}
+            {terms.trait(profile.trait)} +{profile.traitBonus} |{" "}
+            {terms.term("evasion")} +{profile.evasionBonus}
           </p>
           <p className="text-bone">
-            {humanize(profile.attack.trait)} {profile.attack.range}{" "}
-            {profile.attack.damage} {profile.attack.damageType === "Physical" ? "phy" : profile.attack.damageType}
+            {terms.trait(profile.attack.trait)} {terms.range(profile.attack.range)}{" "}
+            {profile.attack.damage}{" "}
+            {/* The SRD's own abbreviation, in English only. */}
+            {terms.language === "en" && profile.attack.damageType === "Physical"
+              ? "phy"
+              : terms.damageType(profile.attack.damageType)}
           </p>
         </>
       ) : null}

@@ -55,7 +55,7 @@ A batch is one family file or at most ~1,500 English source words, whichever is 
 
 ## Translator output
 
-1. The translated document: same JSON shape as the English one, `language` set, IDs untouched, text fields only.
+1. The translated document: same JSON shape as the English one, `language` set, IDs untouched, text fields only. Each feature that has controls also carries `labels`: one text per key of the English labels, which the orchestrator puts in the context pack from `CARDS_I18N_LABELS=<file> pnpm cards:i18n:labels`. A label is a control's name on a button, switch, or box: short, in the glossary's terms, and consistent with the feature's translated name.
 2. `D2 proposals`: English term | proposed rendering | where | why.
 3. `Doubts`: card + feature | English text | chosen reading | alternative | why uncertain.
 4. `Names`: English | proposed | alternatives (for the decisions document).

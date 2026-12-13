@@ -4,6 +4,7 @@ import {
   type CardWatermarkKind,
 } from "@/components/character-cards/card-watermark";
 import { StepperButton } from "@/components/ui/primitives";
+import { CardEnglishName } from "@/components/ui/card-english-name";
 
 /**
  * The one card of the Character Sheet (prototype SPEC section 9.3): watermark,
@@ -13,6 +14,7 @@ import { StepperButton } from "@/components/ui/primitives";
  */
 export function SheetCard({
   name,
+  englishName,
   eyebrow,
   watermark = "feature",
   tag,
@@ -22,6 +24,8 @@ export function SheetCard({
   children,
 }: {
   name: string;
+  /** The English name of a card shown in another language, under its name. */
+  englishName?: string;
   /**
    * Limited uses as check boxes, at the top right under the title: always in
    * view, never scrolled away with the text or the controls.
@@ -80,6 +84,7 @@ export function SheetCard({
           className="font-display text-[19px] font-bold leading-[1.15] tracking-[0.03em] text-bone"
         >
           {name}
+          <CardEnglishName card={{ englishName }} />
         </h3>
       </header>
       <span

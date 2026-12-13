@@ -514,6 +514,8 @@ function resolveMixedAncestryCard(
   const [top, bottom] = sources;
   return {
     ...ordinary,
+    // The composed name is the player's own: it has no English counterpart.
+    englishName: undefined,
     features: sources.map(({ feature }) => feature),
     content: {
       id: instance.id,

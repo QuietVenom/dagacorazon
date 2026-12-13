@@ -4,6 +4,7 @@ import { resourceLanguage, t, type Language } from "@/lib/i18n-core";
 import type { InitialDomainCardOption } from "@/lib/initial-domain-cards";
 import { builderCopy } from "@/components/player-character-builder/copy";
 import { domainCopy } from "@/components/player-character-sheet/copy";
+import { CardEnglishName } from "@/components/ui/card-english-name";
 
 const domainCardTypeCopy = {
   ability: builderCopy.cardTypeAbility,
@@ -36,6 +37,7 @@ export function DomainCardDetails({
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h4 className="font-display text-base font-bold text-gold">
           {card.content.name}
+          <CardEnglishName card={card} />
         </h4>
         <span className="text-xs text-mist">{domainCardMeta(card, language)}</span>
       </div>

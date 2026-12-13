@@ -59,6 +59,7 @@ import { resolvePlayerCharacterStatsWithCards } from "@/lib/card-runtime";
 import { damageRoll } from "@/components/player-character-sheet/presentation";
 import { domainCopy, rangeCopy, traitCopy, damageTypeCopy } from "@/components/player-character-sheet/copy";
 import type { PlayerCharacterRecord } from "@/lib/player-character-record";
+import { CardEnglishName } from "@/components/ui/card-english-name";
 
 function selectedCardDefinitionId(
   record: BuilderSectionProps["record"],
@@ -431,6 +432,7 @@ export function DomainsSection({
                   </p>
                   <p className="mt-1 font-display text-base font-bold text-gold">
                     {card.content.name}
+                    <CardEnglishName card={card} />
                   </p>
                   <p className="text-xs text-mist">{domainCardMeta(card, language)}</p>
                   {invalid ? (
@@ -532,6 +534,7 @@ export function DomainsSection({
                       <span className="min-w-0">
                         <span className="block font-semibold text-bone">
                           {card.content.name}
+                          <CardEnglishName card={card} />
                         </span>
                         <span className="block text-xs text-mist">
                           {domainCardMeta(card, language)}

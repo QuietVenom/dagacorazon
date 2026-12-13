@@ -16,6 +16,7 @@ import { DOMAIN_CARD_TYPES, type DomainCardType } from "@/lib/card-types";
 import { resourceLanguage, t, type Language } from "@/lib/i18n-core";
 import type { InitialDomainCardOption } from "@/lib/initial-domain-cards";
 import { PLAYER_DOMAIN_KEYS, type PlayerDomain } from "@/lib/player-character";
+import { CardEnglishName, cardOptionName } from "@/components/ui/card-english-name";
 
 const typeCopy = {
   ability: builderCopy.cardTypeAbility,
@@ -69,7 +70,7 @@ export function ExtraCardPicker({
       (domain === "all" || card.domain === domain) &&
       (level === 0 || card.level === level) &&
       (type === "all" || card.cardType === type) &&
-      (needle === "" || foldText(card.content.name).includes(needle)),
+      (needle === "" || foldText(cardOptionName(card)).includes(needle)),
   );
   const selected = shown.find((card) => card.id === selectedId);
   const owned = selected ? ownedDefinitionIds.has(selected.id) : false;
@@ -185,6 +186,7 @@ export function ExtraCardPicker({
                     >
                       <span className="min-w-0 wrap-break-word font-semibold">
                         {card.content.name}
+                        <CardEnglishName card={card} />
                       </span>
                       <span className="shrink-0 text-right text-xs text-mist">
                         {t(domainCopy[card.domain], language)} ·{" "}

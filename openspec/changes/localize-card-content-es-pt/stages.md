@@ -49,6 +49,8 @@ Delta spec under `character-card-sheet-ui`:
 - Names written in English in components: "Loyal Friend" in `ranger-companion-panel.tsx` (it also finds the feature by that English name), the roll label of a card (`player-character-container.tsx` builds it from the card's content, so it follows the content language).
 - The Beastform description and the Companion rules read the catalog content: they follow the language as soon as Stage 0 serves it and the content exists (Stages 5 and 11).
 
+**Built and archived 2026-12-13 as `localize-cards-control-labels`.** Control labels are text keyed by control identifier inside each feature; English ones are derived from the definitions at load. From Stage 2 on, every translated feature that has controls carries `labels`, and the orchestrator gives translators the English ones from `CARDS_I18N_LABELS=<file> pnpm cards:i18n:labels`.
+
 ### Stages 2–11 — content
 Delta spec under `card-content-localization`, one requirement per stage: "<Family> content exists in Spanish and Brazilian Portuguese", with the family marked complete in the coverage test. No code beyond registering the new files and the completion flag.
 

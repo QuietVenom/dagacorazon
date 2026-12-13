@@ -14,7 +14,8 @@ import { orderFeatureCards } from "@/lib/card-feature-groups";
 import { ManageDomainLoadoutButton } from "@/components/domain-loadout/manager";
 import { Fragment, useId, useMemo, useRef, useState } from "react";
 import { BeastformControl } from "@/components/character-cards/beastform-control";
-import { copy, humanize } from "@/components/character-cards/copy";
+import { copy } from "@/components/character-cards/copy";
+import { beastformVocabulary } from "@/lib/card-labeler";
 import { RangerCompanionPanel } from "@/components/character-cards/ranger-companion-panel";
 import {
   SHEET_VAULT_SLOT_ID,
@@ -218,7 +219,7 @@ export function CharacterCardsWorkspace({
           activeForm ? activeForm.name : t(copy.noForm, language)
         }${
           activeForm && evolution && evolution.trait !== EMPTY_MODE_OPTION
-            ? ` · ${evolution.name}: ${humanize(evolution.trait)}`
+            ? ` · ${evolution.name}: ${beastformVocabulary(activeForm.definitionId, language).trait(evolution.trait)}`
             : ""
         }`}
       >

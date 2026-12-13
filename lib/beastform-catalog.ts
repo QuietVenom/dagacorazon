@@ -67,6 +67,11 @@ export function getBeastformContent(
   return servedBeastformContent(english, translatedContentById[requestedLanguage].get(id));
 }
 
+/** Whether a form's text is served in `language` instead of falling back to English. */
+export function isBeastformTranslated(id: string, language: ResourceLanguage): boolean {
+  return language !== "en" && translatedContentById[language].has(id);
+}
+
 export function getEligibleBeastforms(tier: BeastformTier): BeastformDefinition[] {
   return definitions.filter((value) => value.tier <= tier);
 }

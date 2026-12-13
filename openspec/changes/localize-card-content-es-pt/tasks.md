@@ -22,7 +22,7 @@
 ## 4. Stages (one child change each; tick when archived)
 
 - [x] 4.1 Stage 0 — `localize-cards-foundation` — Archived 2026-12-13
-- [ ] 4.2 Stage 1 — `localize-cards-control-labels`
+- [x] 4.2 Stage 1 — `localize-cards-control-labels` (archived 2026-12-13)
 - [ ] 4.3 Stage 2 — `localize-cards-transformations` (pilot)
 - [ ] 4.4 Pilot retrospective: adjust rules, batch size, and model tiers in this change
 - [ ] 4.5 Stage 3 — `localize-cards-communities`

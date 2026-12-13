@@ -62,6 +62,7 @@ import type {
   CardDefinitionDocument,
   ResolvedCard,
 } from "@/lib/card-types";
+import { englishFeatureLabels } from "@/lib/card-labels";
 import { assertValidCardCatalog } from "@/lib/card-validation";
 import {
   assertNoTranslationErrors,
@@ -113,9 +114,10 @@ const contentFamilies = [
   { file: string; en: CardContentDocument } & Record<TranslatedLanguage, unknown>
 >;
 
-const englishContentDocuments = contentFamilies.map((family) => family.en);
-
-assertValidCardCatalog(definitionDocuments, englishContentDocuments);
+assertValidCardCatalog(
+  definitionDocuments,
+  contentFamilies.map((family) => family.en),
+);
 
 export const CARD_DEFINITIONS: readonly CardDefinition[] =
   definitionDocuments.flatMap((document) => document.cards);
@@ -124,8 +126,30 @@ const definitionsById = new Map(
   CARD_DEFINITIONS.map((definition) => [definition.id, definition]),
 );
 
+/** The English card with the label of each control its features declare. */
+function withEnglishLabels(content: CardContent): CardContent {
+  const definition = definitionsById.get(content.id);
+  return {
+    ...content,
+    features: content.features.map((feature) => {
+      const declared = definition?.features.find((item) => item.id === feature.id);
+      const labels = declared ? englishFeatureLabels(declared) : {};
+      return Object.keys(labels).length > 0 ? { ...feature, labels } : feature;
+    }),
+  };
+}
+
+// English as served: the file's text plus the control labels, so a language
+// version is checked against, and falls back to, the complete English card.
+const englishDocuments = new Map<string, CardContentDocument>(
+  contentFamilies.map((family) => [
+    family.file,
+    { ...family.en, cards: family.en.cards.map(withEnglishLabels) },
+  ]),
+);
+
 const englishContentById = new Map<string, CardContent>(
-  englishContentDocuments.flatMap((document) =>
+  [...englishDocuments.values()].flatMap((document) =>
     document.cards.map((content) => [content.id, content] as const),
   ),
 );
@@ -139,7 +163,7 @@ const translatedContentById = Object.fromEntries(
       const document = family[language];
       assertNoTranslationErrors(
         `resources/cards/content/${language}/${family.file}.json`,
-        translatedCardDocumentErrors(family.en, document, language),
+        translatedCardDocumentErrors(englishDocuments.get(family.file)!, document, language),
       );
       for (const card of (document as CardContentDocument).cards) byId.set(card.id, card);
     }
@@ -197,6 +221,9 @@ export function getCard(
     ...definition,
     contentLanguage: localized.language,
     content: localized.content,
+    ...(localized.language === "en"
+      ? {}
+      : { englishName: englishContentById.get(id)?.name }),
   };
 }
 

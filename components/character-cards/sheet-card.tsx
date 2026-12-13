@@ -15,7 +15,6 @@ import { ChangeShapeControl } from "@/components/character-cards/change-shape";
 import {
   copy,
   coverageCopy,
-  humanize,
 } from "@/components/character-cards/copy";
 import {
   CardStateControl,
@@ -50,6 +49,8 @@ import type {
   ResolvedCard,
 } from "@/lib/card-types";
 import { cardActionErrorText } from "@/lib/card-ui";
+import { cardLabeler } from "@/lib/card-labeler";
+import { humanizeId } from "@/lib/card-labels";
 import { resourceLanguage, t, type Language } from "@/lib/i18n-core";
 import type { PlayerCharacterSheet } from "@/lib/player-character";
 
@@ -178,11 +179,14 @@ export function SheetCardEntry({
           .join(" · ")
       : `${t(copy.footerAlways, language)} · ${place}`;
 
+  // Labels follow the language the card is served in.
+  const labels = cardLabeler(instance, language);
+
   /** `name` replaces the action's own name: one control for several actions. */
   const actionLabel = (
     feature: CardFeatureDefinition,
     action: CardActionDefinition,
-    name: string = humanize(action.id),
+    name: string = labels.action(feature.id, action.id),
   ) => {
     const cost = fixedActionCosts(feature, action)
       .map((item) => `${item.amount} ${t(costLabel[item.resource], language)}`)
@@ -253,7 +257,10 @@ export function SheetCardEntry({
           role="status"
           className={statusClass(true)}
         >
-          {t(copy.emptyRollDisadvantage, language).replace("{name}", state.label)}
+          {t(copy.emptyRollDisadvantage, language).replace(
+            "{name}",
+            labels.state(feature.id, state),
+          )}
         </p>,
       );
     }
@@ -379,7 +386,7 @@ export function SheetCardEntry({
           >
             {t(copy.immunityActive, language).replace(
               "{type}",
-              humanize(immunity.damageType),
+              labels.damageType(immunity.damageType),
             )}
           </p>
         ))}
@@ -430,7 +437,7 @@ export function SheetCardEntry({
       );
       // Options that each spend their own use are one control: pick and apply.
       if (switches.useChoiceActionIds.length > 0) {
-        const title = content?.name ?? humanize(feature.id);
+        const title = labels.featureName(feature.id);
         const actions = feature.actions.filter((action) =>
           switches.useChoiceActionIds.includes(action.id),
         );
@@ -447,7 +454,7 @@ export function SheetCardEntry({
         const key = `${feature.id}.${action.id}`;
         // One control standing for several actions is named after the feature.
         const name = switches.mergedActionIds.has(action.id)
-          ? (content?.name ?? humanize(feature.id))
+          ? labels.featureName(feature.id)
           : undefined;
         if (!isOneStepAction(feature, action, { rollLinked })) {
           controls.push(
@@ -483,6 +490,7 @@ export function SheetCardEntry({
                 : cardActionErrorText(availability.reason, language, {
                     condition: availability.condition,
                     feature,
+                    card: instance,
                   })
             }
             onClick={() => onExecute(input)}
@@ -501,9 +509,7 @@ export function SheetCardEntry({
         instance.states[`${feature.id}.${state.id}`]?.kind === "mode",
     );
     if (moduleStates.length > 0) {
-      const featureName =
-        card.content.features.find((item) => item.id === feature.id)?.name ??
-        humanize(feature.id);
+      const featureName = labels.featureName(feature.id);
       controls.push(
         <CardStateBox
           key={`${feature.id}.module-states`}
@@ -513,9 +519,11 @@ export function SheetCardEntry({
                 const held = instance.states[`${feature.id}.${state.id}`];
                 return (
                   <span key={state.id}>
-                    {state.label}:{" "}
+                    {labels.state(feature.id, state)}:{" "}
                     <span className="text-bone">
-                      {held?.kind === "mode" ? humanize(held.value) : "—"}
+                      {held?.kind === "mode"
+                        ? labels.option(feature.id, state.id, held.value)
+                        : "—"}
                     </span>
                   </span>
                 );
@@ -556,10 +564,12 @@ export function SheetCardEntry({
           state.kind === "experienceBonus" && value.kind === "experienceBonus"
             ? experienceBonusSummary(state, value.experienceIds, character)
             : value.kind === "multiSelect"
-              ? value.values.map(humanize).join(" · ")
+              ? value.values
+                  .map((option) => labels.option(feature.id, state.id, option))
+                  .join(" · ")
               : "";
         controls.push(
-          <CardStateBox key={key} label={`${state.label}: ${chosen || "—"}`}>
+          <CardStateBox key={key} label={`${labels.state(feature.id, state)}: ${chosen || "—"}`}>
             {editable ? (
               <button
                 type="button"
@@ -655,7 +665,16 @@ export function SheetCardEntry({
             }
           >
             {t(copy.applyRollSummary, language)
-              .replace("{state}", humanize(stateId))
+              .replace(
+                "{state}",
+                labels.state(
+                  feature.id,
+                  feature.states.find((state) => state.id === stateId) ?? {
+                    id: stateId,
+                    label: humanizeId(stateId),
+                  },
+                ),
+              )
               .replace("{value}", String(summaryValue))}
           </CardActionButton>,
         );
@@ -669,6 +688,7 @@ export function SheetCardEntry({
     <>
       <SheetCard
         name={card.content.name}
+        englishName={card.englishName}
         eyebrow={eyebrow}
         watermark={watermarkForDomain(
           card.family === "domain" ? card.domain : undefined,
@@ -683,7 +703,7 @@ export function SheetCardEntry({
       {open?.kind === "action" ? (
         <FloatingModule
           eyebrow={card.content.name}
-          title={open.title ?? humanize(open.action.id)}
+          title={open.title ?? labels.action(open.feature.id, open.action.id)}
           closeLabel={t(copy.moduleClose, language)}
           onClose={() => setOpen(null)}
         >
@@ -760,7 +780,7 @@ export function SheetCardEntry({
       {open?.kind === "choice" ? (
         <FloatingModule
           eyebrow={card.content.name}
-          title={open.state.label}
+          title={labels.state(open.feature.id, open.state)}
           closeLabel={t(copy.moduleClose, language)}
           onClose={() => setOpen(null)}
         >

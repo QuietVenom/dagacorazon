@@ -14,6 +14,8 @@ export const INITIAL_DOMAIN_CARDS_PER_CLASS =
 export type InitialDomainCardOption = DomainCardDefinition & {
   contentLanguage: ResourceLanguage;
   content: CardContent;
+  /** The English name, only when the card is served in another language. */
+  englishName?: string;
 };
 
 /**

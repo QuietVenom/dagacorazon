@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Language } from "@/lib/i18n-core";
 import { t } from "@/lib/i18n-core";
+import { cardLabeler } from "@/lib/card-labeler";
 import {
   resolveCardStateBounds,
   resolveCardStateDie,
@@ -14,7 +15,7 @@ import type {
   CardStateDefinition,
 } from "@/lib/card-types";
 import type { PlayerCharacterSheet } from "@/lib/player-character";
-import { copy, humanize } from "@/components/character-cards/copy";
+import { copy } from "@/components/character-cards/copy";
 import { switchPositions, type FeatureOptionChoice } from "@/lib/card-switches";
 import { TraitsNeededNotice } from "@/components/character-cards/controls";
 
@@ -351,6 +352,10 @@ export function CardStateControl({
   onChange: StateChange;
 }) {
   if (!value) return null;
+  // Labels follow the language the card is served in.
+  const labels = cardLabeler(source, language);
+  const stateLabel = labels.state(feature.id, state);
+  const optionLabel = (option: string) => labels.option(feature.id, state.id, option);
   const bounds = resolveCardStateBounds(
     character,
     cards,
@@ -366,7 +371,7 @@ export function CardStateControl({
       return (
         <CardUseMarks
           language={language}
-          label={state.label}
+          label={stateLabel}
           showLabel={showUseLabel ?? true}
           showPeriod={showUsePeriod ?? true}
           refresh={state.refresh}
@@ -403,7 +408,7 @@ export function CardStateControl({
         : "";
     return (
       <p className={`${boxClass} px-3 py-2`}>
-        {state.label}
+        {stateLabel}
         {die}: {String(display)}
       </p>
     );
@@ -412,8 +417,8 @@ export function CardStateControl({
     return (
       <BoundedChoiceControl
         language={language}
-        label={state.label}
-        options={state.options.map((id) => ({ id, label: humanize(id) }))}
+        label={stateLabel}
+        options={state.options.map((id) => ({ id, label: optionLabel(id) }))}
         counts={[state.exact]}
         selected={value.values}
         onChange={onChange}
@@ -425,7 +430,7 @@ export function CardStateControl({
     return (
       <BoundedChoiceControl
         language={language}
-        label={state.label}
+        label={stateLabel}
         options={character.experiences.map((experience) => ({
           id: experience.id,
           label: experience.name,
@@ -474,7 +479,7 @@ export function CardStateControl({
           className={`${rowClass} min-h-11 text-left hover:border-gold-dim focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright aria-disabled:opacity-40 aria-disabled:hover:border-edge ${isOn ? "border-gold text-gold-bright" : ""}`}
         >
           <span className="min-w-0 wrap-break-word">
-            {state.label}
+            {stateLabel}
             {!isOn && activation?.cost ? (
               <span className="text-gold"> · {activation.cost}</span>
             ) : null}
@@ -532,12 +537,12 @@ export function CardStateControl({
     return (
       <div
         role="group"
-        aria-label={state.label}
+        aria-label={stateLabel}
         data-card-options={state.id}
         className={`${boxClass} flex flex-[1_1_100%] flex-col gap-1.5 px-3 py-2`}
       >
         <span>
-          {state.label}
+          {stateLabel}
           {sharedCost ? <span className="text-gold"> · {sharedCost}</span> : null}
         </span>
         <div className="grid grid-cols-2 gap-1.5">
@@ -576,7 +581,7 @@ export function CardStateControl({
                   {selected ? "✓" : ""}
                 </span>
                 <span className="whitespace-nowrap">
-                  {humanize(option)}
+                  {optionLabel(option)}
                   {!selected && run?.cost && !sharedCost ? (
                     <span className="text-gold"> · {run.cost}</span>
                   ) : null}
@@ -596,7 +601,7 @@ export function CardStateControl({
   if (state.kind === "mode" && value.kind === "mode") {
     return (
       <label className={`${boxClass} flex flex-col gap-1 px-3 py-2`}>
-        {state.label}
+        {stateLabel}
         <select
           value={value.value}
           onChange={(event) => onChange("set", event.target.value)}
@@ -604,7 +609,7 @@ export function CardStateControl({
         >
           {state.options.map((option) => (
             <option key={option} value={option}>
-              {humanize(option)}
+              {optionLabel(option)}
             </option>
           ))}
         </select>
@@ -617,7 +622,7 @@ export function CardStateControl({
     const helpId = `${source.id}-${feature.id}-${state.id}-window-help`;
     return (
       <label className={`${boxClass} flex flex-col gap-1 px-3 py-2`}>
-        {state.label}
+        {stateLabel}
         <input
           type="number"
           min={state.minimum}
@@ -650,7 +655,7 @@ export function CardStateControl({
   if (state.kind === "textNote" && value.kind === "textNote") {
     return (
       <label className={`${boxClass} flex flex-col gap-1 px-3 py-2`}>
-        {state.label} · {value.value.length}/{state.maximumLength}
+        {stateLabel} · {value.value.length}/{state.maximumLength}
         <textarea
           value={value.value}
           maxLength={state.maximumLength}
@@ -673,7 +678,7 @@ export function CardStateControl({
     return (
       <StoredResultsControl
         language={language}
-        label={state.label}
+        label={stateLabel}
         die={state.die}
         values={value.values}
         unresolvedCharacterId={bounds.unresolved ? character.id : undefined}
@@ -688,14 +693,14 @@ export function CardStateControl({
     return (
       <div className={rowClass}>
         <span>
-          {state.label}: {value.used}/{limit ?? "?"}{" "}
+          {stateLabel}: {value.used}/{limit ?? "?"}{" "}
           {t(copy.used, language)}
         </span>
         <span className="flex flex-none gap-1">
           <button
             type="button"
             disabled={value.used === 0}
-            aria-label={`${t(copy.decrease, language)} ${state.label}`}
+            aria-label={`${t(copy.decrease, language)} ${stateLabel}`}
             onClick={() => onChange("decrement")}
             className={stepClass}
           >
@@ -704,7 +709,7 @@ export function CardStateControl({
           <button
             type="button"
             disabled={limit !== undefined && value.used >= limit}
-            aria-label={`${t(copy.increase, language)} ${state.label}`}
+            aria-label={`${t(copy.increase, language)} ${stateLabel}`}
             onClick={() => onChange("increment")}
             className={stepClass}
           >
@@ -733,7 +738,7 @@ export function CardStateControl({
     <>
     <div className={rowClass}>
       <span>
-        {state.label}
+        {stateLabel}
         {die}: {numeric}
         {bounds.maximum !== undefined ? ` / ${bounds.maximum}` : ""}
       </span>
@@ -743,7 +748,7 @@ export function CardStateControl({
           disabled={
             bounds.minimum !== undefined && numeric <= bounds.minimum
           }
-          aria-label={`${t(copy.decrease, language)} ${state.label}`}
+          aria-label={`${t(copy.decrease, language)} ${stateLabel}`}
           onClick={() => onChange("decrement")}
           className={stepClass}
         >
@@ -756,7 +761,7 @@ export function CardStateControl({
             (bounds.maximum !== undefined && numeric >= bounds.maximum)
           }
           aria-describedby={bounds.unresolved ? noticeId : undefined}
-          aria-label={`${t(copy.increase, language)} ${state.label}`}
+          aria-label={`${t(copy.increase, language)} ${stateLabel}`}
           onClick={() =>
             onChange(state.kind === "stepDie" ? "advance" : "increment")
           }

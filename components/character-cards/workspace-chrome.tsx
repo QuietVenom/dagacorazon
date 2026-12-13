@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { SlotPortal } from "@/components/character-cards/slot-portal";
-import { copy, humanize } from "@/components/character-cards/copy";
+import { copy } from "@/components/character-cards/copy";
+import { cardLabeler } from "@/lib/card-labeler";
 import type { CardExternalInstruction } from "@/lib/card-runtime";
 import {
   TOAST_REGION_ID,
@@ -52,15 +53,19 @@ export function CardWorkspaceFeedback({
               {t(copy.externalResults, language)}
             </p>
             <ul className="text-[13px] text-ash">
-              {externalInstructions.map((instruction) => (
-                <li key={instruction.id}>
-                  {humanize(instruction.effect)}
-                  {instruction.amount !== undefined
-                    ? `: ${instruction.amount}`
-                    : ""}{" "}
-                  · {humanize(instruction.target)}
-                </li>
-              ))}
+              {externalInstructions.map((instruction) => {
+                // In the language its card is served in.
+                const labels = cardLabeler(instruction.source.definitionId, language);
+                return (
+                  <li key={instruction.id}>
+                    {labels.effect(instruction.source.featureId, instruction.effect)}
+                    {instruction.amount !== undefined
+                      ? `: ${instruction.amount}`
+                      : ""}{" "}
+                    · {labels.target(instruction.target)}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ) : null}

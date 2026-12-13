@@ -318,6 +318,8 @@ Decided by the project owner on 2026-11-17 for card text; use these forms in eve
 | `Spellcast Roll` in running text | `tirada de Conjuro` (lowercase `tirada`) | `teste de Conjuração` (lowercase `teste`) |
 | `action roll` | `tirada de acción` | `teste de ação` |
 | `damage roll` | `tirada de daño` | `rolagem de dano` |
+| `Feature Roll` (control label: a feature's own dice, not a Duality Roll) | `Tirada de rasgo` | `Rolagem de característica` |
+| Roll names as a control label (`lib/card-labeler.ts`) | first word capitalized: `Tirada de Conjuro`, `Tirada de Ataque`, `Tirada de Reacción`, `Tirada de Atributo`, `Tirada de daño` | `Teste de Conjuração`, `Teste de Ataque`, `Teste de Reação`, `Teste de Traço`, `Rolagem de dano` |
 | `charge` (prime a power for a later attack) | `cargar` | `carregar` |
 | `Hope Die` / `Fear Die` | `Dado de Esperanza` / `Dado de Miedo` | `Dado de Esperança` / `Dado de Medo` |
 | `advantage` / `disadvantage` | `ventaja` / `desventaja` | `vantagem` / `desvantagem` |

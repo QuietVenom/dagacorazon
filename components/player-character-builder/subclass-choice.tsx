@@ -10,6 +10,7 @@ import {
 } from "@/lib/character-creation-catalog";
 import { resourceLanguage, t, type Language } from "@/lib/i18n-core";
 import { builderCopy } from "@/components/player-character-builder/copy";
+import { CardEnglishName } from "@/components/ui/card-english-name";
 
 /** Subclass name without the Foundation tier suffix of its card. */
 export function subclassName(name: string): string {
@@ -64,6 +65,9 @@ export function SubclassChoice({
                 <div className="min-w-0">
                   <h4 className="font-display text-lg font-bold text-gold">
                     {subclassName(card.content.name)}
+                    <CardEnglishName
+                      card={{ englishName: card.englishName && subclassName(card.englishName) }}
+                    />
                   </h4>
                   {spellcastTrait ? (
                     <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-bone">

@@ -1,6 +1,7 @@
 import type { ResolvedCard } from "@/lib/card-types";
 import { extraCardInstanceIds } from "@/lib/player-character-card-references";
 import type { PlayerCharacterRecord } from "@/lib/player-character-record";
+import { cardOptionName } from "@/components/ui/card-english-name";
 
 /**
  * Definitions the character already owns through another card. A character
@@ -51,7 +52,7 @@ export function DomainCardOptions({
       const taken = owned?.has(card.id) ?? false;
       return (
         <option key={card.id} value={card.id} disabled={taken}>
-          {card.content.name}
+          {cardOptionName(card)}
           {card.family === "domain" ? ` — L${card.level}` : ""}
           {taken && ownedLabel ? ` · ${ownedLabel}` : ""}
           {!taken && extraCards?.has(card.id) ? " · Extra" : ""}

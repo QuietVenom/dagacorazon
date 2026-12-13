@@ -208,6 +208,7 @@ export function traitsMarkedInTierElsewhere(
 }
 
 import { traitCopy } from "@/components/player-character-sheet/copy";
+import { cardOptionName } from "@/components/ui/card-english-name";
 const traitKeys: PlayerTraitKey[] = [
   "agility",
   "strength",
@@ -917,7 +918,7 @@ function AdvancementEditor({
                   <option value="">{t(builderCopy.none, language)}</option>
                   {multiclassClasses.map((card) => (
                     <option key={card.id} value={card.id}>
-                      {card.content.name}
+                      {cardOptionName(card)}
                     </option>
                   ))}
                 </BuilderSelect>
@@ -949,7 +950,7 @@ function AdvancementEditor({
                   <option value="">{t(builderCopy.none, language)}</option>
                   {multiclassFoundations.map((card) => (
                     <option key={card.id} value={card.id}>
-                      {card.content.name}
+                      {cardOptionName(card)}
                     </option>
                   ))}
                 </BuilderSelect>

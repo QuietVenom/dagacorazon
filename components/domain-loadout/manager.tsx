@@ -16,6 +16,7 @@ import { copy as cardsCopy } from "@/components/character-cards/copy";
 import { DomainCardDetails } from "@/components/player-character-builder/domain-card-details";
 import { FloatingDialog } from "@/components/ui/floating-dialog";
 import { Pagination, paginate } from "@/components/ui/pagination";
+import { CardEnglishName } from "@/components/ui/card-english-name";
 
 /** Vault cards on one page of the manager's list. */
 const VAULT_PAGE_SIZE = 8;
@@ -438,6 +439,7 @@ export function DomainLoadoutManager({
                             >
                               <span className="min-w-0 wrap-break-word font-semibold">
                                 {entry.card.content.name}
+                                <CardEnglishName card={entry.card} inline />
                                 {extraInstanceIds.has(entry.instance.id) ? (
                                   <span className="ml-2 inline-block whitespace-nowrap rounded-full border border-gold px-1.5 py-px align-middle font-display text-[9px] font-bold uppercase tracking-[0.12em] text-gold-bright">
                                     Extra

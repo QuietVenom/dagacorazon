@@ -22,7 +22,9 @@ import type {
 import type { PlayerCharacterSheet } from "@/lib/player-character";
 import { getCard } from "@/lib/card-catalog";
 import { cardActionErrorText } from "@/lib/card-ui";
-import { copy, humanize } from "@/components/character-cards/copy";
+import { copy } from "@/components/character-cards/copy";
+import { cardOptionName } from "@/components/ui/card-english-name";
+import { cardLabeler } from "@/lib/card-labeler";
 import {
   NumberField,
   TraitsNeededNotice,
@@ -191,12 +193,14 @@ export function CardActionControl({
   };
   const availability = getCardActionAvailability(input);
   const context = { character, cards, source: instance, feature, inputs };
+  // Labels follow the language the card is served in.
+  const labels = cardLabeler(instance, language);
   const availabilityId = `${instance.id}-${feature.id}-${action.id}-availability`;
 
   return (
     <fieldset className="rounded-lg border border-edge bg-field/70 p-3">
       <legend className="px-1 font-display text-[10px] font-bold uppercase tracking-wider text-gold">
-        {humanize(action.id)}
+        {labels.action(feature.id, action.id)}
       </legend>
       <div className="mt-2 grid gap-3 sm:grid-cols-2">
         {actionRolls.map((roll) => {
@@ -221,7 +225,7 @@ export function CardActionControl({
                 key={roll.id}
                 className="rounded border border-edge bg-field/60 px-3 py-2 text-xs text-mist"
               >
-                <strong>{humanize(`${roll.rollType}-roll`)}</strong>
+                <strong>{labels.rollType(roll.rollType)}</strong>
                 <TraitsNeededNotice
                   language={language}
                   characterId={character.id}
@@ -240,10 +244,10 @@ export function CardActionControl({
               key={roll.id}
               className="rounded border border-gold-dim/50 bg-gold/5 px-3 py-2 text-xs text-gold"
             >
-              <strong>{humanize(`${roll.rollType}-roll`)}</strong> ·{" "}
+              <strong>{labels.rollType(roll.rollType)}</strong> ·{" "}
               {expression}
               {roll.difficulty !== undefined
-                ? ` · Difficulty ${roll.difficulty}`
+                ? ` · ${labels.term("difficulty")} ${roll.difficulty}`
                 : ""}
             </p>
           );
@@ -253,7 +257,7 @@ export function CardActionControl({
             key={mechanic.id}
             className="rounded border border-gold-dim/50 bg-gold/5 px-3 py-2 text-xs text-gold"
           >
-            <strong>{humanize(mechanic.effect)}</strong> ·{" "}
+            <strong>{labels.effect(feature.id, mechanic.effect)}</strong> ·{" "}
             {resolveWhenCharacterContextAvailable(() =>
               evaluateCardNumericExpression(mechanic.amount!, context),
             ) ?? (
@@ -273,7 +277,7 @@ export function CardActionControl({
             return (
               <div key={declared.id}>
                 <NumberField
-                  label={declared.label}
+                  label={labels.input(feature.id, action.id, declared)}
                   value={inputs[declared.id] ?? declared.default}
                   disabled
                   onChange={() => {}}
@@ -290,7 +294,7 @@ export function CardActionControl({
           return (
             <NumberField
               key={declared.id}
-              label={`${declared.label} · ${unavailable ? "0 available" : `${minimum}–${maximum}`}`}
+              label={`${labels.input(feature.id, action.id, declared)} · ${unavailable ? t(copy.inputNoneAvailable, labels.language) : `${minimum}–${maximum}`}`}
               value={
                 unavailable
                   ? 0
@@ -328,7 +332,7 @@ export function CardActionControl({
                     checked={alternativeId === alternative.id}
                     onChange={() => setAlternativeId(alternative.id)}
                   />
-                  {alternative.label}
+                  {labels.alternative(feature.id, action.id, alternative)}
                 </label>
               ))}
             </div>
@@ -365,7 +369,7 @@ export function CardActionControl({
                       : "";
                   return (
                     <option key={card.id} value={card.id}>
-                      {(resolved?.content.name ?? humanize(card.definitionId)) + level}
+                      {(resolved ? cardOptionName(resolved) : card.definitionId) + level}
                     </option>
                   );
                 })}
@@ -431,6 +435,7 @@ export function CardActionControl({
             : cardActionErrorText(availability.reason, language, {
                 condition: availability.condition,
                 feature,
+                card: instance,
               })
         }
         onClick={() => {
@@ -462,6 +467,7 @@ export function CardActionControl({
           {cardActionErrorText(availability.reason, language, {
                 condition: availability.condition,
                 feature,
+                card: instance,
               })}
         </p>
       ) : null}
@@ -490,6 +496,7 @@ export function CardActionChoice({
   actions: readonly CardActionDefinition[];
   onExecute: (input: ExecuteCardActionInput) => void;
 }) {
+  const labels = cardLabeler(instance, language);
   const options = actions.map((action) => {
     const input: ExecuteCardActionInput = {
       character,
@@ -505,14 +512,16 @@ export function CardActionChoice({
     return {
       action,
       input,
-      label:
-        feature.states.find((state) => state.id === action.usageStateId)?.label ??
-        humanize(action.id),
+      label: (() => {
+        const use = feature.states.find((state) => state.id === action.usageStateId);
+        return use ? labels.state(feature.id, use) : labels.action(feature.id, action.id);
+      })(),
       reason: availability.available
         ? undefined
         : cardActionErrorText(availability.reason, language, {
             condition: availability.condition,
             feature,
+            card: instance,
           }),
     };
   });

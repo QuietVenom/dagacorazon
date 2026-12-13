@@ -37,6 +37,7 @@ import { LevelControl } from "@/components/player-character-builder/level-contro
 import { SubclassChoice } from "@/components/player-character-builder/subclass-choice";
 import type { BuilderSectionProps } from "@/components/player-character-builder/types";
 import { WritingField } from "@/components/player-character-builder/writing-field";
+import { CardEnglishName, cardOptionName } from "@/components/ui/card-english-name";
 
 export function GettingStartedSection({
   language,
@@ -196,7 +197,7 @@ export function ClassSection({
               </option>
               {classes.map((card) => (
                 <option key={card.id} value={card.id}>
-                  {card.content.name} — {card.domains.join(" / ")}
+                  {cardOptionName(card)} — {card.domains.join(" / ")}
                 </option>
               ))}
             </BuilderSelect>
@@ -222,6 +223,7 @@ export function ClassSection({
             <article className="rounded-lg border border-edge bg-ink p-5">
               <h3 className="font-display text-xl font-bold text-gold">
                 {selectedClassDefinition.content.name}
+                <CardEnglishName card={selectedClassDefinition} />
               </h3>
               <p className="mt-1 text-sm text-bone">
                 {selectedClassDefinition.domains.join(" · ")} —{" "}
