@@ -343,9 +343,13 @@ The Character Sheet SHALL present Grace's explicit current-character costs, reco
 
 #### Scenario: Player inspects Master of The Craft
 - **WHEN** the character owns Master of The Craft
-- **THEN** the card remains permanently in the Vault with complete canonical Experience benefit text and no Recall or Loadout action
+- **THEN** the card remains permanently in the Vault with complete canonical Experience benefit text, no Recall or Loadout action, and the chosen Experiences with the bonus each receives
 
-Advanced Experience selection and modifier projection remain deferred to the canonical `domain-card-features` requirement; this UI requirement SHALL NOT define a second TODO or provisional selection model.
+#### Scenario: Player chooses the Experiences of Master of The Craft
+- **WHEN** the player opens the card's choice from the Vault
+- **THEN** a bounded choice lists the character's Experiences by name, states what the current selection grants, applies nothing until confirmed, allows cancelling, and after confirmation the Sheet's Experiences show the new modifiers
+
+The Experience choice SHALL use the same bounded-choice control as other permanent multi-choice benefits; this UI requirement SHALL NOT define a second selection model.
 
 #### Scenario: Player uses Never Upstaged
 - **WHEN** Never Upstaged has 4 current tokens and the player selects 2 spend tokens

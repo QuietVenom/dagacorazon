@@ -304,9 +304,15 @@ The Grace manifest SHALL exactly cover all 21 canonical Grace features. It SHALL
 
 #### Scenario: Master of The Craft enters permanent Vault
 - **WHEN** the character acquires Master of The Craft
-- **THEN** the card remains permanently in the Vault with complete canonical Experience benefit text and without provisional Experience-target state
+- **THEN** the card remains permanently in the Vault with complete canonical Experience benefit text and an empty, correctable Experience choice that grants nothing until it is confirmed
 
-`TODO(character-sheet-advanced-experience-benefits)`: implement correctable current-Experience selection and derived one-at-`+3` or two-at-`+2` global modifiers during advanced Character Sheet construction.
+#### Scenario: Master of The Craft grants its chosen bonus
+- **WHEN** the player confirms one of the character's Experiences, or two of them, on Master of The Craft
+- **THEN** the chosen Experience gains `+3`, or each of the two gains `+2`, while the card is owned; only the chosen Experience IDs are stored, the bonus is derived, and the choice stays correctable from the Vault
+
+#### Scenario: Master of The Craft choice outside its bounds
+- **WHEN** the player submits no Experience, three Experiences, a repeated Experience, or an Experience the character does not have
+- **THEN** the choice is refused and the previous confirmed choice stays in effect
 
 #### Scenario: Notorious is owned
 - **WHEN** the character owns Notorious
@@ -314,7 +320,7 @@ The Grace manifest SHALL exactly cover all 21 canonical Grace features. It SHALL
 
 #### Scenario: Grace is declared audited
 - **WHEN** `grace` is added to the audited-domain set
-- **THEN** generation fails unless its manifest contains exactly the 21 SRD feature identifiers, preserves Master of The Craft's permanent-Vault deferral, applies Notorious's generic ownership presentation, and gives every manual feature a nonempty rationale
+- **THEN** generation fails unless its manifest contains exactly the 21 SRD feature identifiers, declares Master of The Craft's permanent-Vault policy and its one-at-`+3` or two-at-`+2` Experience bonus tiers, applies Notorious's generic ownership presentation, and gives every manual feature a nonempty rationale
 
 ### Requirement: Midnight manifest completely curates its canonical features
 The Midnight manifest SHALL exactly cover all 21 canonical Midnight features. It SHALL represent explicit current-character resources, usages, correctable trackers, sourced rolls, selected-token Damage Rolls, Duality transformations, charged reminders, and typed immunity declarations while leaving scene lighting, positions, targets, summoned spirits, external conditions, GM Countdowns, GM Fear, and external damage application in official text.

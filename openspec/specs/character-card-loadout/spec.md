@@ -3,9 +3,7 @@
 ## Purpose
 
 Define ownership, activation, Loadout, Vault, Recall, acquisition, and rest behavior for character cards.
-
 ## Requirements
-
 ### Requirement: Card ownership and location are distinct
 The character SHALL own ordinary cards as instances identified by a canonical `definitionId` and MAY own one composed Mixed Ancestry instance identified by canonical positioned source-feature provenance. Always-active cards, including the composed ancestry, SHALL use the always location, and only owned Domain Cards SHALL use Loadout or Vault locations. An ordinary Domain Card in the Vault SHALL be inactive. A Domain Card with an explicit permanent-Vault disposition SHALL remain in the Vault while only its declared ownership-scoped effects continue to resolve.
 
@@ -18,7 +16,7 @@ The character SHALL own ordinary cards as instances identified by a canonical `d
 - **THEN** the card collection is rejected as invalid
 
 ### Requirement: Permanent-Vault exceptions remain ownership-scoped
-The current canonical permanent-Vault cards SHALL be Vitality and Master of The Craft. Vitality SHALL remain in the Vault while its atomically confirmed two-of-three benefits project globally and its selection remains correctable from the Vault. Master of The Craft SHALL remain visible permanently in the Vault with no Recall or Loadout action; its Experience selection and modifier projection SHALL remain deferred to the canonical advanced-Experience work in `domain-card-features`. A permanent-Vault exception SHALL NOT activate unrelated actions, states, or domain-count contributions merely because the card is owned.
+The current canonical permanent-Vault cards SHALL be Vitality and Master of The Craft. Vitality SHALL remain in the Vault while its atomically confirmed two-of-three benefits project globally and its selection remains correctable from the Vault. Master of The Craft SHALL remain visible permanently in the Vault with no Recall or Loadout action while its atomically confirmed Experience choice, one Experience at `+3` or two at `+2`, projects onto those Experiences and remains correctable from the Vault. A permanent-Vault exception SHALL NOT activate unrelated actions, states, or domain-count contributions merely because the card is owned.
 
 #### Scenario: Vitality projects from the Vault
 - **WHEN** an owned Vitality card has a valid confirmed pair of benefits
@@ -112,3 +110,4 @@ Replacing an initial Domain Card SHALL use one atomic ownership transaction with
 #### Scenario: Class changes after initial acquisition
 - **WHEN** changing the primary Class makes existing Domain selections ineligible
 - **THEN** the owned Domain instances and their placements remain unchanged while build assessment reports the eligibility conflict
+
