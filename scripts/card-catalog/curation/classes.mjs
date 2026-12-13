@@ -309,11 +309,9 @@ override(
         label: "Channeling",
         options: ["none", "fire", "earth", "water", "air"],
         default: "none",
-        // "...until you take Severe damage or until your next rest."
-        transitions: [
-          { event: "rest", operation: "clear" },
-          { event: "severeDamage", operation: "clear" },
-        ],
+        // "...until you take Severe damage or until your next rest." The rest
+        // clears it; Severe damage is a table fact, so the player clears it.
+        transitions: [{ event: "rest", operation: "clear" }],
       },
     ],
     mechanics: [
@@ -347,12 +345,23 @@ override(
         value: reference("proficiency"),
         condition: modeCondition("channeling", "earth"),
       },
+      // Fire: "they take 1d10 magic damage". The card rolls it while Fire is
+      // channeled; who takes it is the table's call.
+      {
+        id: "fire-damage-roll",
+        kind: "roll",
+        rollType: "damage",
+        damageType: "magic",
+        dice: { count: constant(1), die: 10 },
+        condition: modeCondition("channeling", "fire"),
+      },
     ],
     actions: [
       ...["fire", "earth", "water", "air"].map((element) => manualAction(`channel-${element}`, [
         { mechanicId: "channel-stress", role: "cost" },
         { mechanicId: `select-${element}`, role: "effect" },
       ])),
+      manualAction("fire-damage-roll", [{ mechanicId: "fire-damage-roll", role: "effect" }]),
     ],
   },
 );

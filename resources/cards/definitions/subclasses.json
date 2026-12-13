@@ -412,10 +412,6 @@
                 {
                   "event": "rest",
                   "operation": "clear"
-                },
-                {
-                  "event": "severeDamage",
-                  "operation": "clear"
                 }
               ]
             }
@@ -488,6 +484,24 @@
                 "stateId": "channeling",
                 "value": "earth"
               }
+            },
+            {
+              "id": "fire-damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 10
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "channeling",
+                "value": "fire"
+              }
             }
           ],
           "actions": [
@@ -555,6 +569,19 @@
                 },
                 {
                   "mechanicId": "select-air",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "fire-damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "fire-damage-roll",
                   "role": "effect"
                 }
               ]

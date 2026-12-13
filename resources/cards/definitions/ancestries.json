@@ -92,8 +92,36 @@
           "id": "elemental-breath",
           "mechanicalCoverage": "structured",
           "states": [],
-          "mechanics": [],
-          "actions": [],
+          "mechanics": [
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "magic",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 8
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
+                }
+              ]
+            }
+          ],
           "position": "bottom",
           "attackProfiles": [
             {
@@ -424,6 +452,19 @@
                 "kind": "constant",
                 "value": 1
               }
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "physical",
+              "dice": {
+                "count": {
+                  "kind": "constant",
+                  "value": 1
+                },
+                "die": 12
+              }
             }
           ],
           "actions": [
@@ -437,6 +478,19 @@
                 {
                   "mechanicId": "stress-cost",
                   "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
                 }
               ]
             }
@@ -1030,6 +1084,19 @@
                 "kind": "constant",
                 "value": 1
               }
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "physical",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 12
+              }
             }
           ],
           "actions": [
@@ -1043,6 +1110,19 @@
                 {
                   "mechanicId": "stress-cost",
                   "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
+                  "role": "effect"
                 }
               ]
             }

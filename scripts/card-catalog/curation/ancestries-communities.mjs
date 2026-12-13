@@ -39,10 +39,18 @@ for (const [key, reason] of Object.entries(manualCommunityFeatures)) {
   override(cardId, featureId, manualFeature(reason));
 }
 
+// A feature that works as a weapon declares its damage as a Damage Roll of the
+// card, like a spell does. The attack itself is rolled from the Traits.
+const weaponDamage = (die, damageType) => ({
+  mechanic: { id: "damage-roll", kind: "roll", rollType: "damage", damageType, dice: { count: reference("proficiency"), die } },
+  action: manualAction("damage-roll", [{ mechanicId: "damage-roll", role: "effect" }]),
+});
+
+const elementalBreath = weaponDamage(8, "magic");
 override("ancestry.drakona", "elemental-breath", {
   mechanicalCoverage: "structured",
   attackProfiles: [{ id: "elemental-breath", label: "Elemental Breath", range: "Very Close", trait: "instinct", damage: { kind: "fixed", expression: "d8", damageType: "Magical" } }],
-  states: [], mechanics: [], actions: [],
+  states: [], mechanics: [elementalBreath.mechanic], actions: [elementalBreath.action],
 });
 override("ancestry.galapa", "shell", {
   mechanicalCoverage: "structured", states: [],
@@ -69,7 +77,6 @@ for (const [cardId, featureId, resource, amount, actionId] of [
   ["ancestry.elf", "quick-reactions", "stress", 1, "use-quick-reactions"],
   ["ancestry.faerie", "wings", "stress", 1, "use-wings"],
   ["ancestry.faun", "kick", "stress", 1, "use-kick"],
-  ["ancestry.firbolg", "charge", "stress", 1, "use-charge"],
   ["ancestry.fungril", "death-connection", "stress", 1, "use-death-connection"],
   ["ancestry.human", "adaptability", "stress", 1, "use-adaptability"],
   ["ancestry.infernis", "fearless", "stress", 2, "use-fearless"],
@@ -78,8 +85,21 @@ for (const [cardId, featureId, resource, amount, actionId] of [
   ["ancestry.ribbet", "long-tongue", "stress", 1, "use-long-tongue"],
 ]) override(cardId, featureId, resourceCostFeature(resource, amount, actionId));
 
+// Charge: "mark a Stress to deal 1d12 physical damage". A fixed die, not one
+// per point of Proficiency.
+const chargeCost = resourceCostFeature("stress", 1, "use-charge");
+override("ancestry.firbolg", "charge", {
+  ...chargeCost,
+  mechanics: [...chargeCost.mechanics, { id: "damage-roll", kind: "roll", rollType: "damage", damageType: "physical", dice: { count: constant(1), die: 12 } }],
+  actions: [...chargeCost.actions, manualAction("damage-roll", [{ mechanicId: "damage-roll", role: "effect" }])],
+});
+
+const longTongue = weaponDamage(12, "physical");
+const longTongueCost = resourceCostFeature("stress", 1, "use-long-tongue");
 override("ancestry.ribbet", "long-tongue", {
-  ...resourceCostFeature("stress", 1, "use-long-tongue"),
+  ...longTongueCost,
+  mechanics: [...longTongueCost.mechanics, longTongue.mechanic],
+  actions: [...longTongueCost.actions, longTongue.action],
   attackProfiles: [{ id: "long-tongue", label: "Long Tongue", range: "Close", trait: "finesse", damage: { kind: "fixed", expression: "d12", damageType: "Physical" } }],
 });
 

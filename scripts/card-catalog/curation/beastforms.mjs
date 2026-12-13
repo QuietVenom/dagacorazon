@@ -1,7 +1,8 @@
 import { slugify } from "../text.mjs";
 
 export const beastformFeatureConfig = new Map([
-  ["Fragile", { mechanicalCoverage: "structured", effects: [{ kind: "exitOnDamage", minimum: "major" }] }],
+  // The Sheet does not know how severe a hit was: the player leaves the form.
+  ["Fragile", { mechanicalCoverage: "partial", effects: [{ kind: "contextual", effect: "fragile" }] }],
   ["Thick Hide", { mechanicalCoverage: "structured", effects: [{ kind: "thresholdModifier", value: 2 }] }],
   ["Physical Defense", { mechanicalCoverage: "structured", effects: [{ kind: "thresholdModifier", value: 3 }] }],
   ["Hollow Bones", { mechanicalCoverage: "structured", effects: [{ kind: "thresholdModifier", value: -2 }] }],

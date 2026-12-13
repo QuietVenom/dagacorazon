@@ -36,7 +36,6 @@ import {
   leaveBeastform,
 } from "@/lib/card-runtime/beastform-profile";
 import { applyCharacterResource } from "@/lib/card-runtime/resources";
-import { applyCardLifecycleEvent } from "@/lib/card-runtime/lifecycle";
 
 export interface EnterBeastformInput {
   character: PlayerCharacterSheet;
@@ -107,29 +106,19 @@ export function enterBeastform(input: EnterBeastformInput): {
 export function applyBeastformCharacterEvent(input: {
   character: PlayerCharacterSheet;
   cards: readonly CharacterCardInstance[];
-  event: { kind: "damageCompleted"; severity: "minor" | "major" | "severe" } | { kind: "resourceChanged" };
+  event: { kind: "resourceChanged" };
 }): CharacterCardInstance[] {
-  let cards = input.cards.map((card) => ({ ...card, states: { ...card.states } }));
-  if (input.event.kind === "damageCompleted" && input.event.severity === "severe") {
-    // Any state that declares it ends on Severe damage (Elemental Incarnation).
-    cards = applyCardLifecycleEvent(cards, "severeDamage", { phase: "transitions" });
-  }
+  // The Sheet knows the marks, never the damage behind them: how severe a hit
+  // was is a table fact. A form or a mode that ends on a kind of damage
+  // (Fragile, Elemental Incarnation) is ended by the player.
+  const cards = input.cards.map((card) => ({ ...card, states: { ...card.states } }));
   const active = getActiveBeastform(cards, input.character);
   if (!active) return cards;
   const maxHp = resolvePlayerCharacterStats(input.character, [
     ...deriveActiveCardModifiers(input.character, input.cards),
     ...deriveBeastformModifiers(input.cards, input.character),
   ]).maxHp.value;
-  const lastHp = input.character.marked.hp >= maxHp;
-  const fragile = active.features.some((feature) =>
-    feature.effects.some(
-      (effect) =>
-        effect.kind === "exitOnDamage" &&
-        input.event.kind === "damageCompleted" &&
-        (input.event.severity === "major" || input.event.severity === "severe"),
-    ),
-  );
-  return lastHp || fragile ? leaveBeastform(cards) : cards;
+  return input.character.marked.hp >= maxHp ? leaveBeastform(cards) : cards;
 }
 
 export function executeBeastformFeatureAction(input: {

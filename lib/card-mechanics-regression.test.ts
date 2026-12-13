@@ -197,7 +197,6 @@ const regressionMatrix = {
       "sceneEnd",
       "sessionEnd",
       "sessionStart",
-      "severeDamage",
     ],
     tests: [
       "lib/card-runtime-lifecycle.test.ts",

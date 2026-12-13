@@ -110,6 +110,10 @@ const fill = (text: LocalizedText, language: Language, values: Record<string, st
  * Names the Sheet-owned requirement that keeps an action unavailable. A roll,
  * an attack, or damage is never such a requirement, so none is described here.
  */
+/** An option's identifier as words: "rift-open" reads "Rift Open". */
+const humanizeId = (value: string) =>
+  value.replace(/[-_]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+
 function unmetConditionText(
   condition: CardCondition,
   language: Language,
@@ -147,6 +151,15 @@ function unmetConditionText(
         { en: "Turn off {label} first.", es: "Desactiva primero {label}.", pt: "Desative primeiro {label}." },
         language,
         { label },
+      );
+    }
+    const state = feature?.states.find((candidate) => candidate.id === condition.stateId);
+    // A mode with several positions is not "on" or "off": name the one needed.
+    if (condition.kind === "mode" && state?.kind === "mode" && state.options.length > 2) {
+      return fill(
+        { en: "Set {label} to {option} first.", es: "Pon primero {label} en {option}.", pt: "Ponha primeiro {label} em {option}." },
+        language,
+        { label, option: humanizeId(String(condition.value)) },
       );
     }
     return fill(

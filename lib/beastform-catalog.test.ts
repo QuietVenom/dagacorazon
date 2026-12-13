@@ -186,15 +186,17 @@ describe("Beastform runtime", () => {
     expect(entered.character.marked.stress).toBe(11);
   });
 
-  it("rolls back failed entry and exits Fragile or last-HP forms", () => {
+  it("rolls back failed entry and exits a form only on the last Hit Point", () => {
     const cards = druidCards();
     const lowStress = { ...characterAtLevel(1), marked: { ...characterAtLevel(1).marked, stress: 10 } };
     expect(() => enterBeastform({ character: lowStress, cards, selection: standard("beastform.agile-scout") })).toThrow(CardActionError);
     expect(cards[0].states["beastform.beastform"]).toEqual({ kind: "beastform", selection: null });
 
+    // Fragile is the player's call: a mark that is not the last one keeps the form.
     const entered = enterBeastform({ character: characterAtLevel(1), cards, selection: standard("beastform.agile-scout") });
-    const afterDamage = applyBeastformCharacterEvent({ character: entered.character, cards: entered.cards, event: { kind: "damageCompleted", severity: "major" } });
-    expect(getActiveBeastform(afterDamage, entered.character)).toBeUndefined();
+    const hurt = { ...entered.character, marked: { ...entered.character.marked, hp: 2 } };
+    const afterDamage = applyBeastformCharacterEvent({ character: hurt, cards: entered.cards, event: { kind: "resourceChanged" } });
+    expect(getActiveBeastform(afterDamage, hurt)).toBeDefined();
 
     const household = enterBeastform({ character: characterAtLevel(1), cards, selection: standard("beastform.household-friend") });
     const lastHpCharacter = { ...household.character, marked: { ...household.character.marked, hp: household.character.baseStats.maxHp } };
@@ -218,19 +220,16 @@ describe("Beastform runtime", () => {
     expect(entered.character.marked.hope).toBe(6);
   });
 
-  it("clears Elemental Incarnation after Severe damage", () => {
+  it("leaves Elemental Incarnation on until a rest or the player clears it", () => {
     const incarnation = createCharacterCardInstance({
       id: "incarnation",
       definitionId: "subclass.druid.warden-of-the-elements.foundation",
       location: { kind: "always" },
     });
     incarnation.states["elemental-incarnation.channeling"] = { kind: "mode", value: "earth" };
-    const result = applyBeastformCharacterEvent({
-      character: characterAtLevel(1),
-      cards: [incarnation],
-      event: { kind: "damageCompleted", severity: "severe" },
-    });
-    expect(result[0].states["elemental-incarnation.channeling"]).toEqual({ kind: "mode", value: "none" });
+    const hurt = { ...characterAtLevel(1), marked: { ...characterAtLevel(1).marked, hp: 3 } };
+    const result = applyBeastformCharacterEvent({ character: hurt, cards: [incarnation], event: { kind: "resourceChanged" } });
+    expect(result[0].states["elemental-incarnation.channeling"]).toEqual({ kind: "mode", value: "earth" });
   });
 
   it("executes only player-owned Beastform costs and rest uses", () => {

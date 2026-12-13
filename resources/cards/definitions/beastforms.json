@@ -50,11 +50,11 @@
         },
         {
           "id": "fragile",
-          "mechanicalCoverage": "structured",
+          "mechanicalCoverage": "partial",
           "effects": [
             {
-              "kind": "exitOnDamage",
-              "minimum": "major"
+              "kind": "contextual",
+              "effect": "fragile"
             }
           ],
           "actions": []
@@ -99,11 +99,11 @@
         },
         {
           "id": "fragile",
-          "mechanicalCoverage": "structured",
+          "mechanicalCoverage": "partial",
           "effects": [
             {
-              "kind": "exitOnDamage",
-              "minimum": "major"
+              "kind": "contextual",
+              "effect": "fragile"
             }
           ],
           "actions": []
@@ -161,11 +161,11 @@
         },
         {
           "id": "fragile",
-          "mechanicalCoverage": "structured",
+          "mechanicalCoverage": "partial",
           "effects": [
             {
-              "kind": "exitOnDamage",
-              "minimum": "major"
+              "kind": "contextual",
+              "effect": "fragile"
             }
           ],
           "actions": []

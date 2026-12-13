@@ -16,7 +16,6 @@ export interface BeastformAttackDefinition {
 
 export type BeastformFeatureEffect =
   | { kind: "thresholdModifier"; value: number }
-  | { kind: "exitOnDamage"; minimum: "major" | "severe" }
   | { kind: "physicalResistance" }
   | { kind: "contextual"; effect: string };
 

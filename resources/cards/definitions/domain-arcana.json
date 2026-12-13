@@ -1045,6 +1045,23 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast"
+            },
+            {
+              "id": "damage-roll",
+              "kind": "roll",
+              "rollType": "damage",
+              "damageType": "physical",
+              "dice": {
+                "count": {
+                  "kind": "reference",
+                  "source": "proficiency"
+                },
+                "die": 12,
+                "modifier": {
+                  "kind": "constant",
+                  "value": 4
+                }
+              }
             }
           ],
           "actions": [
@@ -1057,6 +1074,19 @@
               "steps": [
                 {
                   "mechanicId": "movement-spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "damage-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "damage-roll",
                   "role": "effect"
                 }
               ]

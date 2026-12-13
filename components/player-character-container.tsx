@@ -310,7 +310,17 @@ export function PlayerCharacterContainer({
     );
     setExternalInstructions(result.externalInstructions);
     if (result.transformedRolls?.[0]) setCompletedRoll(result.transformedRolls[0]);
-    if (result.rollRequests[0]) requestCardRoll(result.rollRequests[0]);
+    const request = result.rollRequests[0];
+    if (request) {
+      // The dice interface names the roll by its card and feature, as written
+      // on the card, never by their identifiers.
+      const content = getCard(request.source.definitionId, resourceLanguage(language))?.content;
+      const feature = content?.features.find((item) => item.id === request.source.featureId)?.name;
+      requestCardRoll({
+        ...request,
+        label: request.label ?? (content ? [content.name, feature].filter(Boolean).filter((part, index, parts) => parts.indexOf(part) === index).join(" · ") : undefined),
+      });
+    }
   };
 
   const execute = (input: ExecuteCardActionInput) => {

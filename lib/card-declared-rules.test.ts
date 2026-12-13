@@ -81,3 +81,19 @@ describe("card rules read from declarations", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe("a card feature that works as a weapon", () => {
+  it("declares its damage as a Damage Roll of the card", () => {
+    const missing: string[] = [];
+    for (const card of CARD_DEFINITIONS) {
+      for (const feature of card.features) {
+        const fixed = (feature.attackProfiles ?? []).some((profile) => profile.damage.kind === "fixed");
+        const rolls = feature.mechanics.some(
+          (mechanic) => mechanic.kind === "roll" && mechanic.rollType === "damage",
+        );
+        if (fixed && !rolls) missing.push(`${card.id}#${feature.id}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+});
