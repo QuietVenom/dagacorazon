@@ -15,6 +15,10 @@ import {
   type SpellcastSourceChoice,
 } from "@/lib/spellcast-sources";
 
+// NOTE (possible generalization, not applied; owner decision 2026-12-13):
+// the Companion belongs to Beastbound alone, so this module names that
+// subclass's cards. A card could declare that it grants a Companion. Worth
+// doing when a second source of a Companion exists (tasks 23.14l).
 export const RANGER_COMPANION_DEFINITION_ID = "auxiliary.ranger-companion";
 export const BEASTBOUND_FOUNDATION_DEFINITION_ID = "subclass.ranger.beastbound.foundation";
 export const RANGER_COMPANION_SOURCE_REF = {

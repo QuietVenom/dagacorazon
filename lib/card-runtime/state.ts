@@ -213,6 +213,10 @@ export function mutateCardState(input: {
     ) {
       throw new CardActionError("invalid-state");
     }
+    // NOTE (possible generalization, not applied; owner decision 2026-12-13):
+    // Transcendence is the one card with two choices that exclude each other.
+    // A mode could declare "not the value of that other mode" instead. Worth
+    // doing when a second case exists (tasks 23.14l).
     if (
       instance.definitionId === "subclass.sorcerer.elemental-origin.mastery" &&
       input.featureId === "transcendence" &&

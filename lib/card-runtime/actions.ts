@@ -82,6 +82,8 @@ export function executeCardAction(
     throw new CardActionError("invalid-roll-context");
   }
 
+  // NOTE (possible generalization, not applied; owner decision 2026-12-13):
+  // see the same note on Transcendence in `state.ts` (tasks 23.14l).
   if (
     definition.id === "subclass.sorcerer.elemental-origin.mastery" &&
     feature.id === "transcendence" &&

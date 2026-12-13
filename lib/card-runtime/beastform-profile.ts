@@ -15,6 +15,12 @@ import {
 export const BEASTFORM_STATE_KEY = cardStateKey("beastform", "beastform");
 export const EVOLUTION_TRAIT_KEY = cardStateKey("hope-evolution", "evolution-trait");
 
+/**
+ * NOTE (possible generalization, not applied; owner decision 2026-12-13):
+ * the Druid is the one class that takes a Beastform, so its card is found by
+ * name. A class feature could declare that it holds the Beastform state.
+ * Worth doing when a second class transforms (tasks 23.14l).
+ */
 export function druidCard(cards: readonly CharacterCardInstance[]): CharacterCardInstance | undefined {
   return cards.find((card) => card.definitionId === "class.druid");
 }

@@ -3,9 +3,7 @@
 ## Purpose
 
 Define the canonical Beastform catalog, selection, projection, lifecycle, and player-owned automation boundary for the Character Sheet.
-
 ## Requirements
-
 ### Requirement: Beastform catalog is canonical and complete
 The system SHALL generate definitions and English content for all 24 Beastform categories in the Daggerheart SRD. Each definition SHALL use a stable English ID and declare its tier, trait bonus, Evasion bonus, attack range, attack trait, damage expression and type, advantages, features, source reference, and composition policy without duplicating visible rules text in mutable character state.
 
@@ -54,11 +52,11 @@ While Beastform is active, the Character Sheet SHALL prevent weapon attacks and 
 - **THEN** the action is unavailable with a visible Beastform restriction and no cost or usage is consumed
 
 ### Requirement: Beastform exits react to character-owned events
-The runtime SHALL leave Beastform when the Druid marks their last Hit Point and SHALL apply declared form-specific exits such as Fragile after Major-or-greater damage. Rest, scene, and explicit leave transitions SHALL affect only matching Beastform and sourced state.
+The runtime SHALL leave Beastform when the Druid marks their last Hit Point. It SHALL NOT leave a form because of the severity of a hit: the Sheet holds the marks, never the damage behind them, so a form-specific exit that names a kind of damage, such as Fragile after Major-or-greater damage, SHALL stay as the feature's official text and the player leaves the form by hand. Rest, scene, and explicit leave transitions SHALL affect only matching Beastform and sourced state.
 
 #### Scenario: Fragile form takes Major damage
-- **WHEN** a Druid in a form with Fragile completes incoming Major damage
-- **THEN** that damage remains applied and the Beastform selection and derived effects are cleared afterward
+- **WHEN** a Druid in a form with Fragile marks Hit Points that are not their last
+- **THEN** the form stays active, Fragile's text is shown with the form, and the player leaves the form with its control
 
 #### Scenario: Last Hit Point is marked
 - **WHEN** a transformed Druid reaches their maximum marked Hit Points
@@ -74,3 +72,4 @@ Every Beastform feature SHALL be explicitly classified as `structured`, `partial
 #### Scenario: Resolve a Mythic Hybrid
 - **WHEN** a valid Mythic Hybrid selection becomes active
 - **THEN** Strength +3, Evasion +2, and its Strength Melee d12+10 physical attack project automatically while the five selected advantages and three selected features remain visible for player-managed contextual use
+

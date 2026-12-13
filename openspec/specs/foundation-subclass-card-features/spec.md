@@ -19,11 +19,11 @@ Gifted Performer SHALL track each song's independent Long Rest use and apply onl
 - **THEN** Relaxing Song is unavailable while Epic Song and Heartbreaking Song remain available
 
 ### Requirement: Druid Foundation features combine owned state with external consequences
-Elemental Incarnation SHALL preserve its exclusive selected element, entry Stress cost, rest or Severe-damage expiration, and owned Earth thresholds; Fire, Water, and Air consequences SHALL remain visible rules guidance. Clarity of Nature SHALL track its Long Rest use and allow the Druid's selected self Stress clear while ally allocation remains player-managed. Regeneration SHALL spend 3 Hope after confirmation while its target and d4 Hit Point clear remain player-managed.
+Elemental Incarnation SHALL preserve its exclusive selected element, entry Stress cost, expiration on a rest, and owned Earth thresholds; its expiration on Severe damage SHALL stay in the official text and the player clears the element by hand; Fire, Water, and Air consequences SHALL remain visible rules guidance. Clarity of Nature SHALL track its Long Rest use and allow the Druid's selected self Stress clear while ally allocation remains player-managed. Regeneration SHALL spend 3 Hope after confirmation while its target and d4 Hit Point clear remain player-managed.
 
 #### Scenario: Earth incarnation ends on Severe damage
-- **WHEN** the Druid completes incoming Severe damage while channeling Earth
-- **THEN** the channeling mode and its sourced threshold bonuses clear after the damage resolves
+- **WHEN** the Druid takes Severe damage while channeling Earth
+- **THEN** the Sheet changes nothing by itself, and the channeling mode and its threshold bonuses clear when the player clears the element or completes a rest
 
 ### Requirement: Guardian Foundation features apply persistent defenses and reactions
 Unwavering SHALL permanently add 1 to both damage thresholds. Iron Will SHALL expose the optional extra Armor Slot cost whenever the player invokes it, without asking for the damage type, while the related severity reduction remains player-managed. At Ease SHALL permanently add one Stress slot. Revenge SHALL mark 2 Stress when the player invokes it, without asking whether the attack succeeded or its range, while the attacker's Hit Point consequence remains player-managed.

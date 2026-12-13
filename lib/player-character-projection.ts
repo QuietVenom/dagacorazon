@@ -580,6 +580,10 @@ function activeFeatures(
     const effectiveFeatureIds = instance.shapeshifterFeature === undefined
       ? null
       : new Set(resolveEffectiveCardFeatures(instance).map(({ feature }) => feature.id));
+    // NOTE (possible generalization, not applied; owner decision 2026-12-13):
+    // a Hope Feature is known by the `hope-` prefix of its ID, here and below.
+    // A feature could declare that it is the class's Hope Feature. Worth doing
+    // when content written by the table brings class features (tasks 23.14l).
     return resolvedCards[index].content.features
       .filter((feature) =>
         (!secondaryClassInstanceIds.has(instance.id) || !feature.id.startsWith("hope-")) &&
