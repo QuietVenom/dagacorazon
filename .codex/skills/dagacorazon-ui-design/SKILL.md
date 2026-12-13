@@ -222,6 +222,14 @@ Every `select` draws the same gold arrow, 12 px from the right edge, from one
 rule in `app/globals.css`; do not style an arrow per field. A select that
 draws its own (`BuilderSelect`) opts out with `appearance-none`.
 
+## Fields on a touch screen
+
+A text field, a textarea, or a select is 16 px on a touch screen
+(`@media (pointer: coarse)` in `app/globals.css`), whatever text-size utility
+it carries: under 16 px a phone zooms the page on focus and iOS keeps the zoom
+after the keyboard closes. Do not set a maximum scale on the viewport to stop
+that; pinch zoom stays available. Size a field's box for 16 px text on a phone.
+
 ## Paged and searched lists
 
 A long list shows one page at a time with the shared `Pagination` and `paginate` (`components/ui/pagination.tsx`): previous, "Page X of Y", next, drawn only when there is more than one page. Do not write another pager.

@@ -259,6 +259,21 @@ body {
 }
 
 /*
+ * A phone browser zooms the page in when a field with text under 16px takes
+ * focus, and iOS leaves it zoomed after the keyboard closes. Every field a
+ * finger types in or picks from is 16px on a touch screen, so focusing one
+ * never zooms. Pinch zoom stays available: the viewport sets no maximum scale.
+ * Unlayered on purpose: it must win over the text-size utilities of each field.
+ */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="color"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
+
+/*
  * Every dropdown draws the same arrow in the same place. The native one sits
  * at the edge of the box, which a pill-shaped field pushes outside its curve.
  * Unlayered on purpose: it must win over the padding utilities of each field.
