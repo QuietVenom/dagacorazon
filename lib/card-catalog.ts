@@ -26,6 +26,34 @@ import sageContentEn from "@/resources/cards/content/en/domain-sage.json";
 import splendorContentEn from "@/resources/cards/content/en/domain-splendor.json";
 import valorContentEn from "@/resources/cards/content/en/domain-valor.json";
 import subclassContentEn from "@/resources/cards/content/en/subclasses.json";
+import ancestryContentEs from "@/resources/cards/content/es/ancestries.json";
+import classContentEs from "@/resources/cards/content/es/classes.json";
+import communityContentEs from "@/resources/cards/content/es/communities.json";
+import transformationContentEs from "@/resources/cards/content/es/transformations.json";
+import arcanaContentEs from "@/resources/cards/content/es/domain-arcana.json";
+import bladeContentEs from "@/resources/cards/content/es/domain-blade.json";
+import boneContentEs from "@/resources/cards/content/es/domain-bone.json";
+import codexContentEs from "@/resources/cards/content/es/domain-codex.json";
+import graceContentEs from "@/resources/cards/content/es/domain-grace.json";
+import midnightContentEs from "@/resources/cards/content/es/domain-midnight.json";
+import sageContentEs from "@/resources/cards/content/es/domain-sage.json";
+import splendorContentEs from "@/resources/cards/content/es/domain-splendor.json";
+import valorContentEs from "@/resources/cards/content/es/domain-valor.json";
+import subclassContentEs from "@/resources/cards/content/es/subclasses.json";
+import ancestryContentPtBr from "@/resources/cards/content/pt-br/ancestries.json";
+import classContentPtBr from "@/resources/cards/content/pt-br/classes.json";
+import communityContentPtBr from "@/resources/cards/content/pt-br/communities.json";
+import transformationContentPtBr from "@/resources/cards/content/pt-br/transformations.json";
+import arcanaContentPtBr from "@/resources/cards/content/pt-br/domain-arcana.json";
+import bladeContentPtBr from "@/resources/cards/content/pt-br/domain-blade.json";
+import boneContentPtBr from "@/resources/cards/content/pt-br/domain-bone.json";
+import codexContentPtBr from "@/resources/cards/content/pt-br/domain-codex.json";
+import graceContentPtBr from "@/resources/cards/content/pt-br/domain-grace.json";
+import midnightContentPtBr from "@/resources/cards/content/pt-br/domain-midnight.json";
+import sageContentPtBr from "@/resources/cards/content/pt-br/domain-sage.json";
+import splendorContentPtBr from "@/resources/cards/content/pt-br/domain-splendor.json";
+import valorContentPtBr from "@/resources/cards/content/pt-br/domain-valor.json";
+import subclassContentPtBr from "@/resources/cards/content/pt-br/subclasses.json";
 import type {
   CardCatalogFilters,
   CardContent,
@@ -35,6 +63,13 @@ import type {
   ResolvedCard,
 } from "@/lib/card-types";
 import { assertValidCardCatalog } from "@/lib/card-validation";
+import {
+  assertNoTranslationErrors,
+  servedCardContent,
+  translatedCardDocumentErrors,
+  TRANSLATED_LANGUAGES,
+  type TranslatedLanguage,
+} from "@/lib/card-content-localization";
 import type { ResourceLanguage } from "@/lib/resource-types";
 
 const definitionDocuments = [
@@ -54,22 +89,31 @@ const definitionDocuments = [
   valorDefinitions,
 ] as unknown as CardDefinitionDocument[];
 
-const englishContentDocuments = [
-  ancestryContentEn,
-  communityContentEn,
-  transformationContentEn,
-  classContentEn,
-  subclassContentEn,
-  arcanaContentEn,
-  bladeContentEn,
-  boneContentEn,
-  codexContentEn,
-  graceContentEn,
-  midnightContentEn,
-  sageContentEn,
-  splendorContentEn,
-  valorContentEn,
-] as unknown as CardContentDocument[];
+/**
+ * One row per family file: the English document and its language versions,
+ * which hold text only. A version may hold no cards: its cards are then
+ * served in English.
+ */
+const contentFamilies = [
+  { file: "ancestries", en: ancestryContentEn, es: ancestryContentEs, "pt-br": ancestryContentPtBr },
+  { file: "communities", en: communityContentEn, es: communityContentEs, "pt-br": communityContentPtBr },
+  { file: "transformations", en: transformationContentEn, es: transformationContentEs, "pt-br": transformationContentPtBr },
+  { file: "classes", en: classContentEn, es: classContentEs, "pt-br": classContentPtBr },
+  { file: "subclasses", en: subclassContentEn, es: subclassContentEs, "pt-br": subclassContentPtBr },
+  { file: "domain-arcana", en: arcanaContentEn, es: arcanaContentEs, "pt-br": arcanaContentPtBr },
+  { file: "domain-blade", en: bladeContentEn, es: bladeContentEs, "pt-br": bladeContentPtBr },
+  { file: "domain-bone", en: boneContentEn, es: boneContentEs, "pt-br": boneContentPtBr },
+  { file: "domain-codex", en: codexContentEn, es: codexContentEs, "pt-br": codexContentPtBr },
+  { file: "domain-grace", en: graceContentEn, es: graceContentEs, "pt-br": graceContentPtBr },
+  { file: "domain-midnight", en: midnightContentEn, es: midnightContentEs, "pt-br": midnightContentPtBr },
+  { file: "domain-sage", en: sageContentEn, es: sageContentEs, "pt-br": sageContentPtBr },
+  { file: "domain-splendor", en: splendorContentEn, es: splendorContentEs, "pt-br": splendorContentPtBr },
+  { file: "domain-valor", en: valorContentEn, es: valorContentEs, "pt-br": valorContentPtBr },
+] as unknown as Array<
+  { file: string; en: CardContentDocument } & Record<TranslatedLanguage, unknown>
+>;
+
+const englishContentDocuments = contentFamilies.map((family) => family.en);
 
 assertValidCardCatalog(definitionDocuments, englishContentDocuments);
 
@@ -86,12 +130,30 @@ const englishContentById = new Map<string, CardContent>(
   ),
 );
 
-/** The SRD currently has English card content only. */
+// A language version is checked against its English document before any of
+// its cards is served: IDs, completeness, and text fields only.
+const translatedContentById = Object.fromEntries(
+  TRANSLATED_LANGUAGES.map((language) => {
+    const byId = new Map<string, CardContent>();
+    for (const family of contentFamilies) {
+      const document = family[language];
+      assertNoTranslationErrors(
+        `resources/cards/content/${language}/${family.file}.json`,
+        translatedCardDocumentErrors(family.en, document, language),
+      );
+      for (const card of (document as CardContentDocument).cards) byId.set(card.id, card);
+    }
+    return [language, byId] as const;
+  }),
+) as Record<TranslatedLanguage, Map<string, CardContent>>;
+
+/** The language a card is served in: the one asked for when it is translated. */
 export function resolveCardContentLanguage(
   requestedLanguage: ResourceLanguage,
-): "en" {
-  void requestedLanguage;
-  return "en";
+  id: string,
+): ResourceLanguage {
+  if (requestedLanguage === "en") return "en";
+  return translatedContentById[requestedLanguage].has(id) ? requestedLanguage : "en";
 }
 
 export function getCardDefinition(id: string): CardDefinition | undefined {
@@ -115,11 +177,12 @@ export function getCardContent(
   id: string,
   requestedLanguage: ResourceLanguage,
 ): { language: ResourceLanguage; content: CardContent } | undefined {
-  const content = englishContentById.get(id);
-  if (!content) return undefined;
+  const english = englishContentById.get(id);
+  if (!english) return undefined;
+  const language = resolveCardContentLanguage(requestedLanguage, id);
   return {
-    language: resolveCardContentLanguage(requestedLanguage),
-    content,
+    language,
+    content: language === "en" ? english : servedCardContent(english, translatedContentById[language].get(id)),
   };
 }
 
@@ -182,14 +245,8 @@ export function getCards(
   return CARD_DEFINITIONS.filter((definition) =>
     matchesFilters(definition, filters),
   ).map((definition) => {
-    const content = englishContentById.get(definition.id);
-    if (!content) {
-      throw new Error(`Missing validated content for ${definition.id}.`);
-    }
-    return {
-      ...definition,
-      contentLanguage: resolveCardContentLanguage(requestedLanguage),
-      content,
-    };
+    const card = getCard(definition.id, requestedLanguage);
+    if (!card) throw new Error(`Missing validated content for ${definition.id}.`);
+    return card;
   });
 }

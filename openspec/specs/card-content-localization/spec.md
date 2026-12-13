@@ -1,0 +1,68 @@
+# card-content-localization Specification
+
+## Purpose
+Define how card and Beastform content is served by language: the translated card when it exists and otherwise the whole English card, what a language version may contain (text only, linked by card ID and feature ID), and the deterministic checks every translation passes.
+## Requirements
+### Requirement: Card content is served in the requested language with whole-card English fallback
+The card catalog SHALL return a card in the requested language when that card has a valid translated entry, and otherwise the complete English card, and SHALL report the language it served. It SHALL NOT serve a card that mixes languages, with one exception: a translated card that has no `guide` SHALL be served with the English guide. The Beastform catalog SHALL serve each form by the same rule; it reports no language of its own until something reads one.
+
+#### Scenario: A translated card
+- **WHEN** a card has a Spanish entry and the catalog is asked for Spanish
+- **THEN** it returns the Spanish name, description, details, and features, and reports Spanish
+
+#### Scenario: A card not translated yet
+- **WHEN** a card has no Spanish entry and the catalog is asked for Spanish
+- **THEN** it returns the complete English card and reports English
+
+#### Scenario: A translated card without its guide
+- **WHEN** a class card has a Spanish entry with no guide and the catalog is asked for Spanish
+- **THEN** it returns the Spanish card with the English guide and reports Spanish
+
+#### Scenario: English is unchanged
+- **WHEN** the catalog is asked for English
+- **THEN** every card is byte-identical to the English document
+
+### Requirement: Every family has a document per language
+`resources/cards/content/es/` and `resources/cards/content/pt-br/` SHALL hold one document per family and one for Beastforms, mirroring `en/`. A document MAY hold no cards. Adding translated text SHALL require no code change.
+
+#### Scenario: An empty family
+- **WHEN** the Spanish document of a family holds no cards
+- **THEN** every card of that family is served in English
+
+### Requirement: A translated document holds text only and is validated when the catalog loads
+A translated document SHALL be rejected when its `language` differs from its folder, when it names a card or a feature the English document does not have, when a translated card lacks a feature, a description, or a detail the English card has, when any text is empty, or when it holds a field that is not a text field of the English document. IDs SHALL equal the English ones. A card missing from a translated document is allowed.
+
+#### Scenario: A mechanic in a language version
+- **WHEN** a Spanish card entry carries a `states` field
+- **THEN** the catalog fails to load and names the card and the field
+
+#### Scenario: A missing feature
+- **WHEN** a Spanish card entry has one of the two features of its English card
+- **THEN** the catalog fails to load and names the card and the feature
+
+#### Scenario: A missing card
+- **WHEN** a Spanish document omits a card
+- **THEN** the catalog loads and serves that card in English
+
+### Requirement: The generator handles English only
+`cards:generate` SHALL write, and `cards:check` SHALL compare, the definitions and the English content only. Neither SHALL create, change, or remove a translated document.
+
+#### Scenario: Regenerate with translations present
+- **WHEN** `cards:generate` runs while translated documents hold text
+- **THEN** those documents are byte-identical afterwards
+
+### Requirement: Translations pass deterministic checks
+The test suite SHALL check, on the real documents: coverage per family and language, failing when a family declared complete in `translation-status.json` is not fully translated in that language, guides counted apart; stale sources, failing when the English text of a translated field differs from the stamp in `translation-sources.json`; parity, failing when a number, a dice expression, or a placeholder appears a different number of times in a source field and its translation, unless the status file records that difference with a reason; and the forbidden renderings register of the localization skill.
+
+#### Scenario: The English text changes
+- **WHEN** the English rules text of a translated feature is edited
+- **THEN** the stale-sources check fails and names the card, the feature, and the language
+
+#### Scenario: A dropped number
+- **WHEN** a translated feature says "2 Estrés" where the English says "3 Stress"
+- **THEN** the parity check fails and names the card and the feature
+
+#### Scenario: A family declared complete
+- **WHEN** `translation-status.json` lists Transformations as complete in Spanish and one Transformation has no Spanish entry
+- **THEN** the coverage check fails and names the card
+

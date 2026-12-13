@@ -42,6 +42,13 @@ Delta spec under `character-card-sheet-ui`:
 - **Decided by the owner (option A):** every card shown in a language other than English shows its English name under the translated name as smaller secondary text, on the Sheet's card template (the card in the carousel and the flipped Beastform face) as well as in detail views and pickers. Pickers and search match both names. English cards show one name.
 - Built on the revamped Sheet (change `character-sheet-revamp`): the card template and its controls in `components/character-cards/` (`card-template.tsx`, `sheet-card.tsx`, `card-article.tsx`, `action-control.tsx`, `state-control.tsx`, `beastform-control.tsx`, `change-shape.tsx`, `ranger-companion-panel.tsx`) and the floating modules (`components/ui/floating-module.tsx`, `components/player-character-sheet/rest-module.tsx`, and the Loadout and Vault manager in `components/domain-loadout/manager.tsx`). The compact entry and the inspector no longer exist. The card has a fixed size and scrolls inside itself, so a second name line and longer translated labels must fit the template's header and controls without changing the card's size.
 
+**Notes for Stage 1, written 2026-12-13 after `character-sheet-revamp` was archived. Read before writing its child change:**
+- `card-article.tsx` and `character-cards-panel.tsx` no longer exist. The Sheet has one card view: `sheet-card.tsx` on `card-template.tsx`. Drop them from the list above.
+- Controls built after this manifest, all with labels to localize: use marks as check boxes (`CardUseMarks`), switches and option boxes (`lib/card-switches.ts`), the one-control use choice (`useChoiceActionIds`), states changed in a floating module (`control: "module"`), the breakdown module, the Conditions block, the inventory manager and custom objects, the Beastform module with its description and saved builds, the Companion rules module (`lib/card-guide-section.ts`), and the Companion roll's Spellcast source selector.
+- Labels still derived from an internal ID with `humanize(...)`: about 26 call sites in `components/character-cards/` (`action-control.tsx`, `beastform-control.tsx`, `sheet-card.tsx`, `state-control.tsx`, `workspace-chrome.tsx`, `panel.tsx`), plus `humanizeId` in `lib/card-ui.ts` for the "Set {label} to {option} first." message. Count them again before starting.
+- Names written in English in components: "Loyal Friend" in `ranger-companion-panel.tsx` (it also finds the feature by that English name), the roll label of a card (`player-character-container.tsx` builds it from the card's content, so it follows the content language).
+- The Beastform description and the Companion rules read the catalog content: they follow the language as soon as Stage 0 serves it and the content exists (Stages 5 and 11).
+
 ### Stages 2–11 — content
 Delta spec under `card-content-localization`, one requirement per stage: "<Family> content exists in Spanish and Brazilian Portuguese", with the family marked complete in the coverage test. No code beyond registering the new files and the completion flag.
 
@@ -55,6 +62,8 @@ Delta spec under `card-content-localization`, one requirement per stage: "<Famil
 ## Paused for the Character Sheet revamp
 
 On 2026-11-17 the owner paused this program until the Character Sheet is reorganized (change `character-sheet-revamp`): the previous Sheet was too long to validate translated cards on, and Stage 1 (control labels and the English name as secondary text) edits the same components. Stage 1 is built on the revamped card template and floating modules, listed under Stage 1 above. Stage 0 does not touch the Sheet and is not blocked by it. The pause ends when `character-sheet-revamp` is closed by the owner.
+
+Resumed on 2026-12-13, after `character-sheet-revamp` was archived. Stage 0 (`localize-cards-foundation`) was archived the same day; Stage 1 is next.
 
 ## Follow-up outside the program
 

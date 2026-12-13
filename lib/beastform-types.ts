@@ -1,3 +1,4 @@
+import type { ResourceLanguage } from "@/lib/resource-types";
 import type {
   CardSourceRef,
   MechanicalCoverage,
@@ -105,7 +106,7 @@ export interface BeastformDefinitionDocument {
 
 export interface BeastformContentDocument {
   schemaVersion: 1;
-  language: "en";
+  language: ResourceLanguage;
   beastforms: BeastformContent[];
 }
 

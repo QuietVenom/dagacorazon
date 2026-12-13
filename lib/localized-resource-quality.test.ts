@@ -1,14 +1,8 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { forbiddenRuleMatcher, type ForbiddenRule } from "@/lib/card-translation-checks";
 import { resourcesByType } from "@/lib/resources";
-
-interface ForbiddenRule {
-  pattern: string;
-  reason: string;
-  flags?: string;
-  allow?: string[];
-}
 
 interface ForbiddenRenderings {
   resources: Record<"es" | "pt-br", ForbiddenRule[]>;
@@ -45,17 +39,10 @@ function stringValues(value: unknown): string[] {
 }
 
 function violations(texts: string[], ruleSet: ForbiddenRule[]): string[] {
-  const found: string[] = [];
-  for (const rule of ruleSet) {
-    const pattern = new RegExp(rule.pattern, rule.flags ?? "");
-    const allowed = (rule.allow ?? []).map((source) => new RegExp(source));
-    for (const text of texts) {
-      if (!pattern.test(text)) continue;
-      if (allowed.some((allow) => allow.test(text))) continue;
-      found.push(`${rule.reason}: "${text.slice(0, 90)}"`);
-    }
-  }
-  return found;
+  return ruleSet.flatMap((rule) => {
+    const breaks = forbiddenRuleMatcher(rule);
+    return texts.filter(breaks).map((text) => `${rule.reason}: "${text.slice(0, 90)}"`);
+  });
 }
 
 const languageOf = (path: string): "es" | "pt-br" | null => {

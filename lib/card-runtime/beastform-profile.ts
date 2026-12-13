@@ -1,3 +1,4 @@
+import type { ResourceLanguage } from "@/lib/resource-types";
 import { resolveBeastformSelection } from "@/lib/beastform-catalog";
 import type { ResolvedBeastform } from "@/lib/beastform-types";
 import type { CardDefinition } from "@/lib/card-types/catalog";
@@ -44,12 +45,14 @@ export function isBeastformSourceCard(
 export function getActiveBeastform(
   cards: readonly CharacterCardInstance[],
   character: PlayerCharacterSheet,
+  language: ResourceLanguage = "en",
 ): ResolvedBeastform | undefined {
   const state = druidCard(cards)?.states[BEASTFORM_STATE_KEY];
   if (state?.kind !== "beastform" || !state.selection) return undefined;
   return resolveBeastformSelection(
     state.selection,
     characterTier(resolvePlayerCharacterStats(character).level.value),
+    language,
   );
 }
 

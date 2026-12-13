@@ -24,7 +24,7 @@ import {
 import { clampScars } from "@/lib/player-scars";
 import type { PlayerConditionKey } from "@/lib/player-conditions";
 import { cardActionErrorText } from "@/lib/card-ui";
-import { t } from "@/lib/i18n-core";
+import { resourceLanguage, t } from "@/lib/i18n-core";
 import {
   ActionModule,
   TraitsModule,
@@ -136,7 +136,7 @@ export function PlayerCharacterSheet({
       item.equippedSlot === "primary" || item.equippedSlot === "secondary",
   );
   const activeBeastform =
-    cards.length > 0 ? getActiveBeastform(cards, currentCharacter) : undefined;
+    cards.length > 0 ? getActiveBeastform(cards, currentCharacter, resourceLanguage(language)) : undefined;
 
   const updateEquipment = (
     update: (current: PlayerEquipmentItem[]) => PlayerEquipmentItem[],

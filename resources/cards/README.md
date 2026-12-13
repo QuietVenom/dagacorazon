@@ -108,9 +108,33 @@ siendo reglas contextuales seleccionadas por el jugador.
 
 ## Idiomas
 
-El SRD disponible es inglés. `getCard`, `getCards` y `getCardContent` aceptan
-`en`, `es` o `pt-br`, pero actualmente resuelven el contenido a `en`. IDs,
-enums, traits, stats y demás claves mecánicas siempre permanecen en inglés.
+`getCard`, `getCards` y `getCardContent` aceptan `en`, `es` o `pt-br` y
+devuelven la carta en ese idioma cuando está traducida; si no, la carta completa
+en inglés. `contentLanguage` dice qué idioma se sirvió. Lo mismo hace
+`getBeastformContent` por forma. Una carta nunca se sirve a medias; la única
+excepción es `guide`, que puede faltar en una carta traducida y entonces se
+sirve la guía en inglés. IDs, enums, traits, stats y demás claves mecánicas
+siempre permanecen en inglés.
+
+- `content/en/`: lo escribe `pnpm cards:generate`. No se edita a mano.
+- `content/es/` y `content/pt-br/`: un documento por familia, igual que `en/`,
+  escritos por el programa de traducción. Contienen solo texto, unido por ID de
+  carta y de rasgo; el generador nunca los toca. Una carta que falta se sirve
+  en inglés.
+- `content/translation-status.json`: las familias declaradas completas por
+  idioma (cartas y guías aparte) y las diferencias de paridad aceptadas, cada
+  una con su razón.
+- `content/translation-sources.json`: sello del texto inglés del que salió cada
+  traducción. `pnpm cards:i18n:stamp` lo reescribe después de traducir o de
+  revisar una traducción contra un texto inglés que cambió.
+
+Un documento traducido se valida al cargar el catálogo
+(`lib/card-content-localization.ts`): idioma de su carpeta, IDs conocidos,
+ninguna carta sin un rasgo, una descripción o un detalle que la inglesa tenga,
+ningún texto vacío y ningún campo que no sea texto del documento inglés. Los
+chequeos de `lib/card-translation-checks.test.ts` corren con `pnpm test`:
+cobertura de las familias declaradas completas, fuente obsoleta, paridad de
+números, dados y marcadores, y el registro de traducciones prohibidas.
 
 ## Runtime disponible
 

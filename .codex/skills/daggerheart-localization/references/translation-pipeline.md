@@ -27,7 +27,7 @@ A batch is one family file or at most ~1,500 English source words, whichever is 
 4. Orchestrator applies clear fixes; for a real disagreement, **one arbitration round**: the item goes back to translator and validator with each other's argument. Still unresolved → D3.
 5. **Portuguese translator**, with the validated Spanish as reference.
 6. **Portuguese validator**, against English and the validated Spanish → findings; same fix and arbitration steps.
-7. **Deterministic checks** (scripts): ID parity, numbers and dice parity, placeholders, glossary conformance, false-friends register, coverage.
+7. **Deterministic checks**: write the content files, run `pnpm cards:i18n:stamp`, then `pnpm test`. The catalog rejects a malformed document when it loads (unknown IDs, a missing feature, empty text, a field that is not text). `lib/card-translation-checks.test.ts` checks coverage, stale sources, parity of numbers, dice, and placeholders, and the forbidden renderings register. A parity difference that is correct (a number written as a word) is recorded in `resources/cards/content/translation-status.json` with its reason; never edit the check to pass.
 8. Orchestrator records D2 decisions in the glossary or the register, writes the content files, and writes the batch's **decisions document**.
 9. Next batch starts. Answers are applied when they arrive.
 
@@ -97,7 +97,7 @@ A batch closes with zero blockers and zero majors in both languages.
 
 ## 3. Close the stage
 - [ ] 3.1 Apply the owner's answers (Spanish, then Portuguese); record them; delete the decisions documents
-- [ ] 3.2 Mark the family complete in the coverage test
+- [ ] 3.2 Add the family to `complete` for both languages in `resources/cards/content/translation-status.json` (`guidesComplete` for the guides stage)
 - [ ] 3.3 Run lint, types, tests, build
 - [ ] 3.4 View the translated cards in the app in `es` and `pt`
 - [ ] 3.5 Validate the change and tick the stage in the parent change

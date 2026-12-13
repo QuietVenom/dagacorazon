@@ -42,7 +42,7 @@ import {
   isCardPresentedAsOwnedFeature,
 } from "@/lib/card-runtime";
 import { EMPTY_MODE_OPTION } from "@/lib/card-switches";
-import { t } from "@/lib/i18n-core";
+import { resourceLanguage, t } from "@/lib/i18n-core";
 
 const NO_EXTRA: ReadonlySet<string> = new Set();
 
@@ -205,7 +205,7 @@ export function CharacterCardsWorkspace({
 
   const beastformButtonClass =
     "min-h-9 rounded-lg border border-gold-dim px-2.5 text-sm pointer-coarse:min-h-11 text-gold-bright hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright";
-  const activeForm = beastform ? getActiveBeastform(cards, character) : undefined;
+  const activeForm = beastform ? getActiveBeastform(cards, character, resourceLanguage(language)) : undefined;
   const usedFormActions = activeForm
     ? (getBeastformState(cards)?.selection?.usedActionIds ?? [])
     : [];

@@ -236,14 +236,14 @@ describe("Daggerheart card catalog", () => {
     }
   });
 
-  it("resolves Spanish and Portuguese requests to canonical English content", () => {
-    expect(resolveCardContentLanguage("en")).toBe("en");
-    expect(resolveCardContentLanguage("es")).toBe("en");
-    expect(resolveCardContentLanguage("pt-br")).toBe("en");
-
-    const spanish = getCard("domain.arcana.rune-ward", "es");
-    expect(spanish?.contentLanguage).toBe("en");
-    expect(spanish?.content.name).toBe("Rune Ward");
+  it("serves a card in the language it reports", () => {
+    const id = "domain.arcana.rune-ward";
+    expect(resolveCardContentLanguage("en", id)).toBe("en");
+    for (const language of ["es", "pt-br"] as const) {
+      const card = getCard(id, language);
+      expect(card?.contentLanguage).toBe(resolveCardContentLanguage(language, id));
+      if (card?.contentLanguage === "en") expect(card.content.name).toBe("Rune Ward");
+    }
   });
 
   it("filters without exposing cards from unrelated families", () => {

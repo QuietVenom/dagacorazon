@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Language } from "@/lib/i18n-core";
+import { resourceLanguage, type Language } from "@/lib/i18n-core";
 import { t } from "@/lib/i18n-core";
 import {
   characterTier,
@@ -99,7 +99,8 @@ export function BeastformControl({
   const [evolutionTrait, setEvolutionTrait] = useState<PlayerTraitKey>(
     evolution && isTraitKey(evolution.trait) ? evolution.trait : TRAIT_KEYS[0],
   );
-  const active = getActiveBeastform(cards, character);
+  const contentLanguage = resourceLanguage(language);
+  const active = getActiveBeastform(cards, character, contentLanguage);
   const beastformState = getBeastformState(cards);
   const usedActionIds = beastformState?.selection?.usedActionIds ?? [];
   const favorites = beastformState?.favorites ?? [];
@@ -121,7 +122,7 @@ export function BeastformControl({
   );
   const selectedSources = sourceDefinitionIds.flatMap((id) => {
     const source = getBeastformDefinition(id);
-    const content = getBeastformContent(id);
+    const content = getBeastformContent(id, contentLanguage);
     return source && content ? [{ source, content }] : [];
   });
   const advantageOptions = selectedSources.flatMap(({ source, content }) =>
@@ -147,7 +148,7 @@ export function BeastformControl({
   };
   let preview;
   try {
-    preview = resolveBeastformSelection(selection, tier);
+    preview = resolveBeastformSelection(selection, tier, contentLanguage);
   } catch {
     preview = undefined;
   }
@@ -358,7 +359,7 @@ export function BeastformControl({
             >
               {eligible.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {getBeastformContent(item.id)?.name ?? item.id} · Tier{" "}
+                  {getBeastformContent(item.id, contentLanguage)?.name ?? item.id} · Tier{" "}
                   {item.tier}
                 </option>
               ))}
@@ -397,7 +398,7 @@ export function BeastformControl({
                         setFeatureIds([]);
                       }}
                     />
-                    {getBeastformContent(source.id)?.name}
+                    {getBeastformContent(source.id, contentLanguage)?.name}
                   </label>
                 ))}
               </div>
@@ -559,7 +560,7 @@ function BeastformDescription({
   definition: BeastformDefinition;
   resolved?: ResolvedBeastform;
 }) {
-  const content: BeastformContent | undefined = getBeastformContent(definition.id);
+  const content: BeastformContent | undefined = getBeastformContent(definition.id, resourceLanguage(language));
   if (!content) return null;
   const profile =
     resolved ??

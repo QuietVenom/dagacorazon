@@ -1,6 +1,15 @@
 import { hasOnlyKeys } from "@/lib/exact-keys";
 import definitionsDocument from "@/resources/cards/definitions/beastforms.json";
 import contentDocument from "@/resources/cards/content/en/beastforms.json";
+import contentDocumentEs from "@/resources/cards/content/es/beastforms.json";
+import contentDocumentPtBr from "@/resources/cards/content/pt-br/beastforms.json";
+import {
+  assertNoTranslationErrors,
+  servedBeastformContent,
+  translatedBeastformDocumentErrors,
+  type TranslatedLanguage,
+} from "@/lib/card-content-localization";
+import type { ResourceLanguage } from "@/lib/resource-types";
 import {
   BEASTFORM_FAVORITE_LIMIT,
   BEASTFORM_FAVORITE_NAME_LENGTH,
@@ -21,14 +30,41 @@ const contents = (contentDocument as BeastformContentDocument).beastforms;
 const definitionById = new Map(definitions.map((value) => [value.id, value]));
 const contentById = new Map(contents.map((value) => [value.id, value]));
 
+// Language versions: text only, checked against the English document before
+// any form is served. A form absent from one is served whole in English.
+const translatedDocuments: Record<TranslatedLanguage, unknown> = {
+  es: contentDocumentEs,
+  "pt-br": contentDocumentPtBr,
+};
+const translatedContentById = Object.fromEntries(
+  (Object.entries(translatedDocuments) as Array<[TranslatedLanguage, unknown]>).map(
+    ([language, document]) => {
+      assertNoTranslationErrors(
+        `resources/cards/content/${language}/beastforms.json`,
+        translatedBeastformDocumentErrors(contentDocument as BeastformContentDocument, document, language),
+      );
+      return [
+        language,
+        new Map((document as BeastformContentDocument).beastforms.map((value) => [value.id, value])),
+      ] as const;
+    },
+  ),
+) as Record<TranslatedLanguage, Map<string, BeastformContent>>;
+
 export const BEASTFORM_DEFINITIONS: readonly BeastformDefinition[] = definitions;
 
 export function getBeastformDefinition(id: string): BeastformDefinition | undefined {
   return definitionById.get(id);
 }
 
-export function getBeastformContent(id: string): BeastformContent | undefined {
-  return contentById.get(id);
+/** A form's text in a language; whole in English when it is not translated. */
+export function getBeastformContent(
+  id: string,
+  requestedLanguage: ResourceLanguage = "en",
+): BeastformContent | undefined {
+  const english = contentById.get(id);
+  if (!english || requestedLanguage === "en") return english;
+  return servedBeastformContent(english, translatedContentById[requestedLanguage].get(id));
 }
 
 export function getEligibleBeastforms(tier: BeastformTier): BeastformDefinition[] {
@@ -92,9 +128,10 @@ function validateUsedActions(
 export function resolveBeastformSelection(
   selection: BeastformSelection,
   characterTier: BeastformTier,
+  language: ResourceLanguage = "en",
 ): ResolvedBeastform {
   const definition = getBeastformDefinition(selection.definitionId);
-  const content = definition && getBeastformContent(definition.id);
+  const content = definition && getBeastformContent(definition.id, language);
   if (!definition || !content || definition.tier > characterTier) throw new Error("beastform-ineligible");
 
   if (definition.composition.kind === "standard") {
@@ -110,7 +147,7 @@ export function resolveBeastformSelection(
   const composition = definition.composition;
   const sources = selection.sourceDefinitionIds.map((id) => {
     const source = getBeastformDefinition(id);
-    const sourceContent = source && getBeastformContent(id);
+    const sourceContent = source && getBeastformContent(id, language);
     if (!source || !sourceContent || source.composition.kind !== "standard" || source.tier > composition.sourceTierMaximum) {
       throw new Error("beastform-invalid-source");
     }

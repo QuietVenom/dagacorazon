@@ -5,6 +5,7 @@
   "scripts": {
     "cards:check": "node scripts/generate-card-catalog.mjs --check",
     "cards:generate": "node scripts/generate-card-catalog.mjs",
+    "cards:i18n:stamp": "CARDS_I18N_STAMP=1 vitest run lib/card-translation-checks.test.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
