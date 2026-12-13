@@ -81,16 +81,16 @@ The canonical record SHALL be version 18, which adds a top-level `customObjects`
 - **WHEN** a character file holds one valid custom object and one with a `damage` field
 - **THEN** the valid one loads, the other does not, and the load report names it
 
-### Requirement: Version 18 records migrate to version 19 by renaming two fields
-The canonical record SHALL be version 19. A version 18 record SHALL migrate to version 19 by renaming its top-level `homebrew` object to `extraCards` and its top-level `createdBy` field to `creator`, with every other field equal. A file or a stored record of any earlier supported version SHALL reach version 19 through the same chain, so a file exported before this version loads without the player doing anything.
+### Requirement: Version 18 records migrate to version 19 by renaming the creator field
+The canonical record SHALL be version 19, in which the section for extra cards is `extraCards` and the field for who made the record is `creator`. A version 18 record SHALL migrate to version 19 by renaming its top-level `createdBy` field to `creator`, with every other field equal. A version 14 record SHALL gain an empty `extraCards` section when it is upgraded. No upgrade step SHALL read the name that section had in versions 15 to 18: that word is kept for content the table writes, so a stored record that still carries it SHALL be invalid, and a file that carries it SHALL load with that section listed in the loading report as an unknown field and its cards offered through "Keep as extra".
 
 #### Scenario: Migrate a version 18 record
-- **WHEN** a version 18 record with `createdBy: null` and one entry in `homebrew.vault` is read
-- **THEN** it becomes version 19 with `creator: null` and that entry in `extraCards.vault`, it has no `createdBy` or `homebrew` field, and every other field is equal
+- **WHEN** a version 18 record with `createdBy: null` and an `extraCards` section is read
+- **THEN** it becomes version 19 with `creator: null`, it has no `createdBy` field, and every other field is equal
 
-#### Scenario: Load a file exported at version 15
-- **WHEN** a character file exported at version 15 with two `homebrew.vault` entries is loaded
-- **THEN** the loaded character has both cards as extra cards
+#### Scenario: Load a file that carries the old section name
+- **WHEN** a character file of version 15 whose extra cards are under the old section name is loaded
+- **THEN** the loading report lists that section as an unknown field and each of its cards as a card nothing vouches for, and the cards the player marks "Keep as extra" are imported as extra cards
 
 ### Requirement: Every stored or exported document names its creator
 Every JSON document the application stores or exports SHALL carry a `creator` field at its root: a player character record, a character file, a Workshop resource and its file, a Canvas session and its file, and a backup. `creator` SHALL be the user's UUID once accounts exist and SHALL be `null` until then. A document that lacks the field SHALL be read as having no creator and SHALL gain `creator: null` the next time it is written; its absence SHALL NOT be an error and SHALL NOT be reported to the player. A value that is neither `null` nor a UUID SHALL be read as no creator when a document is loaded from a file. Editing or re-exporting a document SHALL keep the creator it has. A custom object inside a character is not a document and SHALL NOT gain the field.

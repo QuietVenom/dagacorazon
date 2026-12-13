@@ -255,11 +255,11 @@ export function upgradePlayerCharacterRecordV13(value: unknown): unknown {
 }
 
 /**
- * Version 15 adds the `homebrew` section, empty. Nothing else changes.
+ * Version 15 adds the section for extra cards, empty. Nothing else changes.
  */
 export function upgradePlayerCharacterRecordV14(value: unknown): unknown {
   if (!isRecord(value) || value.schemaVersion !== 14) return value;
-  return { ...structuredClone(value), schemaVersion: 15, homebrew: { vault: [] } };
+  return { ...structuredClone(value), schemaVersion: 15, extraCards: { vault: [] } };
 }
 
 /**
@@ -352,20 +352,17 @@ export function upgradePlayerCharacterRecordV17(value: unknown): unknown {
 }
 
 /**
- * Version 19 renames two root fields and changes nothing else. `homebrew`
- * becomes `extraCards`: the cards it lists are official ones added by hand,
- * and "homebrew" is kept for content the table writes. `createdBy` becomes
- * `creator`, the name every stored document uses for who made it.
+ * Version 19 renames `createdBy` to `creator`, the name every stored document
+ * uses for who made it, and changes nothing else.
+ *
+ * The section for extra cards had another name in versions 15 to 18. No step
+ * reads that name, an owner decision: the word is kept for content the table
+ * writes, and a record that still carries it is not converted.
  */
 export function upgradePlayerCharacterRecordV18(value: unknown): unknown {
   if (!isRecord(value) || value.schemaVersion !== 18) return value;
-  const { homebrew, createdBy, ...rest } = structuredClone(value);
-  return {
-    ...rest,
-    schemaVersion: 19,
-    creator: readCreator(createdBy),
-    ...(homebrew === undefined ? {} : { extraCards: homebrew }),
-  };
+  const { createdBy, ...rest } = structuredClone(value);
+  return { ...rest, schemaVersion: 19, creator: readCreator(createdBy) };
 }
 
 function upgradeRecordSchema(

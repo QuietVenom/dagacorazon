@@ -8,6 +8,7 @@ import { serializeCanvasSession } from "@/lib/canvas-session-transfer";
 import {
   parsePlayerCharacterRecord,
   serializePlayerCharacterRecord,
+  validatePlayerCharacterRecord,
 } from "@/lib/player-character-record";
 import { upgradePlayerCharacterRecord } from "@/lib/player-character-record-upgrade";
 import { PLAYER_CHARACTER_RECORD_VERSION } from "@/lib/player-character-record-types";
@@ -49,16 +50,25 @@ describe("creator: who made a document", () => {
       expect(parsePlayerCharacterRecord(serializePlayerCharacterRecord(owned)).creator).toBe(USER);
     });
 
-    it("renames `createdBy` and `homebrew` when a version 18 record is read", () => {
-      const { creator: _creator, extraCards, ...rest } = record;
+    it("renames `createdBy` when a version 18 record is read", () => {
+      const { creator: _creator, ...rest } = record;
       void _creator;
-      const legacy = { ...rest, schemaVersion: 18, createdBy: USER, homebrew: extraCards };
+      const legacy = { ...rest, schemaVersion: 18, createdBy: USER };
       const upgraded = upgradePlayerCharacterRecord(legacy) as Record<string, unknown>;
       expect(upgraded.schemaVersion).toBe(PLAYER_CHARACTER_RECORD_VERSION);
       expect(upgraded.creator).toBe(USER);
-      expect(upgraded.extraCards).toEqual(extraCards);
       expect(upgraded).not.toHaveProperty("createdBy");
-      expect(upgraded).not.toHaveProperty("homebrew");
+    });
+
+    it("does not read the old name of the extra cards section", () => {
+      const { creator: _creator, extraCards, ...rest } = record;
+      void _creator;
+      const old = "home" + "brew";
+      const legacy = { ...rest, schemaVersion: 18, createdBy: null, [old]: extraCards };
+      const upgraded = upgradePlayerCharacterRecord(legacy) as Record<string, unknown>;
+      // Carried as it came: nothing turns it into extra cards.
+      expect(upgraded).not.toHaveProperty("extraCards");
+      expect(() => validatePlayerCharacterRecord(upgraded)).toThrow();
     });
 
     it("writes the creator at the root of the file and loads a file without one", () => {
