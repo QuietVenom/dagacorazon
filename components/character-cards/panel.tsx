@@ -6,7 +6,7 @@ import {
   CardActionButton,
   CardStateBox,
 } from "@/components/character-cards/card-template";
-import { HomebrewCardPicker } from "@/components/character-cards/homebrew-card-picker";
+import { ExtraCardPicker } from "@/components/character-cards/extra-card-picker";
 import { FloatingDialog } from "@/components/ui/floating-dialog";
 import { FloatingModule } from "@/components/ui/floating-module";
 import { PillGroup } from "@/components/ui/primitives";
@@ -42,7 +42,7 @@ import {
 import { EMPTY_MODE_OPTION } from "@/lib/card-switches";
 import { t } from "@/lib/i18n-core";
 
-const NO_HOMEBREW: ReadonlySet<string> = new Set();
+const NO_EXTRA: ReadonlySet<string> = new Set();
 
 export function CharacterCardsWorkspace({
   model,
@@ -51,7 +51,7 @@ export function CharacterCardsWorkspace({
   commands,
   beastform,
   rangerCompanion,
-  homebrew,
+  extraCards,
 }: CharacterCardsWorkspaceProps) {
   const { language, character, cards, resolvedCards } = model;
   const { notice, noticeKey, noticeTone, completedRoll, externalInstructions } =
@@ -63,17 +63,17 @@ export function CharacterCardsWorkspace({
   // Vault filters: kept while the player moves between tabs, never stored.
   const [vaultDomain, setVaultDomain] = useState("all");
   const [vaultLevel, setVaultLevel] = useState(0);
-  const [vaultHomebrewOnly, setVaultHomebrewOnly] = useState(false);
-  // Homebrew: the add module, and the card waiting for a removal confirmation.
-  const [homebrewPickerOpen, setHomebrewPickerOpen] = useState(false);
+  const [vaultExtraOnly, setVaultExtraOnly] = useState(false);
+  // Extra: the add module, and the card waiting for a removal confirmation.
+  const [extraPickerOpen, setExtraPickerOpen] = useState(false);
   const [vaultFiltersOpen, setVaultFiltersOpen] = useState(false);
   const vaultFiltersId = useId();
-  const [homebrewRemoval, setHomebrewRemoval] = useState<string | null>(null);
+  const [extraRemoval, setExtraRemoval] = useState<string | null>(null);
   const removalOpener = useRef<Element | null>(null);
   const removalTitleId = useId();
   const removalHelpId = useId();
-  const isHomebrew = (instanceId: string) =>
-    homebrew?.instanceIds.has(instanceId) ?? false;
+  const isExtra = (instanceId: string) =>
+    extraCards?.instanceIds.has(instanceId) ?? false;
   const entries = useMemo(
     () =>
       cards.map((instance, index) => ({
@@ -150,7 +150,7 @@ export function CharacterCardsWorkspace({
             // Free while arranging for a rest; a recall marks Stress otherwise.
             recall={restPlanning ? "free" : "stress"}
             notice={notice}
-            homebrewInstanceIds={homebrew?.instanceIds ?? NO_HOMEBREW}
+            extraInstanceIds={extraCards?.instanceIds ?? NO_EXTRA}
             className="mr-1.5 min-h-11 text-sm text-gold underline underline-offset-2 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright"
             recallReduction={recallReduction}
             onMove={(instanceId, zone, options) => {
@@ -287,26 +287,26 @@ export function CharacterCardsWorkspace({
         position={index + 1}
         total={total}
         tag={
-          isHomebrew(entry.instance.id) ? t(copy.homebrew, language) : undefined
+          isExtra(entry.instance.id) ? t(copy.extraCards, language) : undefined
         }
         extraControls={
           beastform && isBeastformSourceCard(cards, entry.instance) ? (
             beastformControls
-          ) : homebrew &&
-            isHomebrew(entry.instance.id) &&
+          ) : extraCards &&
+            isExtra(entry.instance.id) &&
             // In the Vault, or where a card that cannot be vaulted lives.
             (zone === "vault" ||
               (entry.card.family === "domain" &&
                 !entry.card.loadoutPolicy.vaultable)) ? (
             <CardActionButton
-              key="homebrew-remove"
+              key="extraCards-remove"
               aria-haspopup="dialog"
               onClick={() => {
                 removalOpener.current = document.activeElement;
-                setHomebrewRemoval(entry.instance.id);
+                setExtraRemoval(entry.instance.id);
               }}
             >
-              {t(copy.homebrewRemove, language)}
+              {t(copy.extraRemove, language)}
             </CardActionButton>
           ) : undefined
         }
@@ -328,12 +328,12 @@ export function CharacterCardsWorkspace({
     ? vaultDomain
     : "all";
   const levelFilter = vaultLevels.includes(vaultLevel) ? vaultLevel : 0;
-  // Offered only while the Vault holds a homebrew card.
-  const vaultHasHomebrew = vault.some(({ instance }) => isHomebrew(instance.id));
-  const homebrewFilter = vaultHasHomebrew && vaultHomebrewOnly;
+  // Offered only while the Vault holds a extra card.
+  const vaultHasExtra = vault.some(({ instance }) => isExtra(instance.id));
+  const extraFilter = vaultHasExtra && vaultExtraOnly;
   const shownVault = vault.filter(
     ({ card, instance }) =>
-      (!homebrewFilter || isHomebrew(instance.id)) &&
+      (!extraFilter || isExtra(instance.id)) &&
       card.family === "domain" &&
       (domainFilter === "all" || card.domain === domainFilter) &&
       (levelFilter === 0 || card.level === levelFilter),
@@ -378,17 +378,17 @@ export function CharacterCardsWorkspace({
                     ]}
                   />
                 </div>
-                {vaultHasHomebrew ? (
+                {vaultHasExtra ? (
                   <PillGroup
                     size="sm"
                     label={t(copy.vaultFilterSource, language)}
-                    value={homebrewFilter ? "homebrew" : "all"}
+                    value={extraFilter ? "extraCards" : "all"}
                     onChange={(value) =>
-                      setVaultHomebrewOnly(value === "homebrew")
+                      setVaultExtraOnly(value === "extraCards")
                     }
                     options={[
                       { value: "all", label: t(copy.vaultAll, language) },
-                      { value: "homebrew", label: t(copy.homebrew, language) },
+                      { value: "extraCards", label: t(copy.extraCards, language) },
                     ]}
                   />
                 ) : null}
@@ -400,7 +400,7 @@ export function CharacterCardsWorkspace({
     ...(levelFilter !== 0
       ? [t(copy.footerLevel, language).replace("{level}", String(levelFilter))]
       : []),
-    ...(homebrewFilter ? [t(copy.homebrew, language)] : []),
+    ...(extraFilter ? [t(copy.extraCards, language)] : []),
   ];
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2.5 max-[900px]:flex-none">
@@ -453,7 +453,7 @@ export function CharacterCardsWorkspace({
         <CardCarousel
           language={language}
           label={t(copy.trackVault, language)}
-          resetKey={`vault-${domainFilter}-${levelFilter}-${homebrewFilter}`}
+          resetKey={`vault-${domainFilter}-${levelFilter}-${extraFilter}`}
           emptyMessage={t(
             vault.length === 0 ? copy.empty : copy.vaultNoMatch,
             language,
@@ -502,20 +502,20 @@ export function CharacterCardsWorkspace({
           trailing={
             // Beside the tabs on a desktop; in this row on a phone.
             <SlotPortal slotId="sheet-tab-actions-slot">
-              {homebrew ? (
+              {extraCards ? (
                 <button
                   type="button"
                   aria-haspopup="dialog"
-                  aria-label={t(copy.homebrewAdd, language)}
-                  onClick={() => setHomebrewPickerOpen(true)}
+                  aria-label={t(copy.extraAdd, language)}
+                  onClick={() => setExtraPickerOpen(true)}
                   className="mr-1.5 min-h-11 whitespace-nowrap text-sm text-gold underline underline-offset-2 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright"
                 >
                   {/* The phone row is narrow: a short label, same name. */}
                   <span className="max-[900px]:hidden">
-                    {t(copy.homebrewAdd, language)}
+                    {t(copy.extraAdd, language)}
                   </span>
                   <span className="min-[901px]:hidden">
-                    {t(copy.homebrewAddShort, language)}
+                    {t(copy.extraAddShort, language)}
                   </span>
                 </button>
               ) : null}
@@ -550,33 +550,33 @@ export function CharacterCardsWorkspace({
         </SlotPortal>
       ) : null}
 
-      {homebrew && homebrewPickerOpen ? (
-        <HomebrewCardPicker
+      {extraCards && extraPickerOpen ? (
+        <ExtraCardPicker
           language={language}
-          ownedDefinitionIds={homebrew.ownedDefinitionIds}
-          onAdd={homebrew.add}
-          onClose={() => setHomebrewPickerOpen(false)}
+          ownedDefinitionIds={extraCards.ownedDefinitionIds}
+          onAdd={extraCards.add}
+          onClose={() => setExtraPickerOpen(false)}
         />
       ) : null}
 
-      {homebrew && homebrewRemoval ? (
-        <HomebrewRemovalDialog
+      {extraCards && extraRemoval ? (
+        <ExtraRemovalDialog
           titleId={removalTitleId}
           helpId={removalHelpId}
-          title={t(copy.homebrewRemoveTitle, language).replace(
+          title={t(copy.extraRemoveTitle, language).replace(
             "{name}",
-            entries.find(({ instance }) => instance.id === homebrewRemoval)
+            entries.find(({ instance }) => instance.id === extraRemoval)
               ?.card.content.name ?? "",
           )}
-          help={t(copy.homebrewRemoveHelp, language)}
-          confirmLabel={t(copy.homebrewRemoveConfirm, language)}
-          cancelLabel={t(copy.homebrewCancel, language)}
+          help={t(copy.extraRemoveHelp, language)}
+          confirmLabel={t(copy.extraRemoveConfirm, language)}
+          cancelLabel={t(copy.extraCancel, language)}
           onConfirm={() => {
-            homebrew.remove(homebrewRemoval);
-            setHomebrewRemoval(null);
+            extraCards.remove(extraRemoval);
+            setExtraRemoval(null);
           }}
           onCancel={() => {
-            setHomebrewRemoval(null);
+            setExtraRemoval(null);
             const opener = removalOpener.current;
             if (opener instanceof HTMLElement && opener.isConnected) {
               opener.focus();
@@ -605,8 +605,8 @@ export function CharacterCardsWorkspace({
   );
 }
 
-/** Asks before a homebrew card and its state are deleted. */
-function HomebrewRemovalDialog({
+/** Asks before a extra card and its state are deleted. */
+function ExtraRemovalDialog({
   titleId,
   helpId,
   title,

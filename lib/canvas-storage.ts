@@ -1,3 +1,4 @@
+import type { Creator } from "@/lib/creator";
 import type { CanvasElement } from "@/lib/types";
 
 /** Legacy single-canvas key. Existing data is moved to the first session. */
@@ -15,6 +16,11 @@ export interface CanvasSessionSummary {
   name: string;
   createdAt: string;
   updatedAt: string;
+  /**
+   * Who made the session; see `lib/creator.ts`. A session saved before the
+   * field existed gains it the next time it is written.
+   */
+  creator?: Creator;
 }
 
 export interface CanvasSessionState {

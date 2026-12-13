@@ -116,8 +116,8 @@ export interface RangerCompanionPanelContract {
 }
 
 /** Domain Cards the player adds outside the build rules, from the Vault. */
-export interface HomebrewCardsContract {
-  /** Instances that are homebrew. */
+export interface ExtraCardsContract {
+  /** Instances that are extra. */
   instanceIds: ReadonlySet<string>;
   /** Definitions the character owns, hidden Levels included. */
   ownedDefinitionIds: ReadonlySet<string>;
@@ -132,5 +132,5 @@ export interface CharacterCardsWorkspaceProps {
   commands: CharacterCardsCommands;
   beastform?: BeastformPanelContract;
   rangerCompanion?: RangerCompanionPanelContract;
-  homebrew?: HomebrewCardsContract;
+  extraCards?: ExtraCardsContract;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { NO_CREATOR, readCreator, type Creator } from "@/lib/creator";
 import {
   blobToDataUrl,
   dataUrlToBlob,
@@ -27,6 +28,8 @@ type RecordValue = Record<string, unknown>;
 export interface CanvasSessionExport {
   format: typeof FORMAT;
   version: typeof VERSION;
+  /** Who made the session; see `lib/creator.ts`. */
+  creator: Creator;
   exportedAt: string;
   session: {
     name: string;
@@ -71,6 +74,7 @@ function normalizeElement(value: unknown): CanvasElement {
 export async function serializeCanvasSession(
   name: string,
   elements: CanvasElement[],
+  creator: Creator = NO_CREATOR,
 ): Promise<CanvasSessionExport> {
   const portableElements = await Promise.all(
     elements.map(async (element) => {
@@ -91,6 +95,7 @@ export async function serializeCanvasSession(
   return {
     format: FORMAT,
     version: VERSION,
+    creator,
     exportedAt: new Date().toISOString(),
     session: { name, elements: portableElements },
   };
@@ -98,7 +103,7 @@ export async function serializeCanvasSession(
 
 export async function deserializeCanvasSession(
   source: string,
-): Promise<{ name: string; elements: CanvasElement[] }> {
+): Promise<{ name: string; elements: CanvasElement[]; creator: Creator }> {
   let parsed: unknown;
   try {
     parsed = JSON.parse(source);
@@ -145,6 +150,8 @@ export async function deserializeCanvasSession(
           ? rawName.trim()
           : "Sesión importada",
       elements: importedElements,
+      // A file written before the field existed names no creator.
+      creator: readCreator(parsed.creator),
     };
   } catch (error) {
     await Promise.allSettled(

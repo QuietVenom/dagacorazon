@@ -11,7 +11,7 @@ import { createTestPlayerCharacter } from "@/lib/test-support/player-character-b
 
 /**
  * Rules that used to be a branch by card name and are now read from what the
- * card declares, so a new or homebrew card gets them by declaring the same.
+ * card declares, so a new or extra card gets them by declaring the same.
  */
 describe("card rules read from declarations", () => {
   const character = createTestPlayerCharacter();

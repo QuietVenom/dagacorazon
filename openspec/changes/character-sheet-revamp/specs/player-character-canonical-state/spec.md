@@ -80,3 +80,34 @@ The canonical record SHALL be version 18, which adds a top-level `customObjects`
 #### Scenario: Loaded file with an extra field
 - **WHEN** a character file holds one valid custom object and one with a `damage` field
 - **THEN** the valid one loads, the other does not, and the load report names it
+
+### Requirement: Version 18 records migrate to version 19 by renaming two fields
+The canonical record SHALL be version 19. A version 18 record SHALL migrate to version 19 by renaming its top-level `homebrew` object to `extraCards` and its top-level `createdBy` field to `creator`, with every other field equal. A file or a stored record of any earlier supported version SHALL reach version 19 through the same chain, so a file exported before this version loads without the player doing anything.
+
+#### Scenario: Migrate a version 18 record
+- **WHEN** a version 18 record with `createdBy: null` and one entry in `homebrew.vault` is read
+- **THEN** it becomes version 19 with `creator: null` and that entry in `extraCards.vault`, it has no `createdBy` or `homebrew` field, and every other field is equal
+
+#### Scenario: Load a file exported at version 15
+- **WHEN** a character file exported at version 15 with two `homebrew.vault` entries is loaded
+- **THEN** the loaded character has both cards as extra cards
+
+### Requirement: Every stored or exported document names its creator
+Every JSON document the application stores or exports SHALL carry a `creator` field at its root: a player character record, a character file, a Workshop resource and its file, a Canvas session and its file, and a backup. `creator` SHALL be the user's UUID once accounts exist and SHALL be `null` until then. A document that lacks the field SHALL be read as having no creator and SHALL gain `creator: null` the next time it is written; its absence SHALL NOT be an error and SHALL NOT be reported to the player. A value that is neither `null` nor a UUID SHALL be read as no creator when a document is loaded from a file. Editing or re-exporting a document SHALL keep the creator it has. A custom object inside a character is not a document and SHALL NOT gain the field.
+
+#### Scenario: Export a resource made before the field existed
+- **WHEN** an adversary saved before this requirement is exported
+- **THEN** its file has `"creator": null` at the root
+
+#### Scenario: Load a file without the field
+- **WHEN** a character file, a resource file, or a Canvas session file with no `creator` is loaded
+- **THEN** it loads as before and the loaded document has `creator: null`, with nothing about it in the loading report
+
+#### Scenario: Keep a creator through an edit
+- **WHEN** a resource whose `creator` is a user UUID is edited and saved
+- **THEN** its `creator` is unchanged
+
+#### Scenario: Reject a creator that is not a user ID in a stored record
+- **WHEN** a stored character record's `creator` is a string that is not a UUID
+- **THEN** the record is invalid
+

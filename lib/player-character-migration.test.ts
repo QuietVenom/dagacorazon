@@ -18,7 +18,7 @@ function versionThreeRecord(id: string = "legacy-reference") {
   const record = createTestPlayerCharacterRecord();
   return Object.fromEntries(
     Object.entries({ ...record, schemaVersion: 3, id }).filter(
-      ([key]) => key !== "createdBy",
+      ([key]) => key !== "creator",
     ),
   );
 }
@@ -89,9 +89,9 @@ describe("PlayerCharacterRecord version 7 migration", () => {
 
     expect(result.migrated).toBe(true);
     expect(result.record).toMatchObject({
-      schemaVersion: 18,
+      schemaVersion: 19,
       id: generatedId,
-      createdBy: null,
+      creator: null,
       creation: legacy.creation,
       progression: legacy.progression,
       marked: legacy.marked,
@@ -109,7 +109,7 @@ describe("PlayerCharacterRecord version 7 migration", () => {
 
     expect(migrated.id).toBe(record.id);
     expect(imported).toEqual(migrated);
-    expect(imported.createdBy).toBeNull();
+    expect(imported.creator).toBeNull();
   });
 
   it("preserves ordinary version-4 ancestry and every existing instance ID", () => {
@@ -118,7 +118,7 @@ describe("PlayerCharacterRecord version 7 migration", () => {
 
     const migrated = migratePlayerCharacterRecord(legacy).record;
 
-    expect(migrated.schemaVersion).toBe(18);
+    expect(migrated.schemaVersion).toBe(19);
     expect(migrated.creation.ancestry).toEqual(legacy.creation.ancestry);
     expect(migrated.cards.map((card) => card.id)).toEqual(originalCardIds);
   });
@@ -126,7 +126,7 @@ describe("PlayerCharacterRecord version 7 migration", () => {
   it("preserves version-5 choices while assigning the ledger Level's source Tier", () => {
     const migrated = migratePlayerCharacterRecord(versionFiveRecord()).record;
 
-    expect(migrated.schemaVersion).toBe(18);
+    expect(migrated.schemaVersion).toBe(19);
     expect(migrated.progression.levels[3].advancements[0]).toEqual({
       kind: "proficiency",
       sourceTier: 3,

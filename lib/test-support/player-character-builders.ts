@@ -219,7 +219,7 @@ export function createTestPlayerCharacterRecord(
   return {
     schemaVersion: PLAYER_CHARACTER_RECORD_VERSION,
     id: "019fb0de-6b69-7215-a0c6-906cc1adec33",
-    createdBy: null,
+    creator: null,
     level,
     identity: {
       name: "Aster Vale",
@@ -306,7 +306,7 @@ export function createTestPlayerCharacterRecord(
       { id: "old-magic", name: "Keeper of Old Magic", modifier: 2 },
     ],
     companion: null,
-    homebrew: { vault: [] },
+    extraCards: { vault: [] },
   };
 }
 

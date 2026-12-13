@@ -14,12 +14,12 @@ import {
   setCharacterLevel,
 } from "@/lib/player-character-builder";
 import {
-  HomebrewCardError,
-  addHomebrewDomainCard,
-  hasHomebrew,
-  homebrewCardInstanceIds,
-  removeHomebrewDomainCard,
-} from "@/lib/player-character-homebrew";
+  ExtraCardError,
+  addExtraDomainCard,
+  hasExtraCards,
+  extraCardInstanceIds,
+  removeExtraDomainCard,
+} from "@/lib/player-character-extra-cards";
 import { migratePlayerCharacterRecord } from "@/lib/player-character-migration";
 import {
   parsePlayerCharacterRecord,
@@ -46,7 +46,7 @@ const code = (run: () => unknown) => {
   try {
     run();
   } catch (error) {
-    return error instanceof HomebrewCardError ? error.code : String(error);
+    return error instanceof ExtraCardError ? error.code : String(error);
   }
   return "no-error";
 };
@@ -54,11 +54,11 @@ const code = (run: () => unknown) => {
 const cardOf = (record: PlayerCharacterRecord, definitionId: string) =>
   record.cards.find((card) => card.definitionId === definitionId);
 
-describe("homebrew section of the record", () => {
+describe("extra section of the record", () => {
   it("starts empty and migrates a version 14 record by adding it only", () => {
     const current = createTestPlayerCharacterRecord();
-    const { homebrew, ...rest } = current;
-    expect(homebrew).toEqual({ vault: [] });
+    const { extraCards, ...rest } = current;
+    expect(extraCards).toEqual({ vault: [] });
 
     const migrated = migratePlayerCharacterRecord({ ...rest, schemaVersion: 14 });
     expect(migrated.migrated).toBe(true);
@@ -66,15 +66,15 @@ describe("homebrew section of the record", () => {
   });
 
   it("rejects an entry that names another card, a claimed card, or an extra key", () => {
-    const { record } = addHomebrewDomainCard(
+    const { record } = addExtraDomainCard(
       createTestPlayerCharacterRecord(),
       BOOK_OF_AVA,
     );
-    const [entry] = record.homebrew.vault;
-    const invalid = (homebrew: unknown) =>
+    const [entry] = record.extraCards.vault;
+    const invalid = (extraCards: unknown) =>
       expect(() =>
-        validatePlayerCharacterRecord({ ...record, homebrew } as never),
-      ).toThrow(/homebrew/);
+        validatePlayerCharacterRecord({ ...record, extraCards } as never),
+      ).toThrow(/extraCards/);
 
     invalid({ vault: [{ ...entry, definitionId: ARCANE_REFLECTION }] });
     invalid({ vault: [entry, entry] });
@@ -89,37 +89,37 @@ describe("homebrew section of the record", () => {
     expect(() =>
       validatePlayerCharacterRecord({
         ...leveled,
-        homebrew: {
+        extraCards: {
           vault: [
             { definitionId: claimed.definitionId, cardInstanceId: claimed.id },
           ],
         },
       }),
-    ).toThrow(/homebrew/);
+    ).toThrow(/extraCards/);
   });
 });
 
-describe("adding a homebrew Domain Card", () => {
+describe("adding a extra Domain Card", () => {
   it("adds a card of any Domain and Level to the Vault without touching the build", () => {
     const before = createTestPlayerCharacterRecord();
-    const { record, instanceId } = addHomebrewDomainCard(before, ARCANE_REFLECTION);
+    const { record, instanceId } = addExtraDomainCard(before, ARCANE_REFLECTION);
     const card = cardOf(record, ARCANE_REFLECTION)!;
 
     expect(card.id).toBe(instanceId);
     expect(card.location).toEqual({ kind: "domain", zone: "vault" });
-    expect(record.homebrew.vault).toEqual([
+    expect(record.extraCards.vault).toEqual([
       { definitionId: ARCANE_REFLECTION, cardInstanceId: instanceId },
     ]);
-    expect(homebrewCardInstanceIds(record)).toEqual(new Set([instanceId]));
-    expect(hasHomebrew(record)).toBe(true);
-    expect(hasHomebrew(before)).toBe(false);
-    expect({ ...record, cards: before.cards, homebrew: before.homebrew }).toEqual(
+    expect(extraCardInstanceIds(record)).toEqual(new Set([instanceId]));
+    expect(hasExtraCards(record)).toBe(true);
+    expect(hasExtraCards(before)).toBe(false);
+    expect({ ...record, cards: before.cards, extraCards: before.extraCards }).toEqual(
       before,
     );
   });
 
   it("puts a card that cannot be vaulted in the Loadout", () => {
-    const { record } = addHomebrewDomainCard(
+    const { record } = addExtraDomainCard(
       createTestPlayerCharacterRecord(),
       "domain.grace.notorious",
     );
@@ -131,17 +131,17 @@ describe("adding a homebrew Domain Card", () => {
 
   it("refuses an unknown card, a card of another family, and a card already owned", () => {
     const record = createTestPlayerCharacterRecord();
-    expect(code(() => addHomebrewDomainCard(record, "domain.none.nothing"))).toBe(
+    expect(code(() => addExtraDomainCard(record, "domain.none.nothing"))).toBe(
       "card-not-found",
     );
-    expect(code(() => addHomebrewDomainCard(record, "class.bard"))).toBe(
+    expect(code(() => addExtraDomainCard(record, "class.bard"))).toBe(
       "not-a-domain-card",
     );
     expect(
-      code(() => addHomebrewDomainCard(record, "domain.arcana.rune-ward")),
+      code(() => addExtraDomainCard(record, "domain.arcana.rune-ward")),
     ).toBe("card-already-owned");
-    const once = addHomebrewDomainCard(record, BOOK_OF_AVA).record;
-    expect(code(() => addHomebrewDomainCard(once, BOOK_OF_AVA))).toBe(
+    const once = addExtraDomainCard(record, BOOK_OF_AVA).record;
+    expect(code(() => addExtraDomainCard(once, BOOK_OF_AVA))).toBe(
       "card-already-owned",
     );
   });
@@ -154,22 +154,22 @@ describe("adding a homebrew Domain Card", () => {
     const lowered = setCharacterLevel(leveled, 1);
     expect(cardOf(lowered, "domain.arcana.cinder-grasp")).toBeUndefined();
     expect(
-      code(() => addHomebrewDomainCard(lowered, "domain.arcana.cinder-grasp")),
+      code(() => addExtraDomainCard(lowered, "domain.arcana.cinder-grasp")),
     ).toBe("card-already-owned");
   });
 });
 
-describe("a homebrew card and the build", () => {
+describe("a extra card and the build", () => {
   it("leaves the assessment unchanged", () => {
     const before = createTestPlayerCharacterRecord();
-    const { record } = addHomebrewDomainCard(before, ARCANE_REFLECTION);
+    const { record } = addExtraDomainCard(before, ARCANE_REFLECTION);
     expect(assessPlayerCharacter(record, context)).toEqual(
       assessPlayerCharacter(before, context),
     );
   });
 
   it("survives a build edit and a Level lowered and raised", () => {
-    const { record, instanceId } = addHomebrewDomainCard(
+    const { record, instanceId } = addExtraDomainCard(
       setCharacterLevel(createTestPlayerCharacterRecord(), 3),
       BOOK_OF_AVA,
     );
@@ -181,7 +181,7 @@ describe("a homebrew card and the build", () => {
     const raised = setCharacterLevel(lowered, 3);
 
     for (const step of [edited, lowered, raised]) {
-      expect(step.homebrew.vault).toEqual(record.homebrew.vault);
+      expect(step.extraCards.vault).toEqual(record.extraCards.vault);
       expect(step.cards.find((card) => card.id === instanceId)).toEqual(
         record.cards.find((card) => card.id === instanceId),
       );
@@ -189,7 +189,7 @@ describe("a homebrew card and the build", () => {
   });
 
   it("becomes the level-up card when picked for a rules slot, keeping place and marks", () => {
-    const added = addHomebrewDomainCard(
+    const added = addExtraDomainCard(
       setCharacterLevel(createTestPlayerCharacterRecord(), 2),
       "domain.arcana.cinder-grasp",
     );
@@ -205,7 +205,7 @@ describe("a homebrew card and the build", () => {
       definitionId: "domain.arcana.cinder-grasp",
     });
 
-    expect(picked.homebrew.vault).toEqual([]);
+    expect(picked.extraCards.vault).toEqual([]);
     expect(picked.progression.levels[0].domainCardInstanceId).toBe(
       added.instanceId,
     );
@@ -235,7 +235,7 @@ describe("a homebrew card and the build", () => {
   });
 });
 
-describe("a homebrew card in play", () => {
+describe("a extra card in play", () => {
   it("is the same instance a level-up creates, so the runtime cannot tell them apart", () => {
     const byRules = cardOf(
       selectProgressionDomainCard(
@@ -244,14 +244,14 @@ describe("a homebrew card in play", () => {
       ),
       "domain.arcana.cinder-grasp",
     )!;
-    const asHomebrew = cardOf(
-      addHomebrewDomainCard(
+    const asExtra = cardOf(
+      addExtraDomainCard(
         createTestPlayerCharacterRecord(),
         "domain.arcana.cinder-grasp",
       ).record,
       "domain.arcana.cinder-grasp",
     )!;
-    expect({ ...asHomebrew, id: byRules.id }).toEqual(byRules);
+    expect({ ...asExtra, id: byRules.id }).toEqual(byRules);
   });
 
   it("is never read by the card runtime", () => {
@@ -259,13 +259,13 @@ describe("a homebrew card in play", () => {
     const mentions = readdirSync(directory)
       .filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts"))
       .filter((file) =>
-        /homebrew/i.test(readFileSync(join(directory, file), "utf8")),
+        /extraCards/i.test(readFileSync(join(directory, file), "utf8")),
       );
     expect(mentions).toEqual([]);
   });
 
   it("is recalled for its Recall Cost and held to the Loadout limit", () => {
-    const { record, instanceId } = addHomebrewDomainCard(
+    const { record, instanceId } = addExtraDomainCard(
       createTestPlayerCharacterRecord(),
       "domain.arcana.cinder-grasp",
     );
@@ -280,7 +280,7 @@ describe("a homebrew card in play", () => {
       recalled.cards.find((card) => card.id === instanceId)!.location,
     ).toEqual({ kind: "domain", zone: "loadout" });
 
-    const full = addHomebrewDomainCard(
+    const full = addExtraDomainCard(
       { ...record, cards: recalled.cards },
       BOOK_OF_AVA,
     );
@@ -296,7 +296,7 @@ describe("a homebrew card in play", () => {
 });
 
 describe("a rule that counts Loadout cards of a Domain", () => {
-  it("counts homebrew cards: Splendor-Touched raises the Severe threshold with four", () => {
+  it("counts extra cards: Splendor-Touched raises the Severe threshold with four", () => {
     const splendor = [
       "domain.splendor.splendor-touched",
       "domain.splendor.bolt-beacon",
@@ -306,7 +306,7 @@ describe("a rule that counts Loadout cards of a Domain", () => {
     let record = createVouchedTestPlayerCharacterRecord();
     const ids: string[] = [];
     for (const definitionId of splendor) {
-      const added = addHomebrewDomainCard(record, definitionId);
+      const added = addExtraDomainCard(record, definitionId);
       record = added.record;
       ids.push(added.instanceId);
     }
@@ -332,9 +332,9 @@ describe("a rule that counts Loadout cards of a Domain", () => {
   });
 });
 
-describe("a permanent-Vault card added as homebrew", () => {
+describe("a permanent-Vault card added as extra", () => {
   const vitality = () => {
-    const { record, instanceId } = addHomebrewDomainCard(
+    const { record, instanceId } = addExtraDomainCard(
       createVouchedTestPlayerCharacterRecord(),
       "domain.blade.vitality",
     );
@@ -365,7 +365,7 @@ describe("a permanent-Vault card added as homebrew", () => {
     expect(withCard.severeThreshold.value).toBe(before.severeThreshold.value + 2);
     expect(withCard.maxHp.value).toBe(before.maxHp.value);
 
-    const removed = stats(removeHomebrewDomainCard(record, instanceId));
+    const removed = stats(removeExtraDomainCard(record, instanceId));
     expect(removed.maxStress.value).toBe(before.maxStress.value);
     expect(removed.majorThreshold.value).toBe(before.majorThreshold.value);
   });
@@ -392,15 +392,15 @@ describe("a permanent-Vault card added as homebrew", () => {
   });
 });
 
-describe("removing a homebrew Domain Card", () => {
+describe("removing a extra Domain Card", () => {
   it("removes the entry and the instance from the Vault", () => {
     const before = createTestPlayerCharacterRecord();
-    const { record, instanceId } = addHomebrewDomainCard(before, BOOK_OF_AVA);
-    expect(removeHomebrewDomainCard(record, instanceId)).toEqual(before);
+    const { record, instanceId } = addExtraDomainCard(before, BOOK_OF_AVA);
+    expect(removeExtraDomainCard(record, instanceId)).toEqual(before);
   });
 
-  it("refuses a card in the Loadout and a card that is not homebrew", () => {
-    const { record, instanceId } = addHomebrewDomainCard(
+  it("refuses a card in the Loadout and a card that is not extra", () => {
+    const { record, instanceId } = addExtraDomainCard(
       createTestPlayerCharacterRecord(),
       BOOK_OF_AVA,
     );
@@ -414,28 +414,28 @@ describe("removing a homebrew Domain Card", () => {
             : card,
       ),
     };
-    expect(code(() => removeHomebrewDomainCard(inLoadout, instanceId))).toBe(
+    expect(code(() => removeExtraDomainCard(inLoadout, instanceId))).toBe(
       "card-not-in-vault",
     );
-    expect(code(() => removeHomebrewDomainCard(record, "pick-and-pull"))).toBe(
-      "not-homebrew",
+    expect(code(() => removeExtraDomainCard(record, "pick-and-pull"))).toBe(
+      "not-extraCards",
     );
   });
 });
 
-describe("homebrew in exported and loaded files", () => {
-  const withHomebrew = () =>
-    addHomebrewDomainCard(createVouchedTestPlayerCharacterRecord(), BOOK_OF_AVA);
+describe("extra in exported and loaded files", () => {
+  const withExtra = () =>
+    addExtraDomainCard(createVouchedTestPlayerCharacterRecord(), BOOK_OF_AVA);
 
   it("round-trips through JSON and through a clone", () => {
-    const { record } = withHomebrew();
+    const { record } = withExtra();
     expect(
       parsePlayerCharacterRecord(serializePlayerCharacterRecord(record, context), context),
     ).toEqual(record);
     expect(planCharacterImport(record, context)).toEqual({ record, report: [] });
 
     const clone = clonePlayerCharacter(record, "[Clone]", []);
-    expect(clone.homebrew).toEqual(record.homebrew);
+    expect(clone.extraCards).toEqual(record.extraCards);
     expect(clone.cards).toEqual(record.cards);
   });
 
@@ -444,14 +444,14 @@ describe("homebrew in exported and loaded files", () => {
     const plan = planCharacterImport(
       {
         ...base,
-        homebrew: { vault: [{ definitionId: BOOK_OF_AVA, cardInstanceId: null }] },
+        extraCards: { vault: [{ definitionId: BOOK_OF_AVA, cardInstanceId: null }] },
       },
       context,
     );
     const card = cardOf(plan.record, BOOK_OF_AVA)!;
     expect(plan.report).toEqual([]);
     expect(card.location).toEqual({ kind: "domain", zone: "vault" });
-    expect(plan.record.homebrew.vault).toEqual([
+    expect(plan.record.extraCards.vault).toEqual([
       { definitionId: BOOK_OF_AVA, cardInstanceId: card.id },
     ]);
   });
@@ -461,7 +461,7 @@ describe("homebrew in exported and loaded files", () => {
     const plan = planCharacterImport(
       {
         ...base,
-        homebrew: {
+        extraCards: {
           vault: [
             { definitionId: "domain.none.nothing", cardInstanceId: null },
             { definitionId: "class.bard", cardInstanceId: null },
@@ -473,11 +473,11 @@ describe("homebrew in exported and loaded files", () => {
       context,
     );
     expect(plan.report.map((entry) => [entry.kind, entry.path, entry.definitionId])).toEqual([
-      ["homebrew-rejected", "homebrew.vault.0", "domain.none.nothing"],
-      ["homebrew-rejected", "homebrew.vault.1", "class.bard"],
-      ["homebrew-rejected", "homebrew.vault.2", "domain.arcana.rune-ward"],
+      ["extra-card-rejected", "extraCards.vault.0", "domain.none.nothing"],
+      ["extra-card-rejected", "extraCards.vault.1", "class.bard"],
+      ["extra-card-rejected", "extraCards.vault.2", "domain.arcana.rune-ward"],
     ]);
-    expect(plan.record.homebrew.vault.map((entry) => entry.definitionId)).toEqual([
+    expect(plan.record.extraCards.vault.map((entry) => entry.definitionId)).toEqual([
       BOOK_OF_AVA,
     ]);
     expect(plan.record.cards).toHaveLength(base.cards.length + 1);
@@ -485,11 +485,11 @@ describe("homebrew in exported and loaded files", () => {
 
   it("empties a section that is not a list of entries", () => {
     const plan = planCharacterImport(
-      { ...createVouchedTestPlayerCharacterRecord(), homebrew: { vault: "all" } },
+      { ...createVouchedTestPlayerCharacterRecord(), extraCards: { vault: "all" } },
       context,
     );
-    expect(plan.record.homebrew).toEqual({ vault: [] });
-    expect(plan.report.map((entry) => entry.kind)).toEqual(["homebrew-rejected"]);
+    expect(plan.record.extraCards).toEqual({ vault: [] });
+    expect(plan.report.map((entry) => entry.kind)).toEqual(["extra-card-rejected"]);
   });
 });
 
@@ -505,7 +505,7 @@ describe("a card in the file that no section vouches for", () => {
     return { ...base, cards: [...base.cards, ...cards] };
   };
 
-  it("is listed and left out unless the player keeps it as homebrew", () => {
+  it("is listed and left out unless the player keeps it as extra", () => {
     const file = withStray(stray("stray", BOOK_OF_AVA));
     const plan = planCharacterImport(file, context);
 
@@ -520,14 +520,14 @@ describe("a card in the file that no section vouches for", () => {
       },
     ]);
     expect(cardOf(plan.record, BOOK_OF_AVA)).toBeUndefined();
-    expect(plan.record.homebrew.vault).toEqual([]);
+    expect(plan.record.extraCards.vault).toEqual([]);
 
     const kept = planCharacterImport(file, context, {
-      keepAsHomebrew: new Set(["stray"]),
+      keepAsExtra: new Set(["stray"]),
     });
     expect(kept.report).toEqual([]);
     expect(cardOf(kept.record, BOOK_OF_AVA)).toEqual(file.cards.at(-1));
-    expect(kept.record.homebrew.vault).toEqual([
+    expect(kept.record.extraCards.vault).toEqual([
       { definitionId: BOOK_OF_AVA, cardInstanceId: "stray" },
     ]);
   });
@@ -538,10 +538,10 @@ describe("a card in the file that no section vouches for", () => {
       stray("two", ARCANE_REFLECTION),
     );
     const plan = planCharacterImport(file, context, {
-      keepAsHomebrew: new Set(["two"]),
+      keepAsExtra: new Set(["two"]),
     });
     expect(plan.report.map((entry) => entry.cardInstanceId)).toEqual(["one"]);
-    expect(plan.record.homebrew.vault).toEqual([
+    expect(plan.record.extraCards.vault).toEqual([
       { definitionId: ARCANE_REFLECTION, cardInstanceId: "two" },
     ]);
   });
@@ -561,7 +561,7 @@ describe("a card in the file that no section vouches for", () => {
       ],
     };
     const plan = planCharacterImport(file, context, {
-      keepAsHomebrew: new Set(["extra-class", "copy"]),
+      keepAsExtra: new Set(["extra-class", "copy"]),
     });
     expect(
       plan.report.map((entry) => [entry.kind, entry.cardInstanceId, entry.keepable]),
@@ -570,11 +570,11 @@ describe("a card in the file that no section vouches for", () => {
       ["unvouched-card", "copy", false],
     ]);
     expect(plan.record.cards).toEqual(base.cards);
-    expect(plan.record.homebrew.vault).toEqual([]);
+    expect(plan.record.extraCards.vault).toEqual([]);
   });
 
-  it("does not touch a card a rules slot or a homebrew entry vouches for", () => {
-    const { record } = addHomebrewDomainCard(
+  it("does not touch a card a rules slot or an extra entry vouches for", () => {
+    const { record } = addExtraDomainCard(
       createVouchedTestPlayerCharacterRecord(),
       BOOK_OF_AVA,
     );

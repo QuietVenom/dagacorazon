@@ -9,7 +9,7 @@ import {
 import { createId } from "@/lib/id";
 import {
   allCardReferences,
-  claimHomebrewCard,
+  claimExtraCard,
 } from "@/lib/player-character-card-references";
 import type { PlayerDomain } from "@/lib/player-character";
 import type { AdvancementSourceTier } from "@/lib/character-creation-catalog";
@@ -610,9 +610,9 @@ function materializeDomain(
   if (current?.definitionId === definitionId) {
     return { record, instanceId: current.id };
   }
-  // A card held as homebrew becomes this choice's card: same instance, same
+  // A card held as extra becomes this choice's card: same instance, same
   // place, same marks. The choice's previous card is released by the caller.
-  const claimed = claimHomebrewCard(record, definitionId);
+  const claimed = claimExtraCard(record, definitionId);
   if (claimed) {
     return {
       record: claimed.record,

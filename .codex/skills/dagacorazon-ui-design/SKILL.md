@@ -114,7 +114,7 @@ These came out of the owner's reviews. Treat them as requirements.
    line with an ellipsis; text never wraps into a row that is clipped.
 13. **A catalogue is browsed in a picker module**: search by name, pill
    filters, the list, and the chosen entry's complete text with its one
-   action, the detail first on a phone. `HomebrewCardPicker` and
+   action, the detail first on a phone. `ExtraCardPicker` and
    `InventoryManager` are the two examples; a third reuses their shape.
    A long catalogue is paged (ten entries, previous / next, "Page X of Y")
    and a search or filter returns to the first page. A short owned list is

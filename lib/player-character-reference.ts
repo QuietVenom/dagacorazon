@@ -27,7 +27,7 @@ const card = (
 export const PLAYER_CHARACTER_REFERENCE_RECORD: PlayerCharacterRecord = {
   schemaVersion: PLAYER_CHARACTER_RECORD_VERSION,
   id: PLAYER_CHARACTER_REFERENCE_ID,
-  createdBy: null,
+  creator: null,
   level: 6,
   identity: {
     name: "Dakute",
@@ -121,5 +121,5 @@ export const PLAYER_CHARACTER_REFERENCE_RECORD: PlayerCharacterRecord = {
     },
   ],
   companion: null,
-  homebrew: { vault: [] },
+  extraCards: { vault: [] },
 };

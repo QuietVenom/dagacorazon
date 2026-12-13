@@ -8,7 +8,7 @@ import { LanguageProvider } from "@/lib/i18n";
 import { PlayerCharacterContainer } from "@/components/player-character-container";
 import { readCharacterRecords, writeCharacterRecords } from "@/lib/character-storage";
 import { assessPlayerCharacter } from "@/lib/player-character-assessment";
-import { addHomebrewDomainCard } from "@/lib/player-character-homebrew";
+import { addExtraDomainCard } from "@/lib/player-character-extra-cards";
 import {
   createEmptyPlayerCharacterRecord,
   type PlayerCharacterRecord,
@@ -29,9 +29,9 @@ const definitions = createTestPlayerCharacterDefinitions();
 beforeEach(() => localStorage.clear());
 afterEach(() => cleanup());
 
-/** Aster Vale: Pick and Pull in the Vault by the rules, Book of Ava as homebrew. */
-function characterWithHomebrew(): PlayerCharacterRecord {
-  return addHomebrewDomainCard(
+/** Aster Vale: Pick and Pull in the Vault by the rules, Book of Ava as extra. */
+function characterWithExtra(): PlayerCharacterRecord {
+  return addExtraDomainCard(
     createTestPlayerCharacterRecord(),
     "domain.codex.book-of-ava",
   ).record;
@@ -50,69 +50,69 @@ const stored = () => readCharacterRecords(localStorage)[0];
 const vaultCards = () =>
   within(screen.getByRole("group", { name: "Domain Cards in the Vault" }));
 
-describe("homebrew cards on the Sheet", () => {
-  it("tags only the homebrew card and joins the tag to its name", async () => {
-    await open(characterWithHomebrew());
+describe("extra cards on the Sheet", () => {
+  it("tags only the extra card and joins the tag to its name", async () => {
+    await open(characterWithExtra());
     const vault = vaultCards();
-    expect(vault.getByRole("article", { name: "Book of Ava Homebrew" })).toBeTruthy();
+    expect(vault.getByRole("article", { name: "Book of Ava Extra" })).toBeTruthy();
     expect(vault.getByRole("article", { name: "Pick and Pull" })).toBeTruthy();
     expect(
-      within(vault.getByRole("article", { name: "Pick and Pull" })).queryByText("Homebrew"),
+      within(vault.getByRole("article", { name: "Pick and Pull" })).queryByText("Extra"),
     ).toBeNull();
   });
 
-  it("filters the Vault to its homebrew cards", async () => {
-    await open(characterWithHomebrew());
+  it("filters the Vault to its extra cards", async () => {
+    await open(characterWithExtra());
     fireEvent.click(
       within(screen.getByRole("group", { name: "Filter by source" })).getByRole(
         "button",
-        { name: "Homebrew" },
+        { name: "Extra" },
       ),
     );
     const vault = vaultCards();
     expect(vault.getAllByRole("article")).toHaveLength(1);
-    expect(vault.getByRole("article", { name: "Book of Ava Homebrew" })).toBeTruthy();
+    expect(vault.getByRole("article", { name: "Book of Ava Extra" })).toBeTruthy();
   });
 
-  it("offers no source filter without homebrew in the Vault", async () => {
-    const record = characterWithHomebrew();
+  it("offers no source filter without extra in the Vault", async () => {
+    const record = characterWithExtra();
     await open({
       ...record,
       cards: record.cards.filter(
         (card) => card.definitionId !== "domain.codex.book-of-ava",
       ),
-      homebrew: { vault: [] },
+      extraCards: { vault: [] },
     });
     expect(screen.queryByRole("group", { name: "Filter by source" })).toBeNull();
   });
 
-  it("removes a homebrew card after confirmation, and only a homebrew card", async () => {
-    await open(characterWithHomebrew());
+  it("removes a extra card after confirmation, and only a extra card", async () => {
+    await open(characterWithExtra());
     const vault = vaultCards();
     expect(
       within(vault.getByRole("article", { name: "Pick and Pull" })).queryByRole("button", {
-        name: "Remove homebrew card",
+        name: "Remove extra card",
       }),
     ).toBeNull();
 
     const remove = () =>
       fireEvent.click(
         within(
-          vaultCards().getByRole("article", { name: "Book of Ava Homebrew" }),
-        ).getByRole("button", { name: "Remove homebrew card" }),
+          vaultCards().getByRole("article", { name: "Book of Ava Extra" }),
+        ).getByRole("button", { name: "Remove extra card" }),
       );
 
     remove();
     const dialog = within(screen.getByRole("alertdialog", { name: "Remove Book of Ava?" }));
     fireEvent.click(dialog.getByRole("button", { name: "Cancel" }));
     expect(screen.queryByRole("alertdialog")).toBeNull();
-    expect(stored().homebrew.vault).toHaveLength(1);
+    expect(stored().extraCards.vault).toHaveLength(1);
 
     remove();
     fireEvent.click(
       within(screen.getByRole("alertdialog")).getByRole("button", { name: "Remove card" }),
     );
-    expect(stored().homebrew.vault).toEqual([]);
+    expect(stored().extraCards.vault).toEqual([]);
     expect(
       stored().cards.some((card) => card.definitionId === "domain.codex.book-of-ava"),
     ).toBe(false);
@@ -123,16 +123,16 @@ describe("homebrew cards on the Sheet", () => {
 
 describe("module to add a Domain Card", () => {
   const openPicker = async () => {
-    await open(characterWithHomebrew());
+    await open(characterWithExtra());
     fireEvent.click(screen.getAllByRole("button", { name: "Add Domain Card" })[0]);
     return within(screen.getByRole("dialog", { name: "Add Domain Card" }));
   };
   const results = (dialog: ReturnType<typeof within>) =>
     within(dialog.getByRole("region", { name: "Domain Cards" }));
 
-  it("states that the cards are homebrew and filters by Domain, Level, type, and name", async () => {
+  it("states that the cards are extra and filters by Domain, Level, type, and name", async () => {
     const dialog = await openPicker();
-    expect(dialog.getByText(/Cards added here are homebrew/)).toBeTruthy();
+    expect(dialog.getByText(/Cards added here are extra cards/)).toBeTruthy();
     const total = results(dialog).getAllByRole("button").length;
     expect(total).toBeGreaterThan(100);
 
@@ -174,12 +174,12 @@ describe("module to add a Domain Card", () => {
     fireEvent.click(results(dialog).getByRole("button", { name: /Arcane Reflection/ }));
     fireEvent.click(dialog.getByRole("button", { name: "Add to Vault" }));
 
-    expect(stored().homebrew.vault.map((entry) => entry.definitionId)).toEqual([
+    expect(stored().extraCards.vault.map((entry) => entry.definitionId)).toEqual([
       "domain.codex.book-of-ava",
       "domain.arcana.arcane-reflection",
     ]);
     expect(
-      screen.getAllByText("Arcane Reflection added to the Vault as homebrew.").length,
+      screen.getAllByText("Arcane Reflection added to the Vault as an extra card.").length,
     ).toBeGreaterThan(0);
     expect(screen.getByRole("dialog", { name: "Add Domain Card" })).toBeTruthy();
     expect(
@@ -188,10 +188,10 @@ describe("module to add a Domain Card", () => {
 
     // Pressing again adds nothing and says why.
     fireEvent.click(dialog.getByRole("button", { name: "Add to Vault" }));
-    expect(stored().homebrew.vault).toHaveLength(2);
+    expect(stored().extraCards.vault).toHaveLength(2);
     expect(dialog.getByText("The character already owns this card.")).toBeTruthy();
     expect(
-      vaultCards().getByRole("article", { name: "Arcane Reflection Homebrew" }),
+      vaultCards().getByRole("article", { name: "Arcane Reflection Extra" }),
     ).toBeTruthy();
   });
 });
@@ -213,14 +213,14 @@ describe("character list", () => {
       />,
     );
 
-  it("tags a character that has homebrew content", () => {
-    entry(characterWithHomebrew());
-    expect(screen.getByText("Homebrew")).toBeTruthy();
+  it("tags a character that has extra content", () => {
+    entry(characterWithExtra());
+    expect(screen.getByText("Extra cards")).toBeTruthy();
   });
 
-  it("shows no tag without homebrew", () => {
+  it("shows no tag without extra", () => {
     entry(createEmptyPlayerCharacterRecord({ name: "Sol" }));
-    expect(screen.queryByText("Homebrew")).toBeNull();
+    expect(screen.queryByText("Extra")).toBeNull();
   });
 });
 
@@ -245,14 +245,14 @@ describe("loading report for a card nothing vouches for", () => {
       </LanguageProvider>,
     );
 
-  it("offers to keep a Domain Card as homebrew and reports the choice", () => {
+  it("offers to keep a Domain Card as extra and reports the choice", () => {
     const onConfirm = vi.fn();
     show(onConfirm);
-    expect(screen.getByText(/can be kept as homebrew/)).toBeTruthy();
+    expect(screen.getByText(/can be kept as an extra card/)).toBeTruthy();
     // Only the card that may be kept has the choice.
-    expect(screen.getAllByRole("checkbox", { name: "Keep as homebrew" })).toHaveLength(1);
+    expect(screen.getAllByRole("checkbox", { name: "Keep as extra" })).toHaveLength(1);
 
-    fireEvent.click(screen.getByRole("checkbox", { name: "Keep as homebrew" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Keep as extra" }));
     fireEvent.click(
       screen.getByRole("button", {
         name: "Import, keep the marked ones, leave out the rest",

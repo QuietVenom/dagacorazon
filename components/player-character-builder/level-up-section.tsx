@@ -8,12 +8,12 @@ import {
 import { describeRuleError } from "@/components/player-character-builder/level-up-copy";
 import { LevelControl } from "@/components/player-character-builder/level-control";
 import { ManageDomainLoadoutButton } from "@/components/domain-loadout/manager";
-import { homebrewCardInstanceIds } from "@/lib/player-character-card-references";
+import { extraCardInstanceIds } from "@/lib/player-character-card-references";
 import { DomainCardPreview } from "@/components/player-character-builder/domain-card-details";
 import {
   cardDefinitionsOwnedElsewhere,
   DomainCardOptions,
-  homebrewCardDefinitions,
+  extraCardDefinitions,
 } from "@/components/player-character-builder/domain-card-options";
 import { DomainGrantChoices } from "@/components/player-character-builder/domain-grant-choices";
 import type { Route } from "next";
@@ -890,7 +890,7 @@ function AdvancementEditor({
                       : undefined
                   }
                   ownedLabel={t(levelUpCopy.cardAlreadyOwned, language)}
-                  homebrew={homebrewCardDefinitions(record)}
+                  extraCards={extraCardDefinitions(record)}
                 />
               </BuilderSelect>
             </Field>
@@ -1278,7 +1278,7 @@ export function LevelUpSection({
             language={language}
             cards={record.cards}
             recall="free"
-            homebrewInstanceIds={homebrewCardInstanceIds(record)}
+            extraInstanceIds={extraCardInstanceIds(record)}
             onMove={(instanceId, zone) => {
               try {
                 commit(
@@ -1328,7 +1328,7 @@ export function LevelUpSection({
                   entry.domainCardInstanceId,
                 )}
                 ownedLabel={t(levelUpCopy.cardAlreadyOwned, language)}
-                homebrew={homebrewCardDefinitions(record)}
+                extraCards={extraCardDefinitions(record)}
               />
             </BuilderSelect>
           </Field>

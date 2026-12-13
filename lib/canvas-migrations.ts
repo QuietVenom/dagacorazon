@@ -1,3 +1,4 @@
+import { NO_CREATOR } from "@/lib/creator";
 import {
   CANVAS_KEY,
   canvasSessionKey,
@@ -33,6 +34,7 @@ export function initializeLegacyCanvas({
           name: "Sesión principal",
           createdAt: now,
           updatedAt: now,
+          creator: NO_CREATOR,
         },
       ],
     });

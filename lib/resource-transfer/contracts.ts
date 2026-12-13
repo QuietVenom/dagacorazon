@@ -1,4 +1,5 @@
 import { FORMAT as CANVAS_FORMAT } from "@/lib/canvas-session-transfer";
+import { readCreator, type Creator } from "@/lib/creator";
 import { createId } from "@/lib/id";
 import { normalizeBrewData, normalizeTrait } from "@/lib/brew-normalization";
 import { normalizeEquipmentEffects } from "@/lib/equipment-effects";
@@ -24,6 +25,8 @@ export type BrewPayload = Omit<SavedBrew, "id" | "savedAt">;
 export interface BackupExport {
   format: typeof BACKUP_FORMAT;
   version: number;
+  /** Who made the backup; see `lib/creator.ts`. */
+  creator: Creator;
   exportedAt: string;
   brews: SavedBrew[];
   /** Each entry is a Canvas-session export (`dagacorazon-lienzo`). */
@@ -134,6 +137,7 @@ export function sanitizeBrewPayload(raw: unknown): BrewPayload {
       : [],
     trackers: coerceTrackers(raw.trackers, brewType),
     language: coerceLanguage(raw.language, false),
+    creator: readCreator(raw.creator),
   };
 }
 

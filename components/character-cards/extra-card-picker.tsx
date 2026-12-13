@@ -30,10 +30,10 @@ const filterLabelClass =
 
 /**
  * The module that adds any Domain Card of the catalog to the Vault as
- * homebrew. It only lists, filters, and asks the host to add; the host owns
+ * extra. It only lists, filters, and asks the host to add; the host owns
  * the rule and reports the result as a toast. It stays open after adding.
  */
-export function HomebrewCardPicker({
+export function ExtraCardPicker({
   language,
   ownedDefinitionIds,
   onAdd,
@@ -76,20 +76,20 @@ export function HomebrewCardPicker({
 
   return (
     <FloatingModule
-      eyebrow={t(copy.homebrew, language)}
-      title={t(copy.homebrewAdd, language)}
+      eyebrow={t(copy.extraCards, language)}
+      title={t(copy.extraAdd, language)}
       closeLabel={t(copy.moduleClose, language)}
       onClose={onClose}
       size="xl"
     >
       <p className="text-sm leading-relaxed text-ash">
-        {t(copy.homebrewHelp, language)}
+        {t(copy.extraHelp, language)}
       </p>
 
       <div className="mt-3 flex flex-col gap-2">
         <label className="flex flex-col gap-1">
           <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
-            {t(copy.homebrewSearch, language)}
+            {t(copy.extraSearch, language)}
           </span>
           <input
             type="search"
@@ -133,11 +133,11 @@ export function HomebrewCardPicker({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span aria-hidden="true" className={filterLabelClass}>
-            {t(copy.homebrewType, language)}
+            {t(copy.extraType, language)}
           </span>
           <PillGroup
             size="sm"
-            label={t(copy.homebrewFilterType, language)}
+            label={t(copy.extraFilterType, language)}
             value={type}
             onChange={setType}
             options={[
@@ -153,18 +153,18 @@ export function HomebrewCardPicker({
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <section
-          aria-label={t(copy.homebrewResults, language)}
+          aria-label={t(copy.extraResults, language)}
           className="min-w-0 rounded-[14px] border border-gold-dim bg-field p-3"
         >
           <h3 className="flex items-baseline justify-between gap-2 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-            {t(copy.homebrewResults, language)}
+            {t(copy.extraResults, language)}
             <span className="font-mono text-xs tracking-normal text-ash">
               {shown.length}
             </span>
           </h3>
           {shown.length === 0 ? (
             <p className="mt-3 rounded-[10px] border border-dashed border-edge p-3 text-sm text-mist">
-              {t(copy.homebrewNoMatch, language)}
+              {t(copy.extraNoMatch, language)}
             </p>
           ) : (
             <ul className="mt-3 space-y-2">
@@ -194,7 +194,7 @@ export function HomebrewCardPicker({
                         )}
                         {isOwned ? (
                           <span className="ml-2 rounded-full border border-edge px-1.5 py-px text-ash">
-                            {t(copy.homebrewOwned, language)}
+                            {t(copy.extraOwned, language)}
                           </span>
                         ) : null}
                       </span>
@@ -208,7 +208,7 @@ export function HomebrewCardPicker({
 
         {/* First on a phone, so the chosen card is not under a long list. */}
         <section
-          aria-label={selected?.content.name ?? t(copy.homebrewPick, language)}
+          aria-label={selected?.content.name ?? t(copy.extraPick, language)}
           className="order-first min-w-0 lg:sticky lg:top-0 lg:order-none lg:self-start"
         >
           {selected ? (
@@ -226,17 +226,17 @@ export function HomebrewCardPicker({
                 }}
                 className="mt-3 min-h-11 rounded-[10px] border border-gold bg-gold/14 px-4 text-sm text-gold-bright hover:bg-gold/25 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright aria-disabled:opacity-40 aria-disabled:hover:bg-gold/14"
               >
-                {t(copy.homebrewAddToVault, language)}
+                {t(copy.extraAddToVault, language)}
               </button>
               {owned ? (
                 <p id={reasonId} className="mt-2 text-sm text-ash">
-                  {t(copy.homebrewOwnedReason, language)}
+                  {t(copy.extraOwnedReason, language)}
                 </p>
               ) : null}
             </>
           ) : (
             <p className="rounded-[14px] border border-dashed border-edge p-4 text-sm text-mist">
-              {t(copy.homebrewPick, language)}
+              {t(copy.extraPick, language)}
             </p>
           )}
         </section>

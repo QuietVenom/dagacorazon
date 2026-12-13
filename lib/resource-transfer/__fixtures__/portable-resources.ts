@@ -2,6 +2,7 @@ import type { BrewPayload } from "@/lib/resource-transfer";
 import type { SavedBrew } from "@/lib/storage";
 
 export const adversaryFixture: BrewPayload = {
+  creator: null,
   type: "adversary",
   language: "es",
   data: {
@@ -27,6 +28,7 @@ export const adversaryFixture: BrewPayload = {
 };
 
 export const environmentFixture: BrewPayload = {
+  creator: null,
   type: "environment",
   language: "en",
   data: {
@@ -49,6 +51,7 @@ export const environmentFixture: BrewPayload = {
 };
 
 export const equipmentFixture: BrewPayload = {
+  creator: null,
   type: "equipment",
   language: "pt-br",
   data: {
@@ -83,6 +86,7 @@ export const equipmentFixture: BrewPayload = {
 };
 
 export const colossusFixture: BrewPayload = {
+  creator: null,
   type: "colossus",
   language: "es",
   data: {

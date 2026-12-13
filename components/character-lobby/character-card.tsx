@@ -20,7 +20,7 @@ import type {
   PlayerCharacterRecord,
   PlayerCharacterRequirementSummary,
 } from "@/lib/player-character-record";
-import { hasHomebrew } from "@/lib/player-character-homebrew";
+import { hasExtraCards } from "@/lib/player-character-extra-cards";
 
 const actionButton =
   "inline-flex min-h-11 items-center gap-2 rounded-md border border-edge px-3 font-display text-[10px] font-semibold tracking-wider text-mist uppercase transition-colors hover:border-gold-dim hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-edge disabled:hover:text-mist";
@@ -185,13 +185,13 @@ export function CharacterCard({
             {t(copy.level, language)} {record.level} · {className}
           </p>
           <BuildStatus summary={summary} language={language} />
-          {hasHomebrew(record) ? (
+          {hasExtraCards(record) ? (
             <p className="mt-2">
               <span
-                data-homebrew-tag
+                data-extra-tag
                 className="rounded-full border border-gold px-2 py-0.5 font-display text-[9px] font-bold uppercase tracking-[0.14em] text-gold-bright"
               >
-                Homebrew
+                {t(copy.extraCards, language)}
               </span>
             </p>
           ) : null}

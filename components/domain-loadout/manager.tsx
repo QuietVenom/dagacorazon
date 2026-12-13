@@ -139,7 +139,7 @@ export function DomainLoadoutManager({
   cards,
   recall,
   notice,
-  homebrewInstanceIds,
+  extraInstanceIds,
   recallReduction,
   onMove,
   onClose,
@@ -154,7 +154,7 @@ export function DomainLoadoutManager({
    * Cards the player added outside the build rules; tagged in the lists.
    * Required, so every place that opens the manager shows the same marks.
    */
-  homebrewInstanceIds: ReadonlySet<string>;
+  extraInstanceIds: ReadonlySet<string>;
   /**
    * The Wizard's Perfect Recall use is available: a recall may spend it to
    * lower the Recall Cost by 1. Only meaningful with `recall="stress"`.
@@ -449,9 +449,9 @@ export function DomainLoadoutManager({
                             >
                               <span className="min-w-0 wrap-break-word font-semibold">
                                 {entry.card.content.name}
-                                {homebrewInstanceIds.has(entry.instance.id) ? (
+                                {extraInstanceIds.has(entry.instance.id) ? (
                                   <span className="ml-2 inline-block whitespace-nowrap rounded-full border border-gold px-1.5 py-px align-middle font-display text-[9px] font-bold uppercase tracking-[0.12em] text-gold-bright">
-                                    Homebrew
+                                    Extra
                                   </span>
                                 ) : null}
                               </span>

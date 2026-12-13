@@ -1,3 +1,4 @@
+import { NO_CREATOR, type Creator } from "@/lib/creator";
 import type { CharacterCardInstance } from "@/lib/card-runtime";
 import type { PlayerCustomObject } from "@/lib/player-custom-objects";
 import type {
@@ -18,7 +19,7 @@ import { createId } from "@/lib/id";
 import { advancementDefinition, characterCreationCatalog } from "@/lib/character-creation-catalog";
 import type { AdvancementSourceTier } from "@/lib/character-creation-catalog";
 
-export const PLAYER_CHARACTER_RECORD_VERSION = 18 as const;
+export const PLAYER_CHARACTER_RECORD_VERSION = 19 as const;
 export const PLAYER_CHARACTER_MIN_LEVEL = 1;
 export const PLAYER_CHARACTER_MAX_LEVEL = 10;
 
@@ -211,7 +212,7 @@ export function createEmptyDormantProgression(): PlayerCharacterDormantProgressi
  * references its instance in `cards`. A file may carry an entry written by
  * hand with a null ID; reading the record completes it before validation.
  */
-export interface PlayerCharacterHomebrewVaultEntry {
+export interface PlayerCharacterExtraCardEntry {
   definitionId: string;
   cardInstanceId: string;
 }
@@ -220,12 +221,12 @@ export interface PlayerCharacterHomebrewVaultEntry {
  * Additions made outside the build rules, kept apart from `creation`,
  * `progression`, and `domainGrants`. Assessment never reads this section.
  */
-export interface PlayerCharacterHomebrew {
+export interface PlayerCharacterExtraCards {
   /** Domain Cards added by hand. They arrive in the Vault. */
-  vault: PlayerCharacterHomebrewVaultEntry[];
+  vault: PlayerCharacterExtraCardEntry[];
 }
 
-export function createEmptyHomebrew(): PlayerCharacterHomebrew {
+export function createEmptyExtraCards(): PlayerCharacterExtraCards {
   return { vault: [] };
 }
 
@@ -233,7 +234,8 @@ export interface PlayerCharacterRecord {
   schemaVersion: typeof PLAYER_CHARACTER_RECORD_VERSION;
   id: string;
   /** Future ownership metadata; authorization is enforced only by a trusted server. */
-  createdBy: string | null;
+  /** The user who made the character; see `lib/creator.ts`. */
+  creator: Creator;
   level: number;
   identity: PlayerCharacterIdentity;
   creation: PlayerCharacterCreationSelections;
@@ -267,7 +269,7 @@ export interface PlayerCharacterRecord {
   experiences: PlayerExperience[];
   /** Present only when a canonical Beastbound Foundation is owned. */
   companion: RangerCompanionRecord | null;
-  homebrew: PlayerCharacterHomebrew;
+  extraCards: PlayerCharacterExtraCards;
 }
 
 export interface PlayerCharacterDefinitionContext {
@@ -403,7 +405,7 @@ export function normalizeProgressionLedger(
 export function createEmptyPlayerCharacterRecord(
   input: {
     id?: string;
-    createdBy?: string | null;
+    creator?: Creator;
     level?: number;
     name?: string;
     pronouns?: string;
@@ -416,7 +418,7 @@ export function createEmptyPlayerCharacterRecord(
   return {
     schemaVersion: PLAYER_CHARACTER_RECORD_VERSION,
     id: input.id ?? createId(),
-    createdBy: input.createdBy ?? null,
+    creator: input.creator ?? NO_CREATOR,
     level,
     identity: {
       name: input.name ?? "",
@@ -440,6 +442,6 @@ export function createEmptyPlayerCharacterRecord(
     cards: [],
     experiences: [],
     companion: null,
-    homebrew: createEmptyHomebrew(),
+    extraCards: createEmptyExtraCards(),
   };
 }

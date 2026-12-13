@@ -14,7 +14,8 @@ const mocks = vi.hoisted(() => ({
   dataUrlToBlob: vi.fn(async () => new Blob(["image"])),
 }));
 
-vi.mock("@/lib/id", () => ({
+vi.mock("@/lib/id", async (original) => ({
+  ...(await original<typeof import("@/lib/id")>()),
   createId: () => mocks.ids.shift() ?? "fallback",
 }));
 vi.mock("@/lib/canvas-image-storage", () => ({
@@ -95,6 +96,8 @@ describe("Canvas session transfer", () => {
           imageId: "image-id",
         },
       ],
+      // A file written before `creator` existed names none.
+      creator: null,
     });
     expect(mocks.saveCanvasImage).toHaveBeenCalledWith(
       "image-id",

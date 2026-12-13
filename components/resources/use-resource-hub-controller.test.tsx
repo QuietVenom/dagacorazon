@@ -135,7 +135,7 @@ describe("Resource Hub controller", () => {
       });
     });
 
-    it("asks about a card nothing vouches for and keeps it as homebrew when chosen", async () => {
+    it("asks about a card nothing vouches for and keeps it as extra when chosen", async () => {
       const stray = {
         id: "stray",
         definitionId: "domain.codex.book-of-ava",
@@ -163,7 +163,7 @@ describe("Resource Hub controller", () => {
       });
       act(() => first.result.current.confirmImport(["stray"]));
       const [kept] = first.saveAll.mock.calls[0][0];
-      expect(kept.homebrew.vault).toEqual([
+      expect(kept.extraCards.vault).toEqual([
         { definitionId: "domain.codex.book-of-ava", cardInstanceId: "stray" },
       ]);
       expect(kept.cards.some((card: { id: string }) => card.id === "stray")).toBe(true);
@@ -179,7 +179,7 @@ describe("Resource Hub controller", () => {
       });
       act(() => second.result.current.confirmImport());
       const [without] = second.saveAll.mock.calls[0][0];
-      expect(without.homebrew.vault).toEqual([]);
+      expect(without.extraCards.vault).toEqual([]);
       expect(without.cards.some((card: { id: string }) => card.id === "stray")).toBe(false);
       expect(second.result.current.status).toMatchObject({
         state: "success",

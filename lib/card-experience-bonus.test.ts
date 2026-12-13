@@ -5,9 +5,9 @@ import {
   recallDomainCard,
 } from "@/lib/card-runtime";
 import {
-  addHomebrewDomainCard,
-  removeHomebrewDomainCard,
-} from "@/lib/player-character-homebrew";
+  addExtraDomainCard,
+  removeExtraDomainCard,
+} from "@/lib/player-character-extra-cards";
 import { migratePlayerCharacterRecord } from "@/lib/player-character-migration";
 import {
   projectPlayerCharacterRecord,
@@ -24,7 +24,7 @@ const MASTER = "domain.grace.master-of-the-craft";
 const KEY = "main.experience-bonus";
 
 const owned = () =>
-  addHomebrewDomainCard(createVouchedTestPlayerCharacterRecord(), MASTER);
+  addExtraDomainCard(createVouchedTestPlayerCharacterRecord(), MASTER);
 
 const choose = (
   record: PlayerCharacterRecord,
@@ -105,7 +105,7 @@ describe("Master of The Craft: a permanent Experience bonus chosen on the card",
     const [first, second] = record.experiences.map((experience) => experience.id);
     const chosen = choose(record, instanceId, [first, second]);
 
-    expect(modifiers(removeHomebrewDomainCard(chosen, instanceId))).toEqual(before);
+    expect(modifiers(removeExtraDomainCard(chosen, instanceId))).toEqual(before);
 
     // A chosen Experience that no longer exists: the rest of the choice stands.
     const stale = validatePlayerCharacterRecord(

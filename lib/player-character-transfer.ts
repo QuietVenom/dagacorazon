@@ -7,6 +7,7 @@
  * conflict: a known selection that only violates a rule imports unchanged and
  * is reported by build assessment.
  */
+import { NO_CREATOR, isCreator } from "@/lib/creator";
 import { PLAYER_CONDITION_KEYS, isPlayerConditionList } from "@/lib/player-conditions";
 import { clampScars, isScarCount } from "@/lib/player-scars";
 import { CUSTOM_OBJECT_LIMIT, isCustomObject } from "@/lib/player-custom-objects";
@@ -31,8 +32,8 @@ import {
   EQUIPMENT_REFERENCE_KEYS,
   EXPERIENCE_KEYS,
   GOLD_KEYS,
-  HOMEBREW_ENTRY_KEYS,
-  HOMEBREW_KEYS,
+  EXTRA_CARD_ENTRY_KEYS,
+  EXTRA_CARDS_KEYS,
   IDENTITY_KEYS,
   LEVEL_KEYS,
   MANUAL_MODIFIER_KEYS,
@@ -84,6 +85,8 @@ export function serializeCharacterFile(
     {
       format: CHARACTER_FORMAT,
       version: CHARACTER_FILE_VERSION,
+      // The same creator the record holds, at the root as in every document.
+      creator: record.creator,
       exportedAt,
       character: JSON.parse(serializePlayerCharacterRecord(record)),
     },
@@ -148,7 +151,7 @@ export type CharacterRepairKind =
   | "dangling-reference"
   | "card-state-reset"
   | "mark-clamped"
-  | "homebrew-rejected"
+  | "extra-card-rejected"
   | "unvouched-card";
 
 /**
@@ -164,7 +167,7 @@ export interface CharacterRepairEntry {
   original: unknown;
   /**
    * For a card no section vouches for: its instance ID, and whether the
-   * player may keep it as homebrew instead of importing without it.
+   * player may keep it as extra instead of importing without it.
    */
   cardInstanceId?: string;
   keepable?: boolean;
@@ -172,10 +175,10 @@ export interface CharacterRepairEntry {
 
 export interface CharacterImportOptions {
   /**
-   * Instance IDs of unvouched cards the player chose to keep as homebrew.
+   * Instance IDs of unvouched cards the player chose to keep as extra.
    * Only entries reported as `keepable` are kept; the rest are removed.
    */
-  keepAsHomebrew?: ReadonlySet<string>;
+  keepAsExtra?: ReadonlySet<string>;
 }
 
 export interface CharacterImportPlan {
@@ -280,10 +283,10 @@ function pruneUnknownFields(repair: Repair, record: Json) {
     "",
   );
 
-  const homebrew = repair.prune(record.homebrew, HOMEBREW_KEYS, "homebrew");
-  if (homebrew) {
-    repair.each(homebrew.vault, "homebrew.vault", (item, path) =>
-      repair.prune(item, HOMEBREW_ENTRY_KEYS, path),
+  const extraCards = repair.prune(record.extraCards, EXTRA_CARDS_KEYS, "extraCards");
+  if (extraCards) {
+    repair.each(extraCards.vault, "extraCards.vault", (item, path) =>
+      repair.prune(item, EXTRA_CARD_ENTRY_KEYS, path),
     );
   }
 
@@ -562,20 +565,20 @@ function clearDanglingReferences(
 }
 
 /**
- * Drop every homebrew entry the record cannot keep: one that names no card
+ * Drop every extra entry the record cannot keep: one that names no card
  * the record owns (an unknown card, a card that is not a Domain Card, or a
  * hand-written entry for a card already owned), and one whose card a rules
  * section already claims. Its own instance, if any, goes with it.
  */
-function dropUnacceptableHomebrew(repair: Repair, record: Json) {
-  if (!isObject(record.homebrew) || !Array.isArray(record.homebrew.vault)) {
+function dropUnacceptableExtra(repair: Repair, record: Json) {
+  if (!isObject(record.extraCards) || !Array.isArray(record.extraCards.vault)) {
     // A section with no usable list is emptied; nothing in it can be kept.
     repair.note({
-      kind: "homebrew-rejected",
-      path: "homebrew",
-      original: record.homebrew,
+      kind: "extra-card-rejected",
+      path: "extraCards",
+      original: record.extraCards,
     });
-    record.homebrew = { vault: [] };
+    record.extraCards = { vault: [] };
     return;
   }
   let claimed = new Set<string>();
@@ -587,7 +590,7 @@ function dropUnacceptableHomebrew(repair: Repair, record: Json) {
   const cards = list(record.cards);
   const seen = new Set<string>();
   const removedInstances = new Set<string>();
-  record.homebrew.vault = record.homebrew.vault.filter((entry, index) => {
+  record.extraCards.vault = record.extraCards.vault.filter((entry, index) => {
     if (!isObject(entry)) return true;
     const card = cards.find(
       (item) => isObject(item) && item.id === entry.cardInstanceId,
@@ -604,8 +607,8 @@ function dropUnacceptableHomebrew(repair: Repair, record: Json) {
       return true;
     }
     repair.note({
-      kind: "homebrew-rejected",
-      path: `homebrew.vault.${index}`,
+      kind: "extra-card-rejected",
+      path: `extraCards.vault.${index}`,
       definitionId:
         typeof entry.definitionId === "string" ? entry.definitionId : undefined,
       original: entry,
@@ -629,9 +632,9 @@ function dropUnacceptableHomebrew(repair: Repair, record: Json) {
 
 /**
  * A card in `cards` that no section vouches for: no rules slot and no
- * homebrew entry. The Builder would delete it at the next edit, so it is
+ * extra entry. The Builder would delete it at the next edit, so it is
  * never imported unnoticed. A Domain Card the character does not already own
- * may be kept as homebrew when the player chooses to; anything else is
+ * may be kept as extra when the player chooses to; anything else is
  * removed and listed.
  */
 function resolveUnvouchedCards(
@@ -641,8 +644,8 @@ function resolveUnvouchedCards(
 ) {
   if (
     !Array.isArray(record.cards) ||
-    !isObject(record.homebrew) ||
-    !Array.isArray(record.homebrew.vault)
+    !isObject(record.extraCards) ||
+    !Array.isArray(record.extraCards.vault)
   ) {
     return;
   }
@@ -653,7 +656,7 @@ function resolveUnvouchedCards(
     // A record this malformed is rejected by validation.
     return;
   }
-  const vault = record.homebrew.vault;
+  const vault = record.extraCards.vault;
   const definitions = new Map<string, number>();
   for (const card of record.cards) {
     if (isObject(card) && typeof card.definitionId === "string") {
@@ -790,6 +793,9 @@ function clampMarks(repair: Repair, record: Json) {
     repair.note({ kind: "mark-clamped", path: `marked.${key}`, original: value });
     record.marked[key] = maximum;
   }
+  // Who made the character is not a mark to report: a missing or unusable
+  // value just becomes "no creator".
+  if (!isCreator(record.creator)) record.creator = NO_CREATOR;
   if (!isScarCount(record.scars)) {
     repair.note({ kind: "mark-clamped", path: "scars", original: record.scars });
     record.scars = clampScars(typeof record.scars === "number" ? record.scars : 0);
@@ -812,7 +818,7 @@ export function planCharacterImport(
   context?: PlayerCharacterDefinitionContext,
   options: CharacterImportOptions = {},
 ): CharacterImportPlan {
-  const keep = options.keepAsHomebrew ?? new Set<string>();
+  const keep = options.keepAsExtra ?? new Set<string>();
   const upgraded = upgradePlayerCharacterRecord(value);
   try {
     const valid = validatePlayerCharacterRecord(upgraded, context);
@@ -841,7 +847,7 @@ export function planCharacterImport(
   pruneUnknownFields(repair, draft);
   const droppedEquipmentIds = removeUnknownDefinitions(repair, draft, context);
   clearDanglingReferences(repair, draft, droppedEquipmentIds);
-  dropUnacceptableHomebrew(repair, draft);
+  dropUnacceptableExtra(repair, draft);
   resolveUnvouchedCards(repair, draft, keep);
   resetInvalidCardStates(repair, draft);
   clampMarks(repair, draft);

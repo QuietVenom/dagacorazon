@@ -31,6 +31,8 @@ export const characterLobbyCopy = {
     es: "Comenzar creación",
     pt: "Começar criação",
   },
+  // Shown on a character that holds official cards added by hand.
+  extraCards: { en: "Extra cards", es: "Cartas extra", pt: "Cartas extras" },
   myCharacters: {
     en: "Local characters",
     es: "Personajes locales",

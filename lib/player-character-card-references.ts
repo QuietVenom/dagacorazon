@@ -32,38 +32,38 @@ export function ruleCardReferences(record: PlayerCharacterRecord): Set<string> {
 
 /**
  * Every card instance a section of the record vouches for, by the rules or as
- * homebrew. An instance in `cards` that is not here belongs to nothing.
+ * extra. An instance in `cards` that is not here belongs to nothing.
  */
 export function allCardReferences(record: PlayerCharacterRecord): Set<string> {
   const ids = ruleCardReferences(record);
-  for (const entry of record.homebrew.vault) {
+  for (const entry of record.extraCards.vault) {
     if (entry.cardInstanceId) ids.add(entry.cardInstanceId);
   }
   return ids;
 }
 
 /** Instances the player added outside the build rules. */
-export function homebrewCardInstanceIds(
-  record: Pick<PlayerCharacterRecord, "homebrew">,
+export function extraCardInstanceIds(
+  record: Pick<PlayerCharacterRecord, "extraCards">,
 ): Set<string> {
   return new Set(
-    record.homebrew.vault.flatMap((entry) =>
+    record.extraCards.vault.flatMap((entry) =>
       entry.cardInstanceId ? [entry.cardInstanceId] : [],
     ),
   );
 }
 
 /**
- * Hands a card the character holds as homebrew over to the build rules: its
- * `homebrew.vault` entry is dropped and the same instance, with its place and
+ * Hands a card the character holds as extra over to the build rules: its
+ * `extra.vault` entry is dropped and the same instance, with its place and
  * marks, is returned for a rules section to reference. Returns null when the
- * character does not hold that card as homebrew.
+ * character does not hold that card as extra.
  */
-export function claimHomebrewCard(
+export function claimExtraCard(
   record: PlayerCharacterRecord,
   definitionId: string,
 ): { record: PlayerCharacterRecord; instanceId: string } | null {
-  const entry = record.homebrew.vault.find(
+  const entry = record.extraCards.vault.find(
     (candidate) =>
       candidate.definitionId === definitionId &&
       record.cards.some((card) => card.id === candidate.cardInstanceId),
@@ -72,9 +72,9 @@ export function claimHomebrewCard(
   return {
     record: {
       ...record,
-      homebrew: {
-        ...record.homebrew,
-        vault: record.homebrew.vault.filter((candidate) => candidate !== entry),
+      extraCards: {
+        ...record.extraCards,
+        vault: record.extraCards.vault.filter((candidate) => candidate !== entry),
       },
     },
     instanceId: entry.cardInstanceId,

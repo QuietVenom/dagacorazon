@@ -29,7 +29,7 @@ export function SheetCard({
   uses?: ReactNode;
   /**
    * A mark at the card's top corner for a card that is not by the rules
-   * (homebrew). The card gets a gold outline and the tag joins its name.
+   * (extra). The card gets a gold outline and the tag joins its name.
    */
   tag?: string;
   /** Source or kind: domain and type, Class, Subclass, item kind. */

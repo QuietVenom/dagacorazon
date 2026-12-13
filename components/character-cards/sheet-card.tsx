@@ -117,7 +117,7 @@ export function SheetCardEntry({
   longRestPlanning: boolean;
   /** Controls a host adds to this card (Beastform on the Druid card). */
   extraControls?: ReactNode;
-  /** Mark shown at the card's corner (homebrew). */
+  /** Mark shown at the card's corner (extra). */
   tag?: string;
   onExecute: (input: ExecuteCardActionInput) => void;
   onStateChange: CharacterCardsCommands["changeState"];

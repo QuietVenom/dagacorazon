@@ -1,5 +1,6 @@
 "use client";
 
+import { readCreator } from "@/lib/creator";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import {
   dataUrlToBlob,
@@ -248,6 +249,7 @@ export function useCanvas() {
       const payload = await serializeCanvasSession(
         session.name,
         readSessionElements(id),
+        readCreator(session.creator),
       );
       return {
         filename: canvasDownloadFilename(session.name),
@@ -268,6 +270,7 @@ export function useCanvas() {
         id,
         name: imported.name,
         elements: imported.elements,
+        creator: imported.creator,
         now,
         deleteImage: deleteCanvasImage,
       });

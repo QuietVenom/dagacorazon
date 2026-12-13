@@ -1,31 +1,31 @@
 import { getCardDefinition } from "@/lib/card-catalog";
 import { createCharacterCardInstance } from "@/lib/card-runtime";
 import { createId } from "@/lib/id";
-import { homebrewCardInstanceIds } from "@/lib/player-character-card-references";
+import { extraCardInstanceIds } from "@/lib/player-character-card-references";
 import type { PlayerCharacterRecord } from "@/lib/player-character-record-types";
 import { validatePlayerCharacterRecord } from "@/lib/player-character-record-validation";
 
-export { homebrewCardInstanceIds };
+export { extraCardInstanceIds };
 
-export type HomebrewCardErrorCode =
+export type ExtraCardErrorCode =
   | "card-not-found"
   | "not-a-domain-card"
   | "card-already-owned"
-  | "not-homebrew"
+  | "not-extraCards"
   | "card-not-in-vault";
 
-export class HomebrewCardError extends Error {
-  constructor(public readonly code: HomebrewCardErrorCode) {
+export class ExtraCardError extends Error {
+  constructor(public readonly code: ExtraCardErrorCode) {
     super(code);
-    this.name = "HomebrewCardError";
+    this.name = "ExtraCardError";
   }
 }
 
 /** Whether the record holds any addition made outside the build rules. */
-export function hasHomebrew(
-  record: Pick<PlayerCharacterRecord, "homebrew">,
+export function hasExtraCards(
+  record: Pick<PlayerCharacterRecord, "extraCards">,
 ): boolean {
-  return record.homebrew.vault.length > 0;
+  return record.extraCards.vault.length > 0;
 }
 
 /** Definitions the character owns, including cards saved in hidden Levels. */
@@ -41,22 +41,22 @@ export function ownedCardDefinitionIds(
 
 /**
  * Adds a Domain Card outside the build rules: a new instance in the Vault and
- * the `homebrew.vault` entry that vouches for it. Any Domain and Level is
+ * the `extra.vault` entry that vouches for it. Any Domain and Level is
  * accepted; a card the character already owns is not. A card that cannot be
  * vaulted arrives in the Loadout, which is the only place it can be.
  */
-export function addHomebrewDomainCard(
+export function addExtraDomainCard(
   record: PlayerCharacterRecord,
   definitionId: string,
   createIdentifier: () => string = createId,
 ): { record: PlayerCharacterRecord; instanceId: string } {
   const definition = getCardDefinition(definitionId);
-  if (!definition) throw new HomebrewCardError("card-not-found");
+  if (!definition) throw new ExtraCardError("card-not-found");
   if (definition.family !== "domain") {
-    throw new HomebrewCardError("not-a-domain-card");
+    throw new ExtraCardError("not-a-domain-card");
   }
   if (ownedCardDefinitionIds(record).has(definitionId)) {
-    throw new HomebrewCardError("card-already-owned");
+    throw new ExtraCardError("card-already-owned");
   }
   const instance = createCharacterCardInstance({
     id: createIdentifier(),
@@ -70,10 +70,10 @@ export function addHomebrewDomainCard(
     record: validatePlayerCharacterRecord({
       ...record,
       cards: [...record.cards, instance],
-      homebrew: {
-        ...record.homebrew,
+      extraCards: {
+        ...record.extraCards,
         vault: [
-          ...record.homebrew.vault,
+          ...record.extraCards.vault,
           { definitionId, cardInstanceId: instance.id },
         ],
       },
@@ -83,16 +83,16 @@ export function addHomebrewDomainCard(
 }
 
 /**
- * Removes a homebrew Domain Card with its state. The card must be in the
+ * Removes a extra Domain Card with its state. The card must be in the
  * Vault, so an active card is never deleted in one step; a card that cannot be
  * vaulted is removed from where it is.
  */
-export function removeHomebrewDomainCard(
+export function removeExtraDomainCard(
   record: PlayerCharacterRecord,
   instanceId: string,
 ): PlayerCharacterRecord {
-  if (!homebrewCardInstanceIds(record).has(instanceId)) {
-    throw new HomebrewCardError("not-homebrew");
+  if (!extraCardInstanceIds(record).has(instanceId)) {
+    throw new ExtraCardError("not-extraCards");
   }
   const card = record.cards.find((item) => item.id === instanceId);
   const definition = card ? getCardDefinition(card.definitionId) : undefined;
@@ -102,14 +102,14 @@ export function removeHomebrewDomainCard(
     vaultable &&
     !(card?.location.kind === "domain" && card.location.zone === "vault")
   ) {
-    throw new HomebrewCardError("card-not-in-vault");
+    throw new ExtraCardError("card-not-in-vault");
   }
   return validatePlayerCharacterRecord({
     ...record,
     cards: record.cards.filter((item) => item.id !== instanceId),
-    homebrew: {
-      ...record.homebrew,
-      vault: record.homebrew.vault.filter(
+    extraCards: {
+      ...record.extraCards,
+      vault: record.extraCards.vault.filter(
         (entry) => entry.cardInstanceId !== instanceId,
       ),
     },

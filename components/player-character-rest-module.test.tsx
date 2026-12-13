@@ -314,7 +314,7 @@ describe("the rest module", () => {
         cards={cards}
         arrangeCards={
           <ManageDomainLoadoutButton
-            homebrewInstanceIds={new Set()}
+            extraInstanceIds={new Set()}
             language="en"
             cards={cards}
             recall="free"

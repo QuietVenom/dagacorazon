@@ -1,3 +1,4 @@
+import { NO_CREATOR } from "@/lib/creator";
 import type { SavedBrew } from "@/lib/storage";
 import {
   BACKUP_FORMAT,
@@ -14,6 +15,7 @@ export function buildBackup(
   const payload: BackupExport = {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
+    creator: NO_CREATOR,
     exportedAt: new Date().toISOString(),
     brews,
     sessions,

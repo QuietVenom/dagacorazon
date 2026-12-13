@@ -51,7 +51,7 @@ describe("narrative prompt responses", () => {
     const { record, migrated } = migratePlayerCharacterRecord(legacy);
 
     expect(migrated).toBe(true);
-    expect(record.schemaVersion).toBe(18);
+    expect(record.schemaVersion).toBe(19);
     expect(record.identity.description).toBe("  Tall.\nScarred hands. ");
     expect(record.creation.background).toBe(
       "1. I left home.\n\nWhat friendly competition do we have?",

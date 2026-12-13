@@ -48,12 +48,12 @@ import {
 import { getCard } from "@/lib/card-catalog";
 import { resourceLanguage, t, type Language, type LocalizedText } from "@/lib/i18n-core";
 import {
-  HomebrewCardError,
-  addHomebrewDomainCard,
-  homebrewCardInstanceIds,
+  ExtraCardError,
+  addExtraDomainCard,
+  extraCardInstanceIds,
   ownedCardDefinitionIds,
-  removeHomebrewDomainCard,
-} from "@/lib/player-character-homebrew";
+  removeExtraDomainCard,
+} from "@/lib/player-character-extra-cards";
 import { copy as sheetCopy } from "@/components/player-character-sheet/copy";
 import { getEquipment } from "@/lib/equipment-catalog";
 import {
@@ -107,10 +107,10 @@ const copy = {
   actionApplied: { en: "Card action applied.", es: "Acción de carta aplicada.", pt: "Ação de carta aplicada." },
   externalResult: { en: "Partial result ready for the external target.", es: "Resultado parcial listo para aplicarlo al objetivo externo.", pt: "Resultado parcial pronto para o alvo externo." },
   recalled: { en: "Card recalled.", es: "Carta recuperada.", pt: "Carta recuperada." },
-  homebrewAdded: { en: "{name} added to the Vault as homebrew.", es: "{name} agregada a la Bóveda como homebrew.", pt: "{name} adicionada ao Cofre como homebrew." },
-  homebrewRemoved: { en: "{name} removed from the character.", es: "{name} quitada del personaje.", pt: "{name} removida do personagem." },
-  homebrewOwned: { en: "The character already owns this card.", es: "El personaje ya tiene esta carta.", pt: "O personagem já possui esta carta." },
-  homebrewNotInVault: { en: "Move the card to the Vault before removing it.", es: "Mueve la carta a la Bóveda antes de quitarla.", pt: "Mova a carta para o Cofre antes de removê-la." },
+  extraAdded: { en: "{name} added to the Vault as an extra card.", es: "{name} agregada a la Bóveda como carta extra.", pt: "{name} adicionada ao Cofre como carta extra." },
+  extraRemoved: { en: "{name} removed from the character.", es: "{name} quitada del personaje.", pt: "{name} removida do personagem." },
+  extraOwned: { en: "The character already owns this card.", es: "El personaje ya tiene esta carta.", pt: "O personagem já possui esta carta." },
+  extraNotInVault: { en: "Move the card to the Vault before removing it.", es: "Mueve la carta a la Bóveda antes de quitarla.", pt: "Mova a carta para o Cofre antes de removê-la." },
   restMoved: { en: "Free rest arrangement updated.", es: "Organización gratuita del descanso actualizada.", pt: "Organização gratuita do descanso atualizada." },
   vaulted: { en: "Card moved to the Vault.", es: "Carta movida a la Bóveda.", pt: "Carta movida para o Cofre." },
   shortRest: { en: "Short Rest completed; eligible uses refreshed.", es: "Descanso corto completado; usos correspondientes recuperados.", pt: "Descanso curto concluído; usos correspondentes recuperados." },
@@ -282,10 +282,10 @@ export function PlayerCharacterContainer({
               "{max}",
               String(downtimeAmountRange(record.level).maximum),
             )
-        : error instanceof HomebrewCardError && error.code === "card-not-in-vault"
-          ? t(copy.homebrewNotInVault, language)
-        : error instanceof HomebrewCardError && error.code === "card-already-owned"
-          ? t(copy.homebrewOwned, language)
+        : error instanceof ExtraCardError && error.code === "card-not-in-vault"
+          ? t(copy.extraNotInVault, language)
+        : error instanceof ExtraCardError && error.code === "card-already-owned"
+          ? t(copy.extraOwned, language)
         : error instanceof Error && error.message in inventoryErrorCopy
           ? t(
               inventoryErrorCopy[error.message as keyof typeof inventoryErrorCopy],
@@ -596,24 +596,24 @@ export function PlayerCharacterContainer({
   const equipmentName = (definitionId: string) =>
     getEquipment(definitionId, resourceLanguage(language))?.name ?? definitionId;
 
-  const addHomebrewCard = (definitionId: string) => {
+  const addExtraCard = (definitionId: string) => {
     try {
       commit(
-        addHomebrewDomainCard(record, definitionId).record,
-        t(copy.homebrewAdded, language).replace("{name}", cardName(definitionId)),
+        addExtraDomainCard(record, definitionId).record,
+        t(copy.extraAdded, language).replace("{name}", cardName(definitionId)),
       );
     } catch (error) {
       reportError(error);
     }
   };
 
-  const removeHomebrewCard = (instanceId: string) => {
+  const removeExtraCard = (instanceId: string) => {
     const definitionId = record.cards.find((card) => card.id === instanceId)
       ?.definitionId;
     try {
       commit(
-        removeHomebrewDomainCard(record, instanceId),
-        t(copy.homebrewRemoved, language).replace(
+        removeExtraDomainCard(record, instanceId),
+        t(copy.extraRemoved, language).replace(
           "{name}",
           definitionId ? cardName(definitionId) : "",
         ),
@@ -675,11 +675,11 @@ export function PlayerCharacterContainer({
         execute: executeCompanionAction,
         openRest: () => setRestView("short"),
       }}
-      homebrew={{
-        instanceIds: homebrewCardInstanceIds(record),
+      extraCards={{
+        instanceIds: extraCardInstanceIds(record),
         ownedDefinitionIds: ownedCardDefinitionIds(record),
-        add: addHomebrewCard,
-        remove: removeHomebrewCard,
+        add: addExtraCard,
+        remove: removeExtraCard,
       }}
     />
   );
@@ -728,7 +728,7 @@ export function PlayerCharacterContainer({
                 cards={record.cards}
                 recall="free"
                 notice={notice}
-                homebrewInstanceIds={homebrewCardInstanceIds(record)}
+                extraInstanceIds={extraCardInstanceIds(record)}
                 onMove={(instanceId, zone) => moveForRest(instanceId, zone)}
               />
             }

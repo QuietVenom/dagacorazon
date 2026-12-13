@@ -12,7 +12,7 @@ import {
 } from "@/lib/character-creation-catalog";
 import { equipmentDefinitions } from "@/lib/equipment-catalog";
 import { createId } from "@/lib/id";
-import { claimHomebrewCard } from "@/lib/player-character-card-references";
+import { claimExtraCard } from "@/lib/player-character-card-references";
 import {
   DESCRIPTION_DETAIL_MAX_LENGTH,
   NARRATIVE_ANSWER_MAX_LENGTH,
@@ -855,8 +855,8 @@ export function selectInitialDomainCard(
   const currentId = record.creation.domainCardInstanceIds[slot];
   const current = record.cards.find((card) => card.id === currentId);
   if (current?.definitionId === definitionId) return finish(record);
-  // A card held as homebrew becomes this slot's card, keeping place and marks.
-  const claimed = claimHomebrewCard(record, definitionId);
+  // A card held as extra becomes this slot's card, keeping place and marks.
+  const claimed = claimExtraCard(record, definitionId);
   if (claimed) {
     const claimedIds = [...record.creation.domainCardInstanceIds] as [
       string | null,

@@ -1,3 +1,4 @@
+import { readCreator } from "@/lib/creator";
 import { colossusFromJSON, colossusToJSON } from "@/lib/colossus";
 import { normalizeBrewData, normalizeTrait } from "@/lib/brew-normalization";
 import { normalizeEquipmentEffects } from "@/lib/equipment-effects";
@@ -18,10 +19,11 @@ interface ResourceCodec {
   parse(raw: Record<string, unknown>, strict: boolean): BrewPayload;
 }
 
-const metadata = (type: BrewType, language: ResourceLanguage) => ({
+const metadata = (brew: BrewPayload, language: ResourceLanguage) => ({
   format: BREW_FORMAT,
   version: BREW_VERSION,
-  type,
+  creator: readCreator(brew.creator),
+  type: brew.type,
   language,
 });
 
@@ -32,7 +34,7 @@ function serializeFlat(
   const language = brew.language ?? "es";
   const normalizedTraits = brew.traits.map(normalizeTrait);
   return {
-    ...metadata(brew.type, language),
+    ...metadata(brew, language),
     data: normalizeBrewData(brew.type, brew.data),
     ...(traits === "always" || normalizedTraits.length > 0
       ? { traits: normalizedTraits }
@@ -64,6 +66,7 @@ function parseFlat(
     segments: [],
     trackers: coerceTrackers(raw.trackers, type),
     language: coerceLanguage(raw.language, strict),
+    creator: readCreator(raw.creator),
   };
 }
 
@@ -80,6 +83,7 @@ function parseColossus(
     segments: form.segments,
     trackers: coerceTrackers(form.trackers, "colossus"),
     language: coerceLanguage(raw.language ?? form.language, strict),
+    creator: readCreator(raw.creator),
   };
 }
 
@@ -101,6 +105,7 @@ export const resourceCodecs: Record<BrewType, ResourceCodec> = {
     serialize: (brew) => ({
       format: BREW_FORMAT,
       version: BREW_VERSION,
+      creator: readCreator(brew.creator),
       ...colossusToJSON({
         data: normalizeBrewData("colossus", brew.data),
         traits: brew.traits.map(normalizeTrait),

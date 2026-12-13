@@ -11,8 +11,8 @@ import {
   DORMANT_PROGRESSION_KEYS,
   EXPERIENCE_KEYS,
   GOLD_KEYS,
-  HOMEBREW_ENTRY_KEYS,
-  HOMEBREW_KEYS,
+  EXTRA_CARD_ENTRY_KEYS,
+  EXTRA_CARDS_KEYS,
   IDENTITY_KEYS,
   LEVEL_KEYS,
   MANUAL_MODIFIER_KEYS,
@@ -65,7 +65,8 @@ import { isCustomObjectList } from "@/lib/player-custom-objects";
 import { isPlayerStatKey } from "@/lib/player-stat";
 import { assertValidRangerCompanion } from "@/lib/ranger-companion";
 import { companionLevel } from "@/lib/player-character-builder/companion";
-import { isUuid, isUuidV7 } from "@/lib/id";
+import { isCreator } from "@/lib/creator";
+import { isUuidV7 } from "@/lib/id";
 import { ruleCardReferences } from "@/lib/player-character-card-references";
 import { characterCreationCatalog } from "@/lib/character-creation-catalog";
 
@@ -565,24 +566,24 @@ function assertDomainGrants(record: PlayerCharacterRecord): void {
 }
 
 /**
- * Homebrew entries name Domain Cards the record owns and that no rules
+ * Extra entries name Domain Cards the record owns and that no rules
  * section claims: each references its own instance, with the same definition.
  */
-function assertHomebrew(record: PlayerCharacterRecord): void {
-  const homebrew = record.homebrew as unknown as Record<string, unknown>;
-  if (!hasOnlyKeys(homebrew, HOMEBREW_KEYS) || !Array.isArray(homebrew.vault)) {
-    fail("invalid-character-record", "homebrew");
+function assertExtra(record: PlayerCharacterRecord): void {
+  const extraCards = record.extraCards as unknown as Record<string, unknown>;
+  if (!hasOnlyKeys(extraCards, EXTRA_CARDS_KEYS) || !Array.isArray(extraCards.vault)) {
+    fail("invalid-character-record", "extraCards");
   }
   const claimed = ruleCardReferences(record);
   const seen = new Set<string>();
-  (homebrew.vault as unknown[]).forEach((entry, index) => {
-    const path = `homebrew.vault.${index}`;
+  (extraCards.vault as unknown[]).forEach((entry, index) => {
+    const path = `extraCards.vault.${index}`;
     const candidate = isRecord(entry) ? entry : {};
     const card = record.cards.find(
       (item) => item.id === candidate.cardInstanceId,
     );
     if (
-      !hasOnlyKeys(candidate, HOMEBREW_ENTRY_KEYS) ||
+      !hasOnlyKeys(candidate, EXTRA_CARD_ENTRY_KEYS) ||
       typeof candidate.definitionId !== "string" ||
       typeof candidate.cardInstanceId !== "string" ||
       card === undefined ||
@@ -619,7 +620,7 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
   }
   if (
     !isUuidV7(candidate.id) ||
-    !(candidate.createdBy === null || isUuid(candidate.createdBy)) ||
+    !isCreator(candidate.creator) ||
     !Number.isSafeInteger(candidate.level) ||
     Number(candidate.level) < PLAYER_CHARACTER_MIN_LEVEL ||
     Number(candidate.level) > PLAYER_CHARACTER_MAX_LEVEL ||
@@ -639,7 +640,7 @@ function assertRecordShape(value: unknown): asserts value is PlayerCharacterReco
     !Array.isArray(candidate.cards) ||
     !Array.isArray(candidate.experiences) ||
     !(candidate.companion === null || isRecord(candidate.companion)) ||
-    !isRecord(candidate.homebrew)
+    !isRecord(candidate.extraCards)
   ) {
     fail();
   }
@@ -1118,7 +1119,7 @@ export function validatePlayerCharacterRecord(
   const record = structuredClone(value) as unknown as PlayerCharacterRecord;
   assertUniqueInstanceIds(record);
   assertDomainGrants(record);
-  assertHomebrew(record);
+  assertExtra(record);
   assertCanonicalReferences(record, context);
   assertValidCharacterCardStates(record.cards);
   if (record.companion) {

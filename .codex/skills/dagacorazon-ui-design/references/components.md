@@ -60,14 +60,14 @@ small display label in the card's top right corner (`rounded-bl-[10px]
 border-gold bg-gold/15`, 9 px, uppercase), with the card's border raised from
 `gold-dim` to `gold` plus a faint inner gold line. The tag joins the card's
 accessible name and the header gains top padding so it never sits over the
-eyebrow; the card's size does not change. It marks homebrew cards
-("Homebrew", the same word in the three languages). The same word as a pill
-(`rounded-full border border-gold`, 9 px display) marks homebrew in list rows
+eyebrow; the card's size does not change. It marks extra cards
+("Extra", the same word in the three languages; "homebrew" is kept for content the table writes). The same word as a pill
+(`rounded-full border border-gold`, 9 px display) marks extra cards in list rows
 and on a character's entry in the character list. Use this pattern, not a new
 color, for any later "outside the rules" content.
 
 **List and detail module.** A module that picks one item from many (the
-Loadout and Vault manager, `homebrew-card-picker.tsx`) is a `FloatingModule`
+Loadout and Vault manager, `extra-card-picker.tsx`) is a `FloatingModule`
 of size `xl`: filters on top (`PillGroup` `sm`, a search box), a `field`
 panel with a list of 44 px rows using `aria-pressed`, and a detail panel with
 the item's complete text and one action. On a phone the detail goes above

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback } from "react";
+import { readCreator, type Creator } from "@/lib/creator";
 import { createId } from "@/lib/id";
 import { useLocalJSON } from "@/lib/use-local";
 import type { BrewType, Trait, TrackerConfig, SavedSegment } from "@/lib/types";
@@ -30,6 +31,11 @@ export interface SavedBrew {
   trackers: TrackerConfig;
   /** Language the content is written in. Optional for brews saved before this field existed. */
   language?: ResourceLanguage;
+  /**
+   * Who made the resource; see `lib/creator.ts`. A brew saved before the
+   * field existed gains it the next time it is saved.
+   */
+  creator?: Creator;
   savedAt: string;
 }
 
@@ -43,6 +49,10 @@ export function useBrews() {
     (brew: Omit<SavedBrew, "id" | "savedAt"> & { id?: string }): SavedBrew => {
       const complete: SavedBrew = {
         ...brew,
+        // An edit keeps the creator the brew already had.
+        creator: readCreator(
+          brew.creator ?? brews.find((saved) => saved.id === brew.id)?.creator,
+        ),
         id: brew.id ?? createId(),
         savedAt: new Date().toISOString(),
       };
@@ -53,7 +63,7 @@ export function useBrews() {
       });
       return complete;
     },
-    [setBrews],
+    [brews, setBrews],
   );
 
   const remove = useCallback(

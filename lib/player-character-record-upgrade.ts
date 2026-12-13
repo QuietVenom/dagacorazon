@@ -1,3 +1,4 @@
+import { readCreator } from "@/lib/creator";
 import { createId, isUuidV7 } from "@/lib/id";
 import { getCardDefinition } from "@/lib/card-catalog";
 import {
@@ -262,19 +263,19 @@ export function upgradePlayerCharacterRecordV14(value: unknown): unknown {
 }
 
 /**
- * A `homebrew.vault` entry written by hand names its card and has a null
+ * A `extra.vault` entry written by hand names its card and has a null
  * instance ID. Give it an instance (in the Vault, or in the Loadout for a card
  * that cannot be vaulted). An entry that cannot be completed (unknown card,
  * not a Domain Card, already owned) is left for validation to report.
  */
-function completeHomebrewVault(
+function completeExtraVault(
   value: unknown,
   createIdentifier: () => string,
 ): unknown {
   if (
     !isRecord(value) ||
-    !isRecord(value.homebrew) ||
-    !Array.isArray(value.homebrew.vault) ||
+    !isRecord(value.extraCards) ||
+    !Array.isArray(value.extraCards.vault) ||
     !Array.isArray(value.cards)
   ) {
     return value;
@@ -293,7 +294,7 @@ function completeHomebrewVault(
     ),
   );
   let changed = false;
-  const vault = (value.homebrew.vault as unknown[]).map((entry) => {
+  const vault = (value.extraCards.vault as unknown[]).map((entry) => {
     if (
       !isRecord(entry) ||
       entry.cardInstanceId !== null ||
@@ -322,7 +323,7 @@ function completeHomebrewVault(
     }
   });
   if (!changed) return value;
-  return { ...value, cards, homebrew: { ...value.homebrew, vault } };
+  return { ...value, cards, extraCards: { ...value.extraCards, vault } };
 }
 
 /**
@@ -350,16 +351,33 @@ export function upgradePlayerCharacterRecordV17(value: unknown): unknown {
   return { ...structuredClone(value), schemaVersion: 18, customObjects: [] };
 }
 
+/**
+ * Version 19 renames two root fields and changes nothing else. `homebrew`
+ * becomes `extraCards`: the cards it lists are official ones added by hand,
+ * and "homebrew" is kept for content the table writes. `createdBy` becomes
+ * `creator`, the name every stored document uses for who made it.
+ */
+export function upgradePlayerCharacterRecordV18(value: unknown): unknown {
+  if (!isRecord(value) || value.schemaVersion !== 18) return value;
+  const { homebrew, createdBy, ...rest } = structuredClone(value);
+  return {
+    ...rest,
+    schemaVersion: 19,
+    creator: readCreator(createdBy),
+    ...(homebrew === undefined ? {} : { extraCards: homebrew }),
+  };
+}
+
 function upgradeRecordSchema(
   value: unknown,
   createIdentifier: () => string = createId,
 ): unknown {
-  return upgradePlayerCharacterRecordV17(upgradePlayerCharacterRecordV16(upgradePlayerCharacterRecordV15(upgradePlayerCharacterRecordV14(upgradePlayerCharacterRecordV13(upgradePlayerCharacterRecordV12(upgradePlayerCharacterRecordV11(upgradePlayerCharacterRecordV10(upgradePlayerCharacterRecordV9(upgradePlayerCharacterRecordV8(upgradePlayerCharacterRecordV7(upgradePlayerCharacterRecordV6(upgradePlayerCharacterRecordV5(
+  return upgradePlayerCharacterRecordV18(upgradePlayerCharacterRecordV17(upgradePlayerCharacterRecordV16(upgradePlayerCharacterRecordV15(upgradePlayerCharacterRecordV14(upgradePlayerCharacterRecordV13(upgradePlayerCharacterRecordV12(upgradePlayerCharacterRecordV11(upgradePlayerCharacterRecordV10(upgradePlayerCharacterRecordV9(upgradePlayerCharacterRecordV8(upgradePlayerCharacterRecordV7(upgradePlayerCharacterRecordV6(upgradePlayerCharacterRecordV5(
     upgradePlayerCharacterRecordV4(
       upgradePlayerCharacterRecordV3(value, createIdentifier),
       createIdentifier,
     ),
-  )))))))))))));
+  ))))))))))))));
 }
 
 /**
@@ -433,7 +451,7 @@ export function upgradePlayerCharacterRecord(
   createIdentifier: () => string = createId,
 ): unknown {
   return reconcileCardStates(
-    completeHomebrewVault(
+    completeExtraVault(
       upgradeRecordSchema(value, createIdentifier),
       createIdentifier,
     ),

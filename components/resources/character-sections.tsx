@@ -43,19 +43,19 @@ const copy = {
   },
   cancel: { en: "Cancel", es: "Cancelar", pt: "Cancelar" },
   reportKeepHelp: {
-    en: "A Domain Card that no choice of the character accounts for can be kept as homebrew: it stays, marked as Homebrew, outside the build rules.",
-    es: "Una Carta de Dominio que ninguna elección del personaje respalda se puede conservar como homebrew: se queda, marcada como Homebrew, fuera de las reglas del personaje.",
-    pt: "Uma Carta de Domínio que nenhuma escolha do personagem respalda pode ser mantida como homebrew: ela fica, marcada como Homebrew, fora das regras do personagem.",
+    en: "A Domain Card that no choice of the character accounts for can be kept as an extra card: it stays, marked as Extra, outside the build rules.",
+    es: "Una Carta de Dominio que ninguna elección del personaje respalda se puede conservar como carta extra: se queda, marcada como Extra, fuera de las reglas del personaje.",
+    pt: "Uma Carta de Domínio que nenhuma escolha do personagem respalda pode ser mantida como carta extra: ela fica, marcada como Extra, fora das regras do personagem.",
   },
-  keepAsHomebrew: {
-    en: "Keep as homebrew",
-    es: "Conservar como homebrew",
-    pt: "Manter como homebrew",
+  keepAsExtra: {
+    en: "Keep as extra",
+    es: "Conservar como extra",
+    pt: "Manter como extra",
   },
   importKeeping: {
-    en: "Import and keep as homebrew",
-    es: "Importar y conservar como homebrew",
-    pt: "Importar e manter como homebrew",
+    en: "Import and keep as extra",
+    es: "Importar y conservar como extra",
+    pt: "Importar e manter como extra",
   },
   importKeepingSome: {
     en: "Import, keep the marked ones, leave out the rest",
@@ -105,10 +105,10 @@ const kindCopy: Record<CharacterRepairKind, LocalizedText> = {
     es: "Carta que ninguna elección del personaje respalda, se quita",
     pt: "Carta que nenhuma escolha do personagem respalda, removida",
   },
-  "homebrew-rejected": {
-    en: "Homebrew card that cannot be added (unknown, not a Domain Card, or already owned), removed",
-    es: "Carta homebrew que no se puede agregar (desconocida, no es Carta de Dominio o ya la tienes), se quita",
-    pt: "Carta homebrew que não pode ser adicionada (desconhecida, não é Carta de Domínio ou já possuída), removida",
+  "extra-card-rejected": {
+    en: "Extra card that cannot be added (unknown, not a Domain Card, or already owned), removed",
+    es: "Carta extra que no se puede agregar (desconocida, no es Carta de Dominio o ya la tienes), se quita",
+    pt: "Carta extra que não pode ser adicionada (desconhecida, não é Carta de Domínio ou já possuída), removida",
   },
 };
 
@@ -129,8 +129,8 @@ export function CharacterRepairReport({
 }: {
   name: string;
   report: CharacterRepairEntry[];
-  /** Receives the instance IDs of the cards to keep as homebrew. */
-  onConfirm: (keepAsHomebrew: string[]) => void;
+  /** Receives the instance IDs of the cards to keep as extra. */
+  onConfirm: (keepAsExtra: string[]) => void;
   onCancel: () => void;
 }) {
   const { language } = useLanguage();
@@ -177,7 +177,7 @@ export function CharacterRepairReport({
                     );
                   }}
                 />
-                {t(copy.keepAsHomebrew, language)}
+                {t(copy.keepAsExtra, language)}
               </label>
             ) : null}
           </li>

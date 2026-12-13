@@ -11,7 +11,7 @@ import type { PlayerCharacterRecord } from "@/lib/player-character-record-types"
 export const RECORD_KEYS = [
   "schemaVersion",
   "id",
-  "createdBy",
+  "creator",
   "level",
   "identity",
   "creation",
@@ -29,7 +29,7 @@ export const RECORD_KEYS = [
   "cards",
   "experiences",
   "companion",
-  "homebrew",
+  "extraCards",
 ] as const;
 
 export const IDENTITY_KEYS = [
@@ -112,8 +112,8 @@ export const DOMAIN_GRANT_KEYS = [
   "cardInstanceId",
 ] as const;
 
-export const HOMEBREW_KEYS = ["vault"] as const;
-export const HOMEBREW_ENTRY_KEYS = ["definitionId", "cardInstanceId"] as const;
+export const EXTRA_CARDS_KEYS = ["vault"] as const;
+export const EXTRA_CARD_ENTRY_KEYS = ["definitionId", "cardInstanceId"] as const;
 
 export const MARKED_KEYS = ["hp", "stress", "hope", "armorSlots"] as const;
 export const GOLD_KEYS = ["handfuls", "bags", "chests"] as const;

@@ -31,17 +31,17 @@ describe("individual resource codecs", () => {
 
   it("keeps exact flat keys and omits inapplicable segments", () => {
     expect(Object.keys(JSON.parse(serializeBrew(adversaryFixture))).sort()).toEqual(
-      ["data", "format", "language", "trackers", "traits", "type", "version"].sort(),
+      ["creator", "data", "format", "language", "trackers", "traits", "type", "version"].sort(),
     );
     expect(Object.keys(JSON.parse(serializeBrew(environmentFixture))).sort()).toEqual(
-      ["data", "format", "language", "trackers", "traits", "type", "version"].sort(),
+      ["creator", "data", "format", "language", "trackers", "traits", "type", "version"].sort(),
     );
     expect(
       Object.keys(
         JSON.parse(serializeBrew({ ...equipmentFixture, traits: [] })),
       ).sort(),
     ).toEqual(
-      ["data", "effects", "format", "language", "trackers", "type", "version"].sort(),
+      ["creator", "data", "effects", "format", "language", "trackers", "type", "version"].sort(),
     );
   });
 

@@ -38,7 +38,7 @@ describe("canonical player character record v11", () => {
   });
   it("requires a UUIDv7 character ID and accepts only nullable UUID ownership metadata", () => {
     const record = createEmptyPlayerCharacterRecord({
-      createdBy: "550e8400-e29b-41d4-a716-446655440000",
+      creator: "550e8400-e29b-41d4-a716-446655440000",
     });
     expect(() => validatePlayerCharacterRecord(record)).not.toThrow();
 
@@ -46,7 +46,7 @@ describe("canonical player character record v11", () => {
       validatePlayerCharacterRecord({ ...record, id: "opaque-character" }),
     ).toThrow("invalid-character-record");
     expect(() =>
-      validatePlayerCharacterRecord({ ...record, createdBy: "future-user" }),
+      validatePlayerCharacterRecord({ ...record, creator: "future-user" }),
     ).toThrow("invalid-character-record");
   });
 

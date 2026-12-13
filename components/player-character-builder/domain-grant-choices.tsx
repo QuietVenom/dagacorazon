@@ -4,7 +4,7 @@ import { DomainCardPreview } from "@/components/player-character-builder/domain-
 import {
   cardDefinitionsOwnedElsewhere,
   DomainCardOptions,
-  homebrewCardDefinitions,
+  extraCardDefinitions,
 } from "@/components/player-character-builder/domain-card-options";
 
 import { useId, useState } from "react";
@@ -151,7 +151,7 @@ function DomainGrantChoice({
               cards={eligible}
               owned={owned}
               ownedLabel={t(levelUpCopy.cardAlreadyOwned, language)}
-              homebrew={homebrewCardDefinitions(record)}
+              extraCards={extraCardDefinitions(record)}
             />
           </BuilderSelect>
         </Field>

@@ -78,7 +78,7 @@ export function useResourceHubController({
   const [status, setStatus] = useState<ResourceHubStatus>({ state: "idle" });
   const running = useRef(false);
   // The repaired character shown to the player, and the file's value, so the
-  // plan can be made again with the cards they chose to keep as homebrew.
+  // plan can be made again with the cards they chose to keep as extra.
   const awaiting = useRef<{ record: PlayerCharacterRecord; value: unknown } | null>(null);
 
   const storeCharacter = useCallback(
@@ -220,16 +220,16 @@ export function useResourceHubController({
 
   /** Import the repaired character the player was shown. */
   const confirmImport = useCallback(
-    (keepAsHomebrew: readonly string[] = []) => {
+    (keepAsExtra: readonly string[] = []) => {
     const pending = awaiting.current;
     if (!pending || status.state !== "awaiting-confirmation") return;
     awaiting.current = null;
     try {
-      if (keepAsHomebrew.length > 0) {
+      if (keepAsExtra.length > 0) {
         const { record, report } = planCharacterImport(
           pending.value,
           characters?.definitions,
-          { keepAsHomebrew: new Set(keepAsHomebrew) },
+          { keepAsExtra: new Set(keepAsExtra) },
         );
         storeCharacter(record, report.length);
         return;

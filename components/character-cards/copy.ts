@@ -93,45 +93,46 @@ export const copy = {
     es: "Ninguna carta de la Bóveda coincide con estos filtros.",
     pt: "Nenhuma carta do Cofre corresponde a estes filtros.",
   },
-  // The community's own word in the three languages; it is not translated.
-  homebrew: { en: "Homebrew", es: "Homebrew", pt: "Homebrew" },
-  homebrewAdd: { en: "Add Domain Card", es: "Agregar Carta de Dominio", pt: "Adicionar Carta de Domínio" },
-  homebrewAddShort: { en: "+ Card", es: "+ Carta", pt: "+ Carta" },
-  homebrewHelp: {
-    en: "Cards added here are homebrew: they go to the Vault outside the build rules, whatever their Domain or Level, and work like any other card.",
-    es: "Las cartas agregadas aquí son homebrew: van a la Bóveda fuera de las reglas del personaje, sin importar su Dominio o Nivel, y funcionan como cualquier otra carta.",
-    pt: "As cartas adicionadas aqui são homebrew: vão para o Cofre fora das regras do personagem, seja qual for o Domínio ou o Nível, e funcionam como qualquer outra carta.",
+  // An official card added by hand, outside the build rules. "Homebrew" is
+  // kept for content the table writes, so it is never used for these.
+  extraCards: { en: "Extra", es: "Extra", pt: "Extra" },
+  extraAdd: { en: "Add Domain Card", es: "Agregar Carta de Dominio", pt: "Adicionar Carta de Domínio" },
+  extraAddShort: { en: "+ Card", es: "+ Carta", pt: "+ Carta" },
+  extraHelp: {
+    en: "Cards added here are extra cards: official cards that go to the Vault outside the build rules, whatever their Domain or Level, and work like any other card.",
+    es: "Las cartas agregadas aquí son cartas extra: cartas oficiales que van a la Bóveda fuera de las reglas del personaje, sin importar su Dominio o Nivel, y funcionan como cualquier otra carta.",
+    pt: "As cartas adicionadas aqui são cartas extras: cartas oficiais que vão para o Cofre fora das regras do personagem, seja qual for o Domínio ou o Nível, e funcionam como qualquer outra carta.",
   },
-  homebrewSearch: { en: "Search by name", es: "Buscar por nombre", pt: "Buscar por nome" },
-  homebrewType: { en: "Type", es: "Tipo", pt: "Tipo" },
-  homebrewFilterType: { en: "Filter by type", es: "Filtrar por tipo", pt: "Filtrar por tipo" },
-  homebrewResults: { en: "Domain Cards", es: "Cartas de Dominio", pt: "Cartas de Domínio" },
-  homebrewNoMatch: {
+  extraSearch: { en: "Search by name", es: "Buscar por nombre", pt: "Buscar por nome" },
+  extraType: { en: "Type", es: "Tipo", pt: "Tipo" },
+  extraFilterType: { en: "Filter by type", es: "Filtrar por tipo", pt: "Filtrar por tipo" },
+  extraResults: { en: "Domain Cards", es: "Cartas de Dominio", pt: "Cartas de Domínio" },
+  extraNoMatch: {
     en: "No Domain Card matches these filters.",
     es: "Ninguna Carta de Dominio coincide con estos filtros.",
     pt: "Nenhuma Carta de Domínio corresponde a estes filtros.",
   },
-  homebrewPick: {
+  extraPick: {
     en: "Choose a card to read it and add it.",
     es: "Elige una carta para leerla y agregarla.",
     pt: "Escolha uma carta para ler e adicionar.",
   },
-  homebrewAddToVault: { en: "Add to Vault", es: "Agregar a la Bóveda", pt: "Adicionar ao Cofre" },
-  homebrewOwned: { en: "Owned", es: "Ya la tienes", pt: "Já possui" },
-  homebrewOwnedReason: {
+  extraAddToVault: { en: "Add to Vault", es: "Agregar a la Bóveda", pt: "Adicionar ao Cofre" },
+  extraOwned: { en: "Owned", es: "Ya la tienes", pt: "Já possui" },
+  extraOwnedReason: {
     en: "The character already owns this card.",
     es: "El personaje ya tiene esta carta.",
     pt: "O personagem já possui esta carta.",
   },
-  homebrewRemove: { en: "Remove homebrew card", es: "Quitar carta homebrew", pt: "Remover carta homebrew" },
-  homebrewRemoveTitle: { en: "Remove {name}?", es: "¿Quitar {name}?", pt: "Remover {name}?" },
-  homebrewRemoveHelp: {
+  extraRemove: { en: "Remove extra card", es: "Quitar carta extra", pt: "Remover carta extra" },
+  extraRemoveTitle: { en: "Remove {name}?", es: "¿Quitar {name}?", pt: "Remover {name}?" },
+  extraRemoveHelp: {
     en: "The card leaves the character and its marks and state are lost. You can add it again later.",
     es: "La carta deja al personaje y se pierden sus marcas y su estado. Puedes volver a agregarla después.",
     pt: "A carta deixa o personagem e suas marcas e estado são perdidos. Você pode adicioná-la de novo depois.",
   },
-  homebrewRemoveConfirm: { en: "Remove card", es: "Quitar carta", pt: "Remover carta" },
-  homebrewCancel: { en: "Cancel", es: "Cancelar", pt: "Cancelar" },
+  extraRemoveConfirm: { en: "Remove card", es: "Quitar carta", pt: "Remover carta" },
+  extraCancel: { en: "Cancel", es: "Cancelar", pt: "Cancelar" },
   vaultFilterSource: { en: "Filter by source", es: "Filtrar por origen", pt: "Filtrar por origem" },
   tabCompanionLabel: { en: "Companion", es: "Compañero", pt: "Companheiro" },
   companionAction: { en: "Companion action", es: "Acción del compañero", pt: "Ação do companheiro" },

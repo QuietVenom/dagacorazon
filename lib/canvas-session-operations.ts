@@ -1,3 +1,4 @@
+import { NO_CREATOR, readCreator, withCreator, type Creator } from "@/lib/creator";
 import {
   canvasSessionKey,
   normalizeSessionName,
@@ -33,6 +34,7 @@ export function createCanvasSessionRecord({
     name: normalizeSessionName(name),
     createdAt: now,
     updatedAt: now,
+    creator: NO_CREATOR,
   };
   const key = canvasSessionKey(id);
 
@@ -64,7 +66,7 @@ export function renameCanvasSessionState(
     ...state,
     sessions: state.sessions.map((session) =>
       session.id === id
-        ? { ...session, name: nextName, updatedAt: now }
+        ? withCreator({ ...session, name: nextName, updatedAt: now })
         : session,
     ),
   };
@@ -89,7 +91,9 @@ export function touchCanvasSessionState(
   return {
     ...state,
     sessions: state.sessions.map((session) =>
-      session.id === id ? { ...session, updatedAt: now } : session,
+      session.id === id
+        ? withCreator({ ...session, updatedAt: now })
+        : session,
     ),
   };
 }
@@ -165,6 +169,8 @@ interface CommitImportedSessionOptions {
   id: string;
   name: string;
   elements: CanvasElement[];
+  /** Who made the imported session, as its file says. */
+  creator?: Creator;
   now: string;
   deleteImage: (id: string) => Promise<void>;
 }
@@ -175,6 +181,7 @@ export async function commitImportedCanvasSession({
   id,
   name,
   elements,
+  creator,
   now,
   deleteImage,
 }: CommitImportedSessionOptions): Promise<void> {
@@ -190,6 +197,7 @@ export async function commitImportedCanvasSession({
           name,
           createdAt: now,
           updatedAt: now,
+          creator: readCreator(creator),
         },
       ],
     }));

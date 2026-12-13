@@ -26,7 +26,7 @@ function open(
 ) {
   render(
     <DomainLoadoutManager
-      homebrewInstanceIds={new Set()}
+      extraInstanceIds={new Set()}
       language="en"
       cards={cards}
       recall={recall}
