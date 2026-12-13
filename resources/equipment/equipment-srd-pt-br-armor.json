@@ -555,7 +555,7 @@
     "baseThresholds": "13 / 36",
     "baseScore": "5",
     "features": [
-      "**Canalização:** +1 nos testes de Conjuração"
+      "**Canalização:** +1 nos testes de conjuração"
     ],
     "description": "Tier 4 · Limiares base: 13 / 36 · Pontuação base: 5",
     "effects": [

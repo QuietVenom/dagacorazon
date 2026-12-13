@@ -20,7 +20,7 @@
       {
         "title": "Erupção de terra",
         "type": "Action",
-        "description": "Marque um Estresse para fazer o Escavador Ácido irromper do chão. Todas as criaturas a alcance Muito perto devem passar em um teste de Reação de Agilidade ou ser derrubadas e ficar Vulneráveis até a próxima ação."
+        "description": "Marque um Estresse para fazer o Escavador Ácido irromper do chão. Todas as criaturas a alcance Muito perto devem passar em um teste de reação de Agilidade ou ser derrubadas e ficar Vulneráveis até a próxima ação."
       },
       {
         "title": "Cuspir ácido",
@@ -155,7 +155,7 @@
       {
         "title": "Zombaria",
         "type": "Action",
-        "description": "Marque um Estresse para dizer algo zombeteiro e forçar um alvo dentro do alcance Perto a fazer um teste de Reação de Presença (14) para ver se consegue manter as aparências. Em caso de falha, o alvo deve marcar 2 Estresses e fica Vulnerável até o fim da cena."
+        "description": "Marque um Estresse para dizer algo zombeteiro e forçar um alvo dentro do alcance Perto a fazer um teste de reação de Presença (14) para ver se consegue manter as aparências. Em caso de falha, o alvo deve marcar 2 Estresses e fica Vulnerável até o fim da cena."
       },
       {
         "title": "Bode expiatório",
@@ -325,7 +325,7 @@
       {
         "title": "Cuspidor",
         "type": "Action",
-        "description": "Gaste um Medo para introduzir um dado Cuspidor d6. Quando a Serpente de Vidro estiver em foco, role esse dado. Com resultado 5 ou mais, todos os alvos à frente da Serpente de Vidro dentro do alcance Longe devem passar em um teste de Reação de Agilidade ou sofrer 1d4 de dano físico. A Serpente de Vidro pode ficar em foco uma segunda vez neste turno do MJ."
+        "description": "Gaste um Medo para introduzir um dado Cuspidor d6. Quando a Serpente de Vidro estiver em foco, role esse dado. Com resultado 5 ou mais, todos os alvos à frente da Serpente de Vidro dentro do alcance Longe devem passar em um teste de reação de Agilidade ou sofrer 1d4 de dano físico. A Serpente de Vidro pode ficar em foco uma segunda vez neste turno do MJ."
       }
     ]
   },
@@ -695,7 +695,7 @@
       {
         "title": "Terra arrasada",
         "type": "Action",
-        "description": "Marque um Estresse para escolher um ponto dentro do alcance Longe. O solo a alcance Muito perto desse ponto imediatamente explode em chamas. Todas as criaturas dentro desta área devem fazer um teste de Reação de Agilidade. Os alvos que falharem recebem 2d8 de dano mágico das chamas. Os alvos bem-sucedidos recebem metade do dano."
+        "description": "Marque um Estresse para escolher um ponto dentro do alcance Longe. O solo a alcance Muito perto desse ponto imediatamente explode em chamas. Todas as criaturas dentro desta área devem fazer um teste de reação de Agilidade. Os alvos que falharem recebem 2d8 de dano mágico das chamas. Os alvos bem-sucedidos recebem metade do dano."
       },
       {
         "title": "Explosão",
@@ -740,7 +740,7 @@
       {
         "title": "Fogo do inferno",
         "type": "Action",
-        "description": "Gaste um Medo para fazer chover fogo do inferno dentro do alcance Longe. Todos os alvos dentro da área devem fazer um teste de Reação de Agilidade. Os alvos que falharem recebem 1d20+3 de dano mágico. Os alvos bem-sucedidos sofrem metade do dano."
+        "description": "Gaste um Medo para fazer chover fogo do inferno dentro do alcance Longe. Todos os alvos dentro da área devem fazer um teste de reação de Agilidade. Os alvos que falharem recebem 1d20+3 de dano mágico. Os alvos bem-sucedidos sofrem metade do dano."
       },
       {
         "title": "Ceifador",
@@ -940,7 +940,7 @@
       {
         "title": "Sem quartel",
         "type": "Action",
-        "description": "Gaste um Medo para escolher um alvo que tenha três ou mais Piratas dentro do alcance Corpo a corpo dele. O Capitão lidera os Piratas lançando ameaças e promessas de uma sepultura aquosa. O alvo deve fazer um teste de Reação de Presença. Em caso de falha, o alvo marca 1d4+1 Estresses. Em caso de sucesso, ele deve marcar um Estresse."
+        "description": "Gaste um Medo para escolher um alvo que tenha três ou mais Piratas dentro do alcance Corpo a corpo dele. O Capitão lidera os Piratas lançando ameaças e promessas de uma sepultura aquosa. O alvo deve fazer um teste de reação de Presença. Em caso de falha, o alvo marca 1d4+1 Estresses. Em caso de sucesso, ele deve marcar um Estresse."
       },
       {
         "title": "Ímpeto",
@@ -1150,7 +1150,7 @@
       {
         "title": "Explosão supressora",
         "type": "Action",
-        "description": "Marque um Estresse e mire em um grupo dentro do alcance Longe. Todos os alvos devem ter sucesso em um teste de Reação de Agilidade ou receber 1d8+2 de dano mágico. Você ganha um Medo para cada alvo que marcar PV por este ataque."
+        "description": "Marque um Estresse e mire em um grupo dentro do alcance Longe. Todos os alvos devem ter sucesso em um teste de reação de Agilidade ou receber 1d8+2 de dano mágico. Você ganha um Medo para cada alvo que marcar PV por este ataque."
       },
       {
         "title": "Mova-se como uma unidade",
@@ -1210,7 +1210,7 @@
       {
         "title": "Controle florestal",
         "type": "Action",
-        "description": "Gaste um Medo para derrubar uma árvore dentro do alcance Perto. Uma criatura atingida pela árvore deve ter sucesso em um teste de Reação de Agilidade (15) ou sofrer 1d10 de dano físico."
+        "description": "Gaste um Medo para derrubar uma árvore dentro do alcance Perto. Uma criatura atingida pela árvore deve ter sucesso em um teste de reação de Agilidade (15) ou sofrer 1d10 de dano físico."
       },
       {
         "title": "Misturar-se",
@@ -1400,7 +1400,7 @@
       {
         "title": "Gritos atormentados",
         "type": "Action",
-        "description": "Marque um Estresse para fazer com que todos os PJs dentro do alcance Longe façam um teste de Reação de Presença (13). Os alvos que falham perdem uma Esperança e você ganha um Medo por cada um. Os alvos bem-sucedidos devem marcar um Estresse."
+        "description": "Marque um Estresse para fazer com que todos os PJs dentro do alcance Longe façam um teste de reação de Presença (13). Os alvos que falham perdem uma Esperança e você ganha um Medo por cada um. Os alvos bem-sucedidos devem marcar um Estresse."
       }
     ]
   },
@@ -1455,7 +1455,7 @@
       {
         "title": "Fogo de supressão",
         "type": "Action",
-        "description": "Marque um Estresse para mirar em um ponto dentro do alcance Longe. Até a próxima rolagem com Medo, uma criatura que se mova para dentro do alcance Perto desse ponto deve fazer um teste de Reação de Agilidade. Em caso de falha, ela recebe 2d6+3 de dano físico. Em caso de sucesso, recebe metade do dano."
+        "description": "Marque um Estresse para mirar em um ponto dentro do alcance Longe. Até a próxima rolagem com Medo, uma criatura que se mova para dentro do alcance Perto desse ponto deve fazer um teste de reação de Agilidade. Em caso de falha, ela recebe 2d6+3 de dano físico. Em caso de sucesso, recebe metade do dano."
       }
     ]
   },
@@ -1570,7 +1570,7 @@
       {
         "title": "Táticas aleatórias",
         "type": "Action",
-        "description": "Marque um Estresse e role um d6. A Caixa usa o movimento correspondente:\n1. Feixe de Mana. A Caixa dispara um raio abrasador. Faça um ataque contra um alvo dentro do alcance Longe. Em caso de sucesso, cause 2d10+2 de dano mágico.\n2. Jatos de Fogo. A Caixa dispara para o ar, girando e liberando jatos de chamas. Faça um ataque contra todos os alvos dentro do alcance Perto. Os alvos contra os quais a Caixa obtém sucesso recebem 2d8 de dano físico.\n3. Atropelar. A Caixa dispara erraticamente. Faça um ataque contra todos os PJs dentro do alcance Perto. Os alvos contra os quais a Caixa obtém sucesso recebem 1d6+5 de dano físico e ficam Vulneráveis até sua próxima rolagem com Esperança.\n4. Gás Eletrizante. A Caixa libera um gás prateado que faísca com raios. Todos os alvos dentro do alcance Perto devem ter sucesso em um teste de Reação de Finesse ou marcar 3 Estresses.\n5. Palmas Atordoantes. A Caixa salta e suas laterais batem palmas, criando um pequeno estrondo sônico. Todos os alvos dentro do alcance Muito perto devem ter sucesso em um teste de Reação de Força ou ficar Vulneráveis até que o cubo seja derrotado.\n6. Lamento Psiônico. A Caixa libera um aglomerado de abelhas mecânicas cujo zumbido abala as mentes mortais. Todos os alvos dentro do alcance Perto devem ter sucesso em um teste de Reação de Presença ou receber 2d4+9 de dano mágico direto."
+        "description": "Marque um Estresse e role um d6. A Caixa usa o movimento correspondente:\n1. Feixe de Mana. A Caixa dispara um raio abrasador. Faça um ataque contra um alvo dentro do alcance Longe. Em caso de sucesso, cause 2d10+2 de dano mágico.\n2. Jatos de Fogo. A Caixa dispara para o ar, girando e liberando jatos de chamas. Faça um ataque contra todos os alvos dentro do alcance Perto. Os alvos contra os quais a Caixa obtém sucesso recebem 2d8 de dano físico.\n3. Atropelar. A Caixa dispara erraticamente. Faça um ataque contra todos os PJs dentro do alcance Perto. Os alvos contra os quais a Caixa obtém sucesso recebem 1d6+5 de dano físico e ficam Vulneráveis até sua próxima rolagem com Esperança.\n4. Gás Eletrizante. A Caixa libera um gás prateado que faísca com raios. Todos os alvos dentro do alcance Perto devem ter sucesso em um teste de reação de Finesse ou marcar 3 Estresses.\n5. Palmas Atordoantes. A Caixa salta e suas laterais batem palmas, criando um pequeno estrondo sônico. Todos os alvos dentro do alcance Muito perto devem ter sucesso em um teste de reação de Força ou ficar Vulneráveis até que o cubo seja derrotado.\n6. Lamento Psiônico. A Caixa libera um aglomerado de abelhas mecânicas cujo zumbido abala as mentes mortais. Todos os alvos dentro do alcance Perto devem ter sucesso em um teste de reação de Presença ou receber 2d4+9 de dano mágico direto."
       },
       {
         "title": "Sobrecarga",
@@ -1580,7 +1580,7 @@
       {
         "title": "Tremor mortal",
         "type": "Reaction",
-        "description": "Quando a Caixa marca seu último PV, a magia que a alimenta se rompe em uma explosão de força. Todos os alvos dentro do alcance Perto devem ter sucesso em um teste de Reação de Instinto ou receber 2d8+1 de dano mágico."
+        "description": "Quando a Caixa marca seu último PV, a magia que a alimenta se rompe em uma explosão de força. Todos os alvos dentro do alcance Perto devem ter sucesso em um teste de reação de Instinto ou receber 2d8+1 de dano mágico."
       }
     ]
   },
@@ -1720,7 +1720,7 @@
       {
         "title": "Abater o retardatário",
         "type": "Action",
-        "description": "Marque um Estresse para fazer com que um alvo dentro do alcance Corpo a corpo faça um teste de Reação de Instinto. Em caso de falha, o alvo deve marcar 2 Estresses e é teletransportado com a Presa para uma sombra dentro do alcance Longe, tornando-o temporariamente Vulnerável. Em caso de sucesso, o alvo deve marcar um Estresse."
+        "description": "Marque um Estresse para fazer com que um alvo dentro do alcance Corpo a corpo faça um teste de reação de Instinto. Em caso de falha, o alvo deve marcar 2 Estresses e é teletransportado com a Presa para uma sombra dentro do alcance Longe, tornando-o temporariamente Vulnerável. Em caso de sucesso, o alvo deve marcar um Estresse."
       }
     ]
   },
@@ -1905,7 +1905,7 @@
       {
         "title": "Ariete",
         "type": "Action",
-        "description": "Marque um Estresse para fazer o Brigão Gigante investir contra um objeto inanimado dentro do alcance Perto que ele poderia esmagar de forma plausível, como uma parede, uma carroça ou uma barraca de mercado, e destruí-lo. Todos os alvos a alcance Muito perto do objeto devem passar em um teste de Reação de Agilidade ou sofrer 2d4+3 de dano físico dos estilhaços."
+        "description": "Marque um Estresse para fazer o Brigão Gigante investir contra um objeto inanimado dentro do alcance Perto que ele poderia esmagar de forma plausível, como uma parede, uma carroça ou uma barraca de mercado, e destruí-lo. Todos os alvos a alcance Muito perto do objeto devem passar em um teste de reação de Agilidade ou sofrer 2d4+3 de dano físico dos estilhaços."
       },
       {
         "title": "Represália sangrenta",
@@ -1970,7 +1970,7 @@
       {
         "title": "Decolagem",
         "type": "Action",
-        "description": "Faça um ataque contra um alvo dentro do alcance Muito perto. Em caso de sucesso, cause 2d4+3 de dano físico e o alvo deve ter sucesso em um teste de Reação de Agilidade ou ficar temporariamente Imobilizado entre as enormes garras da Águia. Se o alvo ficar Imobilizado, a Águia imediatamente se eleva no ar até o alcance Muito longe acima do campo de batalha enquanto o segura."
+        "description": "Faça um ataque contra um alvo dentro do alcance Muito perto. Em caso de sucesso, cause 2d4+3 de dano físico e o alvo deve ter sucesso em um teste de reação de Agilidade ou ficar temporariamente Imobilizado entre as enormes garras da Águia. Se o alvo ficar Imobilizado, a Águia imediatamente se eleva no ar até o alcance Muito longe acima do campo de batalha enquanto o segura."
       },
       {
         "title": "Queda mortal",
@@ -2010,7 +2010,7 @@
       {
         "title": "Olhar petrificante",
         "type": "Reaction",
-        "description": "Quando a Górgona sofre dano de um ataque dentro do alcance Perto, você pode gastar um Medo para forçar o atacante a fazer um teste de Reação de Instinto. Em caso de falha, ele começa a virar pedra, marcando um PV e iniciando uma contagem regressiva de Petrificação (4). Essa contagem regressiva diminui quando a Górgona é atacada. Quando ela for acionada, o alvo deve fazer um movimento mortal. Se a Górgona for derrotada, todas as contagens regressivas de petrificação terminam."
+        "description": "Quando a Górgona sofre dano de um ataque dentro do alcance Perto, você pode gastar um Medo para forçar o atacante a fazer um teste de reação de Instinto. Em caso de falha, ele começa a virar pedra, marcando um PV e iniciando uma contagem regressiva de Petrificação (4). Essa contagem regressiva diminui quando a Górgona é atacada. Quando ela for acionada, o alvo deve fazer um movimento mortal. Se a Górgona for derrotada, todas as contagens regressivas de petrificação terminam."
       },
       {
         "title": "Ímpeto",
@@ -2045,12 +2045,12 @@
       {
         "title": "Dança mental",
         "type": "Action",
-        "description": "Marque um Estresse para criar uma exibição mágica deslumbrante que prende as mentes dos inimigos próximos. Todos os alvos a alcance Perto devem fazer um teste de Reação de Instinto. Para cada alvo que falhar, você ganha um Medo e a Mosca Cintilante Juvenil aprende um dos medos desse alvo."
+        "description": "Marque um Estresse para criar uma exibição mágica deslumbrante que prende as mentes dos inimigos próximos. Todos os alvos a alcance Perto devem fazer um teste de reação de Instinto. Para cada alvo que falhar, você ganha um Medo e a Mosca Cintilante Juvenil aprende um dos medos desse alvo."
       },
       {
         "title": "Sopro alucinatório",
         "type": "Reaction",
-        "description": "Contagem regressiva (ciclo 1d6). Quando a Mosca Cintilante Juvenil sofrer dano pela primeira vez, ative a contagem regressiva. Quando ela for acionada, a Mosca Cintilante Juvenil exala gás alucinatório sobre todos os alvos à sua frente até alcance Longe. Os alvos devem passar em um teste de Reação de Instinto ou ser atormentados por alucinações aterradoras. Alvos cujos medos sejam conhecidos pela Mosca Cintilante Juvenil têm desvantagem nesse teste. Os alvos que falharem devem marcar um Estresse e perder uma Esperança."
+        "description": "Contagem regressiva (ciclo 1d6). Quando a Mosca Cintilante Juvenil sofrer dano pela primeira vez, ative a contagem regressiva. Quando ela for acionada, a Mosca Cintilante Juvenil exala gás alucinatório sobre todos os alvos à sua frente até alcance Longe. Os alvos devem passar em um teste de reação de Instinto ou ser atormentados por alucinações aterradoras. Alvos cujos medos sejam conhecidos pela Mosca Cintilante Juvenil têm desvantagem nesse teste. Os alvos que falharem devem marcar um Estresse e perder uma Esperança."
       }
     ]
   },
@@ -2110,7 +2110,7 @@
       {
         "title": "Plano de fuga",
         "type": "Action",
-        "description": "Marque um Estresse para revelar uma armadilha de laço colocada em qualquer lugar do campo de batalha pelo Ladrão. Todos os alvos dentro do alcance Muito perto da armadilha devem ter sucesso em um teste de Reação de Agilidade (13) ou serão levantados e suspensos de cabeça para baixo. Um alvo fica Imobilizado e Vulnerável até se libertar, encerrando ambas as condições, com um teste de Finesse ou de Força (13) bem-sucedido."
+        "description": "Marque um Estresse para revelar uma armadilha de laço colocada em qualquer lugar do campo de batalha pelo Ladrão. Todos os alvos dentro do alcance Muito perto da armadilha devem ter sucesso em um teste de reação de Agilidade (13) ou serão levantados e suspensos de cabeça para baixo. Um alvo fica Imobilizado e Vulnerável até se libertar, encerrando ambas as condições, com um teste de Finesse ou de Força (13) bem-sucedido."
       }
     ]
   },
@@ -2130,7 +2130,7 @@
       {
         "title": "Todo mundo tem um preço",
         "type": "Action",
-        "description": "Gaste um Medo para oferecer a um alvo uma barganha perigosa por algo que ele deseja ou precisa. Se usado em um PJ, ele deve fazer um teste de Reação de Presença (17). Em caso de falha, ele deve marcar 2 Estresses ou aceitar o acordo."
+        "description": "Gaste um Medo para oferecer a um alvo uma barganha perigosa por algo que ele deseja ou precisa. Se usado em um PJ, ele deve fazer um teste de reação de Presença (17). Em caso de falha, ele deve marcar 2 Estresses ou aceitar o acordo."
       },
       {
         "title": "O melhor músculo que o dinheiro pode comprar",
@@ -2320,7 +2320,7 @@
       {
         "title": "Canção encantadora",
         "type": "Action",
-        "description": "Gaste um Medo para cantar uma música que afeta todos os alvos dentro do alcance Perto. Os alvos devem ter sucesso em um teste de Reação de Instinto ou ficarão em transe até marcarem 2 Estresses. Outras Sirenes dentro do alcance Perto do alvo podem marcar um Estresse cada uma para adicionar um bônus de +1 à Dificuldade do teste de reação. Enquanto estiver em transe, o alvo não pode agir e fica Vulnerável."
+        "description": "Gaste um Medo para cantar uma música que afeta todos os alvos dentro do alcance Perto. Os alvos devem ter sucesso em um teste de reação de Instinto ou ficarão em transe até marcarem 2 Estresses. Outras Sirenes dentro do alcance Perto do alvo podem marcar um Estresse cada uma para adicionar um bônus de +1 à Dificuldade do teste de reação. Enquanto estiver em transe, o alvo não pode agir e fica Vulnerável."
       }
     ]
   },
@@ -2455,12 +2455,12 @@
       {
         "title": "Emboscada rochosa",
         "type": "Action",
-        "description": "Enquanto estiver Oculta, marque um Estresse para saltar até o alcance Corpo a corpo de um alvo dentro do alcance Muito perto. O alvo deve ter sucesso em um teste de Reação de Agilidade ou de Instinto (15) ou sofrer 2d8 de dano físico e ficar temporariamente Imobilizado."
+        "description": "Enquanto estiver Oculta, marque um Estresse para saltar até o alcance Corpo a corpo de um alvo dentro do alcance Muito perto. O alvo deve ter sucesso em um teste de reação de Agilidade ou de Instinto (15) ou sofrer 2d8 de dano físico e ficar temporariamente Imobilizado."
       },
       {
         "title": "Rugido de avalanche",
         "type": "Action",
-        "description": "Gaste um Medo para rugir dentro de uma caverna e causar um desabamento. Todos os alvos dentro do alcance Perto devem ter sucesso em um teste de Reação de Agilidade (14) ou receber 2d10 de dano físico. Os escombros podem ser removidos com uma contagem regressiva de progresso (8)."
+        "description": "Gaste um Medo para rugir dentro de uma caverna e causar um desabamento. Todos os alvos dentro do alcance Perto devem ter sucesso em um teste de reação de Agilidade (14) ou receber 2d10 de dano físico. Os escombros podem ser removidos com uma contagem regressiva de progresso (8)."
       },
       {
         "title": "Ímpeto",
@@ -2495,12 +2495,12 @@
       {
         "title": "Erupção",
         "type": "Action",
-        "description": "Gaste um Medo e escolha um ponto dentro do alcance Longe. Uma área de Muito perto ao redor desse ponto entra em erupção e se torna terreno intransponível. Todos os alvos dentro da área devem fazer um teste de Reação de Agilidade (14). Os alvos que falharem sofrem 2d10 de dano físico e são arremessados para fora da área. Os alvos que tiverem sucesso sofrem metade do dano e não se movem."
+        "description": "Gaste um Medo e escolha um ponto dentro do alcance Longe. Uma área de Muito perto ao redor desse ponto entra em erupção e se torna terreno intransponível. Todos os alvos dentro da área devem fazer um teste de reação de Agilidade (14). Os alvos que falharem sofrem 2d10 de dano físico e são arremessados para fora da área. Os alvos que tiverem sucesso sofrem metade do dano e não se movem."
       },
       {
         "title": "Artilharia arcana",
         "type": "Action",
-        "description": "Gaste um Medo para desferir uma chuva precisa de explosões mágicas. Todos os alvos na cena devem fazer um teste de Reação de Agilidade. Os alvos que falharem sofrem 2d12 de dano mágico. Os alvos que tiverem sucesso sofrem metade do dano."
+        "description": "Gaste um Medo para desferir uma chuva precisa de explosões mágicas. Todos os alvos na cena devem fazer um teste de reação de Agilidade. Os alvos que falharem sofrem 2d12 de dano mágico. Os alvos que tiverem sucesso sofrem metade do dano."
       },
       {
         "title": "Esfera de proteção",
@@ -2545,12 +2545,12 @@
       {
         "title": "Dança mental",
         "type": "Action",
-        "description": "Marque um Estresse para criar uma exibição mágica deslumbrante que prende as mentes dos inimigos próximos. Todos os alvos dentro do alcance Perto devem fazer um teste de Reação de Instinto. Para cada alvo que falhar, você ganha um Medo e a Mosca Cintilante Adulta aprende um dos medos desse alvo."
+        "description": "Marque um Estresse para criar uma exibição mágica deslumbrante que prende as mentes dos inimigos próximos. Todos os alvos dentro do alcance Perto devem fazer um teste de reação de Instinto. Para cada alvo que falhar, você ganha um Medo e a Mosca Cintilante Adulta aprende um dos medos desse alvo."
       },
       {
         "title": "Sopro alucinatório",
         "type": "Action",
-        "description": "Contagem regressiva (ciclo 1d6). Quando a Mosca Cintilante Adulta sofrer dano pela primeira vez, ative a contagem regressiva. Quando ela for acionada, a Mosca Cintilante Adulta exala gás alucinatório sobre todos os alvos à sua frente até alcance Longe. Os alvos devem fazer um teste de Reação de Instinto ou ser atormentados por alucinações aterradoras. Alvos cujos medos sejam conhecidos pela Mosca Cintilante Adulta têm desvantagem nesse teste. Os alvos que falharem perdem 2 Esperanças e sofrem 3d8+3 de dano mágico direto."
+        "description": "Contagem regressiva (ciclo 1d6). Quando a Mosca Cintilante Adulta sofrer dano pela primeira vez, ative a contagem regressiva. Quando ela for acionada, a Mosca Cintilante Adulta exala gás alucinatório sobre todos os alvos à sua frente até alcance Longe. Os alvos devem fazer um teste de reação de Instinto ou ser atormentados por alucinações aterradoras. Alvos cujos medos sejam conhecidos pela Mosca Cintilante Adulta têm desvantagem nesse teste. Os alvos que falharem perdem 2 Esperanças e sofrem 3d8+3 de dano mágico direto."
       },
       {
         "title": "Reflexos sobrenaturais",
@@ -2695,7 +2695,7 @@
       {
         "title": "O que é seu é meu",
         "type": "Reaction",
-        "description": "Quando um PJ sofre dano severo dentro do alcance Muito perto do Demônio, você pode gastar um Medo para fazer com que o alvo faça um teste de Reação de Finesse. Em caso de falha, o Demônio toma um item ou consumível de sua escolha do inventário do alvo."
+        "description": "Quando um PJ sofre dano severo dentro do alcance Muito perto do Demônio, você pode gastar um Medo para fazer com que o alvo faça um teste de reação de Finesse. Em caso de falha, o Demônio toma um item ou consumível de sua escolha do inventário do alvo."
       }
     ]
   },
@@ -2850,7 +2850,7 @@
       {
         "title": "Deslizamento de rochas",
         "type": "Action",
-        "description": "Marque um Estresse para criar um deslizamento de rochas que soterra o terreno na frente do Elemental dentro do alcance Perto com queda de rochas. Todos os alvos nesta área devem fazer um teste de Reação de Agilidade (19). Os alvos que falharem sofrem 2d12+5 de dano físico e ficam Vulneráveis até seu próximo teste com Esperança. Os alvos que tiverem sucesso sofrem metade do dano."
+        "description": "Marque um Estresse para criar um deslizamento de rochas que soterra o terreno na frente do Elemental dentro do alcance Perto com queda de rochas. Todos os alvos nesta área devem fazer um teste de reação de Agilidade (19). Os alvos que falharem sofrem 2d12+5 de dano físico e ficam Vulneráveis até seu próximo teste com Esperança. Os alvos que tiverem sucesso sofrem metade do dano."
       },
       {
         "title": "Ímpeto",
@@ -3100,7 +3100,7 @@
       {
         "title": "Olhe nos meus olhos",
         "type": "Passive",
-        "description": "Uma criatura que se move para o alcance Corpo a corpo do Vampiro deve fazer um teste de Reação de Instinto. Em caso de falha, você ganha 1d4 Medos."
+        "description": "Uma criatura que se move para o alcance Corpo a corpo do Vampiro deve fazer um teste de reação de Instinto. Em caso de falha, você ganha 1d4 Medos."
       },
       {
         "title": "Alimentar-se de seguidores",
@@ -3195,7 +3195,7 @@
       {
         "title": "Raio de mana",
         "type": "Action",
-        "description": "Gaste um Medo para lançar magia explosiva em um ponto dentro do alcance Longe. Todos os alvos dentro do alcance Muito perto desse ponto devem fazer um teste de Reação de Agilidade. Os alvos que falharem recebem 2d8+20 de dano mágico e são empurrados até o alcance Perto. Os alvos bem-sucedidos sofrem metade do dano e não são empurrados."
+        "description": "Gaste um Medo para lançar magia explosiva em um ponto dentro do alcance Longe. Todos os alvos dentro do alcance Muito perto desse ponto devem fazer um teste de reação de Agilidade. Os alvos que falharem recebem 2d8+20 de dano mágico e são empurrados até o alcance Perto. Os alvos bem-sucedidos sofrem metade do dano e não são empurrados."
       },
       {
         "title": "Ímpeto",
@@ -3235,7 +3235,7 @@
       {
         "title": "Detonação",
         "type": "Reaction",
-        "description": "Quando a Torreta é destruída, ela explode. Todos os alvos dentro do alcance Perto devem fazer um teste de Reação de Agilidade. Os alvos que falharem recebem 3d20 de dano físico. Os alvos bem-sucedidos sofrem metade do dano."
+        "description": "Quando a Torreta é destruída, ela explode. Todos os alvos dentro do alcance Perto devem fazer um teste de reação de Agilidade. Os alvos que falharem recebem 3d20 de dano físico. Os alvos bem-sucedidos sofrem metade do dano."
       }
     ]
   },
@@ -3270,12 +3270,12 @@
       {
         "title": "Sopro de nevasca",
         "type": "Action",
-        "description": "Gaste 2 Medos para liberar um redemoinho gelado na frente do Dragão dentro do alcance Perto. Todos os alvos nesta área devem fazer um teste de Reação de Agilidade. Os alvos que falharem recebem 4d6+5 de dano mágico e ficam Imobilizados pelo gelo até se libertarem com um teste de Força bem-sucedido. Os alvos bem-sucedidos devem marcar 2 Estresses ou sofrer metade do dano."
+        "description": "Gaste 2 Medos para liberar um redemoinho gelado na frente do Dragão dentro do alcance Perto. Todos os alvos nesta área devem fazer um teste de reação de Agilidade. Os alvos que falharem recebem 4d6+5 de dano mágico e ficam Imobilizados pelo gelo até se libertarem com um teste de Força bem-sucedido. Os alvos bem-sucedidos devem marcar 2 Estresses ou sofrer metade do dano."
       },
       {
         "title": "Avalanche",
         "type": "Action",
-        "description": "Gaste um Medo para fazer o Dragão desencadear uma enorme queda de neve e gelo, cobrindo todas as outras criaturas dentro do alcance Longe. Todos os alvos nesta área devem ter sucesso em um teste de Reação de Instinto ou serão enterrados na neve e nas rochas, tornando-se Vulneráveis até que se retirem dos escombros. Para cada PJ que falhar no teste de reação, você ganha um Medo."
+        "description": "Gaste um Medo para fazer o Dragão desencadear uma enorme queda de neve e gelo, cobrindo todas as outras criaturas dentro do alcance Longe. Todos os alvos nesta área devem ter sucesso em um teste de reação de Instinto ou serão enterrados na neve e nas rochas, tornando-se Vulneráveis até que se retirem dos escombros. Para cada PJ que falhar no teste de reação, você ganha um Medo."
       },
       {
         "title": "Escamas congeladas",
@@ -3310,7 +3310,7 @@
       {
         "title": "Raio da decadência",
         "type": "Action",
-        "description": "Marque 2 Estresses para fazer com que todos os alvos dentro do alcance Longe realizem um teste de Reação de Força. Os alvos que falharem sofrem 2d20+12 de dano mágico e você ganha um Medo. Os alvos que tiverem sucesso sofrem metade do dano. Um alvo que marcar 2 ou mais PV também deve marcar 2 Estresses e fica Vulnerável até rolar com Esperança."
+        "description": "Marque 2 Estresses para fazer com que todos os alvos dentro do alcance Longe realizem um teste de reação de Força. Os alvos que falharem sofrem 2d20+12 de dano mágico e você ganha um Medo. Os alvos que tiverem sucesso sofrem metade do dano. Um alvo que marcar 2 ou mais PV também deve marcar 2 Estresses e fica Vulnerável até rolar com Esperança."
       },
       {
         "title": "Abrir os portões da morte",
@@ -3425,7 +3425,7 @@
       {
         "title": "Fúria que tudo consome",
         "type": "Reaction",
-        "description": "Contagem regressiva (diminuindo 8). Quando o Quebrador de Reino estiver em foco pela primeira vez, ative a contagem regressiva. Quando for acionada, crie uma torrente de raiva encarnada que dilacera a carne dos ossos. Todos os alvos dentro do alcance Longe devem fazer um teste de Reação de Presença. Os alvos que falharem recebem 2d6+10 de dano mágico direto. Os alvos bem-sucedidos sofrem metade do dano. Para cada PV marcado com este dano, convoque uma Tropa de Choque Caída dentro do alcance Muito perto do alvo que marcou aquele PV. Se a contagem regressiva diminuir seu valor máximo para 0, o Quebrador de Reino marca seus PV restantes e todos os alvos dentro do alcance Longe devem marcar todos os PV restantes e fazer um movimento mortal."
+        "description": "Contagem regressiva (diminuindo 8). Quando o Quebrador de Reino estiver em foco pela primeira vez, ative a contagem regressiva. Quando for acionada, crie uma torrente de raiva encarnada que dilacera a carne dos ossos. Todos os alvos dentro do alcance Longe devem fazer um teste de reação de Presença. Os alvos que falharem recebem 2d6+10 de dano mágico direto. Os alvos bem-sucedidos sofrem metade do dano. Para cada PV marcado com este dano, convoque uma Tropa de Choque Caída dentro do alcance Muito perto do alvo que marcou aquele PV. Se a contagem regressiva diminuir seu valor máximo para 0, o Quebrador de Reino marca seus PV restantes e todos os alvos dentro do alcance Longe devem marcar todos os PV restantes e fazer um movimento mortal."
       },
       {
         "title": "Arauto da perdição",
@@ -3575,7 +3575,7 @@
       {
         "title": "Raios divinos",
         "type": "Action",
-        "description": "Marque um Estresse para refletir um pedaço de divindade como um feixe de luz abrasador que atinge até vinte alvos dentro do alcance Muito longe. Os alvos devem fazer um teste de Reação de Presença, com desvantagem se forem marcados como Culpados. Os alvos que falham recebem 4d6+12 de dano mágico. Os alvos bem-sucedidos sofrem metade do dano."
+        "description": "Marque um Estresse para refletir um pedaço de divindade como um feixe de luz abrasador que atinge até vinte alvos dentro do alcance Muito longe. Os alvos devem fazer um teste de reação de Presença, com desvantagem se forem marcados como Culpados. Os alvos que falham recebem 4d6+12 de dano mágico. Os alvos bem-sucedidos sofrem metade do dano."
       },
       {
         "title": "Nós somos um",
@@ -3615,7 +3615,7 @@
       {
         "title": "Rajada fervente",
         "type": "Action",
-        "description": "Gaste um Medo para vomitar uma linha de água fervente em qualquer número de alvos em uma linha até o alcance Longe. Todos os alvos devem ter sucesso em um teste de Reação de Agilidade ou receber 4d6+9 de dano físico. Se um alvo marcar um Espaço de armadura para reduzir o dano, ele também deverá marcar um Estresse."
+        "description": "Gaste um Medo para vomitar uma linha de água fervente em qualquer número de alvos em uma linha até o alcance Longe. Todos os alvos devem ter sucesso em um teste de reação de Agilidade ou receber 4d6+9 de dano físico. Se um alvo marcar um Espaço de armadura para reduzir o dano, ele também deverá marcar um Estresse."
       },
       {
         "title": "Ímpeto",
@@ -3650,7 +3650,7 @@
       {
         "title": "Pronunciar destino",
         "type": "Action",
-        "description": "Gaste um Medo para mostrar a um alvo dentro do alcance Longe uma visão de seu pesadelo pessoal. O alvo deve fazer um teste de Reação de Conhecimento. Em caso de falha, ele perde toda a Esperança e recebe 2d20+4 de dano mágico direto. Em caso de sucesso, ele sofre metade do dano e perde uma Esperança."
+        "description": "Gaste um Medo para mostrar a um alvo dentro do alcance Longe uma visão de seu pesadelo pessoal. O alvo deve fazer um teste de reação de Conhecimento. Em caso de falha, ele perde toda a Esperança e recebe 2d20+4 de dano mágico direto. Em caso de sucesso, ele sofre metade do dano e perde uma Esperança."
       },
       {
         "title": "Convocar atormentadores",
@@ -3690,12 +3690,12 @@
       {
         "title": "Presença desorientadora",
         "type": "Passive",
-        "description": "Quando um alvo sofre dano da Abominação, ele deve fazer um teste de Reação de Instinto. Em caso de falha, ele ganha desvantagem em seu próximo teste de ação e você ganha um Medo."
+        "description": "Quando um alvo sofre dano da Abominação, ele deve fazer um teste de reação de Instinto. Em caso de falha, ele ganha desvantagem em seu próximo teste de ação e você ganha um Medo."
       },
       {
         "title": "Sismo de realidade",
         "type": "Action",
-        "description": "Gaste um Medo para sacudir os limites da realidade dentro do alcance Longe da Abominação. Todos os alvos dentro daquela área devem ter sucesso em um teste de Reação de Conhecimento ou se desprenderão da realidade até o final da cena. Quando um alvo desprendido gasta Esperança ou marca Espaços de armadura, PV ou Estresse, ele deve dobrar a quantia gasta ou marcada."
+        "description": "Gaste um Medo para sacudir os limites da realidade dentro do alcance Longe da Abominação. Todos os alvos dentro daquela área devem ter sucesso em um teste de reação de Conhecimento ou se desprenderão da realidade até o final da cena. Quando um alvo desprendido gasta Esperança ou marca Espaços de armadura, PV ou Estresse, ele deve dobrar a quantia gasta ou marcada."
       },
       {
         "title": "Forma irreal",
@@ -3725,7 +3725,7 @@
       {
         "title": "Vomitar destroços da realidade",
         "type": "Action",
-        "description": "Marque um Estresse para vomitar porções parcialmente digeridas de realidades consumidas em todos os alvos dentro do alcance Perto. Os alvos devem ter sucesso em um teste de Reação de Conhecimento ou marcar 2 Estresses."
+        "description": "Marque um Estresse para vomitar porções parcialmente digeridas de realidades consumidas em todos os alvos dentro do alcance Perto. Os alvos devem ter sucesso em um teste de reação de Conhecimento ou marcar 2 Estresses."
       }
     ]
   },
@@ -3830,12 +3830,12 @@
       {
         "title": "Erupção",
         "type": "Action",
-        "description": "Gaste um Medo para fazer erupção de lava abaixo das escamas do Flagelo Fundido, enchendo a área dentro do alcance Muito perto com lava derretida. Todos os alvos naquela área devem ter sucesso em um teste de Reação de Agilidade ou receber 4d6+6 de dano físico e ser empurrados até o alcance Perto. Esta área permanece lava. Quando uma criatura que não seja o Flagelo Fundido entra naquela área ou age dentro dela, ela deve marcar 6 PV."
+        "description": "Gaste um Medo para fazer erupção de lava abaixo das escamas do Flagelo Fundido, enchendo a área dentro do alcance Muito perto com lava derretida. Todos os alvos naquela área devem ter sucesso em um teste de reação de Agilidade ou receber 4d6+6 de dano físico e ser empurrados até o alcance Perto. Esta área permanece lava. Quando uma criatura que não seja o Flagelo Fundido entra naquela área ou age dentro dela, ela deve marcar 6 PV."
       },
       {
         "title": "Sopro vulcânico",
         "type": "Reaction",
-        "description": "Quando o Flagelo Fundido sofrer dano maior, role um d10. Com um resultado de 8 ou superior, o Flagelo Fundido exala um fluxo de lava na frente dele dentro do alcance Longe. Todos os alvos naquela área devem fazer um teste de Reação de Agilidade. Os alvos que falham sofrem 2d10+4 de dano físico, marcam 1d4 Estresses e ficam Vulneráveis até limparem um Estresse. Os alvos bem-sucedidos recebem metade do dano e devem marcar um Estresse."
+        "description": "Quando o Flagelo Fundido sofrer dano maior, role um d10. Com um resultado de 8 ou superior, o Flagelo Fundido exala um fluxo de lava na frente dele dentro do alcance Longe. Todos os alvos naquela área devem fazer um teste de reação de Agilidade. Os alvos que falham sofrem 2d10+4 de dano físico, marcam 1d4 Estresses e ficam Vulneráveis até limparem um Estresse. Os alvos bem-sucedidos recebem metade do dano e devem marcar um Estresse."
       },
       {
         "title": "Respingo de lava",
@@ -3895,7 +3895,7 @@
       {
         "title": "Golpe apocalíptico",
         "type": "Action",
-        "description": "Contagem regressiva (1d12). Gaste um Medo para ativar. Ela diminui quando um PJ rola com Medo. Quando é acionada, o Tirano Cinzento se debate, causando danos ambientais (como um terremoto, avalanche ou desabamento de paredes). Todos os alvos dentro do alcance Longe devem fazer um teste de Reação de Força. Os alvos que falharem recebem 2d10+10 de dano físico e ficam Imobilizados pelos escombros até se libertarem com um teste de Força bem-sucedido. Os alvos bem-sucedidos sofrem metade do dano. Se o Tirano Cinzento for derrotado enquanto esta contagem regressiva estiver ativa, acione a contagem regressiva imediatamente como a destruição causada por seus estertores de morte."
+        "description": "Contagem regressiva (1d12). Gaste um Medo para ativar. Ela diminui quando um PJ rola com Medo. Quando é acionada, o Tirano Cinzento se debate, causando danos ambientais (como um terremoto, avalanche ou desabamento de paredes). Todos os alvos dentro do alcance Longe devem fazer um teste de reação de Força. Os alvos que falharem recebem 2d10+10 de dano físico e ficam Imobilizados pelos escombros até se libertarem com um teste de Força bem-sucedido. Os alvos bem-sucedidos sofrem metade do dano. Se o Tirano Cinzento for derrotado enquanto esta contagem regressiva estiver ativa, acione a contagem regressiva imediatamente como a destruição causada por seus estertores de morte."
       }
     ]
   },

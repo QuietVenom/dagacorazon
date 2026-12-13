@@ -99,8 +99,8 @@ const templates: FeatureTemplate[] = [
     { en: "Shake Off", es: "Sacudida", "pt-br": "Sacudir" },
     {
       en: "Spend a Fear to throw off foes. All creatures on the colossus must make a Strength Reaction Roll. Targets who fail fall to the ground and must mark a HP. Targets who succeed must mark a Stress.",
-      es: "Gasta un Miedo para arrojar a los enemigos. Todas las criaturas sobre el coloso deben hacer una tirada de Reacción de Fuerza. Los objetivos que fallan caen al suelo y deben marcar un PV. Los objetivos que tienen éxito deben marcar un Estrés.",
-      "pt-br": "Gaste um Medo para arremessar os inimigos. Todas as criaturas sobre o colosso devem fazer um teste de Reação de Força. Os alvos que falham caem ao chão e devem marcar um PV. Os alvos que têm sucesso devem marcar um Estresse.",
+      es: "Gasta un Miedo para arrojar a los enemigos. Todas las criaturas sobre el coloso deben hacer una tirada de reacción de Fuerza. Los objetivos que fallan caen al suelo y deben marcar un PV. Los objetivos que tienen éxito deben marcar un Estrés.",
+      "pt-br": "Gaste um Medo para arremessar os inimigos. Todas as criaturas sobre o colosso devem fazer um teste de reação de Força. Os alvos que falham caem ao chão e devem marcar um PV. Os alvos que têm sucesso devem marcar um Estresse.",
     },
   ),
   feature(
@@ -109,8 +109,8 @@ const templates: FeatureTemplate[] = [
     { en: "Kudamat's Rage", es: "Furia de Kudamat", "pt-br": "Fúria de Kudamat" },
     {
       en: "Spend 2 Fear to force all PCs within Very Far range to succeed on a Presence Reaction Roll or become Shaken. While Shaken, they don't gain Hope on a result with Hope and instead clear the Shaken condition.",
-      es: "Gasta 2 Miedos para forzar a todos los PJ dentro del alcance Muy lejos a superar una tirada de Reacción de Presencia o quedar Conmocionados. Mientras están Conmocionados, no ganan Esperanza en un resultado con Esperanza y, en su lugar, limpian la condición Conmocionado.",
-      "pt-br": "Gaste 2 Medos para forçar todos os PJs dentro do alcance Muito longe a ter sucesso em um teste de Reação de Presença ou ficar Abalados. Enquanto Abalados, não ganham Esperança em um resultado com Esperança e, em vez disso, limpam a condição Abalado.",
+      es: "Gasta 2 Miedos para forzar a todos los PJ dentro del alcance Muy lejos a superar una tirada de reacción de Presencia o quedar Conmocionados. Mientras están Conmocionados, no ganan Esperanza en un resultado con Esperanza y, en su lugar, limpian la condición Conmocionado.",
+      "pt-br": "Gaste 2 Medos para forçar todos os PJs dentro do alcance Muito longe a ter sucesso em um teste de reação de Presença ou ficar Abalados. Enquanto Abalados, não ganham Esperança em um resultado com Esperança e, em vez disso, limpam a condição Abalado.",
     },
   ),
   // ── Reaction ──

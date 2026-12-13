@@ -165,10 +165,10 @@ describe("Character Sheet shell", () => {
     // Only its damage: the attack is rolled from the Traits, with the Trait
     // the GM allows.
     expect(
-      within(action).queryByRole("button", { name: /^Attack roll: Unarmed/ }),
+      within(action).queryByRole("button", { name: /^Attack Roll: Unarmed/ }),
     ).toBeNull();
     expect(
-      within(action).getByRole("button", { name: /^Damage roll: Unarmed Strike/ }),
+      within(action).getByRole("button", { name: /^Damage Roll: Unarmed Strike/ }),
     ).toBeTruthy();
     expect(action.textContent).toContain("Primary");
     expect(action.textContent).toContain("Secondary");

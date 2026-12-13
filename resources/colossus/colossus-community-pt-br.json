@@ -17,7 +17,7 @@
       {
         "title": "Rolar",
         "type": "Action",
-        "description": "Gaste um Medo. Mora'ag se joga ao chão e rola. Todos os PJs sobre ele ou dentro do alcance Perto devem ter sucesso em um teste de Reação de Instinto (14) ou sofrem 2d20+5 de dano físico. Com sucesso ou falha, os PJs são arremessados de Mora'ag ao chão, dentro do alcance Corpo a corpo do colosso."
+        "description": "Gaste um Medo. Mora'ag se joga ao chão e rola. Todos os PJs sobre ele ou dentro do alcance Perto devem ter sucesso em um teste de reação de Instinto (14) ou sofrem 2d20+5 de dano físico. Com sucesso ou falha, os PJs são arremessados de Mora'ag ao chão, dentro do alcance Corpo a corpo do colosso."
       },
       {
         "title": "A ameaça da morte",
@@ -47,7 +47,7 @@
           {
             "title": "Devorar",
             "type": "Action",
-            "description": "Marque um Estresse e faça um ataque padrão de mordida. Se o ataque tiver sucesso, o alvo deve fazer um teste de Reação de Força ou Agilidade (15) ou será Engolido. Enquanto engolido, fica Imobilizado e, cada vez que Mora'ag realiza uma ação, o alvo sofre 1 PV de dano direto. O PJ Engolido pode fazer testes adicionais para escapar como uma ação em seu turno, ou como Reação quando Mora'ag recebe dano maior ou severo."
+            "description": "Marque um Estresse e faça um ataque padrão de mordida. Se o ataque tiver sucesso, o alvo deve fazer um teste de reação de Força ou Agilidade (15) ou será Engolido. Enquanto engolido, fica Imobilizado e, cada vez que Mora'ag realiza uma ação, o alvo sofre 1 PV de dano direto. O PJ Engolido pode fazer testes adicionais para escapar como uma ação em seu turno, ou como Reação quando Mora'ag recebe dano maior ou severo."
           },
           {
             "title": "Corrupção",
@@ -193,7 +193,7 @@
           {
             "title": "Sacudir",
             "type": "Action",
-            "description": "Gaste um Medo para arremessar os inimigos. Todas as criaturas sobre Ikeri devem fazer um teste de Reação de Força. Os alvos que falham caem ao chão e devem marcar um PV. Os alvos que têm sucesso devem marcar um Estresse."
+            "description": "Gaste um Medo para arremessar os inimigos. Todas as criaturas sobre Ikeri devem fazer um teste de reação de Força. Os alvos que falham caem ao chão e devem marcar um PV. Os alvos que têm sucesso devem marcar um Estresse."
           }
         ]
       },

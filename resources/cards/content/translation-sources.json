@@ -1,4 +1,124 @@
 {
-  "es": {},
-  "pt-br": {}
+  "es": {
+    "transformation.demigod": {
+      "name": "149318a2ded7932e",
+      "description": "af07534f7067e7a7",
+      "guide": "3c1864a954d1e96f",
+      "feature.gifted.name": "06642139cec9e7fd",
+      "feature.gifted.rulesText": "8a4444fa078cbff6",
+      "feature.weight-of-divinity.name": "f2a27c34821983e0",
+      "feature.weight-of-divinity.rulesText": "b5e9d3cc33ea7fea"
+    },
+    "transformation.ghost": {
+      "name": "df1bc4984a055e10",
+      "description": "0b5c850cb6bd6afd",
+      "guide": "0ab92531697dc8ef",
+      "feature.unfinished-business.name": "adfd805dc48d230b",
+      "feature.unfinished-business.rulesText": "be8471e5cc23279c",
+      "feature.ephemeral.name": "fc48cf36e94f6b32",
+      "feature.ephemeral.rulesText": "7eff8dac852fb561",
+      "feature.ephemeral.label.action.pass-through-object": "a732b2071e360810"
+    },
+    "transformation.reanimated": {
+      "name": "328dace503f3ba06",
+      "description": "27c7dc9e33d2002d",
+      "guide": "25d7e865dd33c355",
+      "feature.corpse.name": "f48889357806eadf",
+      "feature.corpse.rulesText": "e8ecdd7ff18ca898",
+      "feature.wont-stay-dead.name": "25df4093827a5ef7",
+      "feature.wont-stay-dead.rulesText": "0144a01223e960e3"
+    },
+    "transformation.shapeshifter": {
+      "name": "a0ef2547a15d1f30",
+      "description": "b59d9b1447b8c4fd",
+      "guide": "ff5c230d490b80b4",
+      "feature.change-shape.name": "ab4ab0421d60bce7",
+      "feature.change-shape.rulesText": "45b4157704f8e55e",
+      "feature.only-skin-deep.name": "ddcc1c198f1ad661",
+      "feature.only-skin-deep.rulesText": "8744c1aadb862eaa"
+    },
+    "transformation.vampire": {
+      "name": "ef177717b2d61a6a",
+      "description": "af972aaab827680d",
+      "guide": "7a55f24e3626ba44",
+      "feature.fangs.name": "0b1a1097d6611d1f",
+      "feature.fangs.rulesText": "0c1edb40570bf740",
+      "feature.fangs.label.action.damage-roll": "cbbfc632c5c21f5f",
+      "feature.feed.name": "396c3cb18f811a18",
+      "feature.feed.rulesText": "afa2c952e96cf920",
+      "feature.feed.label.state.feed-tokens": "a8f1d4d14de62357"
+    },
+    "transformation.werewolf": {
+      "name": "a2a5639765ce5eeb",
+      "description": "adfd34e3b0c90f1f",
+      "guide": "95a6c2aa55f47554",
+      "feature.wolf-form.name": "cbf31e7925b7cf36",
+      "feature.wolf-form.rulesText": "55bd5f6a89c71868",
+      "feature.wolf-form.label.state.wolf-form-active": "cbf31e7925b7cf36",
+      "feature.wolf-form.label.action.enter-wolf-form": "8b0ead6fd31528e0",
+      "feature.howling-rampage.name": "feee169124f5cdf5",
+      "feature.howling-rampage.rulesText": "0e22f9833f4296e1"
+    }
+  },
+  "pt-br": {
+    "transformation.demigod": {
+      "name": "149318a2ded7932e",
+      "description": "af07534f7067e7a7",
+      "guide": "3c1864a954d1e96f",
+      "feature.gifted.name": "06642139cec9e7fd",
+      "feature.gifted.rulesText": "8a4444fa078cbff6",
+      "feature.weight-of-divinity.name": "f2a27c34821983e0",
+      "feature.weight-of-divinity.rulesText": "b5e9d3cc33ea7fea"
+    },
+    "transformation.ghost": {
+      "name": "df1bc4984a055e10",
+      "description": "0b5c850cb6bd6afd",
+      "guide": "0ab92531697dc8ef",
+      "feature.unfinished-business.name": "adfd805dc48d230b",
+      "feature.unfinished-business.rulesText": "be8471e5cc23279c",
+      "feature.ephemeral.name": "fc48cf36e94f6b32",
+      "feature.ephemeral.rulesText": "7eff8dac852fb561",
+      "feature.ephemeral.label.action.pass-through-object": "a732b2071e360810"
+    },
+    "transformation.reanimated": {
+      "name": "328dace503f3ba06",
+      "description": "27c7dc9e33d2002d",
+      "guide": "25d7e865dd33c355",
+      "feature.corpse.name": "f48889357806eadf",
+      "feature.corpse.rulesText": "e8ecdd7ff18ca898",
+      "feature.wont-stay-dead.name": "25df4093827a5ef7",
+      "feature.wont-stay-dead.rulesText": "0144a01223e960e3"
+    },
+    "transformation.shapeshifter": {
+      "name": "a0ef2547a15d1f30",
+      "description": "b59d9b1447b8c4fd",
+      "guide": "ff5c230d490b80b4",
+      "feature.change-shape.name": "ab4ab0421d60bce7",
+      "feature.change-shape.rulesText": "45b4157704f8e55e",
+      "feature.only-skin-deep.name": "ddcc1c198f1ad661",
+      "feature.only-skin-deep.rulesText": "8744c1aadb862eaa"
+    },
+    "transformation.vampire": {
+      "name": "ef177717b2d61a6a",
+      "description": "af972aaab827680d",
+      "guide": "7a55f24e3626ba44",
+      "feature.fangs.name": "0b1a1097d6611d1f",
+      "feature.fangs.rulesText": "0c1edb40570bf740",
+      "feature.fangs.label.action.damage-roll": "cbbfc632c5c21f5f",
+      "feature.feed.name": "396c3cb18f811a18",
+      "feature.feed.rulesText": "afa2c952e96cf920",
+      "feature.feed.label.state.feed-tokens": "a8f1d4d14de62357"
+    },
+    "transformation.werewolf": {
+      "name": "a2a5639765ce5eeb",
+      "description": "adfd34e3b0c90f1f",
+      "guide": "95a6c2aa55f47554",
+      "feature.wolf-form.name": "cbf31e7925b7cf36",
+      "feature.wolf-form.rulesText": "55bd5f6a89c71868",
+      "feature.wolf-form.label.state.wolf-form-active": "cbf31e7925b7cf36",
+      "feature.wolf-form.label.action.enter-wolf-form": "8b0ead6fd31528e0",
+      "feature.howling-rampage.name": "feee169124f5cdf5",
+      "feature.howling-rampage.rulesText": "0e22f9833f4296e1"
+    }
+  }
 }

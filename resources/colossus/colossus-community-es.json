@@ -17,7 +17,7 @@
       {
         "title": "Rodar",
         "type": "Action",
-        "description": "Gasta un Miedo. Mora'ag se deja caer al suelo y rueda. Todos los PJ sobre él o dentro del alcance Cerca deben superar una tirada de Reacción de Instinto (14) o reciben 2d20+5 de daño físico. Tengan éxito o no, los PJ son arrojados de Mora'ag al suelo, dentro del alcance Cuerpo a cuerpo del coloso."
+        "description": "Gasta un Miedo. Mora'ag se deja caer al suelo y rueda. Todos los PJ sobre él o dentro del alcance Cerca deben superar una tirada de reacción de Instinto (14) o reciben 2d20+5 de daño físico. Tengan éxito o no, los PJ son arrojados de Mora'ag al suelo, dentro del alcance Cuerpo a cuerpo del coloso."
       },
       {
         "title": "La amenaza de la muerte",
@@ -47,7 +47,7 @@
           {
             "title": "Devorar",
             "type": "Action",
-            "description": "Marca un Estrés y haz un ataque estándar de mordisco. Si el ataque tiene éxito, el objetivo debe hacer una tirada de Reacción de Fuerza o Agilidad (15) o será Engullido. Mientras está engullido, queda Inmovilizado y cada vez que Mora'ag realiza una acción, el objetivo recibe 1 PV de daño directo. El PJ Engullido puede hacer tiradas adicionales para escapar como una acción en su turno, o como Reacción cuando Mora'ag recibe daño mayor o severo."
+            "description": "Marca un Estrés y haz un ataque estándar de mordisco. Si el ataque tiene éxito, el objetivo debe hacer una tirada de reacción de Fuerza o Agilidad (15) o será Engullido. Mientras está engullido, queda Inmovilizado y cada vez que Mora'ag realiza una acción, el objetivo recibe 1 PV de daño directo. El PJ Engullido puede hacer tiradas adicionales para escapar como una acción en su turno, o como Reacción cuando Mora'ag recibe daño mayor o severo."
           },
           {
             "title": "Corrupción",
@@ -193,7 +193,7 @@
           {
             "title": "Sacudida",
             "type": "Action",
-            "description": "Gasta un Miedo para arrojar a los enemigos. Todas las criaturas sobre Ikeri deben hacer una tirada de Reacción de Fuerza. Los objetivos que fallan caen al suelo y deben marcar un PV. Los objetivos que tienen éxito deben marcar un Estrés."
+            "description": "Gasta un Miedo para arrojar a los enemigos. Todas las criaturas sobre Ikeri deben hacer una tirada de reacción de Fuerza. Los objetivos que fallan caen al suelo y deben marcar un PV. Los objetivos que tienen éxito deben marcar un Estrés."
           }
         ]
       },

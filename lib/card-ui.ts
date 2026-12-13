@@ -9,6 +9,7 @@ import {
   RANGER_COMPANION_GUIDANCE,
   type RangerCompanionErrorCode,
 } from "@/lib/ranger-companion";
+import { rollText } from "@/lib/game-terms";
 import { t, type Language, type LocalizedText } from "@/lib/i18n-core";
 
 const fallback = {
@@ -249,14 +250,15 @@ export function cardActionErrorText(
   return t(messages[code] ?? fallback, language);
 }
 
+// A manual roll change names the roll it applies to; a card's own trait roll is an action roll.
 const rollNames: Record<string, LocalizedText> = {
-  attack: { en: "attack roll", es: "tirada de ataque", pt: "teste de ataque" },
-  spellcast: { en: "Spellcast Roll", es: "tirada de Conjuro", pt: "teste de Conjuração" },
-  trait: { en: "action roll", es: "tirada de acción", pt: "teste de ação" },
-  reaction: { en: "Reaction Roll", es: "tirada de Reacción", pt: "teste de Reação" },
+  attack: rollText("attack"),
+  spellcast: rollText("spellcast"),
+  trait: rollText("action"),
+  reaction: rollText("reaction"),
   feature: { en: "roll", es: "tirada", pt: "rolagem" },
-  damage: { en: "damage roll", es: "tirada de daño", pt: "rolagem de dano" },
-  duality: { en: "Duality Roll", es: "tirada de Dualidad", pt: "teste de Dualidade" },
+  damage: rollText("damage"),
+  duality: rollText("duality"),
 };
 
 const manualChangeTexts: Record<CardManualRollChange["change"], LocalizedText> = {
@@ -267,7 +269,7 @@ const manualChangeTexts: Record<CardManualRollChange["change"], LocalizedText> =
   addDamageDie: { en: "add one more damage die to your {roll}", es: "añade un dado de daño más a tu {roll}", pt: "adicione mais um dado de dano em: {roll}" },
   addStateDie: { en: "roll a d{value} and add it to your {roll}", es: "tira un d{value} y súmalo a tu {roll}", pt: "role um d{value} e some em: {roll}" },
   swapDualityDice: { en: "swap your Hope Die and Fear Die", es: "intercambia tu Dado de Esperanza y tu Dado de Miedo", pt: "troque seu Dado de Esperança e seu Dado de Medo" },
-  cancelFearGain: { en: "the GM does not gain that Fear", es: "el GM no gana ese Miedo", pt: "o GM não ganha esse Medo" },
+  cancelFearGain: { en: "the GM does not gain that Fear", es: "el MJ no gana ese Miedo", pt: "o MJ não ganha esse Medo" },
 };
 
 /**

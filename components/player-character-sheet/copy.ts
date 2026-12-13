@@ -1,9 +1,17 @@
 import type { PlayerCharacterDescriptionDetailKey } from "@/lib/player-character-record-types";
+import { rollLabel } from "@/lib/game-terms";
 import type { LocalizedText } from "@/lib/i18n-core";
 import type {
   PlayerDomain,
   PlayerStatKey,
 } from "@/lib/player-character";
+
+/** "Tirada de ataque: {name}" from a roll's label. */
+const named = (label: LocalizedText): LocalizedText => ({
+  en: `${label.en}: {name}`,
+  es: `${label.es}: {name}`,
+  pt: `${label.pt}: {name}`,
+});
 
 export const copy = {
   sheet: { en: "Character sheet", es: "Hoja de personaje", pt: "Ficha de personagem" },
@@ -40,16 +48,8 @@ export const copy = {
     es: "Se suma a cada tirada: {list}",
     pt: "Somado a cada teste: {list}",
   },
-  rollAttack: {
-    en: "Attack roll: {name}",
-    es: "Tirada de ataque: {name}",
-    pt: "Teste de ataque: {name}",
-  },
-  rollDamage: {
-    en: "Damage roll: {name}",
-    es: "Tirada de daño: {name}",
-    pt: "Rolagem de dano: {name}",
-  },
+  rollAttack: named(rollLabel("attack")),
+  rollDamage: named(rollLabel("damage")),
   attackRollLabel: { en: "{name} · Attack", es: "{name} · Ataque", pt: "{name} · Ataque" },
   damageRollLabel: { en: "{name} · Damage", es: "{name} · Daño", pt: "{name} · Dano" },
   unarmedStrike: { en: "Unarmed Strike", es: "Ataque sin armas", pt: "Ataque desarmado" },
@@ -282,10 +282,10 @@ export const statCopy: Partial<Record<PlayerStatKey, LocalizedText>> = {
   armorScore: copy.armor,
   armorSlots: copy.armorSlots,
   actionRolls: { en: "Action and Reaction Rolls", es: "Tiradas de acción y reacción", pt: "Testes de ação e reação" },
-  attackRolls: { en: "Attack Rolls", es: "Tiradas de Ataque", pt: "Testes de Ataque" },
-  spellcastRolls: { en: "Spellcast Rolls", es: "Tiradas de Conjuro", pt: "Testes de Conjuração" },
-  damageRolls: { en: "Damage Rolls", es: "Tiradas de Daño", pt: "Rolagens de Dano" },
-  physicalDamageRolls: { en: "Physical Damage Rolls", es: "Tiradas de Daño físico", pt: "Rolagens de Dano físico" },
+  attackRolls: rollLabel("attack", "many"),
+  spellcastRolls: rollLabel("spellcast", "many"),
+  damageRolls: rollLabel("damage", "many"),
+  physicalDamageRolls: { en: "Physical Damage Rolls", es: "Tiradas de daño físico", pt: "Rolagens de dano físico" },
   proficiency: copy.proficiency,
   majorThreshold: { en: "Major Threshold", es: "Umbral Mayor", pt: "Limiar Maior" },
   severeThreshold: { en: "Severe Threshold", es: "Umbral Severo", pt: "Limiar Severo" },

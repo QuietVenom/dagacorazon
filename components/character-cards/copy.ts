@@ -1,3 +1,4 @@
+import { rollLabel } from "@/lib/game-terms";
 import type { LocalizedText } from "@/lib/i18n-core";
 
 export const copy = {
@@ -181,12 +182,12 @@ export const copy = {
   companionCommandShort: { en: "+ 1 Hope", es: "+ 1 Esperanza", pt: "+ 1 Esperança" },
   companionCommandRule: {
     en: "Make a Spellcast Roll to command your companion. Spend a Hope to add an applicable Companion Experience to the roll.",
-    es: "Haz una tirada de Conjuro para dar una orden a tu compañero. Gasta una Esperanza para añadir a la tirada una Experiencia del compañero que aplique.",
-    pt: "Faça um teste de Conjuração para dar uma ordem ao seu companheiro. Gaste uma Esperança para adicionar ao teste uma Experiência do companheiro aplicável.",
+    es: "Haz una tirada de conjuro para dar una orden a tu compañero. Gasta una Esperanza para añadir a la tirada una Experiencia del compañero que aplique.",
+    pt: "Faça um teste de conjuração para dar uma ordem ao seu companheiro. Gaste uma Esperança para adicionar ao teste uma Experiência do companheiro aplicável.",
   },
   companionAttackAndDamage: { en: "Attack and damage", es: "Ataque y daño", pt: "Ataque e dano" },
-  companionAttackRoll: { en: "Attack roll", es: "Tirada de ataque", pt: "Teste de ataque" },
-  companionDamageRoll: { en: "Damage roll", es: "Tirada de daño", pt: "Rolagem de dano" },
+  companionAttackRoll: rollLabel("attack"),
+  companionDamageRoll: rollLabel("damage"),
   companionAttackRule: {
     en: "On a success, their damage roll uses your Proficiency and their damage die.",
     es: "Con un éxito, su tirada de daño usa tu Competencia y su dado de daño.",
@@ -255,8 +256,8 @@ export const copy = {
   bottomFeature: { en: "Bottom feature", es: "Rasgo inferior", pt: "Característica inferior" },
   spellcastSourceAtRoll: {
     en: "Choose the Foundation source in the shared dice roller for this Spellcast Roll.",
-    es: "Elige la fuente de Fundación en el lanzador compartido para esta tirada de Conjuro.",
-    pt: "Escolha a fonte de Fundação no lançador compartilhado para este teste de Conjuração.",
+    es: "Elige la fuente de Fundación en el lanzador compartido para esta tirada de conjuro.",
+    pt: "Escolha a fonte de Fundação no lançador compartilhado para este teste de conjuração.",
   },
   inputNoneAvailable: { en: "0 available", es: "0 disponibles", pt: "0 disponíveis" },
 } satisfies Record<string, LocalizedText>;

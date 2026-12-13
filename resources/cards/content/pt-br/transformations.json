@@ -1,5 +1,127 @@
 {
   "schemaVersion": 2,
   "language": "pt-br",
-  "cards": []
+  "cards": [
+    {
+      "id": "transformation.demigod",
+      "name": "Semideus",
+      "description": "Semideuses são criaturas mortais em cujas veias corre o sangue dos deuses.",
+      "guide": "Sua herança divina pode se manifestar na sua aparência e nas expectativas que recaem sobre você. Que deidade concedeu a você seu poder? Que dever veio com ele? Quando sua divindade se tornou visível pela primeira vez?",
+      "features": [
+        {
+          "id": "gifted",
+          "name": "Abençoado",
+          "rulesText": "Você recebe um bônus de +1 nos testes de ação e de reação e nas rolagens de dano."
+        },
+        {
+          "id": "weight-of-divinity",
+          "name": "Peso da divindade",
+          "rulesText": "Quando você falhar em um teste, você deve marcar um Estresse ou o MJ ganha um Medo."
+        }
+      ]
+    },
+    {
+      "id": "transformation.ghost",
+      "name": "Fantasma",
+      "description": "Fantasmas são os espíritos dos que um dia viveram e que permanecem presos ao Reino Mortal.",
+      "guide": "Como você morreu? O que mantém você preso a este reino? Quem você ainda precisa encontrar, e que propósito pode enfim deixar você partir?",
+      "features": [
+        {
+          "id": "unfinished-business",
+          "name": "Assuntos pendentes",
+          "rulesText": "Trabalhe com seu MJ para decidir qual propósito ou desejo mantém você preso ao Reino Mortal. Quando você o cumprir, você atravessa o véu da morte."
+        },
+        {
+          "id": "ephemeral",
+          "name": "Etéreo",
+          "rulesText": "Seu corpo oscila entre o corpóreo e o incorpóreo. Você tem resistência a dano físico, recebe o dobro de dano mágico e pode marcar 2 Estresses para atravessar momentaneamente um objeto sólido.",
+          "labels": {
+            "action.pass-through-object": "Atravessar objeto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transformation.reanimated",
+      "name": "Reanimado",
+      "description": "Reanimados são cadáveres que foram trazidos de volta à vida.",
+      "guide": "Quem trouxe você de volta? Como você conserva seu corpo? Quais memórias restam da sua primeira vida, e como a morte mudou seus objetivos?",
+      "features": [
+        {
+          "id": "corpse",
+          "name": "Cadáver",
+          "rulesText": "Durante um descanso, você só pode limpar Pontos de Vida se tiver acesso aos restos de uma criatura recém-falecida. Descreva como você usa esses materiais para conservar seu cadáver."
+        },
+        {
+          "id": "wont-stay-dead",
+          "name": "Recusa-se a morrer",
+          "rulesText": "Quando você escolher o movimento de morte Arriscar tudo e falhar, você pode marcar permanentemente um Ponto de Vida para ter sucesso em vez disso. Ao fazer isso, você ainda usa o valor do Dado de Esperança para limpar Pontos de Vida e Estresse. Quando você marcar permanentemente seu último Ponto de Vida, você atravessa o véu da morte."
+        }
+      ]
+    },
+    {
+      "id": "transformation.shapeshifter",
+      "name": "Metamorfo",
+      "description": "Metamorfos são criaturas que podem mudar sua forma física.",
+      "guide": "O que nunca muda entre suas formas? Qual Ancestralidade você habita com mais frequência? Como os outros reconhecem você ou se enganam a seu respeito?",
+      "features": [
+        {
+          "id": "change-shape",
+          "name": "Mudar de forma",
+          "rulesText": "Durante um descanso, você pode usar um movimento de descanso para trocar sua Ancestralidade atual por outra. Ao fazer isso, descreva como sua aparência muda."
+        },
+        {
+          "id": "only-skin-deep",
+          "name": "Só na aparência",
+          "rulesText": "Você recebe o benefício de apenas uma das características da sua Ancestralidade escolhida; você seleciona essa característica ao escolher a Ancestralidade. Você pode usar um movimento de descanso para escolher outra característica dessa Ancestralidade."
+        }
+      ]
+    },
+    {
+      "id": "transformation.vampire",
+      "name": "Vampiro",
+      "description": "Vampiros são criaturas mortas-vivas com presas afiadas que se alimentam do sangue dos vivos.",
+      "guide": "Quem você deixou para trás? Como sua fome muda você? O que liga você ao vampiro que transformou você?",
+      "features": [
+        {
+          "id": "fangs",
+          "name": "Presas",
+          "rulesText": "Faça um ataque usando um Traço à sua escolha para morder um alvo dentro do alcance Corpo a corpo. Em caso de sucesso, cause d6 de dano físico usando sua Proficiência.",
+          "labels": {
+            "action.damage-roll": "Rolagem de dano"
+          }
+        },
+        {
+          "id": "feed",
+          "name": "Alimentar-se",
+          "rulesText": "Com um ataque de “Presas” bem-sucedido contra uma criatura que possa sangrar, você pode marcar um Estresse para se alimentar. Coloque nesta carta um número de fichas igual ao número de Pontos de Vida que o alvo marcar. Você pode manter até 6 fichas por vez. Antes de fazer um teste de ação, você pode gastar uma ficha para que seu Dado de Medo seja um d20. Quando você fizer um descanso longo, remova uma ficha. Enquanto não houver fichas nesta carta, você faz testes de ação e de reação com desvantagem.",
+          "labels": {
+            "state.feed-tokens": "Fichas de alimentação"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transformation.werewolf",
+      "name": "Lobisomem",
+      "description": "Lobisomens são criaturas que se transformam em grandes lobos sobrenaturais.",
+      "guide": "Quem conhece seu segredo? O que você teme na sua forma de lobo? O que aconteceu durante um frenesi do passado?",
+      "features": [
+        {
+          "id": "wolf-form",
+          "name": "Forma de lobo",
+          "rulesText": "Quando você marcar 1 ou mais Pontos de Vida, você pode marcar um Estresse para entrar na sua Forma de lobo. Enquanto estiver nessa forma, você recebe um bônus de 1d10 nos testes de ataque e nas rolagens de dano. Quando você rolar com Esperança enquanto estiver na Forma de lobo, você deve marcar um Estresse. Sua Forma de lobo dura até você entrar no seu “Frenesi uivante” ou fazer um descanso.",
+          "labels": {
+            "state.wolf-form-active": "Forma de lobo",
+            "action.enter-wolf-form": "Entrar na Forma de lobo"
+          }
+        },
+        {
+          "id": "howling-rampage",
+          "name": "Frenesi uivante",
+          "rulesText": "Quando você marcar seu último Estresse enquanto estiver na Forma de lobo, você entra em frenesi. Role um número de d20 igual ao seu Tier e cause dano físico igual ao total obtido nesses dados a todas as criaturas dentro do alcance Muito perto. Em seguida, você sai da Forma de lobo."
+        }
+      ]
+    }
+  ]
 }

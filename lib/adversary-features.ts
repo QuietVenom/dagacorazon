@@ -312,8 +312,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     },
     {
       en: "Countdown (Loop 1d6). When [the countdown activation condition], activate the countdown. When it triggers, {{name}} does something powerful ([make an attack or force a Reaction Roll]). All targets that [it succeeds against or that fail] suffer [a negative outcome].",
-      es: "Cuenta regresiva (Bucle 1d6). Cuando [se cumpla la condición de activación], activa la cuenta regresiva. Cuando se dispare, {{name}} hace algo poderoso ([realiza un ataque u obliga a una tirada de Reacción]). Todos los objetivos [contra los que tenga éxito o que fallen] sufren [un resultado negativo].",
-      "pt-br": "Contagem regressiva (Ciclo 1d6). Quando [a condição de ativação acontecer], ative a contagem. Quando ela disparar, {{name}} faz algo poderoso ([faz um ataque ou exige um teste de Reação]). Todos os alvos [contra os quais tiver sucesso ou que falharem] sofrem [um resultado negativo].",
+      es: "Cuenta regresiva (Bucle 1d6). Cuando [se cumpla la condición de activación], activa la cuenta regresiva. Cuando se dispare, {{name}} hace algo poderoso ([realiza un ataque u obliga a una tirada de reacción]). Todos los objetivos [contra los que tenga éxito o que fallen] sufren [un resultado negativo].",
+      "pt-br": "Contagem regressiva (Ciclo 1d6). Quando [a condição de ativação acontecer], ative a contagem. Quando ela disparar, {{name}} faz algo poderoso ([faz um ataque ou exige um teste de reação]). Todos os alvos [contra os quais tiver sucesso ou que falharem] sofrem [um resultado negativo].",
     },
   ),
   feature(
@@ -357,8 +357,8 @@ export const adversaryFeatureLibrary: AdversaryFeatureTemplate[] = [
     },
     {
       en: "Spend a Fear to make an attack against all targets within Very Close range. Targets {{name}} succeeds against become Restrained and Vulnerable [because of something that happened in the fiction]. A target can break free, ending both conditions, with a successful Trait Roll.",
-      es: "Gasta un Miedo para realizar un ataque contra todos los objetivos dentro del alcance Muy cerca. Los objetivos contra los que {{name}} tenga éxito quedan Inmovilizados y Vulnerables [por algo que ocurrió en la ficción]. Un objetivo puede liberarse y terminar ambas condiciones con una tirada de Atributo exitosa.",
-      "pt-br": "Gaste um Medo para fazer um ataque contra todos os alvos dentro do alcance Muito perto. Os alvos contra os quais {{name}} tiver sucesso ficam Imobilizados e Vulneráveis [por algo que aconteceu na ficção]. Um alvo pode se libertar e encerrar ambas as condições com um teste de Traço bem-sucedido.",
+      es: "Gasta un Miedo para realizar un ataque contra todos los objetivos dentro del alcance Muy cerca. Los objetivos contra los que {{name}} tenga éxito quedan Inmovilizados y Vulnerables [por algo que ocurrió en la ficción]. Un objetivo puede liberarse y terminar ambas condiciones con una tirada de atributo exitosa.",
+      "pt-br": "Gaste um Medo para fazer um ataque contra todos os alvos dentro do alcance Muito perto. Os alvos contra os quais {{name}} tiver sucesso ficam Imobilizados e Vulneráveis [por algo que aconteceu na ficção]. Um alvo pode se libertar e encerrar ambas as condições com um teste de traço bem-sucedido.",
     },
   ),
   feature(

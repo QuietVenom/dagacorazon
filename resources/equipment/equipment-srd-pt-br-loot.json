@@ -53,7 +53,7 @@
     "name": "Rede tecida",
     "category": "Loot",
     "roll": "08",
-    "description": "Você pode fazer um teste de Finesse usando esta rede para capturar uma pequena criatura. Um alvo preso pode se libertar com um teste de Ataque (16) bem-sucedido."
+    "description": "Você pode fazer um teste de Finesse usando esta rede para capturar uma pequena criatura. Um alvo preso pode se libertar com um teste de ataque (16) bem-sucedido."
   },
   {
     "id": "equipment.loot.fire-jar",
@@ -116,7 +116,7 @@
     "name": "Prisma arcano",
     "category": "Loot",
     "roll": "17",
-    "description": "Posicione este prisma em um local de sua escolha e ative-o. Todos os aliados dentro do alcance Perto dele ganham um bônus de +1 em seus testes de Conjuração. Enquanto ativado, o prisma não pode ser movido. Uma vez desativado o prisma, ele não poderá ser ativado novamente até seu próximo descanso longo."
+    "description": "Posicione este prisma em um local de sua escolha e ative-o. Todos os aliados dentro do alcance Perto dele ganham um bônus de +1 em seus testes de conjuração. Enquanto ativado, o prisma não pode ser movido. Uma vez desativado o prisma, ele não poderá ser ativado novamente até seu próximo descanso longo."
   },
   {
     "id": "equipment.loot.minor-stamina-potion-recipe",

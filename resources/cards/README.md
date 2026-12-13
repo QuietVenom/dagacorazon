@@ -274,7 +274,7 @@ hasta que esas capacidades tengan un modelo canónico propio.
 - `DONE(cards-mechanics-curation-touched)`: las nueve tarjetas `Touched` tienen
   pasivos, acciones, reacciones y alternativas. La sustitución de
   `Splendor-Touched` es una marca de uso que el jugador aplica a mano, y
-  `Sage-Touched` prepara desde la carta una Tirada de Dualidad con el doble
+  `Sage-Touched` prepara desde la carta una tirada de dualidad con el doble
   del rasgo elegido.
   Grace permanece `partial` porque la hoja no posee el estado del objetivo
   externo; las demás `Touched` son `structured`.

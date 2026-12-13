@@ -132,12 +132,12 @@ Use these raw English values in stored data and localize only the visible label.
 | `Instinct Roll` | `tirada de Instinto` | `teste de Instinto` |
 | `Knowledge Roll` | `tirada de Conocimiento` | `teste de Conhecimento` |
 | `Presence Roll` | `tirada de Presencia` | `teste de Presença` |
-| `Agility Reaction Roll` | `tirada de Reacción de Agilidad` | `teste de Reação de Agilidade` |
-| `Strength Reaction Roll` | `tirada de Reacción de Fuerza` | `teste de Reação de Força` |
-| `Finesse Reaction Roll` | `tirada de Reacción de Fineza` | `teste de Reação de Finesse` |
-| `Instinct Reaction Roll` | `tirada de Reacción de Instinto` | `teste de Reação de Instinto` |
-| `Knowledge Reaction Roll` | `tirada de Reacción de Conocimiento` | `teste de Reação de Conhecimento` |
-| `Presence Reaction Roll` | `tirada de Reacción de Presencia` | `teste de Reação de Presença` |
+| `Agility Reaction Roll` | `tirada de reacción de Agilidad` | `teste de reação de Agilidade` |
+| `Strength Reaction Roll` | `tirada de reacción de Fuerza` | `teste de reação de Força` |
+| `Finesse Reaction Roll` | `tirada de reacción de Fineza` | `teste de reação de Finesse` |
+| `Instinct Reaction Roll` | `tirada de reacción de Instinto` | `teste de reação de Instinto` |
+| `Knowledge Reaction Roll` | `tirada de reacción de Conocimiento` | `teste de reação de Conhecimento` |
+| `Presence Reaction Roll` | `tirada de reacción de Presencia` | `teste de reação de Presença` |
 
 ## Canonical Character Sheet Terms
 
@@ -175,8 +175,8 @@ only the visible label.
 | `Presence` | `Presencia` | `Presença` |
 | `Knowledge` | `Conocimiento` | `Conhecimento` |
 | `Proficiency` | `Competencia` | `Proficiência` |
-| `Attack Rolls` | `Tiradas de Ataque` | `Testes de Ataque` |
-| `Spellcast Rolls` | `Tiradas de Conjuro` | `Testes de Conjuração` |
+| `Attack Rolls` | `Tiradas de ataque` | `Testes de ataque` |
+| `Spellcast Rolls` | `Tiradas de conjuro` | `Testes de conjuração` |
 | `Spellcast Trait` | `Atributo de Conjuro` | `Traço de Conjuração` |
 | `One-Handed` | `Una mano` | `Uma mão` |
 | `Two-Handed` | `Dos manos` | `Duas mãos` |
@@ -277,6 +277,37 @@ If a term is not listed here:
 2. do not invent a one-off translation in a single file
 3. add the term here before spreading it across the project
 
+## Card Names: Transformations
+
+Decided by the owner on 2026-12-13 (Stage 2). A quoted name inside another feature uses the same form.
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Demigod` | `Semidiós` | `Semideus` |
+| `Ghost` | `Fantasma` | `Fantasma` |
+| `Reanimated` | `Reanimado` | `Reanimado` |
+| `Shapeshifter` | `Cambiaformas` | `Metamorfo` |
+| `Vampire` | `Vampiro` | `Vampiro` |
+| `Werewolf` | `Licántropo` (not `Hombre lobo`) | `Lobisomem` |
+| `Gifted` | `Bendecido` | `Abençoado` |
+| `Weight of Divinity` | `Peso de la divinidad` | `Peso da divindade` |
+| `Unfinished Business` | `Asuntos pendientes` | `Assuntos pendentes` |
+| `Ephemeral` (insubstantial body; never `Efímero` / `Efêmero`) | `Etéreo` | `Etéreo` |
+| `Corpse` | `Cadáver` | `Cadáver` |
+| `Won't Stay Dead` | `Se niega a morir` | `Recusa-se a morrer` |
+| `Change Shape` | `Cambiar de forma` | `Mudar de forma` |
+| `Only Skin Deep` (never `A flor de piel`) | `Solo en apariencia` | `Só na aparência` |
+| `Fangs` | `Colmillos` | `Presas` |
+| `Feed`; `Feed tokens` | `Alimentarse`; `Fichas de alimentación` | `Alimentar-se`; `Fichas de alimentação` |
+| `Wolf Form` | `Forma de lobo` | `Forma de lobo` |
+| `Howling Rampage` | `Frenesí aullante` | `Frenesi uivante` |
+
+Owner rulings on these cards, recorded for the table and not written into the card text:
+
+- Weight of Divinity: the player chooses between marking the Stress and the GM gaining a Fear.
+- Only Skin Deep: "your chosen ancestry" is the ancestry adopted with Change Shape.
+- Ghost's "cross through" and Reanimated's "pass through the veil of death" are one event and use one verb.
+
 ## Level Up Terms
 
 | English | Spanish | Portuguese (Brazil) |
@@ -315,12 +346,28 @@ Decided by the project owner on 2026-11-17 for card text; use these forms in eve
 | `countdown` | `cuenta regresiva` | `contagem regressiva` |
 | `spotlight` (verb) | `poner el foco en` | `colocar em foco` |
 | `Severe` (damage, threshold) | `severo` | `severo` |
-| `Spellcast Roll` in running text | `tirada de Conjuro` (lowercase `tirada`) | `teste de Conjuração` (lowercase `teste`) |
+| `Spellcast Roll` in running text | `tirada de conjuro` (lowercase `tirada`) | `teste de conjuração` (lowercase `teste`) |
 | `action roll` | `tirada de acción` | `teste de ação` |
 | `damage roll` | `tirada de daño` | `rolagem de dano` |
 | `Feature Roll` (control label: a feature's own dice, not a Duality Roll) | `Tirada de rasgo` | `Rolagem de característica` |
-| Roll names as a control label (`lib/card-labeler.ts`) | first word capitalized: `Tirada de Conjuro`, `Tirada de Ataque`, `Tirada de Reacción`, `Tirada de Atributo`, `Tirada de daño` | `Teste de Conjuração`, `Teste de Ataque`, `Teste de Reação`, `Teste de Traço`, `Rolagem de dano` |
+| Roll names, one source (`lib/game-terms.ts`: `rollText` in a sentence, `rollLabel` on a control; owner decision 2026-12-13) | every roll name lowercase after `tirada de`: `ataque`, `daño`, `acción`, `reacción`, `conjuro`, `atributo`, `dualidad`, `rasgo`. A trait named after it keeps its capital: `tirada de reacción de Agilidad`. A label capitalizes the first letter only: `Tirada de reacción` | every roll name lowercase after `teste de` / `rolagem de`: `ataque`, `ação`, `reação`, `conjuração`, `traço`, `dualidade`, `dano`, `característica`. Label: `Teste de reação`, `Rolagem de dano` |
 | `charge` (prime a power for a later attack) | `cargar` | `carregar` |
+| `reaction roll` in running text (any trait) | `tirada de reacción` | `teste de reação` |
+| `attack roll` in running text | `tirada de ataque` | `teste de ataque` |
+| `fail a roll` | `fallar una tirada` | `falhar em um teste` |
+| `+N bonus to … rolls` / `a 1d10 bonus` | `bonificación de +N a las tiradas de …` / `bonificación de 1d10` | `bônus de +N nos testes de … / nas rolagens de …` / `bônus de 1d10` |
+| `take a rest` / `take a long rest` | `tomar un descanso` / `tomar un descanso largo` | `fazer um descanso` / `fazer um descanso longo` |
+| `take double <type> damage` | `recibir el doble de daño <tipo>` | `receber o dobro de dano <tipo>` |
+| `death move` | `movimiento de muerte` | `movimento de morte` |
+| `Risk It All` (death move; owner decision 2026-12-13) | `Arriesgarlo todo` | `Arriscar tudo` |
+| `veil of death`; `cross through` / `pass through the veil of death` (one verb for both) | `velo de la muerte`; `cruzar el velo de la muerte` | `véu da morte`; `atravessar o véu da morte` |
+| `Mortal Realm` | `Reino Mortal` | `Reino Mortal` |
+| `undead` | `no-muerto` (agrees in gender and number) | `morto-vivo` (agrees: `mortas-vivas`) |
+| `ancestry` | `Ascendencia` | `Ancestralidade` |
+| `token` (a counter on a card) | `ficha` | `ficha` |
+| `corporeal` / `incorporeal` | `corpóreo` / `incorpóreo` | `corpóreo` / `incorpóreo` |
+| `Hit Points` in card rules text | `Punto(s) de Vida`, in full | `Ponto(s) de Vida`, in full |
+| `Wolf Form` (Werewolf; never the Druid's `Forma animal`) | `Forma de lobo` | `Forma de lobo` |
 | `Hope Die` / `Fear Die` | `Dado de Esperanza` / `Dado de Miedo` | `Dado de Esperança` / `Dado de Medo` |
 | `advantage` / `disadvantage` | `ventaja` / `desventaja` | `vantagem` / `desvantagem` |
 | `resistance` (to a damage type) | `resistencia`: `resistencia al daño físico` | `resistência`: `resistência a dano físico` |

@@ -23,9 +23,12 @@ import {
 import { createEmptyPlayerCharacterRecord, migratePlayerCharacterRecord, parsePlayerCharacterRecord, projectPlayerCharacterRecord, serializePlayerCharacterRecord, validatePlayerCharacterRecord } from "@/lib/player-character-record";
 
 describe("Heritage Transformations", () => {
-  it("keeps all six English cards available in every locale without occupying Domain Loadout", () => {
-    expect(getCards("es", { family: "transformation" })).toHaveLength(6);
-    expect(getCard("transformation.ghost", "pt-br")?.contentLanguage).toBe("en");
+  it("keeps all six cards available in every locale without occupying Domain Loadout", () => {
+    for (const language of ["en", "es", "pt-br"] as const) {
+      expect(getCards(language, { family: "transformation" })).toHaveLength(6);
+      expect(getCard("transformation.ghost", language)?.contentLanguage).toBe(language);
+    }
+    expect(getCard("transformation.ghost", "es")?.englishName).toBe("Ghost");
     expect(countDomainCardsTowardLoadoutLimit([alwaysCard("transformation.ghost"), domainCard("domain.bone.deft-maneuvers", "loadout")])).toBe(1);
   });
 

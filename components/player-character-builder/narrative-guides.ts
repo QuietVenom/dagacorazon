@@ -160,7 +160,7 @@ Una Experiencia es una palabra o frase que resume un conjunto concreto de destre
 
 ### Usar una Experiencia
 
-Cuando tu personaje hace un movimiento, puedes **gastar una Esperanza** para sumar el modificador de una Experiencia pertinente a una **tirada de acción o de Reacción**.
+Cuando tu personaje hace un movimiento, puedes **gastar una Esperanza** para sumar el modificador de una Experiencia pertinente a una **tirada de acción o de reacción**.
 
 ### En la creación del personaje
 
@@ -189,7 +189,7 @@ Uma Experiência é uma palavra ou frase que resume um conjunto específico de p
 
 ### Usar uma Experiência
 
-Quando seu personagem faz um movimento, você pode **gastar uma Esperança** para somar o modificador de uma Experiência relevante a um **teste de ação ou de Reação**.
+Quando seu personagem faz um movimento, você pode **gastar uma Esperança** para somar o modificador de uma Experiência relevante a um **teste de ação ou de reação**.
 
 ### Na criação do personagem
 

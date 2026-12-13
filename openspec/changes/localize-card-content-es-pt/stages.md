@@ -54,6 +54,18 @@ Delta spec under `character-card-sheet-ui`:
 ### Stages 2–11 — content
 Delta spec under `card-content-localization`, one requirement per stage: "<Family> content exists in Spanish and Brazilian Portuguese", with the family marked complete in the coverage test. No code beyond registering the new files and the completion flag.
 
+## Pilot notes (Stage 2, 2026-12-13)
+
+What the Transformations pilot showed, to apply from Stage 3 on:
+
+- The pipeline works end to end. The independent validator found one changed rule ("that much damage" read as the Tier) that the translator and the deterministic checks both missed: validation is not optional, and "that much" / "that many" after a dice count goes in the context pack as a phrase to word unmistakably.
+- The scouts disagreed on one name (Ephemeral). Names where the cognate carries another sense go in the pack as an explicit warning to the translator.
+- Agents cannot read the scratchpad reliably: the context pack and the candidates live in the child change's `work/` folder and are deleted when the stage closes.
+- A Transformation's `guide` is short and is translated in its own stage, with `guidesComplete` declared at once; only the Class guides wait for Stage 11.
+- The orchestrator fixes recurring forms in the pack before the translator starts; every such form is recorded in the glossary in the same stage (17 rows here).
+- A test that pinned "this family is served in English" fails when the family is translated: look for such tests before a stage (`grep contentLanguage`).
+- Cost of this batch (6 cards, about 770 words): two scouts, two translators, two validators, one revalidation; about 800k subagent tokens. A Domain is 21 cards: expect three to four times that per Domain.
+
 ## Batch sizes inside a content stage
 
 - One batch is one family file, or at most ~1,500 source words, whichever is smaller.

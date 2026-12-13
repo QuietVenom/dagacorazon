@@ -1,5 +1,127 @@
 {
   "schemaVersion": 2,
   "language": "es",
-  "cards": []
+  "cards": [
+    {
+      "id": "transformation.demigod",
+      "name": "Semidiós",
+      "description": "Los semidioses son criaturas mortales por cuyas venas corre la sangre de los dioses.",
+      "guide": "Tu herencia divina puede notarse en tu apariencia y en las expectativas que pesan sobre ti. ¿Qué deidad te otorgó tu poder? ¿Qué deber vino con él? ¿Cuándo se hizo visible tu divinidad por primera vez?",
+      "features": [
+        {
+          "id": "gifted",
+          "name": "Bendecido",
+          "rulesText": "Obtienes una bonificación de +1 a las tiradas de acción, de reacción y de daño."
+        },
+        {
+          "id": "weight-of-divinity",
+          "name": "Peso de la divinidad",
+          "rulesText": "Cuando fallas una tirada, debes marcar un Estrés o el MJ gana un Miedo."
+        }
+      ]
+    },
+    {
+      "id": "transformation.ghost",
+      "name": "Fantasma",
+      "description": "Los fantasmas son los espíritus de quienes alguna vez vivieron y que permanecen atados al Reino Mortal.",
+      "guide": "¿Cómo moriste? ¿Qué te ata a este reino? ¿A quién todavía necesitas encontrar y qué propósito podría permitirte partir por fin?",
+      "features": [
+        {
+          "id": "unfinished-business",
+          "name": "Asuntos pendientes",
+          "rulesText": "Trabaja con tu MJ para decidir qué propósito o deseo te ata al Reino Mortal. Cuando lo cumplas, cruzas el velo de la muerte."
+        },
+        {
+          "id": "ephemeral",
+          "name": "Etéreo",
+          "rulesText": "Tu cuerpo vacila entre lo corpóreo y lo incorpóreo. Tienes resistencia al daño físico, recibes el doble de daño mágico y puedes marcar 2 Estrés para atravesar momentáneamente un objeto sólido.",
+          "labels": {
+            "action.pass-through-object": "Atravesar objeto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transformation.reanimated",
+      "name": "Reanimado",
+      "description": "Los reanimados son cadáveres a los que se les ha devuelto la vida.",
+      "guide": "¿Quién te trajo de vuelta? ¿Cómo conservas tu cuerpo? ¿Qué recuerdos quedan de tu primera vida y cómo cambió la muerte tus objetivos?",
+      "features": [
+        {
+          "id": "corpse",
+          "name": "Cadáver",
+          "rulesText": "Durante un descanso, puedes limpiar Puntos de Vida solo si tienes acceso a los restos de una criatura recién fallecida. Describe cómo usas estos materiales para conservar tu cadáver."
+        },
+        {
+          "id": "wont-stay-dead",
+          "name": "Se niega a morir",
+          "rulesText": "Cuando eliges el movimiento de muerte Arriesgarlo todo y fallas, puedes marcar permanentemente un Punto de Vida para tener éxito en su lugar. Si lo haces, aun así usas el valor del Dado de Esperanza para limpiar Puntos de Vida y Estrés. Cuando marcas permanentemente tu último Punto de Vida, cruzas el velo de la muerte."
+        }
+      ]
+    },
+    {
+      "id": "transformation.shapeshifter",
+      "name": "Cambiaformas",
+      "description": "Los cambiaformas son criaturas que pueden cambiar su forma física.",
+      "guide": "¿Qué nunca cambia entre tus formas? ¿Qué Ascendencia habitas con más frecuencia? ¿Cómo te reconocen o te malinterpretan los demás?",
+      "features": [
+        {
+          "id": "change-shape",
+          "name": "Cambiar de forma",
+          "rulesText": "Durante un descanso, puedes usar un movimiento de descanso para cambiar tu Ascendencia actual por otra. Si lo haces, describe cómo cambia tu apariencia."
+        },
+        {
+          "id": "only-skin-deep",
+          "name": "Solo en apariencia",
+          "rulesText": "Obtienes el beneficio de solo uno de los rasgos de tu Ascendencia elegida, el cual seleccionas al elegir la Ascendencia. Puedes usar un movimiento de descanso para elegir otro rasgo de esa Ascendencia."
+        }
+      ]
+    },
+    {
+      "id": "transformation.vampire",
+      "name": "Vampiro",
+      "description": "Los vampiros son criaturas no-muertas con colmillos afilados que se alimentan de la sangre de los vivos.",
+      "guide": "¿A quién dejaste atrás? ¿Cómo te cambia tu hambre? ¿Qué te ata al vampiro que te convirtió?",
+      "features": [
+        {
+          "id": "fangs",
+          "name": "Colmillos",
+          "rulesText": "Haz un ataque usando un Atributo de tu elección para morder a un objetivo dentro del alcance Cuerpo a cuerpo. Con un éxito, inflige d6 de daño físico usando tu Competencia.",
+          "labels": {
+            "action.damage-roll": "Tirada de daño"
+          }
+        },
+        {
+          "id": "feed",
+          "name": "Alimentarse",
+          "rulesText": "Con un ataque de “Colmillos” exitoso contra una criatura que pueda sangrar, puedes marcar un Estrés para alimentarte. Coloca en esta carta una cantidad de fichas igual a la cantidad de Puntos de Vida que marque el objetivo. Puedes tener hasta 6 fichas a la vez. Antes de hacer una tirada de acción, puedes gastar una ficha para que tu Dado de Miedo sea un d20. Cuando tomas un descanso largo, retira una ficha. Mientras no haya fichas en esta carta, haces las tiradas de acción y de reacción con desventaja.",
+          "labels": {
+            "state.feed-tokens": "Fichas de alimentación"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transformation.werewolf",
+      "name": "Licántropo",
+      "description": "Los licántropos son criaturas que se transforman en grandes lobos sobrenaturales.",
+      "guide": "¿Quién conoce tu secreto? ¿Qué temes de tu forma de lobo? ¿Qué ocurrió durante un frenesí pasado?",
+      "features": [
+        {
+          "id": "wolf-form",
+          "name": "Forma de lobo",
+          "rulesText": "Cuando marcas 1 o más Puntos de Vida, puedes marcar un Estrés para entrar en tu Forma de lobo. Mientras estás en esta forma, obtienes una bonificación de 1d10 a las tiradas de ataque y de daño. Cuando tiras con Esperanza mientras estás en Forma de lobo, debes marcar un Estrés. Tu Forma de lobo dura hasta que entres en tu “Frenesí aullante” o tomes un descanso.",
+          "labels": {
+            "state.wolf-form-active": "Forma de lobo",
+            "action.enter-wolf-form": "Entrar en Forma de lobo"
+          }
+        },
+        {
+          "id": "howling-rampage",
+          "name": "Frenesí aullante",
+          "rulesText": "Cuando marcas tu último Estrés mientras estás en Forma de lobo, entras en frenesí. Tira tantos d20 como tu Tier e inflige el resultado como daño físico a todas las criaturas dentro del alcance Muy cerca; después, sales de la Forma de lobo."
+        }
+      ]
+    }
+  ]
 }

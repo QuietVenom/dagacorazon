@@ -96,7 +96,7 @@ describe("English control labels", () => {
 
 describe("shared terms", () => {
   it("follow the glossary in each language", () => {
-    expect(cardVocabulary("es").rollType("spellcast")).toBe("Tirada de Conjuro");
+    expect(cardVocabulary("es").rollType("spellcast")).toBe("Tirada de conjuro");
     expect(cardVocabulary("pt").rollType("damage")).toBe("Rolagem de dano");
     expect(cardVocabulary("es").damageType("Physical")).toBe("Físico");
     expect(cardVocabulary("es").trait("agility")).toBe("Agilidad");

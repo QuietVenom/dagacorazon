@@ -20,7 +20,7 @@
       {
         "title": "Erupción de tierra",
         "type": "Action",
-        "description": "Marca un Estrés para hacer que el Excavador Ácido irrumpa desde el suelo. Todas las criaturas a alcance Muy cerca deben superar una tirada de Reacción de Agilidad o caer derribadas y quedar Vulnerables hasta su siguiente acción."
+        "description": "Marca un Estrés para hacer que el Excavador Ácido irrumpa desde el suelo. Todas las criaturas a alcance Muy cerca deben superar una tirada de reacción de Agilidad o caer derribadas y quedar Vulnerables hasta su siguiente acción."
       },
       {
         "title": "Escupir ácido",
@@ -155,7 +155,7 @@
       {
         "title": "Burla",
         "type": "Action",
-        "description": "Marca un Estrés para decir algo burlón y forzar a un objetivo dentro del alcance Cerca a hacer una tirada de Reacción de Presencia (14) para ver si puede salvar las apariencias. Con un fallo, el objetivo debe marcar 2 Estrés y queda Vulnerable hasta que termine la escena."
+        "description": "Marca un Estrés para decir algo burlón y forzar a un objetivo dentro del alcance Cerca a hacer una tirada de reacción de Presencia (14) para ver si puede salvar las apariencias. Con un fallo, el objetivo debe marcar 2 Estrés y queda Vulnerable hasta que termine la escena."
       },
       {
         "title": "Chivo expiatorio",
@@ -325,7 +325,7 @@
       {
         "title": "Escupidor",
         "type": "Action",
-        "description": "Gasta un Miedo para introducir un dado Escupidor d6. Cuando la Serpiente de Cristal esté en foco, tira ese dado. Con un resultado de 5 o más, todos los objetivos frente a la Serpiente de Cristal a alcance Lejos deben superar una tirada de Reacción de Agilidad o recibir 1d4 de daño físico. La Serpiente de Cristal puede volver a tomar el foco una segunda vez este turno del MJ."
+        "description": "Gasta un Miedo para introducir un dado Escupidor d6. Cuando la Serpiente de Cristal esté en foco, tira ese dado. Con un resultado de 5 o más, todos los objetivos frente a la Serpiente de Cristal a alcance Lejos deben superar una tirada de reacción de Agilidad o recibir 1d4 de daño físico. La Serpiente de Cristal puede volver a tomar el foco una segunda vez este turno del MJ."
       }
     ]
   },
@@ -695,7 +695,7 @@
       {
         "title": "Tierra arrasada",
         "type": "Action",
-        "description": "Marca un Estrés para elegir un punto dentro del alcance Lejos. El suelo a alcance Muy cerca de ese punto estalla en llamas de inmediato. Todas las criaturas dentro de esta área deben realizar una tirada de Reacción de Agilidad. Los objetivos que fallen reciben 2d8 de daño mágico de las llamas. Los objetivos que tengan éxito reciben la mitad del daño."
+        "description": "Marca un Estrés para elegir un punto dentro del alcance Lejos. El suelo a alcance Muy cerca de ese punto estalla en llamas de inmediato. Todas las criaturas dentro de esta área deben realizar una tirada de reacción de Agilidad. Los objetivos que fallen reciben 2d8 de daño mágico de las llamas. Los objetivos que tengan éxito reciben la mitad del daño."
       },
       {
         "title": "Explosión",
@@ -740,7 +740,7 @@
       {
         "title": "Fuego infernal",
         "type": "Action",
-        "description": "Gasta un Miedo para hacer llover fuego del infierno dentro del alcance Lejos. Todos los objetivos dentro del área deben realizar una tirada de Reacción de Agilidad. Los objetivos que fallen reciben 1d20+3 de daño mágico. Los objetivos que tengan éxito reciben la mitad del daño."
+        "description": "Gasta un Miedo para hacer llover fuego del infierno dentro del alcance Lejos. Todos los objetivos dentro del área deben realizar una tirada de reacción de Agilidad. Los objetivos que fallen reciben 1d20+3 de daño mágico. Los objetivos que tengan éxito reciben la mitad del daño."
       },
       {
         "title": "Segador",
@@ -940,7 +940,7 @@
       {
         "title": "Sin cuartel",
         "type": "Action",
-        "description": "Gasta un Miedo para elegir un objetivo que tenga tres o más Piratas dentro del alcance Cuerpo a cuerpo. El Capitán lidera a los Piratas lanzando amenazas y promesas de una tumba de agua. El objetivo debe realizar una tirada de Reacción de Presencia. Con un fallo, el objetivo marca 1d4+1 Estrés. Con un éxito, debe marcar un Estrés."
+        "description": "Gasta un Miedo para elegir un objetivo que tenga tres o más Piratas dentro del alcance Cuerpo a cuerpo. El Capitán lidera a los Piratas lanzando amenazas y promesas de una tumba de agua. El objetivo debe realizar una tirada de reacción de Presencia. Con un fallo, el objetivo marca 1d4+1 Estrés. Con un éxito, debe marcar un Estrés."
       },
       {
         "title": "Impulso",
@@ -1150,7 +1150,7 @@
       {
         "title": "Explosión supresora",
         "type": "Action",
-        "description": "Marca un Estrés y elige como objetivo a un grupo dentro del alcance Lejos. Todos los objetivos deben tener éxito en una tirada de Reacción de Agilidad o recibir 1d8+2 de daño mágico. Ganas un Miedo por cada objetivo que marque PV por este ataque."
+        "description": "Marca un Estrés y elige como objetivo a un grupo dentro del alcance Lejos. Todos los objetivos deben tener éxito en una tirada de reacción de Agilidad o recibir 1d8+2 de daño mágico. Ganas un Miedo por cada objetivo que marque PV por este ataque."
       },
       {
         "title": "Mover como unidad",
@@ -1210,7 +1210,7 @@
       {
         "title": "Control forestal",
         "type": "Action",
-        "description": "Gasta un Miedo para derribar un árbol dentro del alcance Cerca. Una criatura golpeada por el árbol debe tener éxito en una tirada de Reacción de Agilidad (15) o recibir 1d10 de daño físico."
+        "description": "Gasta un Miedo para derribar un árbol dentro del alcance Cerca. Una criatura golpeada por el árbol debe tener éxito en una tirada de reacción de Agilidad (15) o recibir 1d10 de daño físico."
       },
       {
         "title": "Mezclarse",
@@ -1400,7 +1400,7 @@
       {
         "title": "Gritos atormentados",
         "type": "Action",
-        "description": "Marca un Estrés para que todos los PJ dentro del alcance Lejos hagan una tirada de Reacción de Presencia (13). Los objetivos que fallan pierden una Esperanza y ganas un Miedo por cada uno. Los objetivos que tengan éxito deben marcar un Estrés."
+        "description": "Marca un Estrés para que todos los PJ dentro del alcance Lejos hagan una tirada de reacción de Presencia (13). Los objetivos que fallan pierden una Esperanza y ganas un Miedo por cada uno. Los objetivos que tengan éxito deben marcar un Estrés."
       }
     ]
   },
@@ -1455,7 +1455,7 @@
       {
         "title": "Fuego de supresión",
         "type": "Action",
-        "description": "Marca un Estrés para apuntar a un punto dentro del alcance Lejos. Hasta la siguiente tirada con Miedo, una criatura que se mueva dentro del alcance Cerca de ese punto debe realizar una tirada de Reacción de Agilidad. Con un fallo, recibe 2d6+3 de daño físico. Con un éxito, recibe la mitad del daño."
+        "description": "Marca un Estrés para apuntar a un punto dentro del alcance Lejos. Hasta la siguiente tirada con Miedo, una criatura que se mueva dentro del alcance Cerca de ese punto debe realizar una tirada de reacción de Agilidad. Con un fallo, recibe 2d6+3 de daño físico. Con un éxito, recibe la mitad del daño."
       }
     ]
   },
@@ -1570,7 +1570,7 @@
       {
         "title": "Tácticas aleatorias",
         "type": "Action",
-        "description": "Marca un Estrés y tira un d6. La Caja utiliza el movimiento correspondiente:\n1. Haz de maná. La Caja dispara un rayo abrasador. Realiza un ataque contra un objetivo dentro del alcance Lejos. Con un éxito, inflige 2d10+2 de daño mágico.\n2. Chorros de fuego. La Caja se dispara al aire, gira y libera chorros de llamas. Realiza un ataque contra todos los objetivos dentro del alcance Cerca. Los objetivos contra los que la Caja tiene éxito reciben 2d8 de daño físico.\n3. Pisotear. La Caja se dispara erráticamente. Realiza un ataque contra todos los PJ dentro del alcance Cerca. Los objetivos contra los que la Caja tiene éxito reciben 1d6+5 de daño físico y quedan Vulnerables hasta su próxima tirada con Esperanza.\n4. Gas electrizante. La Caja rocía un gas plateado que genera rayos. Todos los objetivos dentro del alcance Cerca deben tener éxito en una tirada de Reacción de Fineza o marcar 3 Estrés.\n5. Palmada aturdidora. La Caja salta y sus costados chocan, creando un pequeño estallido sónico. Todos los objetivos dentro del alcance Muy cerca deben tener éxito en una tirada de Reacción de Fuerza o quedar Vulnerables hasta que el cubo sea derrotado.\n6. Quejido psiónico. La Caja libera un grupo de abejas mecánicas cuyo zumbido sacude las mentes de los mortales. Todos los objetivos dentro del alcance Cerca deben tener éxito en una tirada de Reacción de Presencia o recibir 2d4+9 de daño mágico directo."
+        "description": "Marca un Estrés y tira un d6. La Caja utiliza el movimiento correspondiente:\n1. Haz de maná. La Caja dispara un rayo abrasador. Realiza un ataque contra un objetivo dentro del alcance Lejos. Con un éxito, inflige 2d10+2 de daño mágico.\n2. Chorros de fuego. La Caja se dispara al aire, gira y libera chorros de llamas. Realiza un ataque contra todos los objetivos dentro del alcance Cerca. Los objetivos contra los que la Caja tiene éxito reciben 2d8 de daño físico.\n3. Pisotear. La Caja se dispara erráticamente. Realiza un ataque contra todos los PJ dentro del alcance Cerca. Los objetivos contra los que la Caja tiene éxito reciben 1d6+5 de daño físico y quedan Vulnerables hasta su próxima tirada con Esperanza.\n4. Gas electrizante. La Caja rocía un gas plateado que genera rayos. Todos los objetivos dentro del alcance Cerca deben tener éxito en una tirada de reacción de Fineza o marcar 3 Estrés.\n5. Palmada aturdidora. La Caja salta y sus costados chocan, creando un pequeño estallido sónico. Todos los objetivos dentro del alcance Muy cerca deben tener éxito en una tirada de reacción de Fuerza o quedar Vulnerables hasta que el cubo sea derrotado.\n6. Quejido psiónico. La Caja libera un grupo de abejas mecánicas cuyo zumbido sacude las mentes de los mortales. Todos los objetivos dentro del alcance Cerca deben tener éxito en una tirada de reacción de Presencia o recibir 2d4+9 de daño mágico directo."
       },
       {
         "title": "Sobrecarga",
@@ -1580,7 +1580,7 @@
       {
         "title": "Terremoto mortal",
         "type": "Reaction",
-        "description": "Cuando la Caja marca su último PV, la magia que la impulsa se rompe en una explosión de fuerza. Todos los objetivos dentro del alcance Cerca deben tener éxito en una tirada de Reacción de Instinto o recibir 2d8+1 de daño mágico."
+        "description": "Cuando la Caja marca su último PV, la magia que la impulsa se rompe en una explosión de fuerza. Todos los objetivos dentro del alcance Cerca deben tener éxito en una tirada de reacción de Instinto o recibir 2d8+1 de daño mágico."
       }
     ]
   },
@@ -1720,7 +1720,7 @@
       {
         "title": "Cazar al rezagado",
         "type": "Action",
-        "description": "Marca un Estrés para hacer que un objetivo dentro del alcance Cuerpo a cuerpo haga una tirada de Reacción de Instinto. Con un fallo, el objetivo debe marcar 2 Estrés y es teletransportado con el Colmillo a una sombra dentro del alcance Lejos, convirtiéndolo temporalmente en Vulnerable. Con un éxito, el objetivo debe marcar un Estrés."
+        "description": "Marca un Estrés para hacer que un objetivo dentro del alcance Cuerpo a cuerpo haga una tirada de reacción de Instinto. Con un fallo, el objetivo debe marcar 2 Estrés y es teletransportado con el Colmillo a una sombra dentro del alcance Lejos, convirtiéndolo temporalmente en Vulnerable. Con un éxito, el objetivo debe marcar un Estrés."
       }
     ]
   },
@@ -1905,7 +1905,7 @@
       {
         "title": "Ariete",
         "type": "Action",
-        "description": "Marca un Estrés para hacer que el Bravucón Gigante embista y destruya un objeto inanimado dentro del alcance Cerca que razonablemente podría destrozar, como un muro, un carro o un puesto de mercado. Todos los objetivos a alcance Muy cerca del objeto deben superar una tirada de Reacción de Agilidad o recibir 2d4+3 de daño físico por la metralla."
+        "description": "Marca un Estrés para hacer que el Bravucón Gigante embista y destruya un objeto inanimado dentro del alcance Cerca que razonablemente podría destrozar, como un muro, un carro o un puesto de mercado. Todos los objetivos a alcance Muy cerca del objeto deben superar una tirada de reacción de Agilidad o recibir 2d4+3 de daño físico por la metralla."
       },
       {
         "title": "Represalia sangrienta",
@@ -1970,7 +1970,7 @@
       {
         "title": "Despegue",
         "type": "Action",
-        "description": "Realiza un ataque contra un objetivo dentro del alcance Muy cerca. Con un éxito, inflige 2d4+3 de daño físico y el objetivo debe tener éxito en una tirada de Reacción de Agilidad o quedar temporalmente Inmovilizado entre las enormes garras del Águila. Si el objetivo queda Inmovilizado, el Águila se eleva inmediatamente en el aire hasta alcance Muy lejos sobre el campo de batalla mientras lo sostiene."
+        "description": "Realiza un ataque contra un objetivo dentro del alcance Muy cerca. Con un éxito, inflige 2d4+3 de daño físico y el objetivo debe tener éxito en una tirada de reacción de Agilidad o quedar temporalmente Inmovilizado entre las enormes garras del Águila. Si el objetivo queda Inmovilizado, el Águila se eleva inmediatamente en el aire hasta alcance Muy lejos sobre el campo de batalla mientras lo sostiene."
       },
       {
         "title": "Caída mortal",
@@ -2010,7 +2010,7 @@
       {
         "title": "Mirada petrificante",
         "type": "Reaction",
-        "description": "Cuando la Gorgona recibe daño de un ataque dentro del alcance Cerca, puedes gastar un Miedo para obligar al atacante a realizar una tirada de Reacción de Instinto. Con un fallo, comienza a convertirse en piedra, marca un PV e inicia una Cuenta regresiva de Petrificación (4). Esta cuenta regresiva disminuye cuando la Gorgona es atacada. Cuando se activa, el objetivo debe realizar un movimiento mortal. Si la Gorgona es derrotada, todas las cuentas regresivas de petrificación terminan."
+        "description": "Cuando la Gorgona recibe daño de un ataque dentro del alcance Cerca, puedes gastar un Miedo para obligar al atacante a realizar una tirada de reacción de Instinto. Con un fallo, comienza a convertirse en piedra, marca un PV e inicia una Cuenta regresiva de Petrificación (4). Esta cuenta regresiva disminuye cuando la Gorgona es atacada. Cuando se activa, el objetivo debe realizar un movimiento mortal. Si la Gorgona es derrotada, todas las cuentas regresivas de petrificación terminan."
       },
       {
         "title": "Impulso",
@@ -2045,12 +2045,12 @@
       {
         "title": "Danza mental",
         "type": "Action",
-        "description": "Marca un Estrés para crear una exhibición mágica deslumbrante que aferra las mentes de los enemigos cercanos. Todos los objetivos a alcance Cerca deben realizar una tirada de Reacción de Instinto. Por cada objetivo que falle, ganas un Miedo y la Mosca Centelleante Juvenil aprende uno de los miedos de ese objetivo."
+        "description": "Marca un Estrés para crear una exhibición mágica deslumbrante que aferra las mentes de los enemigos cercanos. Todos los objetivos a alcance Cerca deben realizar una tirada de reacción de Instinto. Por cada objetivo que falle, ganas un Miedo y la Mosca Centelleante Juvenil aprende uno de los miedos de ese objetivo."
       },
       {
         "title": "Aliento alucinatorio",
         "type": "Reaction",
-        "description": "Cuenta regresiva (bucle 1d6). Cuando la Mosca Centelleante Juvenil reciba daño por primera vez, activa la cuenta regresiva. Cuando se active, la Mosca Centelleante Juvenil exhala gas alucinatorio sobre todos los objetivos frente a ella hasta alcance Lejos. Los objetivos deben superar una tirada de Reacción de Instinto o ser atormentados por alucinaciones aterradoras. Los objetivos cuyos miedos sean conocidos por la Mosca Centelleante Juvenil tienen desventaja en esta tirada. Los objetivos que fallen deben marcar un Estrés y perder una Esperanza."
+        "description": "Cuenta regresiva (bucle 1d6). Cuando la Mosca Centelleante Juvenil reciba daño por primera vez, activa la cuenta regresiva. Cuando se active, la Mosca Centelleante Juvenil exhala gas alucinatorio sobre todos los objetivos frente a ella hasta alcance Lejos. Los objetivos deben superar una tirada de reacción de Instinto o ser atormentados por alucinaciones aterradoras. Los objetivos cuyos miedos sean conocidos por la Mosca Centelleante Juvenil tienen desventaja en esta tirada. Los objetivos que fallen deben marcar un Estrés y perder una Esperanza."
       }
     ]
   },
@@ -2110,7 +2110,7 @@
       {
         "title": "Plan de escape",
         "type": "Action",
-        "description": "Marca un Estrés para revelar una trampa de lazo colocada en cualquier lugar del campo de batalla por el Ladrón. Todos los objetivos a alcance Muy cerca de la trampa deben tener éxito en una tirada de Reacción de Agilidad (13) o ser levantados y suspendidos boca abajo. Un objetivo queda Inmovilizado y Vulnerable hasta que se libere, lo que pone fin a ambas condiciones, con una tirada de Fineza o de Fuerza (13) exitosa."
+        "description": "Marca un Estrés para revelar una trampa de lazo colocada en cualquier lugar del campo de batalla por el Ladrón. Todos los objetivos a alcance Muy cerca de la trampa deben tener éxito en una tirada de reacción de Agilidad (13) o ser levantados y suspendidos boca abajo. Un objetivo queda Inmovilizado y Vulnerable hasta que se libere, lo que pone fin a ambas condiciones, con una tirada de Fineza o de Fuerza (13) exitosa."
       }
     ]
   },
@@ -2130,7 +2130,7 @@
       {
         "title": "Todos tienen un precio",
         "type": "Action",
-        "description": "Gasta un Miedo para ofrecerle a un objetivo un trato peligroso por algo que quiere o necesita. Si se usa contra un PJ, este debe hacer una tirada de Reacción de Presencia (17). Con un fallo, debe marcar 2 Estrés o aceptar el trato."
+        "description": "Gasta un Miedo para ofrecerle a un objetivo un trato peligroso por algo que quiere o necesita. Si se usa contra un PJ, este debe hacer una tirada de reacción de Presencia (17). Con un fallo, debe marcar 2 Estrés o aceptar el trato."
       },
       {
         "title": "El mejor músculo que el dinero puede comprar",
@@ -2320,7 +2320,7 @@
       {
         "title": "Canción encantadora",
         "type": "Action",
-        "description": "Gasta un Miedo para cantar una canción que afecte a todos los objetivos dentro del alcance Cerca. Los objetivos deben tener éxito en una tirada de Reacción de Instinto o quedar en trance hasta marcar 2 Estrés. Otras Sirenas a alcance Cerca del objetivo pueden marcar un Estrés cada una para añadir una bonificación de +1 a la Dificultad de la tirada de reacción. Mientras está en trance, un objetivo no puede actuar y es Vulnerable."
+        "description": "Gasta un Miedo para cantar una canción que afecte a todos los objetivos dentro del alcance Cerca. Los objetivos deben tener éxito en una tirada de reacción de Instinto o quedar en trance hasta marcar 2 Estrés. Otras Sirenas a alcance Cerca del objetivo pueden marcar un Estrés cada una para añadir una bonificación de +1 a la Dificultad de la tirada de reacción. Mientras está en trance, un objetivo no puede actuar y es Vulnerable."
       }
     ]
   },
@@ -2455,12 +2455,12 @@
       {
         "title": "Emboscada rocosa",
         "type": "Action",
-        "description": "Mientras esté Oculta, marca un Estrés para saltar hasta alcance Cuerpo a cuerpo de un objetivo dentro del alcance Muy cerca. El objetivo debe tener éxito en una tirada de Reacción de Agilidad o de Instinto (15) o recibir 2d8 de daño físico y quedar Inmovilizado temporalmente."
+        "description": "Mientras esté Oculta, marca un Estrés para saltar hasta alcance Cuerpo a cuerpo de un objetivo dentro del alcance Muy cerca. El objetivo debe tener éxito en una tirada de reacción de Agilidad o de Instinto (15) o recibir 2d8 de daño físico y quedar Inmovilizado temporalmente."
       },
       {
         "title": "Rugido de avalancha",
         "type": "Action",
-        "description": "Gasta un Miedo para rugir mientras está dentro de una cueva y provocar un derrumbe. Todos los objetivos dentro del alcance Cerca deben tener éxito en una tirada de Reacción de Agilidad (14) o recibir 2d10 de daño físico. Los escombros se pueden despejar con una cuenta regresiva de progreso (8)."
+        "description": "Gasta un Miedo para rugir mientras está dentro de una cueva y provocar un derrumbe. Todos los objetivos dentro del alcance Cerca deben tener éxito en una tirada de reacción de Agilidad (14) o recibir 2d10 de daño físico. Los escombros se pueden despejar con una cuenta regresiva de progreso (8)."
       },
       {
         "title": "Impulso",
@@ -2495,12 +2495,12 @@
       {
         "title": "Erupción",
         "type": "Action",
-        "description": "Gasta un Miedo y elige un punto dentro del alcance Lejos. Un área de Muy cerca alrededor de ese punto entra en erupción y se vuelve terreno intransitable. Todos los objetivos dentro de esa área deben realizar una tirada de Reacción de Agilidad (14). Los objetivos que fallen reciben 2d10 de daño físico y son expulsados del área. Los objetivos que tengan éxito reciben la mitad del daño y no se desplazan."
+        "description": "Gasta un Miedo y elige un punto dentro del alcance Lejos. Un área de Muy cerca alrededor de ese punto entra en erupción y se vuelve terreno intransitable. Todos los objetivos dentro de esa área deben realizar una tirada de reacción de Agilidad (14). Los objetivos que fallen reciben 2d10 de daño físico y son expulsados del área. Los objetivos que tengan éxito reciben la mitad del daño y no se desplazan."
       },
       {
         "title": "Artillería arcana",
         "type": "Action",
-        "description": "Gasta un Miedo para desatar una granizada precisa de estallidos mágicos. Todos los objetivos de la escena deben realizar una tirada de Reacción de Agilidad. Los objetivos que fallen reciben 2d12 de daño mágico. Los objetivos que tengan éxito reciben la mitad del daño."
+        "description": "Gasta un Miedo para desatar una granizada precisa de estallidos mágicos. Todos los objetivos de la escena deben realizar una tirada de reacción de Agilidad. Los objetivos que fallen reciben 2d12 de daño mágico. Los objetivos que tengan éxito reciben la mitad del daño."
       },
       {
         "title": "Esfera protectora",
@@ -2545,12 +2545,12 @@
       {
         "title": "Danza mental",
         "type": "Action",
-        "description": "Marca un Estrés para crear una exhibición mágica deslumbrante que aferra las mentes de los enemigos cercanos. Todos los objetivos dentro del alcance Cerca deben realizar una tirada de Reacción de Instinto. Por cada objetivo que falle, ganas un Miedo y la Mosca Centelleante Adulta aprende uno de los miedos de ese objetivo."
+        "description": "Marca un Estrés para crear una exhibición mágica deslumbrante que aferra las mentes de los enemigos cercanos. Todos los objetivos dentro del alcance Cerca deben realizar una tirada de reacción de Instinto. Por cada objetivo que falle, ganas un Miedo y la Mosca Centelleante Adulta aprende uno de los miedos de ese objetivo."
       },
       {
         "title": "Aliento alucinatorio",
         "type": "Action",
-        "description": "Cuenta regresiva (bucle 1d6). Cuando la Mosca Centelleante Adulta reciba daño por primera vez, activa la cuenta regresiva. Cuando se active, la Mosca Centelleante Adulta exhala gas alucinatorio sobre todos los objetivos frente a ella hasta alcance Lejos. Los objetivos deben realizar una tirada de Reacción de Instinto o ser atormentados por alucinaciones aterradoras. Los objetivos cuyos miedos sean conocidos por la Mosca Centelleante Adulta tienen desventaja en esta tirada. Los objetivos que fallen pierden 2 Esperanzas y reciben 3d8+3 de daño mágico directo."
+        "description": "Cuenta regresiva (bucle 1d6). Cuando la Mosca Centelleante Adulta reciba daño por primera vez, activa la cuenta regresiva. Cuando se active, la Mosca Centelleante Adulta exhala gas alucinatorio sobre todos los objetivos frente a ella hasta alcance Lejos. Los objetivos deben realizar una tirada de reacción de Instinto o ser atormentados por alucinaciones aterradoras. Los objetivos cuyos miedos sean conocidos por la Mosca Centelleante Adulta tienen desventaja en esta tirada. Los objetivos que fallen pierden 2 Esperanzas y reciben 3d8+3 de daño mágico directo."
       },
       {
         "title": "Reflejos sobrenaturales",
@@ -2695,7 +2695,7 @@
       {
         "title": "Lo que es tuyo es mío",
         "type": "Reaction",
-        "description": "Cuando un PJ recibe daño severo dentro del alcance Muy cerca del Demonio, puedes gastar un Miedo para hacer que el objetivo haga una tirada de Reacción de Fineza. Con un fallo, el Demonio se apodera de un objeto o consumible de su elección del inventario del objetivo."
+        "description": "Cuando un PJ recibe daño severo dentro del alcance Muy cerca del Demonio, puedes gastar un Miedo para hacer que el objetivo haga una tirada de reacción de Fineza. Con un fallo, el Demonio se apodera de un objeto o consumible de su elección del inventario del objetivo."
       }
     ]
   },
@@ -2850,7 +2850,7 @@
       {
         "title": "Deslizamiento de rocas",
         "type": "Action",
-        "description": "Marca un Estrés para crear un deslizamiento de rocas que entierra el terreno frente al Elemental dentro del alcance Cerca bajo un desprendimiento de rocas. Todos los objetivos en esta área deben hacer una tirada de Reacción de Agilidad (19). Los objetivos que fallen reciben 2d12+5 de daño físico y quedan Vulnerables hasta su próxima tirada con Esperanza. Los objetivos que tengan éxito reciben la mitad del daño."
+        "description": "Marca un Estrés para crear un deslizamiento de rocas que entierra el terreno frente al Elemental dentro del alcance Cerca bajo un desprendimiento de rocas. Todos los objetivos en esta área deben hacer una tirada de reacción de Agilidad (19). Los objetivos que fallen reciben 2d12+5 de daño físico y quedan Vulnerables hasta su próxima tirada con Esperanza. Los objetivos que tengan éxito reciben la mitad del daño."
       },
       {
         "title": "Impulso",
@@ -3100,7 +3100,7 @@
       {
         "title": "Mírame a los ojos",
         "type": "Passive",
-        "description": "Una criatura que se mueve a alcance Cuerpo a cuerpo del Vampiro debe realizar una tirada de Reacción de Instinto. Con un fallo, ganas 1d4 Miedos."
+        "description": "Una criatura que se mueve a alcance Cuerpo a cuerpo del Vampiro debe realizar una tirada de reacción de Instinto. Con un fallo, ganas 1d4 Miedos."
       },
       {
         "title": "Alimentarse de seguidores",
@@ -3195,7 +3195,7 @@
       {
         "title": "Rayo de maná",
         "type": "Action",
-        "description": "Gasta un Miedo para lanzar magia explosiva a un punto dentro del alcance Lejos. Todos los objetivos dentro del alcance Muy cerca de ese punto deben realizar una tirada de Reacción de Agilidad. Los objetivos que fallan reciben 2d8+20 de daño mágico y son empujados hasta alcance Cerca. Los objetivos que tienen éxito reciben la mitad del daño y no son empujados."
+        "description": "Gasta un Miedo para lanzar magia explosiva a un punto dentro del alcance Lejos. Todos los objetivos dentro del alcance Muy cerca de ese punto deben realizar una tirada de reacción de Agilidad. Los objetivos que fallan reciben 2d8+20 de daño mágico y son empujados hasta alcance Cerca. Los objetivos que tienen éxito reciben la mitad del daño y no son empujados."
       },
       {
         "title": "Impulso",
@@ -3235,7 +3235,7 @@
       {
         "title": "Detonación",
         "type": "Reaction",
-        "description": "Cuando la torreta es destruida, explota. Todos los objetivos dentro del alcance Cerca deben realizar una tirada de Reacción de Agilidad. Los objetivos que fallan reciben 3d20 de daño físico. Los objetivos que tienen éxito reciben la mitad del daño."
+        "description": "Cuando la torreta es destruida, explota. Todos los objetivos dentro del alcance Cerca deben realizar una tirada de reacción de Agilidad. Los objetivos que fallan reciben 3d20 de daño físico. Los objetivos que tienen éxito reciben la mitad del daño."
       }
     ]
   },
@@ -3270,12 +3270,12 @@
       {
         "title": "Aliento de ventisca",
         "type": "Action",
-        "description": "Gasta 2 Miedos para liberar una espiral helada frente al Dragón dentro del alcance Cerca. Todos los objetivos en esta área deben realizar una tirada de Reacción de Agilidad. Los objetivos que fallan reciben 4d6+5 de daño mágico y quedan Inmovilizados por el hielo hasta que se liberan con una tirada de Fuerza exitosa. Los objetivos que tienen éxito deben marcar 2 Estrés o recibir la mitad del daño."
+        "description": "Gasta 2 Miedos para liberar una espiral helada frente al Dragón dentro del alcance Cerca. Todos los objetivos en esta área deben realizar una tirada de reacción de Agilidad. Los objetivos que fallan reciben 4d6+5 de daño mágico y quedan Inmovilizados por el hielo hasta que se liberan con una tirada de Fuerza exitosa. Los objetivos que tienen éxito deben marcar 2 Estrés o recibir la mitad del daño."
       },
       {
         "title": "Avalancha",
         "type": "Action",
-        "description": "Gasta un Miedo para que el Dragón desate una enorme caída de nieve y hielo, cubriendo a todas las demás criaturas dentro del alcance Lejos. Todos los objetivos dentro de esta área deben tener éxito en una tirada de Reacción de Instinto o quedar enterrados en la nieve y las rocas, quedando Vulnerables hasta que salgan de los escombros. Por cada PJ que falle la tirada de reacción, ganas un Miedo."
+        "description": "Gasta un Miedo para que el Dragón desate una enorme caída de nieve y hielo, cubriendo a todas las demás criaturas dentro del alcance Lejos. Todos los objetivos dentro de esta área deben tener éxito en una tirada de reacción de Instinto o quedar enterrados en la nieve y las rocas, quedando Vulnerables hasta que salgan de los escombros. Por cada PJ que falle la tirada de reacción, ganas un Miedo."
       },
       {
         "title": "Escamas congeladas",
@@ -3310,7 +3310,7 @@
       {
         "title": "Rayo de putrefacción",
         "type": "Action",
-        "description": "Marca 2 Estrés para hacer que todos los objetivos dentro del alcance Lejos realicen una tirada de Reacción de Fuerza. Los objetivos que fallen reciben 2d20+12 de daño mágico y tú ganas un Miedo. Los objetivos que tengan éxito reciben la mitad del daño. Un objetivo que marque 2 o más PV también debe marcar 2 Estrés y queda Vulnerable hasta que tire con Esperanza."
+        "description": "Marca 2 Estrés para hacer que todos los objetivos dentro del alcance Lejos realicen una tirada de reacción de Fuerza. Los objetivos que fallen reciben 2d20+12 de daño mágico y tú ganas un Miedo. Los objetivos que tengan éxito reciben la mitad del daño. Un objetivo que marque 2 o más PV también debe marcar 2 Estrés y queda Vulnerable hasta que tire con Esperanza."
       },
       {
         "title": "Abrir las puertas de la muerte",
@@ -3425,7 +3425,7 @@
       {
         "title": "Ira que todo lo consume",
         "type": "Reaction",
-        "description": "Cuenta regresiva (decreciente 8). Cuando el Rompe Reinos esté en el foco por primera vez, activa la cuenta regresiva. Cuando se activa, crea un torrente de ira encarnada que arranca la carne del hueso. Todos los objetivos dentro del alcance Lejos deben realizar una tirada de Reacción de Presencia. Los objetivos que fallan reciben 2d6+10 de daño mágico directo. Los objetivos que tienen éxito reciben la mitad del daño. Por cada PV marcado por este daño, convoca una Tropa de Choque Caída dentro del alcance Muy cerca del objetivo que marcó ese PV. Si la cuenta regresiva alguna vez disminuye su valor máximo a 0, el Rompe Reinos marca sus PV restantes y todos los objetivos dentro del alcance Lejos deben marcar todos los PV restantes y realizar un movimiento mortal."
+        "description": "Cuenta regresiva (decreciente 8). Cuando el Rompe Reinos esté en el foco por primera vez, activa la cuenta regresiva. Cuando se activa, crea un torrente de ira encarnada que arranca la carne del hueso. Todos los objetivos dentro del alcance Lejos deben realizar una tirada de reacción de Presencia. Los objetivos que fallan reciben 2d6+10 de daño mágico directo. Los objetivos que tienen éxito reciben la mitad del daño. Por cada PV marcado por este daño, convoca una Tropa de Choque Caída dentro del alcance Muy cerca del objetivo que marcó ese PV. Si la cuenta regresiva alguna vez disminuye su valor máximo a 0, el Rompe Reinos marca sus PV restantes y todos los objetivos dentro del alcance Lejos deben marcar todos los PV restantes y realizar un movimiento mortal."
       },
       {
         "title": "Heraldo de la perdición",
@@ -3575,7 +3575,7 @@
       {
         "title": "Rayos divinos",
         "type": "Action",
-        "description": "Marca un Estrés para reflejar una pizca de divinidad como un rayo de luz abrasador que alcanza hasta veinte objetivos dentro del alcance Muy lejos. Los objetivos deben realizar una tirada de Reacción de Presencia, con desventaja si están marcados como Culpables. Los objetivos que fallan reciben 4d6+12 de daño mágico. Los objetivos que tienen éxito reciben la mitad del daño."
+        "description": "Marca un Estrés para reflejar una pizca de divinidad como un rayo de luz abrasador que alcanza hasta veinte objetivos dentro del alcance Muy lejos. Los objetivos deben realizar una tirada de reacción de Presencia, con desventaja si están marcados como Culpables. Los objetivos que fallan reciben 4d6+12 de daño mágico. Los objetivos que tienen éxito reciben la mitad del daño."
       },
       {
         "title": "Somos uno",
@@ -3615,7 +3615,7 @@
       {
         "title": "Explosión hirviendo",
         "type": "Action",
-        "description": "Gasta un Miedo para arrojar una línea de agua hirviendo a cualquier número de objetivos en una línea hasta alcance Lejos. Todos los objetivos deben tener éxito en una tirada de Reacción de Agilidad o recibir 4d6+9 de daño físico. Si un objetivo marca un Espacio de armadura para reducir el daño, también debe marcar un Estrés."
+        "description": "Gasta un Miedo para arrojar una línea de agua hirviendo a cualquier número de objetivos en una línea hasta alcance Lejos. Todos los objetivos deben tener éxito en una tirada de reacción de Agilidad o recibir 4d6+9 de daño físico. Si un objetivo marca un Espacio de armadura para reducir el daño, también debe marcar un Estrés."
       },
       {
         "title": "Impulso",
@@ -3650,7 +3650,7 @@
       {
         "title": "Pronuncia destino",
         "type": "Action",
-        "description": "Gasta un Miedo para presentarle a un objetivo dentro del alcance Lejos una visión de su pesadilla personal. El objetivo debe realizar una tirada de Reacción de Conocimiento. Con un fallo, pierde toda su Esperanza y recibe 2d20+4 de daño mágico directo. Con un éxito, recibe la mitad del daño y pierde una Esperanza."
+        "description": "Gasta un Miedo para presentarle a un objetivo dentro del alcance Lejos una visión de su pesadilla personal. El objetivo debe realizar una tirada de reacción de Conocimiento. Con un fallo, pierde toda su Esperanza y recibe 2d20+4 de daño mágico directo. Con un éxito, recibe la mitad del daño y pierde una Esperanza."
       },
       {
         "title": "Invocar atormentadores",
@@ -3690,12 +3690,12 @@
       {
         "title": "Presencia desorientadora",
         "type": "Passive",
-        "description": "Cuando un objetivo recibe daño de la Abominación, debe realizar una tirada de Reacción de Instinto. Con un fallo, obtiene desventaja en su siguiente tirada de acción y tú ganas un Miedo."
+        "description": "Cuando un objetivo recibe daño de la Abominación, debe realizar una tirada de reacción de Instinto. Con un fallo, obtiene desventaja en su siguiente tirada de acción y tú ganas un Miedo."
       },
       {
         "title": "Sismo de realidad",
         "type": "Action",
-        "description": "Gasta un Miedo para sacudir los bordes de la realidad dentro del alcance Lejos de la Abominación. Todos los objetivos dentro de esa área deben tener éxito en una tirada de Reacción de Conocimiento o despegarse de la realidad hasta el final de la escena. Cuando un objetivo despegado gasta Esperanza o marca Espacios de armadura, PV o Estrés, debe duplicar la cantidad gastada o marcada."
+        "description": "Gasta un Miedo para sacudir los bordes de la realidad dentro del alcance Lejos de la Abominación. Todos los objetivos dentro de esa área deben tener éxito en una tirada de reacción de Conocimiento o despegarse de la realidad hasta el final de la escena. Cuando un objetivo despegado gasta Esperanza o marca Espacios de armadura, PV o Estrés, debe duplicar la cantidad gastada o marcada."
       },
       {
         "title": "Forma irreal",
@@ -3725,7 +3725,7 @@
       {
         "title": "Vomitar restos de la realidad",
         "type": "Action",
-        "description": "Marca un Estrés para arrojar porciones parcialmente digeridas de realidades consumidas a todos los objetivos dentro del alcance Cerca. Los objetivos deben tener éxito en una tirada de Reacción de Conocimiento o marcar 2 Estrés."
+        "description": "Marca un Estrés para arrojar porciones parcialmente digeridas de realidades consumidas a todos los objetivos dentro del alcance Cerca. Los objetivos deben tener éxito en una tirada de reacción de Conocimiento o marcar 2 Estrés."
       }
     ]
   },
@@ -3830,12 +3830,12 @@
       {
         "title": "Erupción",
         "type": "Action",
-        "description": "Gasta un Miedo para hacer erupción de lava debajo de las escamas del Azote Fundido, llenando el área dentro del alcance Muy cerca con lava fundida. Todos los objetivos en esa área deben tener éxito en una tirada de Reacción de Agilidad o recibir 4d6+6 de daño físico y ser empujados hasta alcance Cerca. Esta zona sigue siendo lava. Cuando una criatura que no sea el Azote Fundido entre en esa zona o actúe estando dentro de ella, deberá marcar 6 PV."
+        "description": "Gasta un Miedo para hacer erupción de lava debajo de las escamas del Azote Fundido, llenando el área dentro del alcance Muy cerca con lava fundida. Todos los objetivos en esa área deben tener éxito en una tirada de reacción de Agilidad o recibir 4d6+6 de daño físico y ser empujados hasta alcance Cerca. Esta zona sigue siendo lava. Cuando una criatura que no sea el Azote Fundido entre en esa zona o actúe estando dentro de ella, deberá marcar 6 PV."
       },
       {
         "title": "Aliento volcánico",
         "type": "Reaction",
-        "description": "Cuando el Azote Fundido recibe daño mayor, tira un d10. Con un resultado de 8 o más, el Azote Fundido exhala un flujo de lava frente a él dentro del alcance Lejos. Todos los objetivos en esa área deben realizar una tirada de Reacción de Agilidad. Los objetivos que fallan reciben 2d10+4 de daño físico, marcan 1d4 Estrés y quedan Vulnerables hasta que limpian un Estrés. Los objetivos que tienen éxito reciben la mitad del daño y deben marcar un Estrés."
+        "description": "Cuando el Azote Fundido recibe daño mayor, tira un d10. Con un resultado de 8 o más, el Azote Fundido exhala un flujo de lava frente a él dentro del alcance Lejos. Todos los objetivos en esa área deben realizar una tirada de reacción de Agilidad. Los objetivos que fallan reciben 2d10+4 de daño físico, marcan 1d4 Estrés y quedan Vulnerables hasta que limpian un Estrés. Los objetivos que tienen éxito reciben la mitad del daño y deben marcar un Estrés."
       },
       {
         "title": "Salpicadura de lava",
@@ -3895,7 +3895,7 @@
       {
         "title": "Sacudida apocalíptica",
         "type": "Action",
-        "description": "Cuenta regresiva (1d12). Gasta un Miedo para activarla. Disminuye cuando un PJ tira con Miedo. Cuando se activa, el Tirano Cenizo se agita y causa daños ambientales (como un terremoto, una avalancha o el colapso de paredes). Todos los objetivos dentro del alcance Lejos deben realizar una tirada de Reacción de Fuerza. Los objetivos que fallan reciben 2d10+10 de daño físico y quedan Inmovilizados por los escombros hasta que se liberen con una tirada de Fuerza exitosa. Los objetivos que tienen éxito reciben la mitad del daño. Si el Tirano Cenizo es derrotado mientras esta cuenta regresiva está activa, activa la cuenta regresiva inmediatamente como la destrucción causada por su agonía."
+        "description": "Cuenta regresiva (1d12). Gasta un Miedo para activarla. Disminuye cuando un PJ tira con Miedo. Cuando se activa, el Tirano Cenizo se agita y causa daños ambientales (como un terremoto, una avalancha o el colapso de paredes). Todos los objetivos dentro del alcance Lejos deben realizar una tirada de reacción de Fuerza. Los objetivos que fallan reciben 2d10+10 de daño físico y quedan Inmovilizados por los escombros hasta que se liberen con una tirada de Fuerza exitosa. Los objetivos que tienen éxito reciben la mitad del daño. Si el Tirano Cenizo es derrotado mientras esta cuenta regresiva está activa, activa la cuenta regresiva inmediatamente como la destrucción causada por su agonía."
       }
     ]
   },

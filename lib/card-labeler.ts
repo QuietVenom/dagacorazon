@@ -1,7 +1,7 @@
 import { isBeastformTranslated } from "@/lib/beastform-catalog";
 import { getCardContent } from "@/lib/card-catalog";
 import { cardLabelKey, humanizeId } from "@/lib/card-labels";
-import { damageTypeCopy, rangeCopy } from "@/lib/game-terms";
+import { damageTypeCopy, rangeCopy, rollLabel } from "@/lib/game-terms";
 import { resolveStatefulCardFeatures } from "@/lib/card-runtime/collection";
 import type { CharacterCardInstance } from "@/lib/card-runtime/contracts";
 import type { CardRollType } from "@/lib/card-types";
@@ -13,12 +13,12 @@ import { resourceLanguage, t, type Language, type LocalizedText } from "@/lib/i1
  * (`.codex/skills/daggerheart-localization/references/glossary.md`).
  */
 const rollTypes: Record<CardRollType, LocalizedText> = {
-  attack: { en: "Attack Roll", es: "Tirada de Ataque", pt: "Teste de Ataque" },
-  spellcast: { en: "Spellcast Roll", es: "Tirada de Conjuro", pt: "Teste de Conjuração" },
-  trait: { en: "Trait Roll", es: "Tirada de Atributo", pt: "Teste de Traço" },
-  reaction: { en: "Reaction Roll", es: "Tirada de Reacción", pt: "Teste de Reação" },
-  feature: { en: "Feature Roll", es: "Tirada de rasgo", pt: "Rolagem de característica" },
-  damage: { en: "Damage Roll", es: "Tirada de daño", pt: "Rolagem de dano" },
+  attack: rollLabel("attack"),
+  spellcast: rollLabel("spellcast"),
+  trait: rollLabel("trait"),
+  reaction: rollLabel("reaction"),
+  feature: rollLabel("feature"),
+  damage: rollLabel("damage"),
 };
 // A card names a damage type in lowercase, and magic damage as "magic".
 const damageTypes: Record<string, LocalizedText> = {

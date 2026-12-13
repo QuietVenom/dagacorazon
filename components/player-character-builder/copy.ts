@@ -288,8 +288,8 @@ export const builderCopy = {
   experienceTwo: { en: "Second Experience", es: "Segunda Experiencia", pt: "Segunda Experiência" },
   experienceHelp: {
     en: "Two specific words or phrases from your character's life, each at +2. Spend a Hope to add a relevant one to an action or reaction roll. An Experience never grants spells or abilities.",
-    es: "Dos palabras o frases concretas de la vida de tu personaje, cada una con +2. Gasta una Esperanza para sumar una pertinente a una tirada de acción o de Reacción. Una Experiencia nunca otorga conjuros ni habilidades.",
-    pt: "Duas palavras ou frases específicas da vida do seu personagem, cada uma com +2. Gaste uma Esperança para somar uma relevante a um teste de ação ou de Reação. Uma Experiência nunca concede feitiços nem habilidades.",
+    es: "Dos palabras o frases concretas de la vida de tu personaje, cada una con +2. Gasta una Esperanza para sumar una pertinente a una tirada de acción o de reacción. Una Experiencia nunca otorga conjuros ni habilidades.",
+    pt: "Duas palavras ou frases específicas da vida do seu personagem, cada uma com +2. Gaste uma Esperança para somar uma relevante a um teste de ação ou de reação. Uma Experiência nunca concede feitiços nem habilidades.",
   },
   experienceSheetBonus: {
     en: "{feature} ({card}) gives a bonus to Experiences. Choose which ones on that card in the Character Sheet.",

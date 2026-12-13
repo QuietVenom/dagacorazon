@@ -15,7 +15,7 @@
       {
         "title": "Vinhas farpadas",
         "type": "Action",
-        "description": "Escolha um ponto dentro do bosque. Todos os alvos dentro do alcance Muito perto desse ponto devem ter sucesso em um teste de Reação de Agilidade ou sofrer 1d8+3 de dano físico e ficar Imobilizados por vinhas farpadas. Imobilizado dura até serem libertados com um teste de Finesse ou de Força bem-sucedido ou causando pelo menos 6 de dano às vinhas. Perguntas: Quantas vinhas existem? Onde elas pegam você? Elas puxam você para baixo ou levantam você do chão?"
+        "description": "Escolha um ponto dentro do bosque. Todos os alvos dentro do alcance Muito perto desse ponto devem ter sucesso em um teste de reação de Agilidade ou sofrer 1d8+3 de dano físico e ficar Imobilizados por vinhas farpadas. Imobilizado dura até serem libertados com um teste de Finesse ou de Força bem-sucedido ou causando pelo menos 6 de dano às vinhas. Perguntas: Quantas vinhas existem? Onde elas pegam você? Elas puxam você para baixo ou levantam você do chão?"
       },
       {
         "title": "Você não é bem-vindo aqui",
@@ -210,7 +210,7 @@
       {
         "title": "Correnteza",
         "type": "Action",
-        "description": "Gaste um Medo para pegar um PJ na correnteza. Ele deve fazer um teste de Reação de Agilidade. Em caso de falha, ele sofre 1d6+1 de dano físico e é movido uma distância Perto rio abaixo, ficando Vulnerável até sair do rio. Em caso de sucesso, ele deve marcar um Estresse. Perguntas: Que bugigangas e quinquilharias estão no fundo do leito do rio? Os predadores nadam nesses rios?"
+        "description": "Gaste um Medo para pegar um PJ na correnteza. Ele deve fazer um teste de reação de Agilidade. Em caso de falha, ele sofre 1d6+1 de dano físico e é movido uma distância Perto rio abaixo, ficando Vulnerável até sair do rio. Em caso de sucesso, ele deve marcar um Estresse. Perguntas: Que bugigangas e quinquilharias estão no fundo do leito do rio? Os predadores nadam nesses rios?"
       },
       {
         "title": "Caçador paciente",
@@ -325,7 +325,7 @@
       {
         "title": "Avalanche",
         "type": "Action",
-        "description": "Gaste um Medo para esculpir a montanha com uma torrente gelada, causando uma avalanche. Todos os PJ em seu caminho devem ter sucesso em um teste de Reação de Agilidade ou de Força ou serão derrubados e carregados montanha abaixo. Um PJ usando corda, pitons ou outro equipamento de escalada ganha vantagem neste teste. Os alvos que falham são derrubados montanha abaixo até o alcance Longe, recebem 2d20 de dano físico e devem marcar um Estresse. Os alvos bem-sucedidos devem marcar um Estresse. Perguntas: Como os PJs tentam resistir à avalanche? Que abordagem os personagens adotam para se encontrarem quando seus companheiros despencam montanha abaixo?"
+        "description": "Gaste um Medo para esculpir a montanha com uma torrente gelada, causando uma avalanche. Todos os PJ em seu caminho devem ter sucesso em um teste de reação de Agilidade ou de Força ou serão derrubados e carregados montanha abaixo. Um PJ usando corda, pitons ou outro equipamento de escalada ganha vantagem neste teste. Os alvos que falham são derrubados montanha abaixo até o alcance Longe, recebem 2d20 de dano físico e devem marcar um Estresse. Os alvos bem-sucedidos devem marcar um Estresse. Perguntas: Como os PJs tentam resistir à avalanche? Que abordagem os personagens adotam para se encontrarem quando seus companheiros despencam montanha abaixo?"
       },
       {
         "title": "Ninho de raptores",
@@ -335,7 +335,7 @@
       {
         "title": "Ventos gelados",
         "type": "Reaction",
-        "description": "Contagem regressiva (ciclo 4). Quando os PJs entrarem na passagem da montanha, ative a contagem regressiva. Quando ela for acionada, todos os personagens que viajam pela passagem devem ter sucesso em um teste de Reação de Força ou marcar um Estresse. Um PJ vestindo roupas apropriadas para frio extremo ganha vantagem nesses testes. Perguntas: Quais partes do corpo dos PJs ficam dormentes primeiro? Como eles tentam se manter aquecidos enquanto avançam?"
+        "description": "Contagem regressiva (ciclo 4). Quando os PJs entrarem na passagem da montanha, ative a contagem regressiva. Quando ela for acionada, todos os personagens que viajam pela passagem devem ter sucesso em um teste de reação de Força ou marcar um Estresse. Um PJ vestindo roupas apropriadas para frio extremo ganha vantagem nesses testes. Perguntas: Quais partes do corpo dos PJs ficam dormentes primeiro? Como eles tentam se manter aquecidos enquanto avançam?"
       }
     ]
   },
@@ -350,7 +350,7 @@
       {
         "title": "Locus mágico do caos",
         "type": "Passive",
-        "description": "Quando um PJ faz um teste de Conjuração, ele deve rolar dois Dados de Medo e usar o resultado mais alto. Perguntas: Qual é a sensação de fazer magia neste lugar cheio de caos? O que você teme que aconteça se perder o controle do feitiço?"
+        "description": "Quando um PJ faz um teste de conjuração, ele deve rolar dois Dados de Medo e usar o resultado mais alto. Perguntas: Qual é a sensação de fazer magia neste lugar cheio de caos? O que você teme que aconteça se perder o controle do feitiço?"
       },
       {
         "title": "A chama índigo",
@@ -360,17 +360,17 @@
       {
         "title": "Vinhas agarradoras",
         "type": "Action",
-        "description": "Vinhas animadas cheias de espinhos saem da vegetação rasteira para enredar os PJs. Um alvo deve ter sucesso em um teste de Reação de Agilidade ou se tornar Imobilizado e Vulnerável até se libertar, limpando ambas as condições, com um teste de Finesse ou de Força bem-sucedido ou causando 10 de dano às vinhas. Quando o alvo faz um teste para escapar, ele sofre 1d8+4 de dano físico e perde uma Esperança. Perguntas: Que lembranças dolorosas as vinhas trazem à tona ao perfurar a carne?"
+        "description": "Vinhas animadas cheias de espinhos saem da vegetação rasteira para enredar os PJs. Um alvo deve ter sucesso em um teste de reação de Agilidade ou se tornar Imobilizado e Vulnerável até se libertar, limpando ambas as condições, com um teste de Finesse ou de Força bem-sucedido ou causando 10 de dano às vinhas. Quando o alvo faz um teste para escapar, ele sofre 1d8+4 de dano físico e perde uma Esperança. Perguntas: Que lembranças dolorosas as vinhas trazem à tona ao perfurar a carne?"
       },
       {
         "title": "Construtos de carvão",
         "type": "Action",
-        "description": "Animais deformados envoltos em chamas índigo pisam em um ponto de sua escolha. Todos os alvos dentro do alcance Perto desse ponto devem fazer um teste de Reação de Agilidade. Os alvos que falham recebem 3d12+3 de dano físico. Os alvos bem-sucedidos sofrem metade do dano. Perguntas: São animais reais consumidos pelas chamas ou apenas construtos da magia corruptora?"
+        "description": "Animais deformados envoltos em chamas índigo pisam em um ponto de sua escolha. Todos os alvos dentro do alcance Perto desse ponto devem fazer um teste de reação de Agilidade. Os alvos que falham recebem 3d12+3 de dano físico. Os alvos bem-sucedidos sofrem metade do dano. Perguntas: São animais reais consumidos pelas chamas ou apenas construtos da magia corruptora?"
       },
       {
         "title": "Cinza sufocante",
         "type": "Reaction",
-        "description": "Contagem regressiva (ciclo 6). Quando os PJs entrarem no Coração Ardente da Floresta, ative a contagem regressiva. Quando ela for acionada, todos os personagens devem fazer um teste de Reação de Força ou de Instinto. Os alvos que falham recebem 4d6+5 de dano físico direto. Os alvos bem-sucedidos sofrem metade do dano. Máscaras ou roupas protetoras fornecem vantagem no teste de reação. Perguntas: Que alucinações as cinzas induzem? Que sabor incongruente elas possuem?"
+        "description": "Contagem regressiva (ciclo 6). Quando os PJs entrarem no Coração Ardente da Floresta, ative a contagem regressiva. Quando ela for acionada, todos os personagens devem fazer um teste de reação de Força ou de Instinto. Os alvos que falham recebem 4d6+5 de dano físico direto. Os alvos bem-sucedidos sofrem metade do dano. Máscaras ou roupas protetoras fornecem vantagem no teste de reação. Perguntas: Que alucinações as cinzas induzem? Que sabor incongruente elas possuem?"
       }
     ]
   },
@@ -400,7 +400,7 @@
       {
         "title": "Dano colateral",
         "type": "Reaction",
-        "description": "Quando um adversário é derrotado, você pode gastar um Medo para que um ataque perdido de uma arma de cerco atinja um ponto no campo de batalha. Todos os alvos dentro do alcance Muito perto desse ponto devem fazer um teste de Reação de Agilidade. Os alvos que falharem recebem 3d8+3 de dano físico ou mágico e devem marcar um Estresse. Os alvos bem-sucedidos devem marcar um Estresse. Perguntas: Que destroços foram espalhados pelo ataque? O que foi quebrado pelo impacto que não pode ser facilmente reparado?"
+        "description": "Quando um adversário é derrotado, você pode gastar um Medo para que um ataque perdido de uma arma de cerco atinja um ponto no campo de batalha. Todos os alvos dentro do alcance Muito perto desse ponto devem fazer um teste de reação de Agilidade. Os alvos que falharem recebem 3d8+3 de dano físico ou mágico e devem marcar um Estresse. Os alvos bem-sucedidos devem marcar um Estresse. Perguntas: Que destroços foram espalhados pelo ataque? O que foi quebrado pelo impacto que não pode ser facilmente reparado?"
       }
     ]
   },
@@ -425,7 +425,7 @@
       {
         "title": "Magia de guerra",
         "type": "Action",
-        "description": "Gaste um Medo enquanto um mago de um lado usa magia destrutiva em grande escala. Escolha um ponto no campo de batalha dentro do alcance Muito longe do mago. Todos os alvos dentro do alcance Perto desse ponto devem fazer um teste de Reação de Agilidade. Os alvos que falharem recebem 3d12+8 de dano mágico e devem marcar um Estresse. Perguntas: Qual é a forma do ataque: bola de fogo, chuva de ácido, tempestade de lâminas? Que objetivo tático esse ataque pretende atingir e o que vem a seguir?"
+        "description": "Gaste um Medo enquanto um mago de um lado usa magia destrutiva em grande escala. Escolha um ponto no campo de batalha dentro do alcance Muito longe do mago. Todos os alvos dentro do alcance Perto desse ponto devem fazer um teste de reação de Agilidade. Os alvos que falharem recebem 3d12+8 de dano mágico e devem marcar um Estresse. Perguntas: Qual é a forma do ataque: bola de fogo, chuva de ácido, tempestade de lâminas? Que objetivo tático esse ataque pretende atingir e o que vem a seguir?"
       },
       {
         "title": "Reforços!",
@@ -450,12 +450,12 @@
       {
         "title": "Tudo o que você é, este lugar tirará de você",
         "type": "Action",
-        "description": "Contagem regressiva (ciclo 1d4). Ative a contagem regressiva. Quando ela for acionada, todos os PJ devem ter sucesso em um teste de Reação de Presença ou seu traço mais alto será temporariamente reduzido em 1d4, a menos que marquem um número de Estresses igual ao seu valor. Quaisquer pontos de traço perdidos serão recuperados se o PJ obtiver sucesso crítico ou escapar do Reino do Caos. Perguntas: Como este lugar tenta roubar de você aquilo que o torna lendário? Qual é a sensação de ter esse poder tirado de você?"
+        "description": "Contagem regressiva (ciclo 1d4). Ative a contagem regressiva. Quando ela for acionada, todos os PJ devem ter sucesso em um teste de reação de Presença ou seu traço mais alto será temporariamente reduzido em 1d4, a menos que marquem um número de Estresses igual ao seu valor. Quaisquer pontos de traço perdidos serão recuperados se o PJ obtiver sucesso crítico ou escapar do Reino do Caos. Perguntas: Como este lugar tenta roubar de você aquilo que o torna lendário? Qual é a sensação de ter esse poder tirado de você?"
       },
       {
         "title": "Desfazer",
         "type": "Action",
-        "description": "Gaste um Medo para forçar um PJ a fazer um teste de Reação de Força. Em caso de falha, ele recebe 4d10 de dano mágico direto. Em caso de sucesso, ele deve marcar um Estresse. Perguntas: Que vislumbre de outros mundos você tem enquanto este lugar tenta desfazer você? Que faceta central da sua personalidade a desconstrução tenta apagar?"
+        "description": "Gaste um Medo para forçar um PJ a fazer um teste de reação de Força. Em caso de falha, ele recebe 4d10 de dano mágico direto. Em caso de sucesso, ele deve marcar um Estresse. Perguntas: Que vislumbre de outros mundos você tem enquanto este lugar tenta desfazer você? Que faceta central da sua personalidade a desconstrução tenta apagar?"
       },
       {
         "title": "Predadores dos Reinos Exteriores",
@@ -530,7 +530,7 @@
       {
         "title": "A gravidade do império",
         "type": "Action",
-        "description": "Gaste um Medo para apresentar a um PJ uma oportunidade de ouro ou uma oferta para satisfazer um objetivo importante em troca de obedecer ou apoiar o império. O alvo deve fazer um teste de Reação de Presença. Em caso de falha, ele deve marcar todo o seu Estresse ou aceitar a oferta. Se já marcou todo o seu Estresse, deve aceitar a oferta ou exilar-se do império. Em caso de sucesso, ele deve marcar 1d4 Estresses, pois é sobrecarregado pela tentação. Perguntas: O que os PJs desejam tão desesperadamente que poderiam considerar aliar-se a esse poder implacável? Como os agentes imperiais aprenderam os maiores desejos do PJ?"
+        "description": "Gaste um Medo para apresentar a um PJ uma oportunidade de ouro ou uma oferta para satisfazer um objetivo importante em troca de obedecer ou apoiar o império. O alvo deve fazer um teste de reação de Presença. Em caso de falha, ele deve marcar todo o seu Estresse ou aceitar a oferta. Se já marcou todo o seu Estresse, deve aceitar a oferta ou exilar-se do império. Em caso de sucesso, ele deve marcar 1d4 Estresses, pois é sobrecarregado pela tentação. Perguntas: O que os PJs desejam tão desesperadamente que poderiam considerar aliar-se a esse poder implacável? Como os agentes imperiais aprenderam os maiores desejos do PJ?"
       },
       {
         "title": "Decreto imperial",
@@ -540,7 +540,7 @@
       {
         "title": "Olhos por toda parte",
         "type": "Reaction",
-        "description": "Em um resultado com Medo, você pode gastar um Medo para que alguém leal ao império ouça conversas sediciosas dentro da corte. Um PJ deve ter sucesso em um teste de Reação de Instinto para perceber que o grupo foi ouvido para que possam tentar interceptar a testemunha antes que os PJs sejam expostos. Perguntas: Como o império comprometeu esta testemunha? Por que o seu primeiro impulso é proteger o império, mesmo que ele não a trate bem?"
+        "description": "Em um resultado com Medo, você pode gastar um Medo para que alguém leal ao império ouça conversas sediciosas dentro da corte. Um PJ deve ter sucesso em um teste de reação de Instinto para perceber que o grupo foi ouvido para que possam tentar interceptar a testemunha antes que os PJs sejam expostos. Perguntas: Como o império comprometeu esta testemunha? Por que o seu primeiro impulso é proteger o império, mesmo que ele não a trate bem?"
       }
     ]
   },
@@ -565,7 +565,7 @@
       {
         "title": "Explosão esquelética",
         "type": "Action",
-        "description": "Todos os alvos dentro do alcance Perto de um ponto que você escolher neste ambiente devem ter sucesso em um teste de Reação de Agilidade ou receber 4d8+8 de dano físico de estilhaços esqueléticos enquanto parte do ossuário detona ao redor deles. Perguntas: Que arquitetura esquelética antiga foi destruída? Que ossos ficam cravados na sua armadura?"
+        "description": "Todos os alvos dentro do alcance Perto de um ponto que você escolher neste ambiente devem ter sucesso em um teste de reação de Agilidade ou receber 4d8+8 de dano físico de estilhaços esqueléticos enquanto parte do ossuário detona ao redor deles. Perguntas: Que arquitetura esquelética antiga foi destruída? Que ossos ficam cravados na sua armadura?"
       },
       {
         "title": "Aura da morte",

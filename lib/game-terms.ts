@@ -14,3 +14,64 @@ export const damageTypeCopy = {
   Magical: { en: "Magical", es: "Mágico", pt: "Mágico" },
   "Physical & Magical": { en: "Physical & Magical", es: "Físico y mágico", pt: "Físico e mágico" },
 } satisfies Record<string, LocalizedText>;
+
+/**
+ * Roll names, written once. Each entry is the name as it reads inside a
+ * sentence, one and many. In Spanish and Portuguese every roll name is
+ * lowercase after "tirada de" / "teste de" / "rolagem de" (owner decision
+ * 2026-12-13); English keeps the SRD's capitals. A label capitalizes the first
+ * letter (every word in English). Nothing else in the app spells a roll name.
+ */
+const rollNames = {
+  attack: [
+    { en: "attack roll", es: "tirada de ataque", pt: "teste de ataque" },
+    { en: "attack rolls", es: "tiradas de ataque", pt: "testes de ataque" },
+  ],
+  damage: [
+    { en: "damage roll", es: "tirada de daño", pt: "rolagem de dano" },
+    { en: "damage rolls", es: "tiradas de daño", pt: "rolagens de dano" },
+  ],
+  action: [
+    { en: "action roll", es: "tirada de acción", pt: "teste de ação" },
+    { en: "action rolls", es: "tiradas de acción", pt: "testes de ação" },
+  ],
+  reaction: [
+    { en: "Reaction Roll", es: "tirada de reacción", pt: "teste de reação" },
+    { en: "Reaction Rolls", es: "tiradas de reacción", pt: "testes de reação" },
+  ],
+  spellcast: [
+    { en: "Spellcast Roll", es: "tirada de conjuro", pt: "teste de conjuração" },
+    { en: "Spellcast Rolls", es: "tiradas de conjuro", pt: "testes de conjuração" },
+  ],
+  trait: [
+    { en: "Trait Roll", es: "tirada de atributo", pt: "teste de traço" },
+    { en: "Trait Rolls", es: "tiradas de atributo", pt: "testes de traço" },
+  ],
+  feature: [
+    { en: "feature roll", es: "tirada de rasgo", pt: "rolagem de característica" },
+    { en: "feature rolls", es: "tiradas de rasgo", pt: "rolagens de característica" },
+  ],
+  duality: [
+    { en: "Duality Roll", es: "tirada de dualidad", pt: "teste de dualidade" },
+    { en: "Duality Rolls", es: "tiradas de dualidad", pt: "testes de dualidade" },
+  ],
+} satisfies Record<string, [LocalizedText, LocalizedText]>;
+
+export type RollName = keyof typeof rollNames;
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** A roll's name inside a sentence: "tirada de ataque", "tirada de reacción". */
+export function rollText(roll: RollName, count: "one" | "many" = "one"): LocalizedText {
+  return rollNames[roll][count === "one" ? 0 : 1];
+}
+
+/** A roll's name as a label: "Tirada de ataque", "Attack Roll". */
+export function rollLabel(roll: RollName, count: "one" | "many" = "one"): LocalizedText {
+  const text = rollText(roll, count);
+  return {
+    en: text.en.split(" ").map(capitalize).join(" "),
+    es: capitalize(text.es),
+    pt: capitalize(text.pt),
+  };
+}

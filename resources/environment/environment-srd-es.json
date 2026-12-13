@@ -15,7 +15,7 @@
       {
         "title": "Enredaderas espinosas",
         "type": "Action",
-        "description": "Elige un punto dentro de la arboleda. Todos los objetivos dentro del alcance Muy cerca de ese punto deben tener éxito en una tirada de Reacción de Agilidad o recibir 1d8+3 de daño físico y quedar Inmovilizados por enredaderas con púas. Inmovilizado dura hasta que son liberados con una tirada de Fineza o de Fuerza exitosa o al infligir al menos 6 de daño a las enredaderas. Preguntas: ¿Cuántas enredaderas hay? ¿Dónde te agarran? ¿Te derriban o te levantan del suelo?"
+        "description": "Elige un punto dentro de la arboleda. Todos los objetivos dentro del alcance Muy cerca de ese punto deben tener éxito en una tirada de reacción de Agilidad o recibir 1d8+3 de daño físico y quedar Inmovilizados por enredaderas con púas. Inmovilizado dura hasta que son liberados con una tirada de Fineza o de Fuerza exitosa o al infligir al menos 6 de daño a las enredaderas. Preguntas: ¿Cuántas enredaderas hay? ¿Dónde te agarran? ¿Te derriban o te levantan del suelo?"
       },
       {
         "title": "No eres bienvenido aquí",
@@ -210,7 +210,7 @@
       {
         "title": "Resaca",
         "type": "Action",
-        "description": "Gasta un Miedo para atrapar a un PJ en la resaca. Debe hacer una tirada de Reacción de Agilidad. Con un fallo, recibe 1d6+1 de daño físico y es desplazado una distancia Cerca río abajo, y queda Vulnerable hasta que sale del río. Con un éxito, debe marcar un Estrés. Preguntas: ¿Qué baratijas y chucherías se encuentran en el fondo del lecho del río? ¿Los depredadores nadan en estos ríos?"
+        "description": "Gasta un Miedo para atrapar a un PJ en la resaca. Debe hacer una tirada de reacción de Agilidad. Con un fallo, recibe 1d6+1 de daño físico y es desplazado una distancia Cerca río abajo, y queda Vulnerable hasta que sale del río. Con un éxito, debe marcar un Estrés. Preguntas: ¿Qué baratijas y chucherías se encuentran en el fondo del lecho del río? ¿Los depredadores nadan en estos ríos?"
       },
       {
         "title": "Cazador paciente",
@@ -325,7 +325,7 @@
       {
         "title": "Avalancha",
         "type": "Action",
-        "description": "Gasta un Miedo para tallar la montaña con un torrente helado, provocando una avalancha. Todo PJ a su paso debe tener éxito en una tirada de Reacción de Agilidad o de Fuerza o será derribado y arrastrado montaña abajo. Un PJ que utilice cuerdas, pitones u otro equipo de escalada gana ventaja en esta tirada. Los objetivos que fallan son derribados montaña abajo hasta alcance Lejos, reciben 2d20 de daño físico y deben marcar un Estrés. Los objetivos que tengan éxito deben marcar un Estrés. Preguntas: ¿Cómo intentan los PJ capear la avalancha? ¿Qué enfoque adoptan los personajes para encontrarse cuando sus compañeros se lanzan montaña abajo?"
+        "description": "Gasta un Miedo para tallar la montaña con un torrente helado, provocando una avalancha. Todo PJ a su paso debe tener éxito en una tirada de reacción de Agilidad o de Fuerza o será derribado y arrastrado montaña abajo. Un PJ que utilice cuerdas, pitones u otro equipo de escalada gana ventaja en esta tirada. Los objetivos que fallan son derribados montaña abajo hasta alcance Lejos, reciben 2d20 de daño físico y deben marcar un Estrés. Los objetivos que tengan éxito deben marcar un Estrés. Preguntas: ¿Cómo intentan los PJ capear la avalancha? ¿Qué enfoque adoptan los personajes para encontrarse cuando sus compañeros se lanzan montaña abajo?"
       },
       {
         "title": "Nido de rapaces",
@@ -335,7 +335,7 @@
       {
         "title": "Vientos helados",
         "type": "Reaction",
-        "description": "Cuenta regresiva (bucle 4). Cuando los PJ entran en el paso de montaña, activa la cuenta regresiva. Cuando se activa, todos los personajes que viajan a través del paso deben tener éxito en una tirada de Reacción de Fuerza o marcar un Estrés. Un PJ con ropa adecuada para el frío extremo gana ventaja en estas tiradas. Preguntas: ¿Qué partes del cuerpo de los PJ se adormecen primero? ¿Cómo intentan mantenerse calientes mientras avanzan?"
+        "description": "Cuenta regresiva (bucle 4). Cuando los PJ entran en el paso de montaña, activa la cuenta regresiva. Cuando se activa, todos los personajes que viajan a través del paso deben tener éxito en una tirada de reacción de Fuerza o marcar un Estrés. Un PJ con ropa adecuada para el frío extremo gana ventaja en estas tiradas. Preguntas: ¿Qué partes del cuerpo de los PJ se adormecen primero? ¿Cómo intentan mantenerse calientes mientras avanzan?"
       }
     ]
   },
@@ -350,7 +350,7 @@
       {
         "title": "Locus mágico del caos",
         "type": "Passive",
-        "description": "Cuando un PJ hace una tirada de Conjuro, debe tirar dos Dados de Miedo y quedarse con el resultado más alto. Preguntas: ¿Qué se siente al hacer magia en este lugar lleno de caos? ¿Qué temes que suceda si pierdes el control del hechizo?"
+        "description": "Cuando un PJ hace una tirada de conjuro, debe tirar dos Dados de Miedo y quedarse con el resultado más alto. Preguntas: ¿Qué se siente al hacer magia en este lugar lleno de caos? ¿Qué temes que suceda si pierdes el control del hechizo?"
       },
       {
         "title": "La llama índigo",
@@ -360,17 +360,17 @@
       {
         "title": "Enredaderas apresadoras",
         "type": "Action",
-        "description": "Enredaderas animadas erizadas de espinas surgen de la maleza para atrapar a los PJ. Un objetivo debe tener éxito en una tirada de Reacción de Agilidad o quedar Inmovilizado y Vulnerable hasta que se libere, lo que limpia ambas condiciones, con una tirada de Fineza o de Fuerza exitosa o infligiendo 10 de daño a las enredaderas. Cuando el objetivo hace una tirada para escapar, recibe 1d8+4 de daño físico y pierde una Esperanza. Preguntas: ¿Qué recuerdos dolorosos sacan a la superficie las enredaderas al perforar la carne?"
+        "description": "Enredaderas animadas erizadas de espinas surgen de la maleza para atrapar a los PJ. Un objetivo debe tener éxito en una tirada de reacción de Agilidad o quedar Inmovilizado y Vulnerable hasta que se libere, lo que limpia ambas condiciones, con una tirada de Fineza o de Fuerza exitosa o infligiendo 10 de daño a las enredaderas. Cuando el objetivo hace una tirada para escapar, recibe 1d8+4 de daño físico y pierde una Esperanza. Preguntas: ¿Qué recuerdos dolorosos sacan a la superficie las enredaderas al perforar la carne?"
       },
       {
         "title": "Constructos de carbón",
         "type": "Action",
-        "description": "Animales deformados envueltos en llamas índigo pisotean el punto que elijas. Todos los objetivos dentro del alcance Cerca de ese punto deben hacer una tirada de Reacción de Agilidad. Los objetivos que fallan reciben 3d12+3 de daño físico. Los objetivos que tienen éxito reciben la mitad del daño. Preguntas: ¿Son animales reales consumidos por la llama o simples constructos de la magia corruptora?"
+        "description": "Animales deformados envueltos en llamas índigo pisotean el punto que elijas. Todos los objetivos dentro del alcance Cerca de ese punto deben hacer una tirada de reacción de Agilidad. Los objetivos que fallan reciben 3d12+3 de daño físico. Los objetivos que tienen éxito reciben la mitad del daño. Preguntas: ¿Son animales reales consumidos por la llama o simples constructos de la magia corruptora?"
       },
       {
         "title": "Ceniza asfixiante",
         "type": "Reaction",
-        "description": "Cuenta regresiva (bucle 6). Cuando los PJ entran en el Corazón Ardiente del Bosque, activa la cuenta regresiva. Cuando se activa, todos los personajes deben hacer una tirada de Reacción de Fuerza o de Instinto. Los objetivos que fallan reciben 4d6+5 de daño físico directo. Los objetivos que tienen éxito reciben la mitad del daño. Las máscaras o ropa protectora dan ventaja en la tirada de reacción. Preguntas: ¿Qué alucinaciones provoca la ceniza? ¿Qué sabor incongruente posee?"
+        "description": "Cuenta regresiva (bucle 6). Cuando los PJ entran en el Corazón Ardiente del Bosque, activa la cuenta regresiva. Cuando se activa, todos los personajes deben hacer una tirada de reacción de Fuerza o de Instinto. Los objetivos que fallan reciben 4d6+5 de daño físico directo. Los objetivos que tienen éxito reciben la mitad del daño. Las máscaras o ropa protectora dan ventaja en la tirada de reacción. Preguntas: ¿Qué alucinaciones provoca la ceniza? ¿Qué sabor incongruente posee?"
       }
     ]
   },
@@ -400,7 +400,7 @@
       {
         "title": "Daño colateral",
         "type": "Reaction",
-        "description": "Cuando un adversario es derrotado, puedes gastar un Miedo para que un ataque perdido de un arma de asedio alcance un punto en el campo de batalla. Todos los objetivos dentro del alcance Muy cerca de ese punto deben hacer una tirada de Reacción de Agilidad. Los objetivos que fallan reciben 3d8+3 de daño físico o mágico y deben marcar un Estrés. Los objetivos que tengan éxito deben marcar un Estrés. Preguntas: ¿Qué escombros esparció el ataque? ¿Qué es lo que se rompe con el impacto que no se puede reparar fácilmente?"
+        "description": "Cuando un adversario es derrotado, puedes gastar un Miedo para que un ataque perdido de un arma de asedio alcance un punto en el campo de batalla. Todos los objetivos dentro del alcance Muy cerca de ese punto deben hacer una tirada de reacción de Agilidad. Los objetivos que fallan reciben 3d8+3 de daño físico o mágico y deben marcar un Estrés. Los objetivos que tengan éxito deben marcar un Estrés. Preguntas: ¿Qué escombros esparció el ataque? ¿Qué es lo que se rompe con el impacto que no se puede reparar fácilmente?"
       }
     ]
   },
@@ -425,7 +425,7 @@
       {
         "title": "Magia de guerra",
         "type": "Action",
-        "description": "Gasta un Miedo mientras un mago de un lado usa magia destructiva a gran escala. Elige un punto en el campo de batalla dentro del alcance Muy lejos del mago. Todos los objetivos dentro del alcance Cerca de ese punto deben hacer una tirada de Reacción de Agilidad. Los objetivos que fallan reciben 3d12+8 de daño mágico y deben marcar un Estrés. Preguntas: ¿Qué forma adopta el ataque: bola de fuego, lluvia de ácido, tormenta de espadas? ¿Qué objetivo táctico pretende lograr este ataque y qué viene después?"
+        "description": "Gasta un Miedo mientras un mago de un lado usa magia destructiva a gran escala. Elige un punto en el campo de batalla dentro del alcance Muy lejos del mago. Todos los objetivos dentro del alcance Cerca de ese punto deben hacer una tirada de reacción de Agilidad. Los objetivos que fallan reciben 3d12+8 de daño mágico y deben marcar un Estrés. Preguntas: ¿Qué forma adopta el ataque: bola de fuego, lluvia de ácido, tormenta de espadas? ¿Qué objetivo táctico pretende lograr este ataque y qué viene después?"
       },
       {
         "title": "¡Refuerzos!",
@@ -450,12 +450,12 @@
       {
         "title": "Todo lo que eres, este lugar te lo quitará",
         "type": "Action",
-        "description": "Cuenta regresiva (bucle 1d4). Activa la cuenta regresiva. Cuando se activa, todos los PJ deben tener éxito en una tirada de Reacción de Presencia o su atributo más alto se reduce temporalmente en 1d4 a menos que marquen un número de Estrés igual a su valor. Cualquier punto de atributo perdido se recupera si el PJ tiene un éxito crítico o escapa del Reino del Caos. Preguntas: ¿Cómo intenta este lugar robarte eso que te hace legendario? ¿Qué se siente cuando te quitan este poder?"
+        "description": "Cuenta regresiva (bucle 1d4). Activa la cuenta regresiva. Cuando se activa, todos los PJ deben tener éxito en una tirada de reacción de Presencia o su atributo más alto se reduce temporalmente en 1d4 a menos que marquen un número de Estrés igual a su valor. Cualquier punto de atributo perdido se recupera si el PJ tiene un éxito crítico o escapa del Reino del Caos. Preguntas: ¿Cómo intenta este lugar robarte eso que te hace legendario? ¿Qué se siente cuando te quitan este poder?"
       },
       {
         "title": "Deshacer",
         "type": "Action",
-        "description": "Gasta un Miedo para forzar a un PJ a hacer una tirada de Reacción de Fuerza. Con un fallo, recibe 4d10 de daño mágico directo. Con un éxito, debe marcar un Estrés. Preguntas: ¿Qué vislumbres de otros mundos captas mientras este lugar intenta deshacerte? ¿Qué faceta central de tu personalidad intenta borrar el desmantelamiento?"
+        "description": "Gasta un Miedo para forzar a un PJ a hacer una tirada de reacción de Fuerza. Con un fallo, recibe 4d10 de daño mágico directo. Con un éxito, debe marcar un Estrés. Preguntas: ¿Qué vislumbres de otros mundos captas mientras este lugar intenta deshacerte? ¿Qué faceta central de tu personalidad intenta borrar el desmantelamiento?"
       },
       {
         "title": "Depredadores de los Reinos Exteriores",
@@ -530,7 +530,7 @@
       {
         "title": "La gravedad del imperio",
         "type": "Action",
-        "description": "Gasta un Miedo para presentarle a un PJ una oportunidad de oro u ofrecerle satisfacer un objetivo importante a cambio de obedecer o apoyar al imperio. El objetivo debe realizar una tirada de Reacción de Presencia. Con un fallo, deberá marcar todo su Estrés o aceptar la oferta. Si ya ha marcado todo su Estrés, deberá aceptar la oferta o exiliarse del imperio. Con un éxito, debe marcar 1d4 Estrés al verse abrumado por la tentación. Preguntas: ¿Qué es lo que los PJ quieren tan desesperadamente que podrían considerar unirse a este poder despiadado? ¿Cómo aprendieron los agentes imperiales los mayores deseos del PJ?"
+        "description": "Gasta un Miedo para presentarle a un PJ una oportunidad de oro u ofrecerle satisfacer un objetivo importante a cambio de obedecer o apoyar al imperio. El objetivo debe realizar una tirada de reacción de Presencia. Con un fallo, deberá marcar todo su Estrés o aceptar la oferta. Si ya ha marcado todo su Estrés, deberá aceptar la oferta o exiliarse del imperio. Con un éxito, debe marcar 1d4 Estrés al verse abrumado por la tentación. Preguntas: ¿Qué es lo que los PJ quieren tan desesperadamente que podrían considerar unirse a este poder despiadado? ¿Cómo aprendieron los agentes imperiales los mayores deseos del PJ?"
       },
       {
         "title": "Decreto imperial",
@@ -540,7 +540,7 @@
       {
         "title": "Ojos por doquier",
         "type": "Reaction",
-        "description": "En un resultado con Miedo, puedes gastar un Miedo para que alguien leal al imperio escuche conversaciones sediciosas dentro de la corte. Un PJ debe tener éxito en una tirada de Reacción de Instinto para darse cuenta de que el grupo ha sido escuchado y poder intentar interceptar al testigo antes de que los PJ queden expuestos. Preguntas: ¿Cómo ha comprometido el imperio a este testigo? ¿Por qué su primer impulso es proteger el imperio, incluso si este no lo trata bien?"
+        "description": "En un resultado con Miedo, puedes gastar un Miedo para que alguien leal al imperio escuche conversaciones sediciosas dentro de la corte. Un PJ debe tener éxito en una tirada de reacción de Instinto para darse cuenta de que el grupo ha sido escuchado y poder intentar interceptar al testigo antes de que los PJ queden expuestos. Preguntas: ¿Cómo ha comprometido el imperio a este testigo? ¿Por qué su primer impulso es proteger el imperio, incluso si este no lo trata bien?"
       }
     ]
   },
@@ -565,7 +565,7 @@
       {
         "title": "Explosión esquelética",
         "type": "Action",
-        "description": "Todos los objetivos dentro del alcance Cerca de un punto que elijas en este entorno deben tener éxito en una tirada de Reacción de Agilidad o recibir 4d8+8 de daño físico de la metralla esquelética mientras parte del osario detona a su alrededor. Preguntas: ¿Qué arquitectura esquelética antigua se destruye? ¿Qué huesos se clavan en tu armadura?"
+        "description": "Todos los objetivos dentro del alcance Cerca de un punto que elijas en este entorno deben tener éxito en una tirada de reacción de Agilidad o recibir 4d8+8 de daño físico de la metralla esquelética mientras parte del osario detona a su alrededor. Preguntas: ¿Qué arquitectura esquelética antigua se destruye? ¿Qué huesos se clavan en tu armadura?"
       },
       {
         "title": "Aura de muerte",

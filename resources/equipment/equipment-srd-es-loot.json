@@ -53,7 +53,7 @@
     "name": "Red tejida",
     "category": "Loot",
     "roll": "08",
-    "description": "Puedes hacer una tirada de Fineza usando esta red para atrapar una pequeña criatura. Un objetivo atrapado puede liberarse con una tirada de Ataque exitosa (16)."
+    "description": "Puedes hacer una tirada de Fineza usando esta red para atrapar una pequeña criatura. Un objetivo atrapado puede liberarse con una tirada de ataque exitosa (16)."
   },
   {
     "id": "equipment.loot.fire-jar",
@@ -116,7 +116,7 @@
     "name": "Prisma arcano",
     "category": "Loot",
     "roll": "17",
-    "description": "Coloca este prisma en el lugar que elijas y actívalo. Todos los aliados a alcance Cerca de él obtienen una bonificación de +1 a sus tiradas de Conjuro. Mientras está activado, el prisma no se puede mover. Una vez desactivado el prisma, no podrá volver a activarse hasta tu próximo descanso largo."
+    "description": "Coloca este prisma en el lugar que elijas y actívalo. Todos los aliados a alcance Cerca de él obtienen una bonificación de +1 a sus tiradas de conjuro. Mientras está activado, el prisma no se puede mover. Una vez desactivado el prisma, no podrá volver a activarse hasta tu próximo descanso largo."
   },
   {
     "id": "equipment.loot.minor-stamina-potion-recipe",

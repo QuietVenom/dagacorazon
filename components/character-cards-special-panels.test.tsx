@@ -330,7 +330,7 @@ describe("CharacterCardsPanel Ranger Companion interactions", () => {
       name: "Attack and damage",
     });
     expect(
-      within(attack).getByRole("button", { name: "Attack roll" }),
+      within(attack).getByRole("button", { name: "Attack Roll" }),
     ).toHaveProperty("disabled", true);
     // The reason is stated once, with the Command, in the same action module.
     const action = within(panel).getByRole("region", { name: "Companion action" });

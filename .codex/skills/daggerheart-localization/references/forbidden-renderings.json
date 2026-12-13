@@ -126,6 +126,10 @@
       {
         "pattern": "\\b[Ee]n un ataque exitoso",
         "reason": "On a successful attack is Con un ataque exitoso"
+      },
+      {
+        "pattern": "[Tt]iradas? de (acción(,| y| o| ni) (de )?)?(Ataque|Daño|Acción|Reacción|Conjuro|Atributo|Dualidad|Rasgo)\\b",
+        "reason": "every roll name is lowercase after 'tirada de': ataque, daño, acción, reacción, conjuro, atributo, dualidad, rasgo"
       }
     ],
     "pt-br": [
@@ -228,6 +232,10 @@
       {
         "pattern": "\\b[Ee]m um ataque bem-sucedido",
         "reason": "On a successful attack is Com um ataque bem-sucedido"
+      },
+      {
+        "pattern": "([Tt]estes? de (ação(,| e| ou| nem) (de )?)?(Ataque|Ação|Reação|Conjuração|Traço|Dualidade)|[Rr]olage(m|ns) de (Dano|Característica))\\b",
+        "reason": "every roll name is lowercase after 'teste de' / 'rolagem de': ataque, ação, reação, conjuração, traço, dualidade, dano, característica"
       }
     ]
   },
@@ -243,6 +251,14 @@
     {
       "pattern": "\\b[Tt]arjetas?\\b",
       "reason": "a game card is carta in Spanish"
+    },
+    {
+      "pattern": "[Tt]iradas? de (acción(,| y| o| ni) (de )?)?(Ataque|Daño|Acción|Reacción|Conjuro|Atributo|Dualidad|Rasgo)\\b",
+      "reason": "every roll name is lowercase after 'tirada de': ataque, daño, acción, reacción, conjuro, atributo, dualidad, rasgo (Spanish)"
+    },
+    {
+      "pattern": "([Tt]estes? de (ação(,| e| ou| nem) (de )?)?(Ataque|Ação|Reação|Conjuração|Traço|Dualidade)|[Rr]olage(m|ns) de (Dano|Característica))\\b",
+      "reason": "every roll name is lowercase after 'teste de' / 'rolagem de': ataque, ação, reação, conjuração, traço, dualidade, dano, característica (Portuguese)"
     }
   ]
 }
