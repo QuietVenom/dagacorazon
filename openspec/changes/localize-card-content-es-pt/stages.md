@@ -49,29 +49,22 @@ Delta spec under `character-card-sheet-ui`:
 - Names written in English in components: "Loyal Friend" in `ranger-companion-panel.tsx` (it also finds the feature by that English name), the roll label of a card (`player-character-container.tsx` builds it from the card's content, so it follows the content language).
 - The Beastform description and the Companion rules read the catalog content: they follow the language as soon as Stage 0 serves it and the content exists (Stages 5 and 11).
 
-**Built and archived 2026-12-13 as `localize-cards-control-labels`.** Control labels are text keyed by control identifier inside each feature; English ones are derived from the definitions at load. From Stage 2 on, every translated feature that has controls carries `labels`, and the orchestrator gives translators the English ones from `CARDS_I18N_LABELS=<file> pnpm cards:i18n:labels`.
+**Built and archived 2026-12-13 as `localize-cards-control-labels`.** Control labels are text keyed by control identifier inside each feature; English ones are derived from the definitions at load. From Stage 2 on, every translated feature that has controls carries `labels`, and the batch's context pack carries the English ones (`pnpm cards:i18n:pack`).
 
 ### Stages 2–11 — content
 Delta spec under `card-content-localization`, one requirement per stage: "<Family> content exists in Spanish and Brazilian Portuguese", with the family marked complete in the coverage test. No code beyond registering the new files and the completion flag.
 
-## Pilot notes (Stage 2, 2026-12-13)
+## Pilot retrospective (Stage 2, 2026-12-13)
 
-What the Transformations pilot showed, to apply from Stage 3 on:
-
-- The pipeline works end to end. The independent validator found one changed rule ("that much damage" read as the Tier) that the translator and the deterministic checks both missed: validation is not optional, and "that much" / "that many" after a dice count goes in the context pack as a phrase to word unmistakably.
-- The scouts disagreed on one name (Ephemeral). Names where the cognate carries another sense go in the pack as an explicit warning to the translator.
-- Agents cannot read the scratchpad reliably: the context pack and the candidates live in the child change's `work/` folder and are deleted when the stage closes.
-- A Transformation's `guide` is short and is translated in its own stage, with `guidesComplete` declared at once; only the Class guides wait for Stage 11.
-- The orchestrator fixes recurring forms in the pack before the translator starts; every such form is recorded in the glossary in the same stage (17 rows here).
-- A test that pinned "this family is served in English" fails when the family is translated: look for such tests before a stage (`grep contentLanguage`).
-- Cost of this batch (6 cards, about 770 words): two scouts, two translators, two validators, one revalidation; about 800k subagent tokens. A Domain is 21 cards: expect three to four times that per Domain.
+The pilot's lessons and the changes they caused are rows of `.codex/skills/daggerheart-localization/references/lessons.md`. From Stage 3 on, each stage adds its own rows as they are identified; this manifest does not repeat them.
 
 ## Batch sizes inside a content stage
 
 - One batch is one family file, or at most ~1,500 source words, whichever is smaller.
-- Subclasses: one batch per class (6 cards). Domains: one batch per domain (21 cards). Class guides: one batch per class.
+- Subclasses: one batch per class (6 cards). Domains: a Domain (21 cards) is split into batches under the word limit. Class guides: one batch per class. The pack states each batch's word count.
 - Inside a batch Spanish goes first and Portuguese follows from the validated Spanish. Batches of a stage run in sequence so term decisions from one batch reach the next.
-- Each batch ends with its decisions document (`dudas-lote-<n>.md`); the next batch starts without waiting for the answers.
+- Each batch ends with its decisions document (`dudas-lote-<n>.md`): questions only for what is disputed, and a list of what was applied. The next batch starts without waiting for the answers.
+- Each batch ends with the learning loop: its lessons are applied and recorded before the next batch starts.
 
 ## Paused for the Character Sheet revamp
 

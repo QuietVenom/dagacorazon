@@ -48,7 +48,7 @@ Game terms keep the capitalisation the glossary gives them.
 
 ## 6. Names
 
-Card, feature, Class, Subclass, Domain, Ancestry, Community, Transformation, and Beastform names are translated for meaning and tone in the setting, not word for word. A name should sound like something a player would say at the table. Names are D3: translate them provisionally and list them in the batch's decisions document. A name the glossary keeps in English stays in English.
+Card, feature, Class, Subclass, Domain, Ancestry, Community, Transformation, and Beastform names are translated for meaning and tone in the setting, not word for word. A name should sound like something a player would say at the table. A name the validator agrees with is applied and recorded; a disputed name is a D3 question (`decision-levels.md`, "Names"). Every name is listed in the batch's decisions document. A name the glossary keeps in English stays in English.
 
 ## 7. Precedent
 

@@ -135,8 +135,9 @@ identificador dentro de cada rasgo: `action.<id>`, `state.<id>`,
 `alternative.<acción>.<alternativa>` y `effect.<efecto>`. Las inglesas no se
 escriben en `content/en/`: se derivan de las definiciones al cargar el catálogo
 (`lib/card-labels.ts`). Una versión traducida lleva `labels` en cada rasgo, con
-exactamente esas claves. `CARDS_I18N_LABELS=<archivo> pnpm cards:i18n:labels`
-escribe las inglesas para el traductor. Los componentes leen toda etiqueta con
+exactamente esas claves. El paquete de contexto de cada lote lleva las inglesas
+(`pnpm cards:i18n:pack`); `CARDS_I18N_LABELS=<archivo> pnpm cards:i18n:labels`
+las escribe todas en un archivo. Los componentes leen toda etiqueta con
 `cardLabeler` (`lib/card-labeler.ts`), que también da los términos compartidos
 del glosario en el idioma en que se sirve la carta; ningún componente convierte
 un identificador en palabras. `getCard` agrega `englishName` cuando la carta se
@@ -148,7 +149,18 @@ ninguna carta sin un rasgo, una descripción o un detalle que la inglesa tenga,
 ningún texto vacío y ningún campo que no sea texto del documento inglés. Los
 chequeos de `lib/card-translation-checks.test.ts` corren con `pnpm test`:
 cobertura de las familias declaradas completas, fuente obsoleta, paridad de
-números, dados y marcadores, y el registro de traducciones prohibidas.
+números, dados y marcadores, el registro de traducciones prohibidas y las
+traducciones obligatorias (`required-renderings.json`: si el inglés nombra un
+término del glosario, la traducción lleva su forma fijada).
+
+`CARDS_I18N_BATCH=<familia>[:<id de carta>,…] CARDS_I18N_PACK=<archivo> pnpm
+cards:i18n:pack` escribe el paquete de contexto de un lote
+(`lib/card-translation-pack.ts`): las filas del glosario que el lote usa, las
+frases ya traducidas en otras cartas, los nombres ya publicados en otros
+recursos y el texto inglés con sus etiquetas. `CARDS_I18N_GUIDES=without|only`
+deja fuera las guías o las empaca solas. El proceso completo, y lo que
+cada etapa enseñó, está en el skill `daggerheart-localization`
+(`references/translation-pipeline.md`, `references/lessons.md`).
 
 ## Runtime disponible
 

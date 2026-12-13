@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { BeastformContent } from "@/lib/beastform-types";
 import {
@@ -12,15 +12,28 @@ import {
   currentStamp,
   familyCoverage,
   forbiddenRenderingErrors,
+  isNameKey,
   mechanicalTokens,
   parityErrors,
+  requiredRenderingErrors,
+  requiredRenderingSource,
   staleSourceErrors,
   type ForbiddenRule,
+  type RequiredRendering,
   type TextItem,
   type TranslationFamily,
   type TranslationStamp,
   type TranslationStatus,
 } from "@/lib/card-translation-checks";
+import {
+  batchTexts,
+  glossaryRows,
+  glossaryRowsIn,
+  phraseMemory,
+  publishedNames,
+  renderContextPack,
+  sentences,
+} from "@/lib/card-translation-pack";
 import { getCardContent } from "@/lib/card-catalog";
 import type { CardContent } from "@/lib/card-types";
 import { assembleArtifacts } from "@/scripts/card-catalog/assembly.mjs";
@@ -49,6 +62,7 @@ const families: TranslationFamily[] = files.map((file) => ({
   english: items("en", file),
   translated: { es: items("es", file), "pt-br": items("pt-br", file) },
 }));
+const skill = join(process.cwd(), ".codex/skills/daggerheart-localization/references");
 const status = readJson<TranslationStatus>(join(root, "translation-status.json"));
 const stampPath = join(root, "translation-sources.json");
 
@@ -78,9 +92,22 @@ describe("translated card content, as it stands", () => {
 
   it("uses no forbidden rendering", () => {
     const rules = readJson<{ resources: Record<"es" | "pt-br", ForbiddenRule[]> }>(
-      join(process.cwd(), ".codex/skills/daggerheart-localization/references/forbidden-renderings.json"),
+      join(skill, "forbidden-renderings.json"),
     );
     expect(forbiddenRenderingErrors(families, rules.resources)).toEqual([]);
+  });
+
+  it("renders every machine-checked glossary term as the glossary gives it", () => {
+    const { terms } = readJson<{ terms: RequiredRendering[] }>(join(skill, "required-renderings.json"));
+    expect(requiredRenderingErrors(families, terms)).toEqual([]);
+  });
+
+  it("has no dead glossary rule: each one names a term some English card uses", () => {
+    const { terms } = readJson<{ terms: RequiredRendering[] }>(join(skill, "required-renderings.json"));
+    const english = families.flatMap((family) =>
+      family.english.flatMap((item) => item.texts.filter((entry) => !isNameKey(entry.key)).map((entry) => entry.text)),
+    );
+    expect(terms.filter((rule) => !english.some(requiredRenderingSource(rule))).map((rule) => rule.english)).toEqual([]);
   });
 
   it("reports coverage for every family and language", () => {
@@ -186,5 +213,164 @@ describe("translation checks", () => {
     expect(forbiddenRenderingErrors(text("HP Lovecraft"), rules)).toEqual([]);
     const sticky = { es: [{ pattern: "HP", reason: "PV", flags: "g" }], "pt-br": [] };
     expect(forbiddenRenderingErrors([...text("1 HP"), ...text("2 HP")], sticky)).toHaveLength(2);
+  });
+});
+
+// `CARDS_I18N_BATCH=<family>[:<card id>,…] CARDS_I18N_PACK=<file> pnpm cards:i18n:pack`
+// writes the deterministic part of a batch's context pack.
+// `CARDS_I18N_GUIDES=without|only` leaves the guides out, or packs them alone.
+it.runIf(process.env.CARDS_I18N_PACK)("writes the context pack of a batch", () => {
+  const [familyName, ids] = (process.env.CARDS_I18N_BATCH ?? "").split(":");
+  const family = families.find((candidate) => candidate.family === familyName);
+  if (!family) throw new Error(`CARDS_I18N_BATCH names no family: "${familyName}"`);
+  const wanted = ids ? ids.split(",").map((id) => id.trim()) : null;
+  const unknown = (wanted ?? []).filter((id) => !family.english.some((item) => item.id === id));
+  if (unknown.length > 0) throw new Error(`CARDS_I18N_BATCH names cards "${familyName}" does not hold: ${unknown.join(", ")}`);
+  const guides = process.env.CARDS_I18N_GUIDES ?? "with";
+  if (guides !== "with" && guides !== "without" && guides !== "only") {
+    throw new Error(`CARDS_I18N_GUIDES is "with", "without", or "only", not "${guides}"`);
+  }
+  const batch = batchTexts(family.english.filter((item) => !wanted || wanted.includes(item.id)), guides);
+  const text = batch.flatMap((item) => item.texts.map((entry) => entry.text)).join("\n");
+  const names = batch.flatMap((item) => item.texts.filter((entry) => isNameKey(entry.key)).map((entry) => entry.text));
+  const resources = join(process.cwd(), "resources");
+  // A translated file that is missing is no precedent; one that is malformed is an error.
+  const translatedFile = (file: string, language: string) => {
+    const path = join(resources, file.replace(/-en(?=[-.])/, `-${language}`));
+    return existsSync(path) ? readJson<unknown>(path) : undefined;
+  };
+  const published = readdirSync(resources, { recursive: true, encoding: "utf8" })
+    .filter((file) => /-en(-[a-z-]+)?\.json$/.test(file) && !file.startsWith("cards"))
+    .sort()
+    .flatMap((file) =>
+      publishedNames(
+        names,
+        readJson<unknown>(join(resources, file)),
+        { es: translatedFile(file, "es"), "pt-br": translatedFile(file, "pt-br") },
+        file,
+      ),
+    );
+  mkdirSync(dirname(process.env.CARDS_I18N_PACK!), { recursive: true });
+  writeFileSync(
+    process.env.CARDS_I18N_PACK!,
+    renderContextPack({
+      batch: process.env.CARDS_I18N_BATCH!,
+      items: batch,
+      glossary: glossaryRowsIn(text, glossaryRows(readFileSync(join(skill, "glossary.md"), "utf8"))),
+      memory: phraseMemory(batch, families),
+      published,
+    }),
+  );
+});
+
+describe("context pack", () => {
+  const entry = (text: string, key = "feature.a.rulesText") => [{ key, text }];
+
+  it("finds the glossary rows a text uses: whole words, plurals, either apostrophe, and conventions", () => {
+    const rows = glossaryRows(
+      [
+        "## Terms",
+        "| English | Spanish |",
+        "| --- | --- |",
+        "| `Hope` | `Esperanza` |",
+        "| `Fear` / `Fear Die` | `Miedo` |",
+        "| `Domain Card` | `Carta de Dominio` |",
+        "| `Won't Stay Dead` | `Se niega a morir` |",
+        "| `Social` | `Social` |",
+        "| Not a term row | `x` |",
+        "## Canonical Rules Phrasing",
+        "| Roll names | lowercase after `tirada de` |",
+      ].join("\n"),
+    );
+    const used = (text: string) => glossaryRowsIn(text, rows).map((row) => row.terms[0] ?? "convention");
+    expect(used("Spend a Hope, fearless.")).toEqual(["Hope", "convention"]);
+    expect(used("Two domain cards and social mobility.")).toEqual(["Domain Card", "convention"]);
+    expect(used("Won’t Stay Dead, a Social adversary.")).toEqual(["Won't Stay Dead", "Social", "convention"]);
+  });
+
+  it("remembers a sentence another card already carries, and never from the batch itself", () => {
+    const other: TranslationFamily = {
+      family: "f",
+      english: [{ id: "a", texts: entry("Mark a Stress. Gain a Hope.") }, { id: "b", texts: entry("Mark a Stress.") }],
+      translated: { es: [{ id: "a", texts: entry("Marca un Estrés. Gana una Esperanza.") }], "pt-br": [] },
+    };
+    expect(sentences("Spend a Hope: one. Two!  Three")).toEqual(["Spend a Hope: one.", "Two!", "Three"]);
+    expect(phraseMemory([other.english[1]!], [other])).toEqual([
+      { english: "Mark a Stress.", translations: { es: "Marca un Estrés." }, from: "a" },
+    ]);
+    expect(phraseMemory([other.english[0]!], [other])).toEqual([]);
+  });
+
+  it("forgets a pair whose numbers differ, a text of another length, and a sentence translated two ways", () => {
+    const batch = [{ id: "z", texts: entry("Deal 2d6 damage. Mark a Stress. Gain a Hope.") }];
+    const family = (translations: Record<string, string>, english: Record<string, string>): TranslationFamily => ({
+      family: "f",
+      english: Object.entries(english).map(([id, text]) => ({ id, texts: entry(text) })),
+      translated: { es: Object.entries(translations).map(([id, text]) => ({ id, texts: entry(text) })), "pt-br": [] },
+    });
+    // Same number of sentences, but the sentence that lines up carries other dice.
+    expect(phraseMemory(batch, [family({ a: "Marca un Estrés. Inflige 3d6 de daño." }, { a: "Mark a Stress. Deal 2d6 damage." })])
+      .map((phrase) => phrase.english)).toEqual(["Mark a Stress."]);
+    expect(phraseMemory(batch, [family({ a: "Gana una Esperanza. Solo una vez." }, { a: "Gain a Hope." })])).toEqual([]);
+    expect(
+      phraseMemory(batch, [family({ a: "Gana una Esperanza.", b: "Obtén una Esperanza." }, { a: "Gain a Hope.", b: "Gain a Hope." })]),
+    ).toEqual([]);
+  });
+
+  it("finds a name in a published resource at the same place, once per rendering", () => {
+    const english = { GHOST: { name: "Ghost" }, WRAITH: { title: "Ghost" } };
+    expect(publishedNames(["Ghost"], english, { es: { FANTASMA: { name: "Fantasma" }, ESPECTRO: { title: "Fantasma" } } }, "x.json")).toEqual([
+      { english: "Ghost", es: "Fantasma", "pt-br": undefined, where: "x.json › GHOST.name" },
+    ]);
+    // A translated object of another size is not read by position.
+    expect(publishedNames(["Bite"], { X: { flavor: "f", name: "Bite" } }, { es: { X: { nombre: "Mordida" } } }, "x.json")[0]?.es).toBeUndefined();
+  });
+
+  it("leaves the guides out of a pack, or packs them alone", () => {
+    const items = [{ id: "a", texts: [{ key: "name", text: "A" }, { key: "guide", text: "## Long\ntext" }] }];
+    expect(batchTexts(items, "without")[0]?.texts.map((text) => text.key)).toEqual(["name"]);
+    expect(batchTexts(items, "only")[0]?.texts.map((text) => text.key)).toEqual(["guide"]);
+    const pack = renderContextPack({ batch: "b", items: batchTexts(items, "only"), glossary: [], memory: [], published: [] });
+    expect(pack).toContain("~~~text\n## Long\ntext\n~~~");
+    expect(pack.match(/^None\.$/gm)).toHaveLength(3);
+  });
+});
+
+describe("required renderings", () => {
+  const family = (key: string, english: string, es: string, pt = es): TranslationFamily => ({
+    family: "f",
+    english: [{ id: "a", texts: [{ key: "feature.a.name", text: "Last Hope" }, { key, text: english }] }],
+    translated: {
+      es: [{ id: "a", texts: [{ key: "feature.a.name", text: "Último aliento" }, { key, text: es }] }],
+      "pt-br": [{ id: "a", texts: [{ key: "feature.a.name", text: "Último fôlego" }, { key, text: pt }] }],
+    },
+  });
+  const hope = { english: "\\bHope\\b", es: "Esperanza", "pt-br": "Esperança", reason: "Hope" };
+
+  it("reports a translation that drops a glossary term its English names", () => {
+    expect(requiredRenderingErrors([family("feature.a.rulesText", "Spend a Hope.", "Gasta una Fe.", "Gaste uma Esperança.")], [hope]))
+      .toEqual(["es/a feature.a.rulesText: Hope"]);
+  });
+
+  it("leaves a name free, and a label that repeats its feature's name", () => {
+    expect(requiredRenderingErrors([family("feature.a.label.action.x", "Last Hope", "Último aliento", "Último fôlego")], [hope])).toEqual([]);
+    expect(requiredRenderingErrors([family("feature.a.label.action.x", "Spend Hope", "Gastar", "Gastar")], [hope])).toHaveLength(2);
+  });
+
+  it("honours flags and allowed contexts, and does not take the opposite for the term", () => {
+    const vault = { english: "\\bvault\\b", flags: "i", allow: ["vault obstacles"], es: "Bóveda", "pt-br": "Cofre", reason: "Vault" };
+    expect(requiredRenderingErrors([family("feature.a.rulesText", "You vault obstacles.", "Saltas obstáculos.")], [vault])).toEqual([]);
+    expect(requiredRenderingErrors([family("feature.a.rulesText", "Your Vault is full.", "Está llena.")], [vault])).toHaveLength(2);
+    const { terms } = readJson<{ terms: RequiredRendering[] }>(join(skill, "required-renderings.json"));
+    const advantage = terms.filter((rule) => rule.english.includes("advantage"));
+    expect(
+      requiredRenderingErrors(
+        [family("feature.a.rulesText", "You have advantage.", "Tienes desventaja.", "Você tem desvantagem.")],
+        advantage,
+      ),
+    ).toHaveLength(2);
+    const damage = terms.filter((rule) => rule.english.includes("damage rolls"));
+    expect(requiredRenderingErrors([family("feature.a.rulesText", "Add it to your attack and damage rolls.", "Súmalo a tus tiradas de ataque y daño.", "Some aos testes de ataque e às rolagens de dano.")], damage)).toEqual([]);
+    expect(requiredRenderingErrors([family("feature.a.rulesText", "Add a d8 to your damage roll.", "Añade un d8 de daño a tu ataque.", "Adicione um d8 de dano ao ataque.")], damage)).toHaveLength(2);
   });
 });

@@ -1,6 +1,6 @@
 ---
 name: dh-scout-sense
-description: Daggerheart translation scout. Read-only. Reads the SRD passage and card definition for each card in a batch and reports what each feature does and the sense of ambiguous words.
+description: Daggerheart translation scout. Read-only. Reads the batch's context pack, the SRD passage and the card definition for each card and reports what each feature does and the sense of ambiguous words.
 tools: Read, Grep, Glob
 model: haiku
 ---

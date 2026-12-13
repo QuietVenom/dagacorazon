@@ -1,0 +1,164 @@
+{
+  "description": "Game terms that must be rendered one way: the machine-checked part of the glossary. When the English text of a card matches `english`, its translation must match `es` / `pt-br`. Patterns are JavaScript regular expressions. Add a row when a term is decided and its English form is unambiguous; a word with an everyday sense too (close, far, level, mark) stays with the validator. A case-sensitive pattern is deliberate where the lowercase word is ordinary English (Hidden, Tier, Fear). `allow` lists English contexts where the word is not the term (to vault obstacles). Names are not checked, nor a label that repeats its feature's name: a name may render a term freely. Every rule must match some English card text, or it is dead.",
+  "terms": [
+    {
+      "english": "\\bHope\\b",
+      "es": "Esperanza",
+      "pt-br": "Esperança",
+      "reason": "Hope is Esperanza / Esperança"
+    },
+    {
+      "english": "\\bFear\\b",
+      "es": "Miedo",
+      "pt-br": "Medo",
+      "reason": "Fear is Miedo / Medo"
+    },
+    {
+      "english": "\\bStress\\b",
+      "es": "Estrés",
+      "pt-br": "Estresse",
+      "reason": "Stress is Estrés / Estresse"
+    },
+    {
+      "english": "\\bHit Points?\\b",
+      "es": "Puntos? de [Vv]ida|\\bPV\\b",
+      "pt-br": "Pontos? de [Vv]ida|\\bPV\\b",
+      "reason": "Hit Points is Punto(s) de Vida / Ponto(s) de Vida in rules text, PV on a control"
+    },
+    {
+      "english": "\\bArmor Slots?\\b",
+      "es": "[Ee]spacios? de [Aa]rmadura",
+      "pt-br": "[Ee]spaços? de [Aa]rmadura",
+      "reason": "Armor Slot is Espacio de armadura / Espaço de armadura"
+    },
+    {
+      "english": "\\bProficiency\\b",
+      "es": "Competencia",
+      "pt-br": "Proficiência",
+      "reason": "Proficiency is Competencia / Proficiência"
+    },
+    {
+      "english": "\\bEvasion\\b",
+      "es": "Evasión",
+      "pt-br": "Evasão",
+      "reason": "Evasion is Evasión / Evasão"
+    },
+    {
+      "english": "\\bGM\\b",
+      "es": "\\bMJ\\b",
+      "pt-br": "\\bMJ\\b",
+      "reason": "GM is MJ"
+    },
+    {
+      "english": "\\bMelee\\b",
+      "es": "[Cc]uerpo a cuerpo",
+      "pt-br": "[Cc]orpo a corpo",
+      "reason": "Melee is Cuerpo a cuerpo / Corpo a corpo"
+    },
+    {
+      "english": "\\bVery Close\\b",
+      "es": "[Mm]uy cerca",
+      "pt-br": "[Mm]uito perto",
+      "reason": "Very Close is Muy cerca / Muito perto"
+    },
+    {
+      "english": "\\bVery Far\\b",
+      "es": "[Mm]uy lejos",
+      "pt-br": "[Mm]uito longe",
+      "reason": "Very Far is Muy lejos / Muito longe"
+    },
+    {
+      "english": "\\bSpellcast Rolls?\\b",
+      "es": "[Tt]iradas? de conjuro",
+      "pt-br": "[Tt]estes? de conjuração",
+      "reason": "Spellcast Roll is tirada de conjuro / teste de conjuração"
+    },
+    {
+      "english": "\\bdamage rolls?\\b",
+      "flags": "i",
+      "es": "tiradas?\\b[^.]*\\bdaño",
+      "pt-br": "(rolage(m|ns)|testes?)\\b[^.]*\\bdano",
+      "reason": "damage roll is tirada de daño / rolagem de dano"
+    },
+    {
+      "english": "\\bdisadvantage\\b",
+      "es": "desventaja",
+      "pt-br": "desvantagem",
+      "reason": "disadvantage is desventaja / desvantagem"
+    },
+    {
+      "english": "\\badvantage\\b",
+      "es": "(?<!des)ventaja",
+      "pt-br": "(?<!des)vantagem",
+      "reason": "advantage is ventaja / vantagem"
+    },
+    {
+      "english": "\\blong rest\\b",
+      "flags": "i",
+      "es": "descanso largo",
+      "pt-br": "descanso longo",
+      "reason": "long rest is descanso largo / descanso longo"
+    },
+    {
+      "english": "\\bshort rest\\b",
+      "flags": "i",
+      "es": "descanso corto",
+      "pt-br": "descanso curto",
+      "reason": "short rest is descanso corto / descanso curto"
+    },
+    {
+      "english": "\\bdowntime moves?\\b",
+      "es": "movimientos? de descanso",
+      "pt-br": "movimentos? de descanso",
+      "reason": "downtime move is movimiento de descanso / movimento de descanso"
+    },
+    {
+      "english": "\\bVulnerable\\b",
+      "es": "Vulnerable",
+      "pt-br": "Vulneráve(l|is)",
+      "reason": "Vulnerable is Vulnerable / Vulnerável"
+    },
+    {
+      "english": "\\bRestrained\\b",
+      "es": "Inmovilizad[oa]s?",
+      "pt-br": "Imobilizad[oa]s?",
+      "reason": "Restrained is Inmovilizado / Imobilizado"
+    },
+    {
+      "english": "\\bHidden\\b",
+      "es": "Ocult[oa]s?",
+      "pt-br": "Ocult[oa]s?",
+      "reason": "Hidden is Oculto"
+    },
+    {
+      "english": "\\bdomain cards?\\b",
+      "flags": "i",
+      "es": "[Cc]artas? de Dominio",
+      "pt-br": "[Cc]artas? de Domínio",
+      "reason": "Domain Card is Carta de Dominio / Carta de Domínio"
+    },
+    {
+      "english": "\\bloadout\\b",
+      "flags": "i",
+      "es": "Equipamiento",
+      "pt-br": "Loadout",
+      "reason": "Loadout is Equipamiento / Loadout"
+    },
+    {
+      "english": "\\bvault\\b",
+      "flags": "i",
+      "es": "Bóveda",
+      "pt-br": "Cofre",
+      "reason": "Vault is Bóveda / Cofre",
+      "allow": [
+        "\\bvault (over |across )?(obstacles|walls)"
+      ]
+    },
+    {
+      "english": "\\bTier\\b",
+      "es": "\\bTier\\b",
+      "pt-br": "\\bTier\\b",
+      "reason": "Tier stays Tier"
+    }
+  ]
+}

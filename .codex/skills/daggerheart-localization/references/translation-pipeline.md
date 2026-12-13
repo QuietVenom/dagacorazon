@@ -1,104 +1,115 @@
 # Translation Pipeline
 
-How one batch of Daggerheart card text is translated. The rules are in [translation-context.md](translation-context.md); the decision levels in [decision-levels.md](decision-levels.md); the role briefs in [roles/](roles/).
+How one batch of Daggerheart card text is translated. The rules are in [translation-context.md](translation-context.md); the decision levels in [decision-levels.md](decision-levels.md); the role briefs in [roles/](roles/); what each stage taught in [lessons.md](lessons.md).
 
 ## Roles
 
 | Role | Brief | Model tier | Access |
 | --- | --- | --- | --- |
-| Scout: precedent | [roles/scout-precedent.md](roles/scout-precedent.md) | fast | read-only |
+| Pack script | `pnpm cards:i18n:pack` | none | writes one file |
 | Scout: sense | [roles/scout-sense.md](roles/scout-sense.md) | fast | read-only |
 | Spanish translator | [roles/translator-es.md](roles/translator-es.md) | most capable | read-only |
-| Portuguese translator | [roles/translator-pt-br.md](roles/translator-pt-br.md) | most capable | read-only |
+| Portuguese translator | [roles/translator-pt-br.md](roles/translator-pt-br.md) | balanced | read-only |
 | Validator (per language) | [roles/validator.md](roles/validator.md) | most capable | read-only |
 | Orchestrator | this file | main session | the only writer |
 
-Subagents return their output as their answer. They never edit the repository.
+Subagents return their output as their answer. They never edit the repository. The Portuguese translator works from Spanish that is already validated, so it runs one tier lower; if a stage's Portuguese validation reports a blocker or more than one major, raise it back and record the lesson.
 
 ## Batch
 
-A batch is one family file or at most ~1,500 English source words, whichever is smaller. Subclasses: one batch per Class. Domains: one batch per Domain. Class guides: one batch per Class.
+A batch is one family file or at most ~1,500 English source words, whichever is smaller; the pack states the batch's word count. Subclasses: one batch per Class. Domains: split a Domain into batches under the limit. Class guides: one batch per Class.
+
+## Before a stage: conventions pass
+
+Before the first batch of a stage, the orchestrator reads the stage's English text once for forms that will repeat across it (capitalization, plurals, a phrase pattern, names quoted inside other features) and that the glossary does not fix yet. It fixes one form for Spanish and one for Portuguese, records it in the glossary, and adds a check for it when a pattern can express it. A convention decided after text is published costs a correction across every file; decide it first.
 
 ## Order inside a batch
 
-1. **Scouts**, in parallel → context pack. If the pack shows a recurring phrase with inconsistent precedent or no glossary entry, the orchestrator fixes one form for Spanish and one for Portuguese in the pack before any translator starts (D2, provisional), so translator and validator do not each pick a different variant.
-2. **Spanish translator** → translation, D2 proposals, doubts.
-3. **Spanish validator** (fresh context, no translator notes) → findings.
-4. Orchestrator applies clear fixes; for a real disagreement, **one arbitration round**: the item goes back to translator and validator with each other's argument. Still unresolved → D3.
-5. **Portuguese translator**, with the validated Spanish as reference.
-6. **Portuguese validator**, against English and the validated Spanish → findings; same fix and arbitration steps.
-7. **Deterministic checks**: write the content files, run `pnpm cards:i18n:stamp`, then `pnpm test`. The catalog rejects a malformed document when it loads (unknown IDs, a missing feature, empty text, a field that is not text). `lib/card-translation-checks.test.ts` checks coverage, stale sources, parity of numbers, dice, and placeholders, and the forbidden renderings register. A parity difference that is correct (a number written as a word) is recorded in `resources/cards/content/translation-status.json` with its reason; never edit the check to pass.
-8. Orchestrator records D2 decisions in the glossary or the register, writes the content files, and writes the batch's **decisions document**.
-9. Next batch starts. Answers are applied when they arrive.
+1. **Pack**: `CARDS_I18N_BATCH=<family>[:<card id>,…] CARDS_I18N_PACK=<child change>/work/pack-<n>.md pnpm cards:i18n:pack`. The script writes the glossary rows the batch uses and the phrasing conventions, the sentences already translated in other cards, the names already published in other resources, and the English source with its control labels. `CARDS_I18N_GUIDES=without` leaves the guides out and `only` packs them alone (the Class guides are their own stage).
+2. **Sense scout** → the pack's "Sense notes". The orchestrator then fills "Fixed for this batch": one form per recurring phrase with no glossary row, per name the scout flagged as misleading in its literal sense, and per wording a rule depends on ("that much", "that many" after a dice count).
+3. **Spanish translator** → translation, D2 proposals, doubts, names.
+4. **Spanish validator** (fresh context, no translator notes) → findings.
+5. Orchestrator applies clear fixes; for a real disagreement, **one arbitration round**: the item goes back to translator and validator with each other's argument. Still unresolved → D3.
+6. **Portuguese translator**, with the validated Spanish as reference.
+7. **Portuguese validator**, against English and the validated Spanish → findings; same fix and arbitration steps.
+8. **Deterministic checks**: write the content files, run `pnpm cards:i18n:stamp`, then `pnpm test`. The catalog rejects a malformed document when it loads. `lib/card-translation-checks.test.ts` checks coverage, stale sources, parity of numbers, dice, and placeholders, the forbidden renderings (`forbidden-renderings.json`), and the required renderings (`required-renderings.json`: a glossary term in the English must appear as the glossary gives it). A parity difference that is correct is recorded in `resources/cards/content/translation-status.json` with its reason; never edit a check to pass.
+9. Orchestrator records D2 decisions, writes the batch's **decisions document**, and runs the **learning loop** below.
+10. Next batch starts. Answers are applied when they arrive.
 
-## Context pack (scout output, translator and validator input)
+Agents read the pack, the rules (`translation-context.md`), and their brief. They open the full glossary only for a term the pack does not carry, and say so: a term the pack missed is a lesson.
 
-```markdown
-# Context pack — <batch>
+## Learning loop
 
-## Glossary terms present
-| English | Spanish | Portuguese | Cards |
+The process changes at the moment a lesson is identified, in the same batch, not at the end of the stage. A lesson is anything the pipeline got wrong, caught late, or was asked twice.
 
-## Precedent in the repository
-| English | Spanish in use | Portuguese in use | Where (file + id) |
+| What happened | What changes, now |
+| --- | --- |
+| A term was decided or corrected | Glossary row for both languages; a row in `required-renderings.json` when its English form is unambiguous |
+| A wrong rendering or a false friend appeared | Row in the false-friends register; a pattern in `forbidden-renderings.json` |
+| A convention was decided (capitalization, a plural, a phrase pattern) | Glossary row, a check pattern, and a correction of every text already published |
+| The validator caught what a machine could have caught | A new deterministic check, or a wider pattern in an existing one |
+| An agent searched for what the pack should carry | The pack script carries it |
+| A brief was misread, or a step was missing or wasted | The brief or this file is edited |
+| The owner answered the same kind of question twice | The answer becomes a rule in the glossary and the question is not asked again |
 
-## Cards
-### <card id> — <English name>
-- Family / Domain / Class / Tier:
-- SRD source: <file> › <heading>
-- What it does (one line per feature, plain words):
-- Words to resolve: <word> → <sense here> (why)
+Each lesson is one row in [lessons.md](lessons.md): stage, what happened, what changed, and the file that now holds it. A lesson with no change behind it is not recorded as done. Before a stage closes, the orchestrator rereads the stage's findings and owner answers for lessons not yet applied; a stage with none says so in its closing message.
 
-## Missing terms (candidates for D2)
-## Open questions for the translator
-```
+## Context pack
+
+One file per batch, in the child change's `work/` folder, deleted when the stage closes. Sections: "Glossary rows this batch uses", "Sentences already translated (use them verbatim)", "Names already published in other resources", "English source", "Fixed for this batch" (orchestrator), "Sense notes" (scout: per card, what each feature does in one plain line, and each word to resolve with the sense it has here).
 
 ## Translator output
 
-1. The translated document: same JSON shape as the English one, `language` set, IDs untouched, text fields only. Each feature that has controls also carries `labels`: one text per key of the English labels, which the orchestrator puts in the context pack from `CARDS_I18N_LABELS=<file> pnpm cards:i18n:labels`. A label is a control's name on a button, switch, or box: short, in the glossary's terms, and consistent with the feature's translated name.
+1. The translated document: same JSON shape as the English one, `language` set, IDs untouched, text fields only. Each feature that has controls also carries `labels`: one text per label key of the English source in the pack. A label is a control's name on a button, switch, or box: short, in the glossary's terms, and consistent with the feature's translated name.
 2. `D2 proposals`: English term | proposed rendering | where | why.
 3. `Doubts`: card + feature | English text | chosen reading | alternative | why uncertain.
-4. `Names`: English | proposed | alternatives (for the decisions document).
+4. `Names`: English | proposed | alternatives | whether the cognate or the literal form carries another sense.
 
 ## Validator findings
 
 ```markdown
-| # | Severity | Card | Feature | English | Translation | Problem | Suggested fix |
+| # | Card | Feature | English (quoted) | Translation (quoted) | Problem | Severity | Suggested fix |
 ```
 
-Severity: **blocker** (wrong meaning, changed rule, missing or added rule), **major** (wrong or inconsistent game term, wrong register, false friend), **minor** (style, rhythm, typo). The validator also returns a back-translation of each feature's mechanics (cost, frequency, numbers, range, trigger, target) next to the source's.
+The evidence comes first: the validator quotes the English and the translation, states the problem, and only then grades it. A finding it cannot quote is not reported. Severity: **blocker** (wrong meaning, changed rule, missing or added rule), **major** (wrong or inconsistent game term, wrong register, false friend), **minor** (style, rhythm, typo). The validator also returns a back-translation of each feature's mechanics (cost, frequency, numbers, range, trigger, target) next to the source's, and for each name either "agree" or a dispute with its reason and its alternative.
 
 A batch closes with zero blockers and zero majors in both languages.
 
 ## Orchestrator checklist
 
-- [ ] Context pack covers every card of the batch and fixes one form for every recurring phrase
+- [ ] Conventions pass done for the stage
+- [ ] Pack built by the script; "Fixed for this batch" filled before the translator starts
 - [ ] Spanish validated before Portuguese starts
 - [ ] Every blocker and major fixed and revalidated
 - [ ] D2 decisions recorded for both languages
 - [ ] Deterministic checks pass
 - [ ] Content files written by the orchestrator only; no mechanics in them
-- [ ] Decisions document written, grouped, with a recommendation per group
+- [ ] Decisions document written: questions only for what is disputed, everything else listed as applied
+- [ ] Lessons of the batch applied and recorded
 
 ## Task template for a stage's child change
 
 ```markdown
 ## 1. Prepare
 - [ ] 1.1 Confirm the previous content stage is archived and its decisions are in the glossary
-- [ ] 1.2 Split the stage into batches (list them)
+- [ ] 1.2 Conventions pass: forms that repeat across the stage, fixed and recorded
+- [ ] 1.3 Look for tests that pin this family to English (`grep contentLanguage`)
+- [ ] 1.4 Split the stage into batches (list them)
 
 ## 2. Batch <n>: <scope>   (repeat per batch)
-- [ ] 2.1 Scouts: context pack
+- [ ] 2.1 Pack: script, sense scout, forms fixed for the batch
 - [ ] 2.2 Spanish: translate, validate, fix
 - [ ] 2.3 Portuguese: translate from English with validated Spanish as reference, validate, fix
 - [ ] 2.4 Deterministic checks
 - [ ] 2.5 Record D2 decisions; write content files
 - [ ] 2.6 Write `dudas-lote-<n>.md`
+- [ ] 2.7 Learning loop: apply and record this batch's lessons
 
 ## 3. Close the stage
-- [ ] 3.1 Apply the owner's answers (Spanish, then Portuguese); record them; delete the decisions documents
+- [ ] 3.1 Apply the owner's answers (Spanish, then Portuguese); record them; delete the decisions documents and `work/`
 - [ ] 3.2 Add the family to `complete` for both languages in `resources/cards/content/translation-status.json` (`guidesComplete` for the guides stage)
 - [ ] 3.3 Run lint, types, tests, build
 - [ ] 3.4 View the translated cards in the app in `es` and `pt`
-- [ ] 3.5 Validate the change and tick the stage in the parent change
+- [ ] 3.5 Learning loop: reread findings and answers for lessons not yet applied; record them
+- [ ] 3.6 Validate the change and tick the stage in the parent change
 ```

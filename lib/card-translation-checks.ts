@@ -56,7 +56,8 @@ export interface FamilyCoverage {
 
 const GUIDE = "guide";
 const hasGuide = (item: TextItem) => item.texts.some((entry) => entry.key === GUIDE);
-const textOf = (item: TextItem | undefined, key: string) =>
+/** One text of a card or Beastform, by its key. */
+export const textOf = (item: TextItem | undefined, key: string) =>
   item?.texts.find((entry) => entry.key === key)?.text;
 
 export function familyCoverage(families: readonly TranslationFamily[]): FamilyCoverage[] {
@@ -198,12 +199,15 @@ export interface ForbiddenRule {
   allow?: string[];
 }
 
+/** A rule's flags without the ones that carry state between texts. */
+const statelessFlags = (flags: string | undefined) => (flags ?? "").replace(/[gy]/g, "");
+
 /**
  * Whether a text breaks a rule of the forbidden renderings register. A rule's
  * flags never carry state between texts.
  */
 export function forbiddenRuleMatcher(rule: ForbiddenRule): (text: string) => boolean {
-  const pattern = new RegExp(rule.pattern, (rule.flags ?? "").replace(/[gy]/g, ""));
+  const pattern = new RegExp(rule.pattern, statelessFlags(rule.flags));
   const allowed = (rule.allow ?? []).map((source) => new RegExp(source));
   return (text) => pattern.test(text) && !allowed.some((allow) => allow.test(text));
 }
@@ -221,6 +225,68 @@ export function forbiddenRenderingErrors(
         for (const item of family.translated[language]) {
           for (const entry of item.texts) {
             if (breaks(entry.text)) errors.push(`${language}/${item.id} ${entry.key}: ${rule.reason}`);
+          }
+        }
+      }
+    }
+  }
+  return errors;
+}
+
+/** A game term that must be rendered one way: the machine-checked part of the glossary. */
+export interface RequiredRendering {
+  /** Regular expression for the English term. */
+  english: string;
+  /** Regular expression the translation must match when the English matches. */
+  es: string;
+  "pt-br": string;
+  flags?: string;
+  /** English contexts where the word is not the term. */
+  allow?: string[];
+  reason: string;
+}
+
+/** Whether a text key is a card's or a feature's name. */
+export const isNameKey = (key: string) => key === "name" || key.endsWith(".name");
+
+/** A name, or a control label that repeats its feature's name: both are named freely. */
+function isFreelyNamed(item: TextItem, key: string, text: string): boolean {
+  if (isNameKey(key)) return true;
+  const label = /^(feature\.[^.]+)\.label\./.exec(key);
+  return label !== null && textOf(item, `${label[1]}.name`) === text;
+}
+
+/** Whether an English text names the term of a rule. */
+export function requiredRenderingSource(rule: RequiredRendering): (english: string) => boolean {
+  const flags = statelessFlags(rule.flags);
+  const source = new RegExp(rule.english, flags);
+  const allowed = (rule.allow ?? []).map((pattern) => new RegExp(pattern, flags));
+  return (english) => source.test(english) && !allowed.some((allow) => allow.test(english));
+}
+
+/**
+ * Translated texts whose English names a glossary term and that do not carry
+ * its rendering. A name is not checked: "Face Your Fear" may be named freely.
+ */
+export function requiredRenderingErrors(
+  families: readonly TranslationFamily[],
+  rules: readonly RequiredRendering[],
+): string[] {
+  const errors: string[] = [];
+  for (const rule of rules) {
+    const names = requiredRenderingSource(rule);
+    for (const language of TRANSLATED_LANGUAGES) {
+      const rendering = new RegExp(rule[language], statelessFlags(rule.flags));
+      for (const family of families) {
+        const english = new Map(family.english.map((item) => [item.id, item]));
+        for (const item of family.translated[language]) {
+          const source = english.get(item.id);
+          for (const entry of item.texts) {
+            const original = textOf(source, entry.key);
+            if (original === undefined || !source || isFreelyNamed(source, entry.key, original)) continue;
+            if (names(original) && !rendering.test(entry.text)) {
+              errors.push(`${language}/${item.id} ${entry.key}: ${rule.reason}`);
+            }
           }
         }
       }

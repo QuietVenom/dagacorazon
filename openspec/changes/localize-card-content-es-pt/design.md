@@ -38,7 +38,7 @@ The rules are written to `.codex/skills/daggerheart-localization/references/tran
 3. **Game terms are fixed.** A capitalised or recurring mechanical term uses the glossary equivalent exactly. If it is not in the glossary it is a D2 decision, never an improvised synonym.
 4. **Mechanical fidelity.** Numbers, dice expressions, ranges, durations, costs, triggers, targets, frequency ("once per rest"), and modality (can, may, must) come out identical in meaning. Nothing is added, softened, clarified, or omitted. Ambiguity in the SRD stays ambiguous unless a D3 decision says otherwise.
 5. **Register.** Second person, addressed to the player: neutral Latin American Spanish with "tú" and no "vosotros"; Brazilian Portuguese with "você". Editorial fantasy tone, short sentences as on a printed card.
-6. **Names.** Card, feature, Class, Subclass, Domain, Ancestry, Community, and Beastform names are translated for meaning and tone in the setting, not word for word. Names are D3.
+6. **Names.** Card, feature, Class, Subclass, Domain, Ancestry, Community, and Beastform names are translated for meaning and tone in the setting, not word for word. A name the validator agrees with is applied and recorded; a disputed name is D3 (adjusted in the pilot retrospective).
 7. **Precedent.** A term already translated in the repository's resources or UI is reused. Changing an established term is D3.
 8. **Units and formatting.** Follow the glossary convention already in use (for example "15 metros de cuerda (50 pies)"). Keep Markdown structure, line breaks, and placeholders.
 9. **Doubt is reported, not hidden.** If the sense cannot be settled from the context pack, the translator gives its best rendering and flags it with the alternatives. A silent guess is a defect.
@@ -51,7 +51,7 @@ The rules are written to `.codex/skills/daggerheart-localization/references/tran
 | D0 | Term is in the glossary or in the false-friends register | Nobody: it is applied | Enforced by the conformance check |
 | D1 | Ordinary wording, word order, sentence splitting within the rules | Translator | None |
 | D2 | A recurring or capitalised term missing from the glossary; a sense that needed the SRD to settle; a new false friend | Translator proposes, validator agrees, orchestrator records | Glossary or false-friends register, in the same stage, for both languages |
-| D3 | Names; changing an established translation; an SRD ambiguity that affects rules; a translator–validator disagreement that survives one arbitration round | Project owner | A decision list presented once per batch; resolved before the stage closes |
+| D3 | Disputed names; changing an established translation; an SRD ambiguity that affects rules; a translator–validator disagreement that survives one arbitration round | Project owner | A decision list presented once per batch; resolved before the stage closes |
 
 D3 items never block the rest of a batch or the next batch: work proceeds with the recommended rendering marked provisional.
 
@@ -75,22 +75,22 @@ Each group states a recommendation and can be accepted whole ("acepto el grupo")
                               │
         ┌─────────────────────┼──────────────────────┐
         ▼                     ▼                      ▼
-   Scouts (fast)         Translators            Validators
-   read-only search      1st Spanish            1st Spanish
-   ─ glossary hits       2nd Portuguese,        2nd Portuguese,
-   ─ repo precedent      with validated         against English and
-   ─ SRD passage         Spanish as reference   validated Spanish
+   Pack + sense scout    Translators            Validators
+   script, then a fast   1st Spanish            1st Spanish
+   read-only scout       2nd Portuguese,        2nd Portuguese,
+   ─ glossary rows       with validated         against English and
+   ─ phrase memory       Spanish as reference   validated Spanish
    ─ sense notes         → translation +        NOT the translator's
         │                decisions + doubts     notes → findings
         └──── context pack ───┘                      │
                               └──── deterministic checks (scripts) ────┘
 ```
 
-Order inside a batch: scouts → Spanish translation → Spanish validation and fixes → Portuguese translation → Portuguese validation and fixes → checks → decisions document. Spanish is where meaning is settled; Portuguese inherits it.
+Order inside a batch: pack script and sense scout → Spanish translation → Spanish validation and fixes → Portuguese translation → Portuguese validation and fixes → checks → decisions document. Spanish is where meaning is settled; Portuguese inherits it.
 
-- **Scout** (fast, cheap model; read-only). For a batch it returns a context pack: glossary terms present, earlier translations of the same terms in `resources/` and UI copy, the SRD passage each card comes from, a one-line note of what each feature does, and every polysemous word with the sense it has here. Several scouts run in parallel (glossary and precedent; SRD and sense).
-- **Spanish translator** (most capable model). Receives the rules, the glossary, the context pack, and the English batch. Returns the translated document, its D2 proposals, and its flagged doubts.
-- **Portuguese translator** (most capable model). Runs after the Spanish text of the batch is validated. Receives the same inputs plus the validated Spanish as reference for sense, naming, and tone. It translates from the English source, not from the Spanish, so Spanish phrasing does not leak into Portuguese; where the Spanish settled an ambiguous sense or a name, Portuguese follows that decision.
+- **Pack script and sense scout** (adjusted in the pilot retrospective). `pnpm cards:i18n:pack` writes one context pack per batch: the glossary rows the batch uses, the sentences already translated in other cards, the names already published in other resources, and the English source. One fast, read-only scout adds the SRD passage each card comes from, a one-line note of what each feature does, and every polysemous word with the sense it has here. Agents read the pack instead of the whole glossary.
+- **Spanish translator** (most capable model). Receives the rules and the context pack, which holds the English batch and the glossary rows it uses. Returns the translated document, its D2 proposals, and its flagged doubts.
+- **Portuguese translator** (balanced model since the retrospective; raised back if its validation reports a blocker or more than one major). Runs after the Spanish text of the batch is validated. Receives the same inputs plus the validated Spanish as reference for sense, naming, and tone. It translates from the English source, not from the Spanish, so Spanish phrasing does not leak into Portuguese; where the Spanish settled an ambiguous sense or a name, Portuguese follows that decision.
 - **Validator** (most capable model; fresh context; one per language). Receives the English source, the translation, the rules, and the context pack, but not the translator's reasoning. The Portuguese validator also receives the validated Spanish and reports any place where Portuguese and Spanish disagree in meaning. It checks sense in context, mechanical fidelity, glossary use, register, and tone, and it back-translates each feature's mechanics to compare them with the source. Findings are graded: *blocker* (wrong meaning or changed rule), *major* (wrong term, wrong register), *minor* (style).
 - **Deterministic checks** (scripts from Stage 0): ID parity, numbers and dice parity, placeholders, glossary conformance, false-friends register, coverage.
 - **Orchestrator** (main session). Applies fixes for clear findings, runs one arbitration round on disagreements by sending the specific item back to translator and validator with each other's argument, records D2 decisions, and collects D3 for the owner. It writes the files; subagents do not edit the repository.
@@ -106,10 +106,10 @@ The manifest is [stages.md](stages.md). This change delivers stage M (rules, lev
 Each child change:
 - is named as in the manifest and states its stage number and this change as its parent;
 - carries only the delta spec listed for its stage;
-- uses the task template in the `card-translation-program` spec (scout → Spanish translate and validate → Portuguese translate and validate → checks → decisions document → apply answers → completion flag → browser spot check);
+- uses the task template in the `card-translation-program` spec (pack → Spanish translate and validate → Portuguese translate and validate → checks → decisions document → apply answers → completion flag → browser spot check);
 - is created only when the previous content stage is archived.
 
-Stage 2 (Transformations, ~700 words) is the pilot. Its retrospective may adjust batch size, model tiers, and the rules before Stage 3 starts; adjustments are edits to this change.
+Stage 2 (Transformations, ~700 words) was the pilot. Its retrospective (2026-12-13) changed the pipeline: questions to the owner only for what is disputed, a script-built context pack with a phrase memory, a required-renderings check, evidence before severity in validation, a conventions pass before each stage, a lower tier for the Portuguese translator, and a learning loop that applies each lesson when it is identified (`references/lessons.md`). Later stages keep adjusting the pipeline the same way.
 
 ### 5. Loading replicates the existing pattern
 
@@ -155,7 +155,7 @@ The full chain was run once on three cards (Galapa, Bolt Beacon, Smite) without 
 
 - [Agents agree with each other and still miss the sense] → The validator works without the translator's reasoning, back-translates mechanics, and the false-friends register grows with every catch; the pilot is read in full by the owner in Spanish.
 - [Term drift across stages] → One content stage at a time, D2 recorded before the next batch, conformance check on every batch.
-- [Cost of several agents per batch] → Scouts are cheap; batches are small; model tiers are tuned after the pilot.
+- [Cost of several agents per batch] → A script builds the context pack so agents read one file; batches are small; model tiers were tuned after the pilot and are revisited by the learning loop.
 - [English source changes after translation] → Stale-source hashes from Stage 0 flag the affected features.
 - [A long-lived open change] → Its own spec is synced after stage M; the rest of its life is ticking stage checkboxes.
 - [Too many D3 questions] → They are grouped by kind in one decisions document per batch, each group with a recommendation that can be accepted whole.
