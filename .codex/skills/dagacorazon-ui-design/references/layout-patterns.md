@@ -40,7 +40,7 @@ root:   flex flex-col bg-abyss text-bone
   (`lib/use-contained-scroll.ts`) on its overlay element: a drag or a wheel
   scrolls what can scroll inside it and otherwise does nothing, so the page
   behind never moves. `FloatingDialog` has it, so every floating module does;
-  an overlay written apart (info popover, the Mesa's sessions dialog and tools
+  an overlay written apart (info popover and the Mesa's tools
   sheet) calls the same hook. Never lock the page with `overflow: hidden` on
   `body` for this. A pinch is left alone.
 - Dragging an item between places uses `usePointerDrag`

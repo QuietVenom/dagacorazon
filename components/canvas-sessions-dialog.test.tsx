@@ -70,7 +70,8 @@ describe("CanvasSessionsDialog", () => {
     const rendered = renderDialog({ onClose });
 
     const close = screen.getByRole("button", { name: "Close" });
-    expect(document.activeElement).toBe(close);
+    // The shared dialog takes focus itself, like every other window.
+    expect(document.activeElement).toBe(screen.getByRole("dialog").querySelector("[tabindex='-1']"));
     // The page is never locked: the dialog keeps its own gestures instead.
     expect(document.body.style.overflow).toBe("");
 
@@ -169,9 +170,10 @@ describe("CanvasSessionsDialog", () => {
   it("imports a session file and resets transfer feedback", async () => {
     const user = userEvent.setup();
     const rendered = renderDialog();
-    const input = rendered.container.querySelector(
-      'input[type="file"]',
-    ) as HTMLInputElement;
+    // The shared dialog renders in document.body, outside the test container.
+    const input = screen
+      .getByRole("dialog")
+      .querySelector('input[type="file"]') as HTMLInputElement;
     const source = '{"type":"dagacorazon-canvas-session"}';
     await user.upload(
       input,
