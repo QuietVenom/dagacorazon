@@ -140,6 +140,7 @@ export const copy = {
   companionAttack: { en: "Attack", es: "Ataque", pt: "Ataque" },
   experiences: { en: "Experiences", es: "Experiencias", pt: "Experiências" },
   noForm: { en: "No form", es: "Sin forma", pt: "Sem forma" },
+  companionRules: { en: "Companion rules", es: "Reglas del compañero", pt: "Regras do companheiro" },
   rangerCompanion: { en: "Ranger Companion", es: "Compañero del Explorador", pt: "Companheiro do Patrulheiro" },
   companionConfigure: { en: "Create your companion in the Builder", es: "Crea a tu compañero en el Creador", pt: "Crie seu companheiro no Criador" },
   companionIncomplete: { en: "Companion profile incomplete", es: "Perfil del compañero incompleto", pt: "Perfil do companheiro incompleto" },

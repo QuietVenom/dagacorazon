@@ -100,7 +100,27 @@ function poolFromRequest(request: CardRollRequest): DicePool {
   return pool;
 }
 
-function draftFromRequest(request: CardRollRequest): DiceDraft {
+/** The request cast from one of its Spellcast sources: its trait and value. */
+function withSpellcastSource(
+  request: CardRollRequest,
+  selected: NonNullable<CardRollRequest["selectedSpellcastSource"]>,
+): CardRollRequest {
+  const baseModifier = request.modifier - (request.selectedSpellcastSource?.value ?? 0);
+  return {
+    ...request,
+    trait: selected.trait,
+    modifier: clampRollModifier(baseModifier + selected.value),
+    selectedSpellcastSource: { ...selected },
+  };
+}
+
+function draftFromRequest(incoming: CardRollRequest): DiceDraft {
+  // Several sources and none chosen: the selector opens on the one with the
+  // unique highest trait. A tie has no recommendation and stays unchosen.
+  const recommended = incoming.selectedSpellcastSource
+    ? undefined
+    : incoming.spellcastSources?.find((source) => source.recommended);
+  const request = recommended ? withSpellcastSource(incoming, recommended) : incoming;
   const modifier = clampRollModifier(request.modifier);
   return {
     pool: poolFromRequest(request),
@@ -310,14 +330,7 @@ export function useDiceRollerController(): DiceRollerController {
         (source) => source.instanceId === instanceId,
       );
       if (!selected) return current;
-      const baseModifier =
-        request.modifier - (request.selectedSpellcastSource?.value ?? 0);
-      const nextRequest: CardRollRequest = {
-        ...request,
-        trait: selected.trait,
-        modifier: clampRollModifier(baseModifier + selected.value),
-        selectedSpellcastSource: { ...selected },
-      };
+      const nextRequest = withSpellcastSource(request, selected);
       return {
         ...current,
         modifier: nextRequest.modifier,

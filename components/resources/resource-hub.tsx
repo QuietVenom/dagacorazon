@@ -295,7 +295,7 @@ export function ResourceHub() {
           onCancel={controller.cancelImport}
         />
       ) : null}
-      <h2 className="mt-8 mb-3 font-display text-[11px] font-semibold tracking-[0.2em] text-haze uppercase">{t(copy.export, language)}</h2>
+      <h2 className="mt-8 mb-3 font-display text-[11px] font-semibold tracking-[0.2em] text-mist uppercase">{t(copy.export, language)}</h2>
       <SavedResourceLibrary groups={groups} typeTitle={typeTitle} onExport={exportBrew} onDelete={remove} />
       <CharacterExportSection
         records={getLobbyCharacters(characters.records)}

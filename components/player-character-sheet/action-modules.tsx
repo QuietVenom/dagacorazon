@@ -1,3 +1,4 @@
+import { InfoButton } from "@/components/ui/info-button";
 import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import { t, type Language } from "@/lib/i18n-core";
@@ -155,17 +156,14 @@ export function TraitsModule({
         // Each trait is a roll button, so the breakdown has a control of its
         // own on the frame. It stays opaque (it sits on the frame's line) and
         // glows when pointed at.
-        <button
-          type="button"
+        <InfoButton
+          solid
           data-breakdown-open="traits"
           aria-haspopup="dialog"
-          aria-label={t(copy.traitsBreakdown, language)}
-          title={t(copy.traitsBreakdown, language)}
+          label={t(copy.traitsBreakdown, language)}
           onClick={() => openBreakdown("traits")}
-          className={`absolute -top-2.5 right-3 z-10 grid size-[22px] place-items-center rounded-full border border-gold-dim bg-card font-display text-[12px] font-bold leading-none text-gold transition-shadow hover:border-gold-bright hover:text-gold-bright hover:shadow-[0_0_10px_var(--color-gold)] focus-visible:shadow-[0_0_10px_var(--color-gold)] pointer-coarse:after:absolute pointer-coarse:after:-inset-[11px] pointer-coarse:after:content-[''] ${breakdownOpenClass}`}
-        >
-          <span aria-hidden="true">i</span>
-        </button>
+          className={`absolute -top-4 right-2 z-10 pointer-coarse:-top-[22px] pointer-coarse:right-0.5 ${breakdownOpenClass}`}
+        />
       ) : null}
       <ul className="grid grid-cols-2 gap-2 min-[560px]:grid-cols-3 min-[1181px]:grid-cols-6">
         {traitKeys.map((key) => {

@@ -28,7 +28,9 @@ import {
 import {
   BEASTBOUND_FOUNDATION_DEFINITION_ID,
   BEASTBOUND_MASTERY_DEFINITION_ID,
+  LOYAL_FRIEND_USE,
 } from "@/lib/ranger-companion";
+import { cardUseSpent } from "@/lib/card-runtime";
 import {
   deriveActiveCardDamageImmunities,
   deriveActiveCardDamageProficiencyModifiers,
@@ -543,6 +545,17 @@ export function CharacterCardsWorkspace({
                 card.definitionId === BEASTBOUND_MASTERY_DEFINITION_ID &&
                 isCardInstanceActive(card),
             )}
+            loyalFriendUse={(() => {
+              const instance = cards.find(
+                (card) => card.definitionId === LOYAL_FRIEND_USE.definitionId && isCardInstanceActive(card),
+              );
+              if (!instance) return undefined;
+              return {
+                used: cardUseSpent(cards, LOYAL_FRIEND_USE) ? 1 : 0,
+                onChange: (operation, value) =>
+                  commands.changeState(instance.id, LOYAL_FRIEND_USE.featureId, LOYAL_FRIEND_USE.stateId, operation, value),
+              };
+            })()}
             onChange={rangerCompanion.change}
             onAction={rangerCompanion.execute}
             onOpenRest={rangerCompanion.openRest}

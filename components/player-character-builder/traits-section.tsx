@@ -97,7 +97,7 @@ function CurrentTraitsSummary({
               {formatModifier(value)}
             </dd>
             {value === null ? (
-              <span className="mt-1 block text-xs text-haze">
+              <span className="mt-1 block text-xs text-mist">
                 {t(builderCopy.traitPending, language)}
               </span>
             ) : null}

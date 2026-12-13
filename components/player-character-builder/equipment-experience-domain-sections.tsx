@@ -107,10 +107,10 @@ function EquipmentDetails({ item, record, language, selected, proficiency, armor
   return <div className={`mt-3 rounded-lg border bg-ink p-4 ${selected ? "border-emerald/50" : "border-edge"}`}>
     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <h4 className="font-display text-base font-bold text-gold">{item.name}</h4>
-      <span className="text-xs text-haze">{t(item.category === "Physical Weapon" ? builderCopy.physicalWeapon : item.category === "Magic Weapon" ? builderCopy.magicWeapon : item.category === "Secondary Weapon" ? builderCopy.secondaryWeapon : item.category === "Wheelchair" ? builderCopy.wheelchair : builderCopy.armor, language)}</span>
+      <span className="text-xs text-mist">{t(item.category === "Physical Weapon" ? builderCopy.physicalWeapon : item.category === "Magic Weapon" ? builderCopy.magicWeapon : item.category === "Secondary Weapon" ? builderCopy.secondaryWeapon : item.category === "Wheelchair" ? builderCopy.wheelchair : builderCopy.armor, language)}</span>
     </div>
     <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
-      {facts.map(([label, value]) => value != null ? <div key={label}><dt className="text-haze">{label}</dt><dd className="text-bone">{value}</dd></div> : null)}
+      {facts.map(([label, value]) => value != null ? <div key={label}><dt className="text-mist">{label}</dt><dd className="text-bone">{value}</dd></div> : null)}
     </dl>
     {item.description ? <p className="mt-3 text-sm leading-relaxed text-mist">{item.description}</p> : null}
     {item.features.map((feature) => <div key={feature} className="mt-2 text-sm leading-relaxed text-mist"><ReactMarkdown>{feature}</ReactMarkdown></div>)}
@@ -320,7 +320,7 @@ export function ExperiencesSection({
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-sm text-haze">
+        <p className="mt-3 text-sm text-mist">
           {t(builderCopy.experienceExamplesMore, language)}
         </p>
       </section>
@@ -432,7 +432,7 @@ export function DomainsSection({
                   <p className="mt-1 font-display text-base font-bold text-gold">
                     {card.content.name}
                   </p>
-                  <p className="text-xs text-haze">{domainCardMeta(card, language)}</p>
+                  <p className="text-xs text-mist">{domainCardMeta(card, language)}</p>
                   {invalid ? (
                     <p role="alert" className="mt-2 text-sm text-bone">
                       {t(builderCopy.invalidDomainChoice, language)}
@@ -533,7 +533,7 @@ export function DomainsSection({
                         <span className="block font-semibold text-bone">
                           {card.content.name}
                         </span>
-                        <span className="block text-xs text-haze">
+                        <span className="block text-xs text-mist">
                           {domainCardMeta(card, language)}
                         </span>
                       </span>

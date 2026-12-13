@@ -515,8 +515,10 @@ override("subclass.guardian.vengeance.mastery", "nemesis", {
 override("subclass.ranger.beastbound.mastery", "advanced-training", {
   mechanicalCoverage: "structured", states: [], mechanics: [], actions: [],
 });
+// The use is this card's mark. Who takes the damage is chosen in the
+// Companion module, which marks the Hit Point or the Companion's Stress.
 override("subclass.ranger.beastbound.mastery", "loyal-friend", {
-  mechanicalCoverage: "partial", states: [], mechanics: [], actions: [],
+  mechanicalCoverage: "partial", states: [usage("use", "Loyal Friend", "longRest")], mechanics: [], actions: [],
 });
 override("subclass.ranger.wayfinder.mastery", "apex-predator", {
   mechanicalCoverage: "partial", states: [],

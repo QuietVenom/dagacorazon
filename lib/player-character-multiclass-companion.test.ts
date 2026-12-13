@@ -244,7 +244,7 @@ describe("Companion progress that no longer fits", () => {
     const { record, migrated } = migratePlayerCharacterRecord(legacy);
 
     expect(migrated).toBe(true);
-    expect(record.schemaVersion).toBe(19);
+    expect(record.schemaVersion).toBe(20);
     expect(record.companion?.training).toEqual(TRAINING.slice(0, 1));
     expect(record.companion?.experiences).toHaveLength(2);
     expect(record.dormantProgression.companionTraining).toEqual(

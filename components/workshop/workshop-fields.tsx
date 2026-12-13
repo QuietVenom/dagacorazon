@@ -24,7 +24,7 @@ const damageCopy = {
 } satisfies Record<string, LocalizedText>;
 
 export const fieldClasses =
-  "w-full rounded-lg border border-edge bg-field px-3.5 py-2.5 font-body text-[15px] text-bone placeholder:italic placeholder:text-haze focus:border-gold-dim focus:shadow-[0_0_0_3px_rgba(212,168,67,0.1)] focus:outline-none transition-[border-color,box-shadow]";
+  "w-full rounded-lg border border-edge bg-field px-3.5 py-2.5 font-body text-[15px] text-bone placeholder:italic placeholder:text-mist focus:border-gold-dim focus:shadow-[0_0_0_3px_rgba(212,168,67,0.1)] focus:outline-none transition-[border-color,box-shadow]";
 
 export const facetClasses =
   "cursor-pointer rounded-lg border border-edge bg-field px-3 py-1.5 font-body text-[13px] text-bone focus:border-gold-dim focus:outline-none";

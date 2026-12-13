@@ -75,7 +75,7 @@ export function SiteNav() {
                   className={`px-1.5 py-1.5 uppercase transition-colors first:rounded-l-md last:rounded-r-md sm:px-2.5 ${
                   language === i
                     ? "bg-gold-dim/30 text-gold-bright"
-                    : "text-haze hover:text-mist active:text-bone"
+                    : "text-mist hover:text-bone active:text-bone"
                 }`}
               >
                 {i}

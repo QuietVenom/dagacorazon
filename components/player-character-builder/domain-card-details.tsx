@@ -37,10 +37,10 @@ export function DomainCardDetails({
         <h4 className="font-display text-base font-bold text-gold">
           {card.content.name}
         </h4>
-        <span className="text-xs text-haze">{domainCardMeta(card, language)}</span>
+        <span className="text-xs text-mist">{domainCardMeta(card, language)}</span>
       </div>
       {locale !== card.contentLanguage ? (
-        <p className="mt-2 text-xs text-haze italic">
+        <p className="mt-2 text-xs text-mist italic">
           {t(builderCopy.englishCardFallback, language)}
         </p>
       ) : null}

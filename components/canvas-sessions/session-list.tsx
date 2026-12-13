@@ -76,7 +76,7 @@ export function SessionList({
 
   if (sessions.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-edge p-5 text-center text-sm text-haze">
+      <p className="rounded-xl border border-dashed border-edge p-5 text-center text-sm text-mist">
         {t(texts.empty, language)}
       </p>
     );
@@ -109,7 +109,7 @@ export function SessionList({
               <span className="block truncate font-display text-sm font-semibold text-bone">
                 {session.name}
               </span>
-              <span className="mt-1 block text-xs text-haze">
+              <span className="mt-1 block text-xs text-mist">
                 {t(texts.updated, language)}{" "}
                 {dateFormatter.format(new Date(session.updatedAt))}
               </span>
@@ -131,7 +131,7 @@ export function SessionList({
             }}
             aria-label={`${t(texts.editSession, language)}: ${session.name}`}
             title={t(texts.editSession, language)}
-            className="flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-lg text-haze transition-colors hover:bg-gold/10 hover:text-gold focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-30"
+            className="flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-lg text-mist transition-colors hover:bg-gold/10 hover:text-gold focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-30"
           >
             <EditIcon size={16} />
           </button>
@@ -149,7 +149,7 @@ export function SessionList({
                 ? t(texts.keepOneSession, language)
                 : t(texts.deleteSession, language)
             }
-            className="flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-lg text-haze transition-colors hover:bg-blood/15 hover:text-blood-bright focus-visible:outline-2 focus-visible:outline-blood-bright disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-lg text-mist transition-colors hover:bg-blood/15 hover:text-blood-bright focus-visible:outline-2 focus-visible:outline-blood-bright disabled:cursor-not-allowed disabled:opacity-30"
           >
             <TrashIcon size={16} />
           </button>

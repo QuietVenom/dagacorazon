@@ -750,7 +750,7 @@ function AdvancementEditor({
                   ))}
                 </div>
                 {reasons.map((reason) => (
-                  <p key={reason} className="mt-2 text-sm text-haze">
+                  <p key={reason} className="mt-2 text-sm text-mist">
                     {choices.length > 1
                       ? `${choices
                           .filter(
@@ -767,7 +767,7 @@ function AdvancementEditor({
             );
           })}
           {level < 5 ? (
-            <p className="text-sm text-haze">
+            <p className="text-sm text-mist">
               {t(advancementCopy.multiclass.name, language)}:{" "}
               {t(unavailableCopy.level, language)}
             </p>

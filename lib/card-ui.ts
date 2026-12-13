@@ -287,6 +287,11 @@ const companionMessages: Partial<Record<RangerCompanionErrorCode, LocalizedText>
     es: "Ese uso ya está gastado.",
     pt: "Esse uso já foi gasto.",
   },
+  "companion-no-spellcast-trait": {
+    en: "This character has no Spellcast trait, so the Sheet cannot prepare this roll. Roll it by hand with the trait your GM allows.",
+    es: "Este personaje no tiene Atributo de Conjuro, así que la Hoja no puede preparar esta tirada. Tírala a mano con el atributo que permita tu MJ.",
+    pt: "Este personagem não tem Traço de Conjuração, então a Ficha não pode preparar este teste. Faça-o à mão com o traço que o MJ permitir.",
+  },
   "companion-bonded-unavailable": {
     en: "The companion has no unmarked Stress.",
     es: "El compañero no tiene Estrés sin marcar.",
@@ -321,16 +326,6 @@ export const rangerCompanionGuidance: Record<
   keyof typeof RANGER_COMPANION_GUIDANCE,
   LocalizedText
 > = {
-  command: {
-    en: RANGER_COMPANION_GUIDANCE.command,
-    es: "Un éxito con Esperanza no aplica la ventaja siguiente de forma automática; confírmala con el jugador y el MJ.",
-    pt: "Um sucesso com Esperança não aplica a vantagem seguinte automaticamente; confirme com o jogador e o MJ.",
-  },
-  damage: {
-    en: RANGER_COMPANION_GUIDANCE.damage,
-    es: "Comunica el resultado de daño al MJ; esta hoja no controla a un adversario ni aplica daño.",
-    pt: "Informe o resultado de dano ao MJ; esta ficha não controla um adversário nem aplica dano.",
-  },
   bonded: {
     en: RANGER_COMPANION_GUIDANCE.bonded,
     es: "Aplica a mano el Estrés del compañero y cualquier recuperación lograda, con los controles corregibles de la hoja.",

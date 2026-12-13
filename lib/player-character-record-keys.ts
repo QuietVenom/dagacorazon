@@ -192,7 +192,6 @@ export const COMPANION_KEYS = [
   "markedStress",
   "available",
   "creatureComfortUsed",
-  "loyalFriendUsed",
 ] as const;
 
 /**

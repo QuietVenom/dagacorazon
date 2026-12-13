@@ -228,7 +228,7 @@ export function BuilderSectionHeading({
 }
 
 export const fieldClass =
-  "min-h-11 w-full rounded-lg border border-edge bg-field px-3 py-2 text-bone placeholder:text-haze focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+  "min-h-11 w-full rounded-lg border border-edge bg-field px-3 py-2 text-bone placeholder:text-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
 export function BuilderSelect({
   className = "",

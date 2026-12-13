@@ -171,7 +171,7 @@ export default async function AboutPage() {
 
         {/* Powered by Kiizama */}
         <div className="flex flex-col items-center gap-3 pt-2">
-          <span className="font-display text-xs font-semibold tracking-[0.15em] uppercase text-haze">
+          <span className="font-display text-xs font-semibold tracking-[0.15em] uppercase text-mist">
             {t(texts.poweredBy, language)}
           </span>
           <Image

@@ -229,7 +229,7 @@ export function BrewCreator({ schema }: { schema: CreatorSchema }) {
                 className={`rounded-lg border px-3.5 py-1.5 font-display text-[12px] font-semibold tracking-wide uppercase transition-colors ${
                   activeTab === tab.id
                     ? "border-gold-dim/60 bg-gold/12 text-gold"
-                    : "border-transparent text-haze hover:text-bone"
+                    : "border-transparent text-mist hover:text-bone"
                 }`}
               >
                 {t(tab.label, language)}

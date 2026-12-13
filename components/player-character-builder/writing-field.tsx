@@ -77,7 +77,7 @@ export function WritingField({
         <span
           id={`${id}-status`}
           aria-live="polite"
-          className={dirty ? "text-gold" : "text-haze"}
+          className={dirty ? "text-gold" : "text-mist"}
         >
           {t(
             dirty

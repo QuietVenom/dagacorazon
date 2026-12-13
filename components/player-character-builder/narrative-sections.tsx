@@ -98,7 +98,7 @@ function PromptCard({
                 )
               }
             />
-            <p className="text-sm leading-relaxed text-haze">
+            <p className="text-sm leading-relaxed text-mist">
               {t(builderCopy.promptSuggested, language)} {question}
             </p>
           </div>

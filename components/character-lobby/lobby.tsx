@@ -47,7 +47,7 @@ const SORT_COPY = {
 } satisfies Record<LobbySort, unknown>;
 
 const controlClass =
-  "mt-1 min-h-11 w-full rounded-lg border border-edge bg-ink px-3 text-sm text-bone placeholder:text-haze focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright";
+  "mt-1 min-h-11 w-full rounded-lg border border-edge bg-ink px-3 text-sm text-bone placeholder:text-mist focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright";
 
 export function CharacterLobby({
   language,
@@ -165,7 +165,7 @@ export function CharacterLobby({
               </p>
             </div>
             {mounted && !repository.error ? (
-              <span className="rounded-full border border-edge bg-white/3 px-3 py-1 font-mono text-xs text-haze">
+              <span className="rounded-full border border-edge bg-white/3 px-3 py-1 font-mono text-xs text-mist">
                 {total}
               </span>
             ) : null}
@@ -182,7 +182,7 @@ export function CharacterLobby({
               <p className="mt-3 max-w-3xl leading-relaxed text-mist">
                 {t(copy.recoveryDescription, language)}
               </p>
-              <code className="mt-4 block wrap-break-word rounded-lg border border-edge bg-ink p-3 text-xs text-haze">
+              <code className="mt-4 block wrap-break-word rounded-lg border border-edge bg-ink p-3 text-xs text-mist">
                 {repository.error.message}
               </code>
             </div>
@@ -385,8 +385,8 @@ export function CharacterLobby({
             </p>
           </div>
           <div className="mt-6 flex min-h-40 flex-col items-center justify-center rounded-card border border-dashed border-edge bg-[radial-gradient(circle_at_50%_0%,rgba(103,83,164,0.12),transparent_65%)] px-6 py-9 text-center">
-            <CommunityIcon size={28} className="text-haze" />
-            <span className="mt-4 rounded-full border border-edge bg-white/3 px-3 py-1 font-display text-[10px] font-semibold tracking-wider text-haze uppercase">
+            <CommunityIcon size={28} className="text-mist" />
+            <span className="mt-4 rounded-full border border-edge bg-white/3 px-3 py-1 font-display text-[10px] font-semibold tracking-wider text-mist uppercase">
               {t(copy.comingSoon, language)}
             </span>
           </div>

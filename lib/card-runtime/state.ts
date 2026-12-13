@@ -307,3 +307,14 @@ export function mutateCardState(input: {
       : card,
   );
 }
+
+/** Whether a declared limited use of a card the character holds is spent. */
+export function cardUseSpent(
+  cards: readonly CharacterCardInstance[],
+  use: { definitionId: string; featureId: string; stateId: string },
+): boolean {
+  const state = cards.find((card) => card.definitionId === use.definitionId)?.states[
+    cardStateKey(use.featureId, use.stateId)
+  ];
+  return state?.kind === "usage" && state.used > 0;
+}

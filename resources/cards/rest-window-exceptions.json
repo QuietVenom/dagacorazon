@@ -9,7 +9,6 @@
   },
   "undeclaredWindows": [
     { "feature": "subclass.bard.troubadour.mastery#virtuoso", "window": "longRest", "reason": "referenced-feature", "note": "Adds a use to the three Gifted Performer songs, each a per-Long-Rest use on the Foundation." },
-    { "feature": "subclass.ranger.beastbound.mastery#loyal-friend", "window": "longRest", "reason": "companion-record", "note": "loyalFriendUsed is reset by completeRangerCompanionLongRest." },
     { "feature": "subclass.rogue.syndicate.mastery#reliable-backup", "window": "session", "reason": "referenced-feature", "note": "Raises Contacts Everywhere, a per-session use on the Specialization." },
     { "feature": "subclass.seraph.divine-wielder.specialization#devout", "window": "longRest", "reason": "referenced-feature", "note": "Adds a use to Sparing Touch, a per-Long-Rest use on the Foundation." },
     { "feature": "subclass.warrior.call-of-the-brave.mastery#camaraderie", "window": "session", "reason": "reminder-only", "note": "Tag Team Rolls per session are a core rule the Sheet does not track." },

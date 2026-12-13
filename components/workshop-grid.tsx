@@ -54,7 +54,7 @@ export function WorkshopGrid({ language }: { language: Language }) {
               <span className="mb-3 inline-flex rounded-lg bg-gold/10 p-2.5 text-gold">
                 <Icon size={20} />
               </span>
-              <span className="font-mono text-xs text-haze">
+              <span className="font-mono text-xs text-mist">
                 {n > 0
                   ? `${n} ${t(n === 1 ? texts.item : texts.items, language)}`
                   : t(ui.noItems, language)}
@@ -78,7 +78,7 @@ export function WorkshopGrid({ language }: { language: Language }) {
           <span className="mb-3 inline-flex rounded-lg bg-gold/10 p-2.5 text-gold">
             <FaArrowRightArrowLeft size={18} />
           </span>
-          <span className="font-mono text-xs text-haze">
+          <span className="font-mono text-xs text-mist">
             {t(texts.resourcesTag, language)}
           </span>
         </div>

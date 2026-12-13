@@ -24,7 +24,7 @@ export function CharacterDamageDetails({
         {t(copy.damagedBody, language)}
       </p>
       <p className="mt-2 text-sm text-bone">{describeCharacterDamage(error, language)}</p>
-      <p className="mt-2 text-xs text-haze">
+      <p className="mt-2 text-xs text-mist">
         {t(copy.damagedWhere, language)}:{" "}
         <code className="wrap-break-word">{error.message}</code>
       </p>

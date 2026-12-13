@@ -263,7 +263,7 @@ describe("DiceRoller global client boundary", () => {
     window.removeEventListener(CARD_ROLL_RESULT_EVENT, published);
   });
 
-  it("requires a per-roll Foundation choice, recommends a unique highest source, and preserves provenance", async () => {
+  it("opens on the unique highest Foundation already chosen and preserves provenance", async () => {
     setReducedMotion(true);
     const user = userEvent.setup();
     renderRoller();
@@ -274,15 +274,10 @@ describe("DiceRoller global client boundary", () => {
 
     expect(await screen.findByText("Choose a Foundation for this roll")).not.toBeNull();
     expect(screen.getByText("Recommended")).not.toBeNull();
+    // The recommended source is chosen on open: the roll needs no extra press.
     expect(
-      (screen.getByRole("button", { name: "Roll" }) as HTMLButtonElement).disabled,
+      (screen.getByRole("radio", { name: /subclass\.seraph\.divine\.foundation/ }) as HTMLInputElement).checked,
     ).toBe(true);
-
-    await user.click(
-      screen.getByRole("radio", {
-        name: /subclass\.seraph\.divine\.foundation/,
-      }),
-    );
     expect(
       (screen.getByRole("button", { name: "Roll" }) as HTMLButtonElement).disabled,
     ).toBe(false);

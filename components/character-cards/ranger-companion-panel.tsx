@@ -17,6 +17,14 @@ import {
   VitalRow,
 } from "@/components/ui/primitives";
 import { getCard } from "@/lib/card-catalog";
+import type { CardStateOperation } from "@/lib/card-runtime";
+import { CardUseMarks } from "@/components/character-cards/state-control";
+import { findGuideSection } from "@/lib/card-guide-section";
+import { RANGER_COMPANION_SOURCE_REF } from "@/lib/ranger-companion";
+import { FloatingModule } from "@/components/ui/floating-module";
+import { InfoButton } from "@/components/ui/info-button";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   BEASTBOUND_MASTERY_DEFINITION_ID,
   RANGER_COMPANION_TRAINING,
@@ -30,6 +38,7 @@ export function RangerCompanionPanel({
   companion,
   character,
   hasMastery,
+  loyalFriendUse,
   onChange,
   onAction,
   onOpenRest,
@@ -40,6 +49,11 @@ export function RangerCompanionPanel({
   companion: ResolvedRangerCompanion | null;
   character: PlayerCharacterSheet;
   hasMastery: boolean;
+  /** Loyal Friend's use: the mark of its own card, shown here beside its controls. */
+  loyalFriendUse?: {
+    used: number;
+    onChange: (operation: CardStateOperation, value?: number | string | boolean | string[]) => void;
+  };
   /** Play marks only: Stress, availability, and per-rest uses. */
   onChange: (companion: RangerCompanionRecord) => void;
   onAction: (
@@ -51,6 +65,7 @@ export function RangerCompanionPanel({
 }) {
   // Phone layout: which of Experiences and Training is shown.
   const [view, setView] = useState<"experiences" | "training">("experiences");
+  const [rulesOpen, setRulesOpen] = useState(false);
   if (!companion) {
     return (
       <section id="ranger-companion" className="rounded-[14px] border border-edge bg-card p-3.5">
@@ -75,14 +90,13 @@ export function RangerCompanionPanel({
     markedStress: companion.markedStress,
     available: companion.available,
     creatureComfortUsed: companion.creatureComfortUsed,
-    loyalFriendUsed: companion.loyalFriendUsed,
   };
   /** The Sheet records play; build fields are edited only in the Builder. */
   const mark = (
     patch: Partial<
       Pick<
         RangerCompanionRecord,
-        "markedStress" | "available" | "creatureComfortUsed" | "loyalFriendUsed"
+        "markedStress" | "available" | "creatureComfortUsed"
       >
     >,
   ) => onChange({ ...mutableRecord, ...patch });
@@ -188,13 +202,18 @@ export function RangerCompanionPanel({
   };
   const loyalReason =
     unavailableReason ??
-    (companion.loyalFriendUsed
+    (loyalFriendUse?.used
       ? t(copy.companionUsedThisLongRest, language)
       : undefined);
 
   const masteryCard = hasMastery
     ? getCard(BEASTBOUND_MASTERY_DEFINITION_ID, resourceLanguage(language))
     : undefined;
+  // The whole SRD text of the Companion, found by its source heading.
+  const companionRules = findGuideSection(
+    resourceLanguage(language),
+    RANGER_COMPANION_SOURCE_REF.heading,
+  );
   const loyalFriendText = masteryCard?.content.features.find(
     (feature) => feature.name === "Loyal Friend",
   )?.rulesText;
@@ -229,9 +248,19 @@ export function RangerCompanionPanel({
               <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
                 {t(copy.tabCompanionLabel, language)}
               </span>
-              <p className="wrap-break-word font-display text-[22px] font-bold leading-[1.05] tracking-[0.04em] text-bone">
-                {companion.name || t(copy.rangerCompanion, language)}
-              </p>
+              <div className="flex items-center gap-2">
+                <p className="wrap-break-word font-display text-[22px] font-bold leading-[1.05] tracking-[0.04em] text-bone">
+                  {companion.name || t(copy.rangerCompanion, language)}
+                </p>
+                {companionRules ? (
+                  <InfoButton
+                    aria-haspopup="dialog"
+                    label={t(copy.companionRules, language)}
+                    active={rulesOpen}
+                    onClick={() => setRulesOpen(true)}
+                  />
+                ) : null}
+              </div>
               <p className="wrap-break-word text-[13px] text-ash">
                 {companion.type || "—"}
               </p>
@@ -537,6 +566,20 @@ export function RangerCompanionPanel({
               <SheetCard
                 key="loyal-friend"
                 name="Loyal Friend"
+                uses={
+                  loyalFriendUse ? (
+                    <CardUseMarks
+                      language={language}
+                      label="Loyal Friend"
+                      showLabel={false}
+                      refresh="longRest"
+                      used={loyalFriendUse.used}
+                      limit={1}
+                      readOnly={false}
+                      onChange={loyalFriendUse.onChange}
+                    />
+                  ) : undefined
+                }
                 eyebrow={masteryCard?.content.name ?? "Beastbound"}
                 footer={`${trainingCount}/${trainingCount}`}
                 controls={
@@ -561,13 +604,6 @@ export function RangerCompanionPanel({
                     >
                       {t(copy.companionLoyalCompanion, language)}
                     </CompanionAction>
-                    {companion.loyalFriendUsed ? (
-                      <CompanionAction
-                        onClick={() => mark({ loyalFriendUsed: false })}
-                      >
-                        {t(copy.restoreUse, language)}
-                      </CompanionAction>
-                    ) : null}
                   </>
                 }
               >
@@ -577,6 +613,19 @@ export function RangerCompanionPanel({
           </CardCarousel>
         </MiniFrame>
       </div>
+      {rulesOpen && companionRules ? (
+        <FloatingModule
+          eyebrow={t(copy.rangerCompanion, language)}
+          title={t(copy.companionRules, language)}
+          closeLabel={t(copy.moduleClose, language)}
+          onClose={() => setRulesOpen(false)}
+          size="xl"
+        >
+          <div className="info-prose">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{companionRules}</ReactMarkdown>
+          </div>
+        </FloatingModule>
+      ) : null}
     </section>
   );
 }

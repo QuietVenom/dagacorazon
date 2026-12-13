@@ -60,6 +60,6 @@ export function AddCatalogButton({
 
 export function EmptyCatalog({ children }: { children: ReactNode }) {
   return (
-    <p className="text-[13px] leading-snug text-haze italic">{children}</p>
+    <p className="text-[13px] leading-snug text-mist italic">{children}</p>
   );
 }

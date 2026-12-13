@@ -68,7 +68,7 @@ export function OfficialResourcePicker({
                 className={`min-h-8 px-2 py-1 uppercase ${
                   selectedLanguage === value
                     ? "bg-gold-dim/30 text-gold-bright"
-                    : "text-haze hover:text-mist"
+                    : "text-mist hover:text-bone"
                 }`}
               >
                 {languageLabels[value]}
@@ -93,7 +93,7 @@ export function OfficialResourcePicker({
               ))}
             </select>
           ))}
-          <span className="ml-auto font-mono text-[11px] text-haze">
+          <span className="ml-auto font-mono text-[11px] text-mist">
             {resources.length} {t(resources.length === 1 ? copy.result : copy.results, language)}
           </span>
         </div>

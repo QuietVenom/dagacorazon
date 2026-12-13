@@ -298,8 +298,7 @@ export type RestChange =
       field:
         | "markedStress"
         | "available"
-        | "creatureComfortUsed"
-        | "loyalFriendUsed";
+        | "creatureComfortUsed";
       before: number | boolean;
       after: number | boolean;
     };
@@ -314,7 +313,6 @@ const COMPANION_FIELDS = [
   "markedStress",
   "available",
   "creatureComfortUsed",
-  "loyalFriendUsed",
 ] as const;
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);

@@ -94,11 +94,11 @@ function BuildStatus({
   }
   if (summary.completed >= summary.total) {
     return (
-      <p className="mt-2 text-xs text-haze">{t(copy.buildComplete, language)}</p>
+      <p className="mt-2 text-xs text-mist">{t(copy.buildComplete, language)}</p>
     );
   }
   return (
-    <p className="mt-2 text-xs text-haze">
+    <p className="mt-2 text-xs text-mist">
       <span className="font-mono text-mist">
         {summary.completed}/{summary.total}
       </span>{" "}
@@ -162,7 +162,7 @@ export function CharacterCard({
         aria-label={`${t(favorite ? copy.removeFavorite : copy.addFavorite, language)}: ${name}`}
         onClick={onToggleFavorite}
         className={`absolute right-2 top-2 z-10 grid size-11 place-items-center rounded-full transition-colors hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold ${
-          favorite ? "text-gold-bright" : "text-haze hover:text-gold"
+          favorite ? "text-gold-bright" : "text-mist hover:text-gold"
         }`}
       >
         {favorite ? <MdStar size={22} /> : <MdStarBorder size={22} />}
@@ -234,7 +234,7 @@ export function CharacterCard({
           <TrashIcon size={14} /> {t(copy.delete, language)}
         </button>
         {cloneBlocked ? (
-          <p id={blockedId} className="basis-full text-xs leading-relaxed text-haze">
+          <p id={blockedId} className="basis-full text-xs leading-relaxed text-mist">
             {t(copy.cloneBlocked, language)}
           </p>
         ) : null}

@@ -16,7 +16,7 @@ export function RemoveElementButton({
       aria-label={label}
       onPointerDown={(event) => event.stopPropagation()}
       onClick={onRemove}
-      className="flex min-h-8 min-w-8 items-center justify-center rounded text-haze hover:text-blood-bright focus-visible:outline-2 focus-visible:outline-blood-bright"
+      className="flex min-h-8 min-w-8 items-center justify-center rounded text-mist hover:text-blood-bright focus-visible:outline-2 focus-visible:outline-blood-bright"
     >
       <TrashIcon size={size} />
     </button>

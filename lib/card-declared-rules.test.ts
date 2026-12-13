@@ -97,3 +97,13 @@ describe("a card feature that works as a weapon", () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe("card text", () => {
+  it("carries no link to a heading of the source document", () => {
+    const dir = path.join(process.cwd(), "resources/cards/content");
+    const offenders = readdirSync(dir, { recursive: true, encoding: "utf8" })
+      .filter((file) => file.endsWith(".json"))
+      .filter((file) => /\]\(#/.test(readFileSync(path.join(dir, file), "utf8")));
+    expect(offenders).toEqual([]);
+  });
+});

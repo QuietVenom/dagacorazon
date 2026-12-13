@@ -414,13 +414,13 @@ describe("the Ranger Companion in a rest", () => {
       rest({
         kind: "long",
         refresh: false,
-        companion: { ...out, loyalFriendUsed: true },
+        companion: { ...out, creatureComfortUsed: true },
       }),
     );
     expect(result.companion).toMatchObject({
       markedStress: 2,
       available: true,
-      loyalFriendUsed: true,
+      creatureComfortUsed: true,
     });
   });
 

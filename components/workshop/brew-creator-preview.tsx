@@ -35,7 +35,7 @@ export const BrewCreatorPreview = forwardRef<
   return (
     <aside className="space-y-5 lg:sticky lg:top-20 lg:self-start">
       <div>
-        <h2 className="mb-2 font-display text-[11px] font-semibold tracking-[0.2em] text-haze uppercase">{t(ui.preview, language)}</h2>
+        <h2 className="mb-2 font-display text-[11px] font-semibold tracking-[0.2em] text-mist uppercase">{t(ui.preview, language)}</h2>
         <div ref={ref} className="space-y-3">
           <Statblock
             brewType={brewType}

@@ -161,7 +161,7 @@ export function TraitsEditor({
               )
             }
             aria-label={t(ui.remove, language)}
-            className="mt-1 h-fit rounded p-1.5 text-haze transition-colors hover:bg-blood/15 hover:text-blood-bright"
+            className="mt-1 h-fit rounded p-1.5 text-mist transition-colors hover:bg-blood/15 hover:text-blood-bright"
           >
             <TrashIcon />
           </button>

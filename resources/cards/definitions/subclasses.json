@@ -1498,7 +1498,19 @@
         {
           "id": "loyal-friend",
           "mechanicalCoverage": "partial",
-          "states": [],
+          "states": [
+            {
+              "id": "use",
+              "kind": "usage",
+              "label": "Loyal Friend",
+              "limit": {
+                "kind": "constant",
+                "value": 1
+              },
+              "consume": "manual",
+              "refresh": "longRest"
+            }
+          ],
           "mechanics": [],
           "actions": []
         }

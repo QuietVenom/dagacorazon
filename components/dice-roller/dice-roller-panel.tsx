@@ -211,14 +211,14 @@ export function DiceRollerPanel({
 
           <div className="mt-2 flex min-h-7.5 flex-wrap items-center justify-center gap-1 rounded-md border border-edge bg-ink/50 px-2 py-1.5 font-mono text-[11px] text-bone">
             {totalDice === 0 ? (
-              <span className="text-center text-[10px] text-haze">
+              <span className="text-center text-[10px] text-mist">
                 {t(texts.emptyPool, language)}
               </span>
             ) : (
               <>
                 {activeDiceSides(draft.pool).map((sides, index) => (
                   <Fragment key={sides}>
-                    {index > 0 && <span className="text-haze">+</span>}
+                    {index > 0 && <span className="text-mist">+</span>}
                     <button
                       type="button"
                       onClick={() => controller.removeDie(sides)}
@@ -230,12 +230,12 @@ export function DiceRollerPanel({
                   </Fragment>
                 ))}
                 {draft.modifier > 0 && (
-                  <span className="text-haze">
+                  <span className="text-mist">
                     + <span className="text-bone">{draft.modifier}</span>
                   </span>
                 )}
                 {draft.modifier < 0 && (
-                  <span className="text-haze">
+                  <span className="text-mist">
                     −{" "}
                     <span className="text-bone">
                       {Math.abs(draft.modifier)}
@@ -249,7 +249,7 @@ export function DiceRollerPanel({
           <div className="mt-2 flex items-center justify-center gap-2">
             <label
               htmlFor="dice-modifier"
-              className="font-display text-[10px] font-semibold tracking-wider text-haze uppercase"
+              className="font-display text-[10px] font-semibold tracking-wider text-mist uppercase"
             >
               {t(texts.modifier, language)}
             </label>
@@ -313,7 +313,7 @@ export function DiceRollerPanel({
               type="button"
               onClick={controller.cancelCardRequest}
               disabled={isBusy}
-              className="mt-2 min-h-11 w-full text-[10px] font-semibold tracking-wider text-haze uppercase hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-40"
+              className="mt-2 min-h-11 w-full text-[10px] font-semibold tracking-wider text-mist uppercase hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-40"
             >
               {t(texts.cancelRoll, language)}
             </button>
@@ -323,7 +323,7 @@ export function DiceRollerPanel({
             <p
               id="dice-roll-status"
               className={`mt-2 text-center text-[10px] ${
-                fallbackNotice ? "text-gold" : "text-haze"
+                fallbackNotice ? "text-gold" : "text-mist"
               }`}
               role="status"
               aria-live="polite"
@@ -346,7 +346,7 @@ export function DiceRollerPanel({
                   <div className="font-display text-3xl font-bold text-gold-bright">
                     {result.total}
                   </div>
-                  <div className="text-xs text-haze">
+                  <div className="text-xs text-mist">
                     {t(texts.damage, language)} {result.expr} · [
                     {result.rolls.join(", ")}]
                     {result.modifier > 0 && ` + ${result.modifier}`}
@@ -359,7 +359,7 @@ export function DiceRollerPanel({
                   <div className="font-display text-3xl font-bold text-gold-bright">
                     {result.total}
                   </div>
-                  <div className="text-xs text-haze">
+                  <div className="text-xs text-mist">
                     {result.expr}
                     {result.rolls.length > 1 &&
                       ` · [${result.rolls.join(", ")}]`}
@@ -372,16 +372,16 @@ export function DiceRollerPanel({
                       <div className="font-display text-2xl font-bold text-hope">
                         {result.hope}
                       </div>
-                      <div className="text-[10px] tracking-wide text-haze uppercase">
+                      <div className="text-[10px] tracking-wide text-mist uppercase">
                         {t(ui.hope, language)}
                       </div>
                     </div>
-                    <span className="text-haze">·</span>
+                    <span className="text-mist">·</span>
                     <div>
                       <div className="font-display text-2xl font-bold text-fear">
                         {result.fear}
                       </div>
-                      <div className="text-[10px] tracking-wide text-haze uppercase">
+                      <div className="text-[10px] tracking-wide text-mist uppercase">
                         {t(ui.fear, language)}
                       </div>
                     </div>
@@ -402,7 +402,7 @@ export function DiceRollerPanel({
                         )}`}
                   </div>
                   {result.modifier !== 0 ? (
-                    <div className="text-xs text-haze">
+                    <div className="text-xs text-mist">
                       {result.hope} + {result.fear}
                       {result.modifier > 0
                         ? ` + ${result.modifier}`

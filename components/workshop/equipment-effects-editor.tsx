@@ -320,7 +320,7 @@ export function EquipmentEffectsEditor({
                     )
                   }
                   aria-label={t(ui.remove, language)}
-                  className="rounded p-2 text-haze transition-colors hover:bg-blood/15 hover:text-blood-bright"
+                  className="rounded p-2 text-mist transition-colors hover:bg-blood/15 hover:text-blood-bright"
                 >
                   <TrashIcon />
                 </button>

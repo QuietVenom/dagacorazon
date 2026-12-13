@@ -1,5 +1,6 @@
 "use client";
 
+import { InfoButton } from "@/components/ui/info-button";
 import { useEffect, useId, useRef, useState } from "react";
 import { t, type Language } from "@/lib/i18n-core";
 import type { PlayerCharacterSheet } from "@/lib/player-character";
@@ -96,26 +97,14 @@ export function IdentityInfo({
 
   return (
     <>
-      <button
+      <InfoButton
         ref={buttonRef}
-        type="button"
-        aria-label={t(copy.identityInfo, language)}
+        label={t(copy.identityInfo, language)}
+        active={open}
         aria-expanded={open}
         aria-controls={bubbleId}
         onClick={() => setOpen((value) => !value)}
-        className="group/info grid size-8 flex-none place-items-center rounded-full pointer-coarse:size-11 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright"
-      >
-        <span
-          aria-hidden="true"
-          className={`grid size-[22px] place-items-center rounded-full border font-serif text-[13px] font-bold italic leading-none ${
-            open
-              ? "border-gold bg-gold/15 text-gold-bright"
-              : "border-gold-dim text-gold group-hover/info:border-gold group-hover/info:text-gold-bright"
-          }`}
-        >
-          i
-        </span>
-      </button>
+      />
       {open ? (
         <div
           ref={bubbleRef}

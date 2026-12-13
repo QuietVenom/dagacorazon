@@ -45,7 +45,7 @@ Tints are made with opacity on the token, not new colors: `bg-gold/10`
 | `vellum` | `#c9c5d6` | Card body text |
 | `ash` | `#b9b5c6` | Quieter body text, unselected pills, state boxes |
 | `mist` | `#8a8698` | Secondary labels, footers, counts' denominators |
-| `haze` | `#5a5670` | Decorative or disabled only; not for text that must be read |
+| `haze` | `#5a5670` | Decorative marks and `disabled:` text only (2.5–2.8:1 on the dark surfaces). Never `text-haze` on text or an icon that is read or pressed: use `mist`. `lib/design-tokens.test.ts` fails on it |
 
 ### Statblock card (Taller, Mesa)
 

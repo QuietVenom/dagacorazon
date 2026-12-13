@@ -91,6 +91,7 @@ export {
   resolveCardRollDiceCount,
 } from "@/lib/card-runtime/passive-effects";
 export {
+  cardUseSpent,
   mutateCardState,
 } from "@/lib/card-runtime/state";
 export type {

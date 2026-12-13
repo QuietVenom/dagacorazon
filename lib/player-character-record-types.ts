@@ -19,7 +19,7 @@ import { createId } from "@/lib/id";
 import { advancementDefinition, characterCreationCatalog } from "@/lib/character-creation-catalog";
 import type { AdvancementSourceTier } from "@/lib/character-creation-catalog";
 
-export const PLAYER_CHARACTER_RECORD_VERSION = 19 as const;
+export const PLAYER_CHARACTER_RECORD_VERSION = 20 as const;
 export const PLAYER_CHARACTER_MIN_LEVEL = 1;
 export const PLAYER_CHARACTER_MAX_LEVEL = 10;
 

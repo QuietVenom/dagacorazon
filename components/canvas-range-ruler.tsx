@@ -197,7 +197,7 @@ export function CanvasRangeRuler({
               <h2 className="font-display text-[11px] font-bold tracking-[0.16em] text-gold uppercase">
                 {t(texts.title, language)}
               </h2>
-              <p className="text-[10px] text-haze max-sm:hidden">
+              <p className="text-[10px] text-mist max-sm:hidden">
                 {t(texts.instruction, language)}
               </p>
             </div>

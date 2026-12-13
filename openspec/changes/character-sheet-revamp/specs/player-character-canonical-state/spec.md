@@ -82,7 +82,7 @@ The canonical record SHALL be version 18, which adds a top-level `customObjects`
 - **THEN** the valid one loads, the other does not, and the load report names it
 
 ### Requirement: Version 18 records migrate to version 19 by renaming the creator field
-The canonical record SHALL be version 19, in which the section for extra cards is `extraCards` and the field for who made the record is `creator`. A version 18 record SHALL migrate to version 19 by renaming its top-level `createdBy` field to `creator`, with every other field equal. A version 14 record SHALL gain an empty `extraCards` section when it is upgraded. No upgrade step SHALL read the name that section had in versions 15 to 18: that word is kept for content the table writes, so a stored record that still carries it SHALL be invalid, and a file that carries it SHALL load with that section listed in the loading report as an unknown field and its cards offered through "Keep as extra".
+From version 19 the section for extra cards is `extraCards` and the field for who made the record is `creator`. A version 18 record SHALL migrate to version 19 by renaming its top-level `createdBy` field to `creator`, with every other field equal. A version 14 record SHALL gain an empty `extraCards` section when it is upgraded. No upgrade step SHALL read the name that section had in versions 15 to 18: that word is kept for content the table writes, so a stored record that still carries it SHALL be invalid, and a file that carries it SHALL load with that section listed in the loading report as an unknown field and its cards offered through "Keep as extra".
 
 #### Scenario: Migrate a version 18 record
 - **WHEN** a version 18 record with `createdBy: null` and an `extraCards` section is read
@@ -91,6 +91,17 @@ The canonical record SHALL be version 19, in which the section for extra cards i
 #### Scenario: Load a file that carries the old section name
 - **WHEN** a character file of version 15 whose extra cards are under the old section name is loaded
 - **THEN** the loading report lists that section as an unknown field and each of its cards as a card nothing vouches for, and the cards the player marks "Keep as extra" are imported as extra cards
+
+### Requirement: Version 19 records migrate to version 20 by moving the Loyal Friend mark to its card
+The canonical record SHALL be version 20, in which the Companion holds no `loyalFriendUsed` field: Loyal Friend's once-per-Long-Rest use is a declared use of the Beastbound Mastery card. A version 19 record SHALL migrate to version 20 by removing that field from its Companion and, when it was spent and the character holds the Mastery card, marking that card's use as spent, with every other field equal. A record with no Companion SHALL only change its version.
+
+#### Scenario: Migrate a spent use
+- **WHEN** a version 19 record whose Companion has `loyalFriendUsed: true` and whose cards include Beastbound's Mastery is read
+- **THEN** it becomes version 20, the Companion has no `loyalFriendUsed` field, and the Mastery card's Loyal Friend use is 1 of 1 spent
+
+#### Scenario: Migrate a record with no Companion
+- **WHEN** a version 19 record with `companion: null` is read
+- **THEN** it becomes version 20 with every other field equal
 
 ### Requirement: Every stored or exported document names its creator
 Every JSON document the application stores or exports SHALL carry a `creator` field at its root: a player character record, a character file, a Workshop resource and its file, a Canvas session and its file, and a backup. `creator` SHALL be the user's UUID once accounts exist and SHALL be `null` until then. A document that lacks the field SHALL be read as having no creator and SHALL gain `creator: null` the next time it is written; its absence SHALL NOT be an error and SHALL NOT be reported to the player. A value that is neither `null` nor a UUID SHALL be read as no creator when a document is loaded from a file. Editing or re-exporting a document SHALL keep the creator it has. A custom object inside a character is not a document and SHALL NOT gain the field.

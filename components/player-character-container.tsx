@@ -32,9 +32,11 @@ import {
   enterBeastform,
   leaveBeastform,
   mutateCardState,
+  cardUseSpent,
   recallDomainCard,
   resolvePlayerCharacterStatsWithCards,
   rearrangeDomainCardsForRest,
+  type CharacterCardInstance,
   type ExecuteCardActionInput,
   type ExecuteCardActionResult,
   type CardActionResult,
@@ -81,6 +83,7 @@ import {
 import { useClientMounted } from "@/lib/use-client-mounted";
 import {
   executeRangerCompanionAction,
+  LOYAL_FRIEND_USE,
   RangerCompanionError,
   type RangerCompanionActionResult,
 } from "@/lib/ranger-companion";
@@ -105,6 +108,7 @@ import {
 const copy = {
   saved: { en: "Saved locally", es: "Guardado localmente", pt: "Salvo localmente" },
   actionApplied: { en: "Card action applied.", es: "Acción de carta aplicada.", pt: "Ação de carta aplicada." },
+  companionRollLabel: { en: "Companion", es: "Compañero", pt: "Companheiro" },
   externalResult: { en: "Partial result ready for the external target.", es: "Resultado parcial listo para aplicarlo al objetivo externo.", pt: "Resultado parcial pronto para o alvo externo." },
   recalled: { en: "Card recalled.", es: "Carta recuperada.", pt: "Carta recuperada." },
   extraAdded: { en: "{name} added to the Vault as an extra card.", es: "{name} agregada a la Bóveda como carta extra.", pt: "{name} adicionada ao Cofre como carta extra." },
@@ -203,7 +207,7 @@ export function PlayerCharacterContainer({
           <p className="mt-3 leading-relaxed text-mist">
             {t(copy.invalidStorage, language)}
           </p>
-          <code className="mt-4 block wrap-break-word rounded-lg border border-edge bg-ink p-3 text-xs text-haze">
+          <code className="mt-4 block wrap-break-word rounded-lg border border-edge bg-ink p-3 text-xs text-mist">
             {repository.error.message}
           </code>
         </section>
@@ -332,11 +336,31 @@ export function PlayerCharacterContainer({
   };
 
   const commitCompanionResult = (result: RangerCompanionActionResult) => {
+    // A use the action spends is marked on the card that declares it.
+    const cards = (result.cardUses ?? []).reduce<CharacterCardInstance[]>((current, use) => {
+      const instance = current.find((card) => card.definitionId === use.definitionId);
+      return instance
+        ? mutateCardState({
+            character: result.character,
+            cards: current,
+            instanceId: instance.id,
+            featureId: use.featureId,
+            stateId: use.stateId,
+            operation: "increment",
+          })
+        : current;
+    }, record.cards);
     commit(
-      { ...record, marked: result.character.marked, companion: result.companion },
+      { ...record, marked: result.character.marked, companion: result.companion, cards },
       t(copy.actionApplied, language),
     );
-    if (result.rollRequests[0]) requestCardRoll(result.rollRequests[0]);
+    // Named by the Companion, never by the roll's identifiers.
+    if (result.rollRequests[0]) {
+      requestCardRoll({
+        ...result.rollRequests[0],
+        label: result.companion.name.trim() || t(copy.companionRollLabel, language),
+      });
+    }
     if (result.guidance[0]) {
       setNotice(
         result.guidance
@@ -588,6 +612,7 @@ export function PlayerCharacterContainer({
           character: hydrated.character,
           companion: record.companion,
           cards: record.cards,
+          loyalFriendUsed: cardUseSpent(record.cards, LOYAL_FRIEND_USE),
           joinedAtLevel: companionLevel(record).joinedAtLevel,
           resolvedStats: resolvePlayerCharacterStatsWithCards(
             hydrated.character,

@@ -1,4 +1,5 @@
 import { readCreator } from "@/lib/creator";
+import { LOYAL_FRIEND_USE } from "@/lib/ranger-companion";
 import { createId, isUuidV7 } from "@/lib/id";
 import { getCardDefinition } from "@/lib/card-catalog";
 import {
@@ -365,16 +366,39 @@ export function upgradePlayerCharacterRecordV18(value: unknown): unknown {
   return { ...rest, schemaVersion: 19, creator: readCreator(createdBy) };
 }
 
+/**
+ * Version 20 moves Loyal Friend's once-per-Long-Rest mark from the Companion
+ * to its own card, Beastbound's Mastery, where every limited use lives. A
+ * spent mark is carried over when the character holds that card.
+ */
+export function upgradePlayerCharacterRecordV19(value: unknown): unknown {
+  if (!isRecord(value) || value.schemaVersion !== 19) return value;
+  const record = structuredClone(value);
+  record.schemaVersion = 20;
+  if (!isRecord(record.companion) || !("loyalFriendUsed" in record.companion)) return record;
+  const { loyalFriendUsed, ...companion } = record.companion;
+  record.companion = companion;
+  if (loyalFriendUsed === true && Array.isArray(record.cards)) {
+    const card = record.cards.find(
+      (candidate) => isRecord(candidate) && candidate.definitionId === LOYAL_FRIEND_USE.definitionId,
+    );
+    if (isRecord(card) && isRecord(card.states)) {
+      card.states[cardStateKey(LOYAL_FRIEND_USE.featureId, LOYAL_FRIEND_USE.stateId)] = { kind: "usage", used: 1 };
+    }
+  }
+  return record;
+}
+
 function upgradeRecordSchema(
   value: unknown,
   createIdentifier: () => string = createId,
 ): unknown {
-  return upgradePlayerCharacterRecordV18(upgradePlayerCharacterRecordV17(upgradePlayerCharacterRecordV16(upgradePlayerCharacterRecordV15(upgradePlayerCharacterRecordV14(upgradePlayerCharacterRecordV13(upgradePlayerCharacterRecordV12(upgradePlayerCharacterRecordV11(upgradePlayerCharacterRecordV10(upgradePlayerCharacterRecordV9(upgradePlayerCharacterRecordV8(upgradePlayerCharacterRecordV7(upgradePlayerCharacterRecordV6(upgradePlayerCharacterRecordV5(
+  return upgradePlayerCharacterRecordV19(upgradePlayerCharacterRecordV18(upgradePlayerCharacterRecordV17(upgradePlayerCharacterRecordV16(upgradePlayerCharacterRecordV15(upgradePlayerCharacterRecordV14(upgradePlayerCharacterRecordV13(upgradePlayerCharacterRecordV12(upgradePlayerCharacterRecordV11(upgradePlayerCharacterRecordV10(upgradePlayerCharacterRecordV9(upgradePlayerCharacterRecordV8(upgradePlayerCharacterRecordV7(upgradePlayerCharacterRecordV6(upgradePlayerCharacterRecordV5(
     upgradePlayerCharacterRecordV4(
       upgradePlayerCharacterRecordV3(value, createIdentifier),
       createIdentifier,
     ),
-  ))))))))))))));
+  )))))))))))))));
 }
 
 /**

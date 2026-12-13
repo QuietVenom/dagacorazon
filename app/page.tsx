@@ -103,7 +103,7 @@ export default async function HomePage() {
         ))}
       </div>
 
-      <p className="mt-20 text-xs text-haze italic">
+      <p className="mt-20 text-xs text-mist italic">
         {t(texts.disclaimer, language)
           .split("™")
           .map((part, i, parts) => (

@@ -42,7 +42,12 @@ export function unwrapMarkdown(value) {
       output[output.length - 1] = `${previous} ${trimmed}`;
     }
   }
-  return output.join("\n").replace(/\n{3,}/g, "\n\n");
+  return output
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    // A link to another heading of the source document leads nowhere on a
+    // card: keep its words.
+    .replace(/\[([^\]\n]+)\]\(#[^)\s]*\)/g, "$1");
 }
 
 export function stripFrontmatter(value) {

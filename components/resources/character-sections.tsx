@@ -160,7 +160,7 @@ export function CharacterRepairReport({
             className="rounded-md border border-edge bg-ink/40 px-3 py-2 text-[13px]"
           >
             <span className="block text-bone">{t(kindCopy[entry.kind], language)}</span>
-            <code className="mt-0.5 block wrap-break-word text-xs text-haze">
+            <code className="mt-0.5 block wrap-break-word text-xs text-mist">
               {repairSubject(entry)}
             </code>
             {entry.keepable && entry.cardInstanceId ? (
@@ -225,7 +225,7 @@ export function CharacterExportSection({
         {t(copy.characters, language)}
       </h2>
       {empty ? (
-        <p className="text-[13px] text-haze italic">{t(copy.emptyCharacters, language)}</p>
+        <p className="text-[13px] text-mist italic">{t(copy.emptyCharacters, language)}</p>
       ) : (
         <ul className="flex flex-col gap-1.5">
           {records.map((record) => {
@@ -237,7 +237,7 @@ export function CharacterExportSection({
               >
                 <span className="min-w-0 truncate text-sm text-bone">
                   {name}
-                  <span className="ml-2 text-xs text-haze">
+                  <span className="ml-2 text-xs text-mist">
                     {t(copy.level, language)} {record.level}
                   </span>
                 </span>

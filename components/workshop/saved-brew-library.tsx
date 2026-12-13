@@ -102,7 +102,7 @@ export function SavedBrewLibrary({
                 <button type="button" onClick={() => onLoad(brew)} className="rounded px-2 py-1 text-xs text-gold hover:bg-gold/10">
                   {t(copy.load, language)}
                 </button>
-                <button type="button" onClick={() => onDelete(brew.id)} aria-label={t(ui.remove, language)} className="rounded p-1 text-haze hover:bg-blood/15 hover:text-blood-bright">
+                <button type="button" onClick={() => onDelete(brew.id)} aria-label={t(ui.remove, language)} className="rounded p-1 text-mist hover:bg-blood/15 hover:text-blood-bright">
                   <TrashIcon />
                 </button>
               </span>

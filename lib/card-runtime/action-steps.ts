@@ -1,3 +1,4 @@
+import { pickSpellcastSource, resolveSpellcastSourceChoices } from "@/lib/spellcast-sources";
 import type {
   CardActionDefinition,
   CardFeatureDefinition,
@@ -258,58 +259,16 @@ export function executeActionSteps(input: {
         if (!resolvedStats.spellcastRolls.available) {
           throw new CardActionError("missing-character-context");
         }
-        const projectedSources = character.spellcastSources?.filter(
-          (source) =>
-            source.value !== null &&
-            available.includes(source.trait) &&
-            resolvedStats[source.trait].available,
-        );
-        const sourceCandidates =
-          projectedSources && projectedSources.length > 0
-            ? projectedSources.map((source) => ({
-                instanceId: source.instanceId,
-                definitionId: source.definitionId,
-                label: source.label,
-                trait: source.trait,
-                value: resolvedStats[source.trait].value,
-              }))
-            : available
-                .filter((trait) => resolvedStats[trait].available)
-                .map((trait) => ({
-                  instanceId: `trait:${trait}`,
-                  definitionId: `spellcast.${trait}`,
-                  trait,
-                  value: resolvedStats[trait].value,
-                }));
-        if (sourceCandidates.length === 0) {
+        spellcastSources = resolveSpellcastSourceChoices(character, resolvedStats, available);
+        if (spellcastSources.length === 0) {
           throw new CardActionError("missing-character-context");
         }
-        const highest = Math.max(...sourceCandidates.map((source) => source.value));
-        const highestSources = sourceCandidates.filter(
-          (source) => source.value === highest,
-        );
-        spellcastSources = sourceCandidates.map((source) => ({
-          ...source,
-          recommended:
-            highestSources.length === 1 &&
-            highestSources[0].instanceId === source.instanceId,
-        }));
-        selectedSpellcastSource =
-          spellcastSources.find(
-            (source) => source.instanceId === command.spellcastSourceId,
-          ) ??
-          (command.spellcastTrait
-            ? spellcastSources.find(
-                (source) => source.trait === command.spellcastTrait,
-              )
-            : undefined) ??
-          (spellcastSources.length === 1 ? spellcastSources[0] : undefined);
-        if (
-          (command.spellcastSourceId || command.spellcastTrait) &&
-          !selectedSpellcastSource
-        ) {
-          throw new CardActionError("invalid-selection");
-        }
+        const picked = pickSpellcastSource(spellcastSources, {
+          sourceId: command.spellcastSourceId,
+          trait: command.spellcastTrait,
+        });
+        if (picked.invalid) throw new CardActionError("invalid-selection");
+        selectedSpellcastSource = picked.selected;
         resolvedTrait = selectedSpellcastSource?.trait ?? "spellcast";
         modifier +=
           resolvedStats.spellcastRolls.value +

@@ -127,6 +127,51 @@ describe("Ranger Companion runtime", () => {
     expect(confirmed.rollRequests[0].modifier).toBeGreaterThan(passive.rollRequests[0].modifier);
   });
 
+  describe("a Companion roll for a character with several Spellcast sources", () => {
+    const base = createTestPlayerCharacter();
+    const multiclass = (agility: number, presence: number) =>
+      character({
+        baseStats: { ...base.baseStats, agility, presence },
+        spellcastTraits: ["agility", "presence"],
+        spellcastTrait: undefined,
+        spellcastSources: [
+          { instanceId: "ranger-foundation", definitionId: "subclass.ranger.beastbound.foundation", label: "Beastbound", trait: "agility", value: agility },
+          { instanceId: "seraph-foundation", definitionId: "subclass.seraph.divine-wielder.foundation", label: "Divine Wielder", trait: "presence", value: presence },
+        ],
+      });
+
+    it.each(["command", "attack"] as const)("offers both sources for %s and leaves the choice to the dice interface", (action) => {
+      const result = executeRangerCompanionAction({ character: multiclass(1, 3), companion: createRangerCompanion(), action });
+      const request = result.rollRequests[0];
+      expect(request.spellcastSources?.map((source) => [source.label, source.trait, source.value, source.recommended])).toEqual([
+        ["Beastbound", "agility", 1, false],
+        ["Divine Wielder", "presence", 3, true],
+      ]);
+      // The runtime picks nothing: the dice interface opens on the recommended one.
+      expect(request.selectedSpellcastSource).toBeUndefined();
+      expect(request.modifier).toBe(0);
+    });
+
+    it("recommends none on a tie and takes the source asked for", () => {
+      const tied = executeRangerCompanionAction({ character: multiclass(2, 2), companion: createRangerCompanion(), action: "command" });
+      expect(tied.rollRequests[0].spellcastSources?.some((source) => source.recommended)).toBe(false);
+
+      const asked = executeRangerCompanionAction({ character: multiclass(1, 3), companion: createRangerCompanion(), action: "command", spellcastSourceId: "ranger-foundation" });
+      expect(asked.rollRequests[0].selectedSpellcastSource?.trait).toBe("agility");
+      expect(asked.rollRequests[0].modifier).toBe(1);
+      expect(() => executeRangerCompanionAction({ character: multiclass(1, 3), companion: createRangerCompanion(), action: "command", spellcastSourceId: "nobody" })).toThrow("invalid-ranger-companion");
+    });
+
+    it("uses the only source directly and names the reason when there is none", () => {
+      const single = executeRangerCompanionAction({ character: character(), companion: createRangerCompanion(), action: "command" });
+      expect(single.rollRequests[0].selectedSpellcastSource).toBeDefined();
+      expect(single.rollRequests[0].spellcastSources).toHaveLength(1);
+      expect(() =>
+        executeRangerCompanionAction({ character: character({ spellcastTraits: [], spellcastTrait: undefined, spellcastSources: [] }), companion: createRangerCompanion(), action: "command" }),
+      ).toThrow("companion-no-spellcast-trait");
+    });
+  });
+
   it("applies Creature Comfort and Armored atomically within global bounds", () => {
     const companion = trained({ optionId: "creature-comfort" }, { optionId: "armored" });
     const comfort = executeRangerCompanionAction({ character: character({ marked: { ...createTestPlayerCharacter().marked, stress: 1 } }), companion: { ...companion, markedStress: 1 }, action: "creature-comfort-stress" });

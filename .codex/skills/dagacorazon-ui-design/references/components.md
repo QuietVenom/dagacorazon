@@ -84,7 +84,8 @@ read-only groups of facts.
 | --- | --- |
 | `FactRow` (`ui/fact-row.tsx`) | `dt` (10 px display label, 96 px wide) and `dd` (15 px body) on one line over a hairline. Inside a `dl` |
 | `IdentityFacts` | The identity `dl`; one source for the bubble and Details |
-| `IdentityInfo` | The "i" pattern: a 22 px gold-ringed italic serif "i" in a 32 px (44 on touch) button, opening a bubble positioned by the nearest `relative` ancestor (`absolute inset-x-0 top-full z-30`). Closes with the button, Escape, or an outside press |
+| `InfoButton` (`ui/info-button.tsx`) | The one "i" control of the app: a 22 px gold-ringed italic serif "i" in a 32 px (44 on touch) button. `active` while what it opens shows; `solid` when it sits over a frame's line. Never restyle an "i" by hand: the identity bubble, the Traits breakdown, and the Companion rules all use it |
+| `IdentityInfo` | An `InfoButton` opening a bubble positioned by the nearest `relative` ancestor (`absolute inset-x-0 top-full z-30`). Closes with the button, Escape, or an outside press |
 | `proseClass` (`ui/fact-row.tsx`) | For player-written text |
 
 Reuse the "i" pattern whenever secondary information would otherwise be

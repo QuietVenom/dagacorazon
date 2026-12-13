@@ -62,7 +62,7 @@ export function ColossusSuperCard({
             onClick={onToggleCollapse}
             aria-expanded={!collapsed}
             aria-label={`${segments.length} ${t(texts.segments, language)}`}
-            className="flex items-center gap-1 text-haze hover:text-gold"
+            className="flex items-center gap-1 text-mist hover:text-gold"
           >
             <ChevronIcon open={!collapsed} size={14} />
             {segments.length > 0 && (
@@ -77,7 +77,7 @@ export function ColossusSuperCard({
             aria-label="✕"
             onPointerDown={stop}
             onClick={onRemove}
-            className="rounded p-0.5 text-haze hover:text-blood-bright"
+            className="rounded p-0.5 text-mist hover:text-blood-bright"
           >
             <TrashIcon />
           </button>

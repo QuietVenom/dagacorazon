@@ -88,7 +88,7 @@ export function CanvasSessionsDialogView({
             </div>
             <p
               id="canvas-sessions-description"
-              className="text-sm text-haze"
+              className="text-sm text-mist"
             >
               {t(texts.description, language)}
             </p>
@@ -142,7 +142,7 @@ export function CanvasSessionsDialogView({
               value={newName}
               onChange={(event) => setNewName(event.target.value)}
               placeholder={t(texts.newPlaceholder, language)}
-              className="min-w-0 flex-1 rounded-lg border border-edge bg-field px-3 py-2 text-sm text-bone placeholder:text-haze focus:border-gold-dim focus:outline-none"
+              className="min-w-0 flex-1 rounded-lg border border-edge bg-field px-3 py-2 text-sm text-bone placeholder:text-mist focus:border-gold-dim focus:outline-none"
             />
             <button
               type="submit"

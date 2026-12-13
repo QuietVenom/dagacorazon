@@ -12,7 +12,7 @@ import { DownloadIcon, TrashIcon } from "@/components/icons";
 export const sectionClasses = "rounded-card border border-edge bg-card p-5";
 export const primaryButton = "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-gold-dim/60 bg-gold/10 px-4 py-2 font-display text-[12px] font-semibold tracking-wide text-gold uppercase hover:bg-gold/15 disabled:cursor-not-allowed disabled:opacity-40";
 export const rowButton = "inline-flex min-h-10 items-center gap-1.5 rounded-md border border-edge px-2.5 py-1.5 text-[12px] text-mist hover:border-gold-dim hover:text-bone disabled:cursor-not-allowed disabled:opacity-40";
-export const rowDangerButton = "inline-flex min-h-10 items-center gap-1.5 rounded-md border border-edge px-2.5 py-1.5 text-[12px] text-haze hover:border-blood/60 hover:bg-blood/15 hover:text-blood-bright";
+export const rowDangerButton = "inline-flex min-h-10 items-center gap-1.5 rounded-md border border-edge px-2.5 py-1.5 text-[12px] text-mist hover:border-blood/60 hover:bg-blood/15 hover:text-blood-bright";
 
 const copy = {
   importTitle: { en: "Import", es: "Importar", pt: "Importar" },
@@ -110,7 +110,7 @@ export function ResourceDropzone({
       >
         <MdCloudUpload size={38} className="text-gold" />
         <p className="text-sm text-mist">{t(copy.dropPrefix, language)} <span className="font-semibold text-gold underline">{t(copy.browse, language)}</span></p>
-        <p className="text-xs text-haze">{t(copy.supported, language)}</p>
+        <p className="text-xs text-mist">{t(copy.supported, language)}</p>
       </div>
       <div aria-live="polite" aria-atomic="true">
         {status && <p role="status" className="mt-3 rounded-md border border-gold-dim/30 bg-gold/5 px-3 py-2 text-[13px] text-bone">{status}</p>}
@@ -135,7 +135,7 @@ export function SavedResourceLibrary({
   return (
     <section className={sectionClasses}>
       <h2 className="mb-3 font-display text-sm font-semibold text-gold">{t(copy.library, language)}</h2>
-      {groups.length === 0 ? <p className="text-[13px] text-haze italic">{t(copy.emptyLibrary, language)}</p> : (
+      {groups.length === 0 ? <p className="text-[13px] text-mist italic">{t(copy.emptyLibrary, language)}</p> : (
         <div className="flex flex-col gap-4">
           {groups.map(({ type, list }) => (
             <div key={type}>
@@ -172,7 +172,7 @@ export function CanvasExportSection({
   return (
     <section className={`${sectionClasses} mt-5`}>
       <h2 className="mb-3 font-display text-sm font-semibold text-gold">{t(copy.canvases, language)}</h2>
-      {sessions.length === 0 ? <p className="text-[13px] text-haze italic">{t(copy.emptyCanvases, language)}</p> : (
+      {sessions.length === 0 ? <p className="text-[13px] text-mist italic">{t(copy.emptyCanvases, language)}</p> : (
         <ul className="flex flex-col gap-1.5">
           {sessions.map((session) => (
             <li key={session.id} className="flex items-center justify-between gap-3 rounded-md border border-edge bg-ink/40 px-3 py-2">

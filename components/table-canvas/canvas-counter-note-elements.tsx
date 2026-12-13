@@ -43,7 +43,7 @@ export function CanvasCounterElement({
           onChange={(event) =>
             commands.patch(element.id, { name: event.target.value })
           }
-          className="min-h-10 w-full rounded-md border border-edge bg-field px-2 py-1 text-center text-[13px] text-bone placeholder:text-haze focus:border-gold-dim focus:outline-none"
+          className="min-h-10 w-full rounded-md border border-edge bg-field px-2 py-1 text-center text-[13px] text-bone placeholder:text-mist focus:border-gold-dim focus:outline-none"
         />
         <div className="flex items-center gap-3">
           <CounterButton
@@ -106,7 +106,7 @@ export function CanvasNoteElement({
           onChange={(event) =>
             commands.patch(element.id, { name: event.target.value })
           }
-          className="min-h-10 w-full rounded-md border border-edge bg-field px-2 py-1 text-[13px] font-semibold text-bone placeholder:text-haze focus:border-gold-dim focus:outline-none"
+          className="min-h-10 w-full rounded-md border border-edge bg-field px-2 py-1 text-[13px] font-semibold text-bone placeholder:text-mist focus:border-gold-dim focus:outline-none"
         />
         <button
           type="button"
@@ -117,7 +117,7 @@ export function CanvasNoteElement({
           <PlusIcon size={13} /> {copy.addThread}
         </button>
         {(element.threads ?? []).length === 0 ? (
-          <p className="text-center text-[12px] text-haze italic">
+          <p className="text-center text-[12px] text-mist italic">
             {copy.emptyThreads}
           </p>
         ) : (
@@ -127,7 +127,7 @@ export function CanvasNoteElement({
               className="rounded-md border border-edge bg-field/50 p-2"
             >
               <div className="mb-1 flex items-center justify-between gap-2">
-                <time className="font-display text-[10px] tracking-wide text-haze">
+                <time className="font-display text-[10px] tracking-wide text-mist">
                   {formatThreadDate(thread.createdAt)}
                 </time>
                 <RemoveElementButton
@@ -151,7 +151,7 @@ export function CanvasNoteElement({
                     event.target.value,
                   )
                 }
-                className="w-full resize-y rounded border border-edge bg-field px-2 py-1 text-[13px] leading-snug text-bone placeholder:text-haze focus:border-gold-dim focus:outline-none"
+                className="w-full resize-y rounded border border-edge bg-field px-2 py-1 text-[13px] leading-snug text-bone placeholder:text-mist focus:border-gold-dim focus:outline-none"
               />
             </div>
           ))

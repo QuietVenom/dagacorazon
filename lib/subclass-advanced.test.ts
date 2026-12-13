@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   CardActionError,
   applyCardLifecycleEvent,
+  cardStateKey,
+  cardUseSpent,
   createCharacterCardInstance,
   executeCardAction,
   mutateCardState,
@@ -18,11 +20,12 @@ import {
   RangerCompanionError,
   createRangerCompanion,
   executeRangerCompanionAction,
-  completeRangerCompanionRest,
   rangerCompanionTrainingBudget,
   resolveRangerCompanion,
+  LOYAL_FRIEND_USE,
 } from "@/lib/ranger-companion";
 import { type PlayerCharacterSheet } from "@/lib/player-character";
+import { upgradePlayerCharacterRecordV19 } from "@/lib/player-character-record-upgrade";
 
 const always = (definitionId: string, id = definitionId): CharacterCardInstance =>
   createCharacterCardInstance({ id, definitionId, location: { kind: "always" } });
@@ -282,6 +285,26 @@ describe("Specialization and Mastery amplifications", () => {
     expect(withHope.evasion.value - withoutHope.evasion.value).toBe(withHope.proficiency.value);
   });
 
+  it("moves a version 19 Companion's Loyal Friend mark to the Mastery card", () => {
+    const mastery = always("subclass.ranger.beastbound.mastery", "beastbound-mastery");
+    const key = cardStateKey(LOYAL_FRIEND_USE.featureId, LOYAL_FRIEND_USE.stateId);
+    const upgrade = (loyalFriendUsed: boolean) =>
+      upgradePlayerCharacterRecordV19({
+        schemaVersion: 19,
+        cards: [structuredClone(mastery)],
+        companion: { ...createRangerCompanion(), loyalFriendUsed },
+      }) as { schemaVersion: number; cards: CharacterCardInstance[]; companion: Record<string, unknown> };
+
+    const spent = upgrade(true);
+    expect(spent.schemaVersion).toBe(20);
+    expect(spent.companion).not.toHaveProperty("loyalFriendUsed");
+    expect(spent.cards[0].states[key]).toEqual({ kind: "usage", used: 1 });
+    expect(upgrade(false).cards[0].states[key]).toEqual({ kind: "usage", used: 0 });
+    // No Companion, and any other version: nothing else changes.
+    expect(upgradePlayerCharacterRecordV19({ schemaVersion: 19, cards: [], companion: null })).toEqual({ schemaVersion: 20, cards: [], companion: null });
+    expect(upgradePlayerCharacterRecordV19({ schemaVersion: 18 })).toEqual({ schemaVersion: 18 });
+  });
+
   it("Loyal Friend redirects once per Long Rest mutating only the chosen absorber", () => {
     const masteryCards = [always("subclass.ranger.beastbound.mastery", "beastbound-mastery")];
     const companion = createRangerCompanion();
@@ -294,14 +317,20 @@ describe("Specialization and Mastery amplifications", () => {
       character: owner, companion, action: "loyal-friend", absorb: "companion-stress", cards: masteryCards,
     });
     expect(redirected.companion.markedStress).toBe(1);
-    expect(redirected.companion.loyalFriendUsed).toBe(true);
+    // The use is the Mastery card's mark: the action names it for the caller.
+    expect(redirected.cardUses).toEqual([LOYAL_FRIEND_USE]);
     expect(redirected.character.marked.hp).toBe(owner.marked.hp);
     expectError(() => executeRangerCompanionAction({
-      character: owner, companion: redirected.companion, action: "loyal-friend", absorb: "owner-hp", cards: masteryCards,
+      character: owner, companion: redirected.companion, action: "loyal-friend", absorb: "owner-hp", cards: masteryCards, loyalFriendUsed: true,
     }), "companion-action-used");
 
-    const rested = completeRangerCompanionRest(redirected.companion, "long");
-    expect(rested.loyalFriendUsed).toBe(false);
+    // A Long Rest clears the card's mark, like any limited use.
+    const mastery = masteryCards[0];
+    const key = cardStateKey(LOYAL_FRIEND_USE.featureId, LOYAL_FRIEND_USE.stateId);
+    const spent = [{ ...mastery, states: { ...mastery.states, [key]: { kind: "usage" as const, used: 1 } } }];
+    expect(cardUseSpent(spent, LOYAL_FRIEND_USE)).toBe(true);
+    expect(cardUseSpent(applyCardLifecycleEvent(spent, "shortRest", { character: owner }), LOYAL_FRIEND_USE)).toBe(true);
+    expect(cardUseSpent(applyCardLifecycleEvent(spent, "longRest", { character: owner }), LOYAL_FRIEND_USE)).toBe(false);
 
     const ownerAbsorbs = executeRangerCompanionAction({
       character: owner, companion, action: "loyal-friend", absorb: "owner-hp", cards: masteryCards,

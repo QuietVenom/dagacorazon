@@ -9,6 +9,11 @@ import {
   type ResolvedPlayerStats,
 } from "@/lib/player-character";
 import { PlayerResourceError, applyPlayerResourceChange } from "@/lib/player-resource";
+import {
+  pickSpellcastSource,
+  resolveSpellcastSourceChoices,
+  type SpellcastSourceChoice,
+} from "@/lib/spellcast-sources";
 
 export const RANGER_COMPANION_DEFINITION_ID = "auxiliary.ranger-companion";
 export const BEASTBOUND_FOUNDATION_DEFINITION_ID = "subclass.ranger.beastbound.foundation";
@@ -80,7 +85,6 @@ export interface RangerCompanionRecord {
   markedStress: number;
   available: boolean;
   creatureComfortUsed: boolean;
-  loyalFriendUsed: boolean;
 }
 
 export interface ResolvedRangerCompanionExperience extends RangerCompanionExperienceRecord {
@@ -110,6 +114,7 @@ export const RANGER_COMPANION_ERROR_CODES = [
   "companion-training-required",
   "companion-action-used",
   "companion-bonded-unavailable",
+  "companion-no-spellcast-trait",
   "insufficient-hope",
   "stress-limit",
   "hp-limit",
@@ -128,6 +133,20 @@ export class RangerCompanionError extends Error {
 
 export const BEASTBOUND_SPECIALIZATION_DEFINITION_ID = "subclass.ranger.beastbound.specialization";
 export const BEASTBOUND_MASTERY_DEFINITION_ID = "subclass.ranger.beastbound.mastery";
+/**
+ * Loyal Friend's once-per-Long-Rest use: a declared use of its own card.
+ *
+ * NOTE (possible generalization, not applied; owner decision 2026-12-13):
+ * this constant is the one link that names the feature. A card could instead
+ * declare "this use is spent from the Companion module", and the module would
+ * draw and spend any use declared that way. Worth doing when a second case
+ * exists (tasks 23.14l).
+ */
+export const LOYAL_FRIEND_USE = {
+  definitionId: BEASTBOUND_MASTERY_DEFINITION_ID,
+  featureId: "loyal-friend",
+  stateId: "use",
+} as const;
 
 export type RangerCompanionCardContext = ReadonlyArray<{
   definitionId: string;
@@ -264,7 +283,6 @@ export function createRangerCompanion(): RangerCompanionRecord {
     markedStress: 0,
     available: true,
     creatureComfortUsed: false,
-    loyalFriendUsed: false,
   };
 }
 
@@ -321,7 +339,6 @@ export function assertValidRangerCompanion(
     !Number.isInteger(companion.markedStress) || companion.markedStress < 0 ||
     typeof companion.available !== "boolean" ||
     typeof companion.creatureComfortUsed !== "boolean" ||
-    typeof companion.loyalFriendUsed !== "boolean" ||
     Object.keys(companion).some((key) => !allowedKeys.has(key))
   ) throw new RangerCompanionError("invalid-ranger-companion");
 
@@ -441,7 +458,7 @@ export function returnRangerCompanionForLongRest(companion: RangerCompanionRecor
 
 export function completeRangerCompanionLongRest(companion: RangerCompanionRecord): RangerCompanionRecord {
   const returned = returnRangerCompanionForLongRest(companion);
-  return { ...returned, creatureComfortUsed: false, loyalFriendUsed: false };
+  return { ...returned, creatureComfortUsed: false };
 }
 
 export function completeRangerCompanionRest(
@@ -457,15 +474,13 @@ export interface RangerCompanionActionResult {
   character: PlayerCharacterSheet;
   companion: RangerCompanionRecord;
   rollRequests: CardRollRequest[];
+  /** Limited uses of cards this action spends; the caller marks them. */
+  cardUses?: ReadonlyArray<{ definitionId: string; featureId: string; stateId: string }>;
   guidance: string[];
 }
 
 /** Reminders an action returns; the interface shows them in its language. */
 export const RANGER_COMPANION_GUIDANCE = {
-  command:
-    "A successful roll with Hope never applies follow-up advantage automatically; confirm it with the player and GM.",
-  damage:
-    "Report the sourced damage result to the GM; this sheet does not own an adversary or apply damage.",
   bonded:
     "Apply Companion Stress and any successful recovery manually with the shared correctable sheet controls.",
   loyalFriend:
@@ -494,7 +509,11 @@ export interface ExecuteRangerCompanionActionInput {
   requestId?: string;
   resolvedStats?: ResolvedPlayerStats;
   absorb?: "owner-hp" | "companion-stress";
+  /** Whether Loyal Friend's use is spent, read from its card by the caller. */
+  loyalFriendUsed?: boolean;
   spellcastTrait?: PlayerTraitKey;
+  /** The Spellcast source picked for this roll, when the caller already knows it. */
+  spellcastSourceId?: string;
   cards?: RangerCompanionCardContext;
   /** Level at which the Companion joined; omitted for a Ranger's own Companion. */
   joinedAtLevel?: number;
@@ -514,15 +533,22 @@ function requestId(input: ExecuteRangerCompanionActionInput): string {
   return input.requestId ?? `${input.character.id}:${RANGER_COMPANION_DEFINITION_ID}:${input.action}`;
 }
 
-function dualityRoll(input: ExecuteRangerCompanionActionInput, modifier: number): CardRollRequest {
+function dualityRoll(
+  input: ExecuteRangerCompanionActionInput,
+  modifier: number,
+  spellcastSources: SpellcastSourceChoice[],
+  selectedSpellcastSource: SpellcastSourceChoice | undefined,
+): CardRollRequest {
   return {
     id: requestId(input),
     characterId: input.character.id,
     rollType: input.action === "attack" ? "attack" : "spellcast",
-    trait: "spellcast",
+    trait: selectedSpellcastSource?.trait ?? "spellcast",
     dice: [{ sides: 12, tone: "hope" }, { sides: 12, tone: "fear" }],
     modifier,
     source: source(input.action, "duality-roll"),
+    spellcastSources,
+    selectedSpellcastSource,
   };
 }
 
@@ -575,52 +601,45 @@ export function executeRangerCompanionAction(input: ExecuteRangerCompanionAction
     if (!hasActiveDefinition(input.cards, BEASTBOUND_MASTERY_DEFINITION_ID)) {
       throw new RangerCompanionError("companion-training-required");
     }
-    if (resolved.loyalFriendUsed) throw new RangerCompanionError("companion-action-used");
+    if (input.loyalFriendUsed) throw new RangerCompanionError("companion-action-used");
     if (input.absorb !== "owner-hp" && input.absorb !== "companion-stress") {
       throw new RangerCompanionError("invalid-ranger-companion");
     }
     const guidance = [
       RANGER_COMPANION_GUIDANCE.loyalFriend,
     ];
+    // The use is the Mastery card's own mark: the caller marks it there.
     if (input.absorb === "owner-hp") {
-      return result(
-        applyResource(input.character, "hp", "mark", 1, stats),
-        { ...input.companion, loyalFriendUsed: true },
-        [],
-        guidance,
-      );
+      return {
+        ...result(applyResource(input.character, "hp", "mark", 1, stats), input.companion, [], guidance),
+        cardUses: [LOYAL_FRIEND_USE],
+      };
     }
-    return result(
-      input.character,
-      {
-        ...markRangerCompanionStress(input.companion, level, input.cards),
-        loyalFriendUsed: true,
-      },
-      [],
-      guidance,
-    );
+    return {
+      ...result(input.character, markRangerCompanionStress(input.companion, level, input.cards), [], guidance),
+      cardUses: [LOYAL_FRIEND_USE],
+    };
   }
 
   if (input.action === "command" || input.action === "attack") {
     let character = input.character;
-    const spellcastTrait =
-      input.spellcastTrait ??
-      (character.spellcastTraits.length === 1
-        ? character.spellcastTraits[0]
-        : undefined);
-    if (!spellcastTrait || !stats[spellcastTrait].available) {
-      throw new RangerCompanionError("invalid-ranger-companion");
-    }
-    let modifier = stats[spellcastTrait].value;
+    // The Companion's roll is a Spellcast Roll: with several Foundations the
+    // dice interface asks which one, as it does for a spell.
+    const spellcastSources = resolveSpellcastSourceChoices(character, stats, character.spellcastTraits);
+    if (spellcastSources.length === 0) throw new RangerCompanionError("companion-no-spellcast-trait");
+    const picked = pickSpellcastSource(spellcastSources, {
+      sourceId: input.spellcastSourceId,
+      trait: input.spellcastTrait,
+    });
+    if (picked.invalid) throw new RangerCompanionError("invalid-ranger-companion");
+    let modifier = picked.selected?.value ?? 0;
     if (input.spendHopeForExperience) {
       const experience = resolved.experiences.find((candidate) => candidate.id === input.experienceId);
       if (!experience) throw new RangerCompanionError("invalid-ranger-companion");
       character = applyResource(character, "hope", "spend", 1, stats);
       modifier += experience.modifier;
     }
-    return result(character, input.companion, [dualityRoll(input, modifier)], [
-      RANGER_COMPANION_GUIDANCE.command,
-    ]);
+    return result(character, input.companion, [dualityRoll(input, modifier, spellcastSources, picked.selected)]);
   }
 
   if (input.action === "attack-damage") {
@@ -632,7 +651,7 @@ export function executeRangerCompanionAction(input: ExecuteRangerCompanionAction
       dice: Array.from({ length: proficiency }, () => ({ sides: resolved.attack.damageDie, tone: "damage" as const })),
       modifier: 0,
       source: source(input.action, "damage-roll"),
-    }], [RANGER_COMPANION_GUIDANCE.damage]);
+    }]);
   }
 
   if (input.action === "creature-comfort-hope" || input.action === "creature-comfort-stress") {

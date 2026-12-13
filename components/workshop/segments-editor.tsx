@@ -127,7 +127,7 @@ export function SegmentsEditor({
                 type="button"
                 onClick={() => setSegments(segments.filter((_, currentIndex) => currentIndex !== index))}
                 aria-label={t(ui.remove, language)}
-                className="mt-5 rounded p-1.5 text-haze hover:bg-blood/15 hover:text-blood-bright"
+                className="mt-5 rounded p-1.5 text-mist hover:bg-blood/15 hover:text-blood-bright"
               >
                 <TrashIcon />
               </button>
@@ -218,7 +218,7 @@ export function SegmentsEditor({
                       className={`rounded-full border px-2.5 py-1 text-xs ${
                         adjacent.includes(name)
                           ? "border-gold-dim/60 bg-gold/15 text-gold"
-                          : "border-edge text-haze hover:text-bone"
+                          : "border-edge text-mist hover:text-bone"
                       }`}
                     >
                       {name}
