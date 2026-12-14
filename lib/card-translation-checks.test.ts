@@ -16,6 +16,7 @@ import {
   mechanicalTokens,
   parityErrors,
   requiredRenderingErrors,
+  sharedTextErrors,
   requiredRenderingSource,
   staleSourceErrors,
   type ForbiddenRule,
@@ -101,6 +102,10 @@ describe("translated card content, as it stands", () => {
   it("renders every machine-checked glossary term as the glossary gives it", () => {
     const { terms } = readJson<{ terms: RequiredRendering[] }>(join(skill, "required-renderings.json"));
     expect(requiredRenderingErrors(families, terms)).toEqual([]);
+  });
+
+  it("translates a text several items share the same way in each", () => {
+    expect(sharedTextErrors(families)).toEqual([]);
   });
 
   it("has no dead glossary rule: each one names a term some English card uses", () => {
@@ -200,6 +205,19 @@ describe("translation checks", () => {
     // A metric figure with no imperial figure after it is the text's own number.
     expect(tokens("a 3 metros de distancia")).toEqual(["3"]);
     expect(tokens("gasta 2 Esperanzas (5 pies)")).toEqual(["2", "5"]);
+  });
+
+  it("flags a shared text translated two ways", () => {
+    const item = (id: string, text: string): TextItem => ({ id, texts: [{ key: "feature.fragile.rulesText", text }] });
+    const shared = (a: string, b: string): TranslationFamily[] => [{
+      family: "sample",
+      english: [item("form.a", "You drop out."), item("form.b", "You drop out.")],
+      translated: { es: [item("form.a", a), item("form.b", b)], "pt-br": [] },
+    }];
+    expect(sharedTextErrors(shared("Abandonas la forma.", "Abandonas la forma."))).toEqual([]);
+    expect(sharedTextErrors(shared("Abandonas la forma.", "Sales de la forma."))).toEqual([
+      "es/form.b feature.fragile.rulesText: differs from form.a for the same English text",
+    ]);
   });
 
   it("flags a number that differs, unless a reviewer allowed it", () => {

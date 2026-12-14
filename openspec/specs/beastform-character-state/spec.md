@@ -23,11 +23,19 @@ A Druid SHALL select a standard Beastform only from their character tier or lowe
 - **THEN** the runtime accepts and records the canonical selection for the Legendary Hybrid
 
 ### Requirement: Beastform entry and exit are atomic
-Standard Beastform entry SHALL mark 1 Stress, Evolution entry SHALL spend 3 Hope without marking Stress and SHALL record its selected +1 trait, and Hybrid entry SHALL include its additional Stress cost. A failed cost, selection, or eligibility check SHALL leave the character and active form unchanged. Leaving Beastform SHALL clear its selection and Evolution state while retaining marked Armor Slots.
+Standard Beastform entry SHALL mark 1 Stress, Evolution entry SHALL spend 3 Hope without marking the entry Stress and SHALL record its selected +1 trait. A Hybrid entry SHALL include its additional Stress cost, with Evolution too. The module SHALL show each entry's cost from the form's declaration as soon as the form is picked, before a Hybrid's parts are chosen. A failed cost, selection, or eligibility check SHALL leave the character and active form unchanged. Leaving Beastform SHALL clear its selection and Evolution state while retaining marked Armor Slots.
 
 #### Scenario: Evolution enters an eligible form
 - **WHEN** the Druid has at least 3 Hope and selects an eligible Beastform and Evolution trait
 - **THEN** 3 Hope is spent atomically, no entry Stress is marked, and the active form and Evolution trait are recorded
+
+#### Scenario: Evolution enters a Hybrid
+- **WHEN** the Druid enters a Hybrid form with Evolution
+- **THEN** 3 Hope is spent and only the Hybrid's additional Stress is marked
+
+#### Scenario: A Hybrid is picked in the module
+- **WHEN** the player picks Mythic Hybrid before choosing its parts
+- **THEN** the normal entry reads 3 Stress and the Evolution entry reads 3 Hope and 2 Stress
 
 #### Scenario: Hybrid entry exceeds available Stress
 - **WHEN** the combined normal and Hybrid Stress cost cannot be marked

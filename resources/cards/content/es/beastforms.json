@@ -1,5 +1,782 @@
 {
   "schemaVersion": 1,
   "language": "es",
-  "beastforms": []
+  "beastforms": [
+    {
+      "id": "beastform.agile-scout",
+      "name": "Explorador ágil",
+      "examples": [
+        "Zorro",
+        "Ratón",
+        "Comadreja"
+      ],
+      "advantages": [
+        {
+          "id": "deceive",
+          "label": "engañar"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "sneak",
+          "label": "moverse con sigilo"
+        }
+      ],
+      "features": [
+        {
+          "id": "agile",
+          "name": "Ágil",
+          "rulesText": "Te mueves en silencio y puedes gastar una Esperanza para moverte hasta el alcance Lejos sin tirar."
+        },
+        {
+          "id": "fragile",
+          "name": "Fragilidad",
+          "rulesText": "Cuando recibas daño mayor o superior, abandonas la Forma animal."
+        }
+      ]
+    },
+    {
+      "id": "beastform.household-friend",
+      "name": "Amigo doméstico",
+      "examples": [
+        "Gato",
+        "Perro",
+        "Conejo"
+      ],
+      "advantages": [
+        {
+          "id": "climb",
+          "label": "trepar"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "protect",
+          "label": "proteger"
+        }
+      ],
+      "features": [
+        {
+          "id": "companion",
+          "name": "Lealtad",
+          "rulesText": "Cuando uses Ayudar a un aliado, puedes tirar un d8 como tu dado de ventaja."
+        },
+        {
+          "id": "fragile",
+          "name": "Fragilidad",
+          "rulesText": "Cuando recibas daño mayor o superior, abandonas la Forma animal."
+        }
+      ]
+    },
+    {
+      "id": "beastform.nimble-grazer",
+      "name": "Rumiante ágil",
+      "examples": [
+        "Ciervo",
+        "Gacela",
+        "Cabra"
+      ],
+      "advantages": [
+        {
+          "id": "leap",
+          "label": "saltar"
+        },
+        {
+          "id": "sneak",
+          "label": "moverse con sigilo"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        }
+      ],
+      "features": [
+        {
+          "id": "elusive-prey",
+          "name": "Presa esquiva",
+          "rulesText": "Cuando una tirada de ataque contra ti vaya a tener éxito, puedes marcar un Estrés y tirar un d4. Suma el resultado a tu Evasión contra este ataque."
+        },
+        {
+          "id": "fragile",
+          "name": "Fragilidad",
+          "rulesText": "Cuando recibas daño mayor o superior, abandonas la Forma animal."
+        }
+      ]
+    },
+    {
+      "id": "beastform.pack-predator",
+      "name": "Depredador de manada",
+      "examples": [
+        "Coyote",
+        "Hiena",
+        "Lobo"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        },
+        {
+          "id": "track",
+          "label": "rastrear"
+        }
+      ],
+      "features": [
+        {
+          "id": "hobbling-strike",
+          "name": "Golpe lisiador",
+          "rulesText": "Cuando tengas éxito en un ataque contra un objetivo dentro del alcance Cuerpo a cuerpo, puedes marcar un Estrés para dejar al objetivo Vulnerable temporalmente."
+        },
+        {
+          "id": "pack-hunting",
+          "name": "Caza en manada",
+          "rulesText": "Cuando tengas éxito en un ataque contra el mismo objetivo que un aliado que haya actuado justo antes que tú, suma un d8 a tu tirada de daño."
+        }
+      ]
+    },
+    {
+      "id": "beastform.aquatic-scout",
+      "name": "Explorador acuático",
+      "examples": [
+        "Anguila",
+        "Pez",
+        "Pulpo"
+      ],
+      "advantages": [
+        {
+          "id": "navigate",
+          "label": "orientarse"
+        },
+        {
+          "id": "sneak",
+          "label": "moverse con sigilo"
+        },
+        {
+          "id": "swim",
+          "label": "nadar"
+        }
+      ],
+      "features": [
+        {
+          "id": "aquatic",
+          "name": "Vida acuática",
+          "rulesText": "Puedes respirar y moverte con naturalidad bajo el agua."
+        }
+      ]
+    },
+    {
+      "id": "beastform.stalking-arachnid",
+      "name": "Arácnido acechador",
+      "examples": [
+        "Tarántula",
+        "Araña lobo"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "climb",
+          "label": "trepar"
+        },
+        {
+          "id": "sneak",
+          "label": "moverse con sigilo"
+        }
+      ],
+      "features": [
+        {
+          "id": "venomous-bite",
+          "name": "Mordedura venenosa",
+          "rulesText": "Cuando tengas éxito en un ataque contra un objetivo dentro del alcance Cuerpo a cuerpo, el objetivo queda Envenenado temporalmente. Una criatura Envenenada recibe 1d10 de daño físico directo cada vez que actúa."
+        },
+        {
+          "id": "webslinger",
+          "name": "Lanzatelarañas",
+          "rulesText": "Puedes crear un material de telaraña sólido, útil tanto para la aventura como para el combate. La telaraña es lo bastante firme para sostener a una criatura. Puedes dejar Inmovilizado temporalmente a un objetivo dentro del alcance Cerca si tienes éxito en una tirada de Fineza contra él."
+        }
+      ]
+    },
+    {
+      "id": "beastform.armored-sentry",
+      "name": "Centinela acorazado",
+      "examples": [
+        "Armadillo",
+        "Pangolín",
+        "Tortuga"
+      ],
+      "advantages": [
+        {
+          "id": "dig",
+          "label": "excavar"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "protect",
+          "label": "proteger"
+        }
+      ],
+      "features": [
+        {
+          "id": "armored-shell",
+          "name": "Coraza endurecida",
+          "rulesText": "Tu exterior endurecido te da resistencia al daño físico. Además, marca un Espacio de armadura para replegarte en tu caparazón. Mientras estés en tu caparazón, el daño físico se reduce en una cantidad igual a tu Puntuación de Armadura (después de aplicar la resistencia), pero no puedes realizar otras acciones sin abandonar esta forma."
+        },
+        {
+          "id": "cannonball",
+          "name": "Bala de cañón",
+          "rulesText": "Marca un Estrés para permitir que un aliado te lance o te catapulte contra un adversario. Para hacerlo, el aliado hace una tirada de ataque usando Agilidad o Fuerza (a su elección) contra un objetivo dentro del alcance Cerca. Con un éxito, el adversario recibe d12+2 de daño físico usando la Competencia de quien lanza. Puedes gastar una Esperanza para elegir como objetivo a un adversario adicional dentro del alcance Muy cerca del primero. El segundo objetivo recibe la mitad del daño infligido al primer objetivo."
+        }
+      ]
+    },
+    {
+      "id": "beastform.powerful-beast",
+      "name": "Bestia imponente",
+      "examples": [
+        "Oso",
+        "Toro",
+        "Alce"
+      ],
+      "advantages": [
+        {
+          "id": "navigate",
+          "label": "orientarse"
+        },
+        {
+          "id": "protect",
+          "label": "proteger"
+        },
+        {
+          "id": "scare",
+          "label": "asustar"
+        }
+      ],
+      "features": [
+        {
+          "id": "rampage",
+          "name": "Furia desatada",
+          "rulesText": "Cuando saques un 1 en un dado de daño, puedes tirar un d10 y sumar el resultado a la tirada de daño. Además, antes de hacer una tirada de ataque, puedes marcar un Estrés para obtener una bonificación de +1 a tu Competencia para ese ataque."
+        },
+        {
+          "id": "thick-hide",
+          "name": "Cuero grueso",
+          "rulesText": "Obtienes una bonificación de +2 a tus umbrales de daño."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mighty-strider",
+      "name": "Trotador poderoso",
+      "examples": [
+        "Camello",
+        "Caballo",
+        "Cebra"
+      ],
+      "advantages": [
+        {
+          "id": "leap",
+          "label": "saltar"
+        },
+        {
+          "id": "navigate",
+          "label": "orientarse"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Montura",
+          "rulesText": "Puedes llevar contigo hasta dos aliados dispuestos cuando te muevas."
+        },
+        {
+          "id": "trample",
+          "name": "Pisoteo",
+          "rulesText": "Marca un Estrés para moverte hasta el alcance Cerca en línea recta y hacer un ataque contra todos los objetivos dentro del alcance Cuerpo a cuerpo de la línea. Los objetivos contra los que tengas éxito reciben d8+1 de daño físico usando tu Competencia y quedan Vulnerables temporalmente."
+        }
+      ]
+    },
+    {
+      "id": "beastform.striking-serpent",
+      "name": "Serpiente fulminante",
+      "examples": [
+        "Cobra",
+        "Serpiente de cascabel",
+        "Víbora"
+      ],
+      "advantages": [
+        {
+          "id": "climb",
+          "label": "trepar"
+        },
+        {
+          "id": "deceive",
+          "label": "engañar"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        }
+      ],
+      "features": [
+        {
+          "id": "venomous-strike",
+          "name": "Ataque venenoso",
+          "rulesText": "Haz un ataque contra cualquier número de objetivos dentro del alcance Muy cerca. Con un éxito, un objetivo queda Envenenado temporalmente. Una criatura Envenenada recibe 1d10 de daño físico directo cada vez que actúa."
+        },
+        {
+          "id": "warning-hiss",
+          "name": "Siseo de advertencia",
+          "rulesText": "Marca un Estrés para obligar a cualquier número de objetivos dentro del alcance Cuerpo a cuerpo a retroceder hasta el alcance Muy cerca."
+        }
+      ]
+    },
+    {
+      "id": "beastform.pouncing-predator",
+      "name": "Depredador saltador",
+      "examples": [
+        "Guepardo",
+        "León",
+        "Pantera"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "climb",
+          "label": "trepar"
+        },
+        {
+          "id": "sneak",
+          "label": "moverse con sigilo"
+        }
+      ],
+      "features": [
+        {
+          "id": "fleet",
+          "name": "Celeridad",
+          "rulesText": "Gasta una Esperanza para moverte hasta el alcance Lejos sin tirar."
+        },
+        {
+          "id": "takedown",
+          "name": "Derribo",
+          "rulesText": "Marca un Estrés para moverte al alcance Cuerpo a cuerpo de un objetivo y hacer una tirada de ataque contra él. Con un éxito, obtienes una bonificación de +2 a tu Competencia para este ataque y el objetivo debe marcar un Estrés."
+        }
+      ]
+    },
+    {
+      "id": "beastform.winged-beast",
+      "name": "Bestia alada",
+      "examples": [
+        "Gavilán",
+        "Búho",
+        "Cuervo"
+      ],
+      "advantages": [
+        {
+          "id": "deceive",
+          "label": "engañar"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "scare",
+          "label": "asustar"
+        }
+      ],
+      "features": [
+        {
+          "id": "birds-eye-view",
+          "name": "Vista de pájaro",
+          "rulesText": "Puedes volar a voluntad. Una vez por descanso, mientras estés en el aire, puedes hacerle al MJ una pregunta sobre la escena que hay debajo de ti sin necesidad de tirar. La primera vez que un personaje haga una tirada para actuar según esta información, tiene ventaja en esa tirada."
+        },
+        {
+          "id": "hollow-bones",
+          "name": "Huesos huecos",
+          "rulesText": "Sufres una penalización de −2 a tus umbrales de daño."
+        }
+      ]
+    },
+    {
+      "id": "beastform.great-predator",
+      "name": "Gran depredador",
+      "examples": [
+        "Lobo temible",
+        "Velociraptor",
+        "Tigre dientes de sable"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "sneak",
+          "label": "moverse con sigilo"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Montura",
+          "rulesText": "Puedes llevar contigo hasta dos aliados dispuestos cuando te muevas."
+        },
+        {
+          "id": "vicious-maul",
+          "name": "Desgarro feroz",
+          "rulesText": "Cuando tengas éxito en un ataque contra un objetivo, puedes gastar una Esperanza para dejarlo Vulnerable temporalmente y obtener una bonificación de +1 a tu Competencia para este ataque."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mighty-lizard",
+      "name": "Lagarto poderoso",
+      "examples": [
+        "Aligátor",
+        "Cocodrilo",
+        "Monstruo de Gila"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "sneak",
+          "label": "moverse con sigilo"
+        },
+        {
+          "id": "track",
+          "label": "rastrear"
+        }
+      ],
+      "features": [
+        {
+          "id": "physical-defense",
+          "name": "Defensa física",
+          "rulesText": "Obtienes una bonificación de +3 a tus umbrales de daño."
+        },
+        {
+          "id": "snapping-strike",
+          "name": "Dentellada",
+          "rulesText": "Cuando tengas éxito en un ataque contra un objetivo dentro del alcance Cuerpo a cuerpo, puedes gastar una Esperanza para atrapar a ese oponente entre tus fauces, lo que lo deja Inmovilizado y Vulnerable temporalmente."
+        }
+      ]
+    },
+    {
+      "id": "beastform.great-winged-beast",
+      "name": "Gran bestia alada",
+      "examples": [
+        "Águila gigante",
+        "Halcón"
+      ],
+      "advantages": [
+        {
+          "id": "deceive",
+          "label": "engañar"
+        },
+        {
+          "id": "distract",
+          "label": "distraer"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        }
+      ],
+      "features": [
+        {
+          "id": "birds-eye-view",
+          "name": "Vista de pájaro",
+          "rulesText": "Puedes volar a voluntad. Una vez por descanso, mientras estés en el aire, puedes hacerle al MJ una pregunta sobre la escena que hay debajo de ti sin necesidad de tirar. La primera vez que un personaje haga una tirada para actuar según esta información, tiene ventaja en esa tirada."
+        },
+        {
+          "id": "carrier",
+          "name": "Montura",
+          "rulesText": "Puedes llevar contigo hasta dos aliados dispuestos cuando te muevas."
+        }
+      ]
+    },
+    {
+      "id": "beastform.aquatic-predator",
+      "name": "Depredador acuático",
+      "examples": [
+        "Delfín",
+        "Orca",
+        "Tiburón"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "swim",
+          "label": "nadar"
+        },
+        {
+          "id": "track",
+          "label": "rastrear"
+        }
+      ],
+      "features": [
+        {
+          "id": "aquatic",
+          "name": "Vida acuática",
+          "rulesText": "Puedes respirar y moverte con naturalidad bajo el agua."
+        },
+        {
+          "id": "vicious-maul",
+          "name": "Desgarro feroz",
+          "rulesText": "Cuando tengas éxito en un ataque contra un objetivo, puedes gastar una Esperanza para dejarlo Vulnerable y obtener una bonificación de +1 a tu Competencia para este ataque."
+        }
+      ]
+    },
+    {
+      "id": "beastform.legendary-beast",
+      "name": "Bestia legendaria",
+      "examples": [
+        "Opciones mejoradas de Tier 1"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "evolved",
+          "name": "Evolucionado",
+          "rulesText": "Elige una opción de Forma animal de Tier 1 y conviértete en una versión más grande y poderosa de esa criatura. Mientras estés en esta forma, conservas todos los atributos y rasgos de la forma original y obtienes las siguientes bonificaciones:\n  - Una bonificación de +6 a las tiradas de daño\n  - Una bonificación de +1 al atributo que usa esta forma\n  - Una bonificación de +2 a la Evasión"
+        }
+      ]
+    },
+    {
+      "id": "beastform.legendary-hybrid",
+      "name": "Híbrido legendario",
+      "examples": [
+        "Grifo",
+        "Esfinge"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "hybrid-features",
+          "name": "Rasgos híbridos",
+          "rulesText": "Para transformarte en esta criatura, marca un Estrés adicional. Elige dos opciones cualesquiera de Forma animal de los Tiers 1–2. Elige un total de cuatro ventajas y dos rasgos de esas opciones."
+        }
+      ]
+    },
+    {
+      "id": "beastform.massive-behemoth",
+      "name": "Behemot colosal",
+      "examples": [
+        "Elefante",
+        "Mamut",
+        "Rinoceronte"
+      ],
+      "advantages": [
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "protect",
+          "label": "proteger"
+        },
+        {
+          "id": "scare",
+          "label": "asustar"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Montura",
+          "rulesText": "Puedes llevar contigo hasta cuatro aliados dispuestos cuando te muevas."
+        },
+        {
+          "id": "demolish",
+          "name": "Demolición",
+          "rulesText": "Gasta una Esperanza para moverte hasta el alcance Lejos en línea recta y hacer un ataque contra todos los objetivos dentro del alcance Cuerpo a cuerpo de la línea. Los objetivos contra los que tengas éxito reciben d8+10 de daño físico usando tu Competencia y quedan Vulnerables temporalmente."
+        },
+        {
+          "id": "undaunted",
+          "name": "Entereza",
+          "rulesText": "Obtienes una bonificación de +2 a todos tus umbrales de daño."
+        }
+      ]
+    },
+    {
+      "id": "beastform.terrible-lizard",
+      "name": "Lagarto terrible",
+      "examples": [
+        "Braquiosaurio",
+        "Tiranosaurio"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "deceive",
+          "label": "engañar"
+        },
+        {
+          "id": "scare",
+          "label": "asustar"
+        },
+        {
+          "id": "track",
+          "label": "rastrear"
+        }
+      ],
+      "features": [
+        {
+          "id": "devastating-strikes",
+          "name": "Golpes devastadores",
+          "rulesText": "Cuando inflijas daño severo a un objetivo dentro del alcance Cuerpo a cuerpo, puedes marcar un Estrés para obligarlo a marcar un Punto de Vida adicional."
+        },
+        {
+          "id": "massive-stride",
+          "name": "Zancada colosal",
+          "rulesText": "Puedes moverte hasta el alcance Lejos sin tirar. Ignoras el terreno difícil (a discreción del MJ) debido a tu tamaño."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mythic-aerial-hunter",
+      "name": "Cazador aéreo mítico",
+      "examples": [
+        "Dragón",
+        "Pterodáctilo",
+        "Roc",
+        "Guiverno"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "deceive",
+          "label": "engañar"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "navigate",
+          "label": "orientarse"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Montura",
+          "rulesText": "Puedes llevar contigo hasta tres aliados dispuestos cuando te muevas."
+        },
+        {
+          "id": "deadly-raptor",
+          "name": "Rapaz letal",
+          "rulesText": "Puedes volar a voluntad y moverte hasta el alcance Lejos como parte de tu acción. Cuando te muevas en línea recta hasta el alcance Cuerpo a cuerpo de un objetivo desde al menos el alcance Cerca y hagas un ataque contra ese objetivo en la misma acción, puedes volver a tirar todos los dados de daño que hayan obtenido un resultado inferior a tu Competencia."
+        }
+      ]
+    },
+    {
+      "id": "beastform.epic-aquatic-beast",
+      "name": "Bestia acuática épica",
+      "examples": [
+        "Calamar gigante",
+        "Ballena"
+      ],
+      "advantages": [
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "protect",
+          "label": "proteger"
+        },
+        {
+          "id": "scare",
+          "label": "asustar"
+        },
+        {
+          "id": "track",
+          "label": "rastrear"
+        }
+      ],
+      "features": [
+        {
+          "id": "ocean-master",
+          "name": "Maestro del océano",
+          "rulesText": "Puedes respirar y moverte con naturalidad bajo el agua. Cuando tengas éxito en un ataque contra un objetivo dentro del alcance Cuerpo a cuerpo, puedes dejarlo Inmovilizado temporalmente."
+        },
+        {
+          "id": "unyielding",
+          "name": "Tenacidad",
+          "rulesText": "Cuando vayas a marcar un Espacio de armadura, tira un d6. Con un resultado de 5 o más, reduce la severidad en un umbral sin marcar un Espacio de armadura."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mythic-beast",
+      "name": "Bestia mítica",
+      "examples": [
+        "Opciones mejoradas de Tier 1 o Tier 2"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "evolved",
+          "name": "Evolucionado",
+          "rulesText": "Elige una opción de Forma animal de Tier 1 o Tier 2 y conviértete en una versión más grande y poderosa de esa criatura. Mientras estés en esta forma, conservas todos los atributos y rasgos de la forma original y obtienes las siguientes bonificaciones:\n  - Una bonificación de +9 a las tiradas de daño\n  - Una bonificación de +2 al atributo que usa esta forma\n  - Una bonificación de +3 a la Evasión\n  - Tu dado de daño aumenta un tamaño (d6 pasa a d8, d8 pasa a d10, etc.)"
+        }
+      ]
+    },
+    {
+      "id": "beastform.mythic-hybrid",
+      "name": "Híbrido mítico",
+      "examples": [
+        "Quimera",
+        "Cocatriz",
+        "Mantícora"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "hybrid-features",
+          "name": "Rasgos híbridos",
+          "rulesText": "Para transformarte en esta criatura, marca 2 Estrés adicionales. Elige tres opciones cualesquiera de Forma animal de los Tiers 1–3. Elige un total de cinco ventajas y tres rasgos de esas opciones."
+        }
+      ]
+    }
+  ]
 }

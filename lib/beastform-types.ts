@@ -141,6 +141,5 @@ export interface ResolvedBeastform {
   attack: BeastformAttackDefinition;
   advantages: Array<{ id: string; label: string }>;
   features: Array<BeastformFeatureDefinition & BeastformFeatureContent>;
-  additionalStress: number;
   sourceDefinitionIds: string[];
 }

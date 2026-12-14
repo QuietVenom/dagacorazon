@@ -410,6 +410,98 @@ Feature names. A name is a noun or a noun phrase, never an adjective that would 
 | `Natural Climber` (Simiah) | `Escalada innata` | `Escalada inata` |
 | `Nimble` (Simiah) | `Ligereza` | `Ligeireza` |
 
+## Card Names: Beastforms
+
+Stage 5 (2026-12-13). Owner decisions, asked before translating: a form's name is translated as noun + adjective in sentence case and takes the generic masculine or the noun's own gender (`Sentinela encouraçada`); every example animal and every advantage is translated. `Beastform` is `Forma animal` in both languages.
+
+One rendering per tier word across the names: `Great` `gran` / `grande`; `Mighty` `poderoso`; `Powerful` `imponente`; `Legendary` `legendario` / `lendário`; `Mythic` `mítico`; `Epic` `épico`; `Massive` `colosal` / `colossal`; `Terrible` `terrible` / `terrível`; `Beast` `bestia` / `fera`; `Predator` `depredador` / `predador`.
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Agile Scout` | `Explorador ágil` | `Explorador ágil` |
+| `Household Friend` | `Amigo doméstico` | `Amigo doméstico` |
+| `Nimble Grazer` | `Rumiante ágil` | `Ruminante ágil` |
+| `Pack Predator` | `Depredador de manada` | `Predador de matilha` |
+| `Aquatic Scout` | `Explorador acuático` | `Explorador aquático` |
+| `Stalking Arachnid` | `Arácnido acechador` | `Aracnídeo espreitador` |
+| `Armored Sentry` | `Centinela acorazado` | `Sentinela encouraçada` |
+| `Powerful Beast` | `Bestia imponente` | `Fera imponente` |
+| `Mighty Strider` | `Trotador poderoso` | `Trotador poderoso` |
+| `Striking Serpent` | `Serpiente fulminante` | `Serpente fulminante` |
+| `Pouncing Predator` | `Depredador saltador` | `Predador saltador` |
+| `Winged Beast` | `Bestia alada` | `Fera alada` |
+| `Great Predator` | `Gran depredador` | `Grande predador` |
+| `Mighty Lizard` | `Lagarto poderoso` | `Lagarto poderoso` |
+| `Great Winged Beast` | `Gran bestia alada` | `Grande fera alada` |
+| `Aquatic Predator` | `Depredador acuático` | `Predador aquático` |
+| `Legendary Beast` | `Bestia legendaria` | `Fera lendária` |
+| `Legendary Hybrid` | `Híbrido legendario` | `Híbrido lendário` |
+| `Massive Behemoth` | `Behemot colosal` | `Beemote colossal` |
+| `Terrible Lizard` | `Lagarto terrible` | `Lagarto terrível` |
+| `Mythic Aerial Hunter` | `Cazador aéreo mítico` | `Caçador aéreo mítico` |
+| `Epic Aquatic Beast` | `Bestia acuática épica` | `Fera aquática épica` |
+| `Mythic Beast` | `Bestia mítica` | `Fera mítica` |
+| `Mythic Hybrid` | `Híbrido mítico` | `Híbrido mítico` |
+
+Advantages are verbs in the infinitive, lowercase, one form each. `sneak` is not the Trait action Hide (`Ocultarse` / `Esconder-se`); `navigate` keeps the Trait action form.
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `attack` | `atacar` | `atacar` |
+| `climb` | `trepar` | `escalar` |
+| `deceive` | `engañar` | `enganar` |
+| `dig` | `excavar` | `cavar` |
+| `distract` | `distraer` | `distrair` |
+| `leap` | `saltar` | `saltar` |
+| `locate` | `localizar` | `localizar` |
+| `navigate` | `orientarse` | `navegar` |
+| `protect` | `proteger` | `proteger` |
+| `scare` | `asustar` | `assustar` |
+| `sneak` | `moverse con sigilo` | `esgueirar-se` |
+| `sprint` | `correr` | `correr` |
+| `swim` | `nadar` | `nadar` |
+| `track` | `rastrear` | `rastrear` |
+
+Feature names are nouns that never agree with the reader, and share no head word with a name the same Druid can hold. Owner decisions (2026-12-13) on the names the validators disputed. Spanish: `Ágil` (Agile), `Evolucionado` (Evolved) and `Maestro del océano` (Ocean Master) are the owner's own choices, kept close to the English over the proposals `Presteza`, `Apogeo` and `Señorío del océano`; Portuguese follows them (`Ágil`, `Evoluído`, `Mestre do oceano`); they are exceptions to the rule that a feature name does not agree with the reader, and are not to be reopened. `Montura` (Carrier; the owner chose it over `Porteador`, by sense: allies ride the form). `Tenacidad` (Unyielding; not `Firmeza`, the Ridgeborne's `Pie firme`). Portuguese, accepted as proposed: `Alvo esquivo` (not `Presa esquiva`: the Vampire's `Presas`), `Montaria` (not `Carregador`: a charger, a weapon's magazine), `Bravura` (not `Firmeza`: `Pé firme`), `Marcha colossal` (not `Passada`: the Wildborne's `Passo sigiloso`). `Companion` is the pet's nature, not the Ranger's Companion. `Undaunted` is also a Stalwart feature and `Unyielding` part of a Valor card name: reuse `Entereza` / `Bravura` and `Tenacidad` / `Tenacidade` there or decide otherwise on purpose.
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Agile` | `Ágil` | `Ágil` |
+| `Fragile` | `Fragilidad` | `Fragilidade` |
+| `Companion` | `Lealtad` | `Lealdade` |
+| `Elusive Prey` | `Presa esquiva` | `Alvo esquivo` |
+| `Hobbling Strike` | `Golpe lisiador` | `Ataque incapacitante` |
+| `Pack Hunting` | `Caza en manada` | `Caça em matilha` |
+| `Aquatic` | `Vida acuática` | `Vida aquática` |
+| `Venomous Bite` | `Mordedura venenosa` | `Mordida venenosa` |
+| `Webslinger` | `Lanzatelarañas` | `Lança-teias` |
+| `Armored Shell` | `Coraza endurecida` | `Couraça endurecida` |
+| `Cannonball` | `Bala de cañón` | `Bala de canhão` |
+| `Rampage` | `Furia desatada` | `Fúria desenfreada` |
+| `Thick Hide` | `Cuero grueso` | `Couro grosso` |
+| `Carrier` | `Montura` | `Montaria` |
+| `Trample` | `Pisoteo` | `Pisoteio` |
+| `Venomous Strike` | `Ataque venenoso` | `Bote venenoso` |
+| `Warning Hiss` | `Siseo de advertencia` | `Silvo de alerta` |
+| `Fleet` | `Celeridad` | `Celeridade` |
+| `Takedown` | `Derribo` | `Derrubada` |
+| `Bird's-Eye View` | `Vista de pájaro` | `Vista de pássaro` |
+| `Hollow Bones` | `Huesos huecos` | `Ossos ocos` |
+| `Vicious Maul` | `Desgarro feroz` | `Dilaceração feroz` |
+| `Physical Defense` | `Defensa física` | `Defesa física` |
+| `Snapping Strike` | `Dentellada` | `Abocanhada` |
+| `Evolved` | `Evolucionado` | `Evoluído` |
+| `Hybrid Features` | `Rasgos híbridos` | `Características híbridas` |
+| `Demolish` | `Demolición` | `Demolição` |
+| `Undaunted` | `Entereza` | `Bravura` |
+| `Devastating Strikes` | `Golpes devastadores` | `Golpes devastadores` |
+| `Massive Stride` | `Zancada colosal` | `Marcha colossal` |
+| `Deadly Raptor` | `Rapaz letal` | `Raptor letal` |
+| `Ocean Master` | `Maestro del océano` | `Mestre do oceano` |
+| `Unyielding` | `Tenacidad` | `Tenacidade` |
+
+Examples: `Dire Wolf` is `Lobo temible` / `Lobo terrível`, as the published adversary; `Hawk` `Gavilán` / `Gavião` and `Falcon` `Halcón` / `Falcão`; `Alligator` `Aligátor` / `Jacaré`; `Cobra` `Cobra` / `Naja`; `Wyvern` `Guiverno` / `Serpe alada`; `Gila Monster` `Monstruo de Gila` / `Monstro-de-gila`; `Upgraded Tier 1 Options` `Opciones mejoradas de Tier 1` / `Opções aprimoradas de Tier 1`.
+
 ## Level Up Terms
 
 | English | Spanish | Portuguese (Brazil) |
@@ -468,6 +560,16 @@ Decided by the project owner on 2026-11-17 for card text; use these forms in eve
 | `reaction roll` in running text (any trait) | `tirada de reacción` | `teste de reação` |
 | `attack roll` in running text | `tirada de ataque` | `teste de ataque` |
 | `fail a roll` | `fallar una tirada` | `falhar em um teste` |
+| `When you …` (a trigger) | subjunctive: `Cuando tengas éxito`, `Cuando recibas`, `Mientras estés` | future subjunctive: `Quando você tiver sucesso`, `Enquanto estiver` |
+| `Poisoned` (Beastform condition) | `Envenenado` | `Envenenado` |
+| `temporarily Restrain` | `dejar Inmovilizado temporalmente` | `deixar Imobilizado temporariamente` |
+| `direct physical damage` | `daño físico directo` | `dano físico direto` |
+| `Armor Score` | `Puntuación de Armadura` | `Pontuação de Armadura` |
+| `Major or greater damage` | `daño mayor o superior` | `dano maior ou superior` |
+| `drop out of Beastform` | `abandonas la Forma animal` | `você sai da Forma animal` |
+| `reduce the severity by one threshold` | `reduce la severidad en un umbral` | `reduza a gravidade em um limiar` |
+| `damage die` / `rough terrain` / `at will` | `dado de daño` / `terreno difícil` / `a voluntad` | `dado de dano` / `terreno difícil` / `à vontade` |
+| `Help an Ally` / `advantage die` | `Ayudar a un aliado` / `dado de ventaja` | `Ajudar um aliado` / `dado de vantagem` |
 | `+N bonus to … rolls` / `a 1d10 bonus` | `bonificación de +N a las tiradas de …` / `bonificación de 1d10` | `bônus de +N nos testes de … / nas rolagens de …` / `bônus de 1d10` |
 | `take a rest` / `take a long rest` | `tomar un descanso` / `tomar un descanso largo` | `fazer um descanso` / `fazer um descanso longo` |
 | `take double <type> damage` | `recibir el doble de daño <tipo>` | `receber o dobro de dano <tipo>` |

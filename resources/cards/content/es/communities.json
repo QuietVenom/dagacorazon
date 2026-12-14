@@ -62,7 +62,7 @@
         {
           "id": "know-the-tide",
           "name": "Sentido de la marea",
-          "rulesText": "Puedes percibir el flujo y reflujo de la vida. Cuando tiras con Miedo, coloca una ficha en tu carta de Comunidad. Puedes tener un número de fichas igual a tu Nivel. Antes de hacer una tirada de acción, puedes gastar cualquier número de estas fichas para obtener una bonificación de +1 a la tirada por cada ficha gastada. Al final de cada sesión, retira todas las fichas que no hayas gastado.",
+          "rulesText": "Puedes percibir el flujo y reflujo de la vida. Cuando tires con Miedo, coloca una ficha en tu carta de Comunidad. Puedes tener un número de fichas igual a tu Nivel. Antes de hacer una tirada de acción, puedes gastar cualquier número de estas fichas para obtener una bonificación de +1 a la tirada por cada ficha gastada. Al final de cada sesión, retira todas las fichas que no hayas gastado.",
           "labels": {
             "state.tide-tokens": "Fichas de Sentido de la marea"
           }

@@ -15,6 +15,7 @@ import type {
 } from "@/lib/player-character";
 import {
   getBeastformContent,
+  beastformEntryStress,
   getBeastformDefinition,
   getEligibleBeastforms,
   resolveBeastformSelection,
@@ -111,6 +112,8 @@ export function BeastformControl({
   const activeTerms = beastformVocabulary(active?.definitionId, language);
   const pickedTerms = beastformVocabulary(definitionId, language);
   const composition = definition?.composition;
+  // What a Hybrid still marks when Evolution's Hope pays for the entry.
+  const evolutionStress = beastformEntryStress(definitionId, true);
   const sourceLimit =
     composition?.kind === "hybrid"
       ? composition.sourceCount
@@ -452,7 +455,7 @@ export function BeastformControl({
                   onChange={() => setEntryMode("normal")}
                 />
                 {t(copy.normalEntry, language)} ·{" "}
-                {1 + (preview?.additionalStress ?? 0)} Stress
+                {beastformEntryStress(definitionId)} {t(copy.chipStress, language)}
               </label>
               {evolution ? (
                 <label className={optionClass}>
@@ -463,6 +466,9 @@ export function BeastformControl({
                     onChange={() => setEntryMode("evolution")}
                   />
                   {t(copy.evolution, language)}
+                  {evolutionStress > 0
+                    ? ` · ${evolutionStress} ${t(copy.chipStress, language)}`
+                    : null}
                 </label>
               ) : null}
             </div>

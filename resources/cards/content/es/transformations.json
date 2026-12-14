@@ -16,7 +16,7 @@
         {
           "id": "weight-of-divinity",
           "name": "Peso de la divinidad",
-          "rulesText": "Cuando fallas una tirada, debes marcar un Estrés o el MJ gana un Miedo."
+          "rulesText": "Cuando falles una tirada, debes marcar un Estrés o el MJ gana un Miedo."
         }
       ]
     },
@@ -94,7 +94,7 @@
         {
           "id": "feed",
           "name": "Alimentarse",
-          "rulesText": "Con un ataque de “Colmillos” exitoso contra una criatura que pueda sangrar, puedes marcar un Estrés para alimentarte. Coloca en esta carta una cantidad de fichas igual a la cantidad de Puntos de Vida que marque el objetivo. Puedes tener hasta 6 fichas a la vez. Antes de hacer una tirada de acción, puedes gastar una ficha para que tu Dado de Miedo sea un d20. Cuando tomas un descanso largo, retira una ficha. Mientras no haya fichas en esta carta, haces las tiradas de acción y de reacción con desventaja.",
+          "rulesText": "Con un ataque de “Colmillos” exitoso contra una criatura que pueda sangrar, puedes marcar un Estrés para alimentarte. Coloca en esta carta una cantidad de fichas igual a la cantidad de Puntos de Vida que marque el objetivo. Puedes tener hasta 6 fichas a la vez. Antes de hacer una tirada de acción, puedes gastar una ficha para que tu Dado de Miedo sea un d20. Cuando tomes un descanso largo, retira una ficha. Mientras no haya fichas en esta carta, haces las tiradas de acción y de reacción con desventaja.",
           "labels": {
             "state.feed-tokens": "Fichas de alimentación"
           }
@@ -110,7 +110,7 @@
         {
           "id": "wolf-form",
           "name": "Forma de lobo",
-          "rulesText": "Cuando marcas 1 o más Puntos de Vida, puedes marcar un Estrés para entrar en tu Forma de lobo. Mientras estás en esta forma, obtienes una bonificación de 1d10 a las tiradas de ataque y de daño. Cuando tiras con Esperanza mientras estás en Forma de lobo, debes marcar un Estrés. Tu Forma de lobo dura hasta que entres en tu “Frenesí aullante” o tomes un descanso.",
+          "rulesText": "Cuando marcas 1 o más Puntos de Vida, puedes marcar un Estrés para entrar en tu Forma de lobo. Mientras estás en esta forma, obtienes una bonificación de 1d10 a las tiradas de ataque y de daño. Cuando tires con Esperanza mientras estés en Forma de lobo, debes marcar un Estrés. Tu Forma de lobo dura hasta que entres en tu “Frenesí aullante” o tomes un descanso.",
           "labels": {
             "state.wolf-form-active": "Forma de lobo",
             "action.enter-wolf-form": "Entrar en Forma de lobo"

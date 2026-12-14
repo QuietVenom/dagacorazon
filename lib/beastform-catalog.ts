@@ -57,6 +57,18 @@ export function getBeastformDefinition(id: string): BeastformDefinition | undefi
   return definitionById.get(id);
 }
 
+/** The Stress a form adds to the ordinary entry, known from its declaration alone. */
+const additionalStressOf = (definition: BeastformDefinition | undefined): number =>
+  definition?.composition.kind === "hybrid" ? definition.composition.additionalStress : 0;
+
+/**
+ * The Stress entering a form marks: 1 plus what a Hybrid adds. Evolution's
+ * Hope replaces the 1 only; a Hybrid still marks what it adds.
+ */
+export function beastformEntryStress(definitionId: string, evolution = false): number {
+  return (evolution ? 0 : 1) + additionalStressOf(definitionById.get(definitionId));
+}
+
 /** A form's text in a language; whole in English when it is not translated. */
 export function getBeastformContent(
   id: string,
@@ -146,7 +158,7 @@ export function resolveBeastformSelection(
     const profile = requireBaseProfile(definition);
     const parts = resolvedParts(definition, content);
     validateUsedActions(selection, parts.features);
-    return { definitionId: definition.id, name: content.name, tier: definition.tier, ...profile, ...parts, additionalStress: 0, sourceDefinitionIds: [] };
+    return { definitionId: definition.id, name: content.name, tier: definition.tier, ...profile, ...parts, sourceDefinitionIds: [] };
   }
 
   const composition = definition.composition;
@@ -175,7 +187,6 @@ export function resolveBeastformSelection(
       evasionBonus: profile.evasionBonus + definition.composition.evasionBonus,
       attack: { ...profile.attack, damage: addDamageBonus(stepDamageDie(profile.attack.damage, definition.composition.damageDieSteps), definition.composition.damageBonus) },
       ...parts,
-      additionalStress: 0,
       sourceDefinitionIds: selection.sourceDefinitionIds,
     };
   }
@@ -203,7 +214,6 @@ export function resolveBeastformSelection(
     ...profile,
     advantages: advantages as ResolvedBeastform["advantages"],
     features: features as ResolvedBeastform["features"],
-    additionalStress: definition.composition.additionalStress,
     sourceDefinitionIds: selection.sourceDefinitionIds,
   };
 }

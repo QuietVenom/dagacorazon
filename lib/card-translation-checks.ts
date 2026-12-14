@@ -204,6 +204,33 @@ export function parityErrors(
   return errors;
 }
 
+/**
+ * A text that several items of a family share (same key, same English) has
+ * one translation: a feature two Beastforms hold reads the same in both.
+ */
+export function sharedTextErrors(families: readonly TranslationFamily[]): string[] {
+  const errors: string[] = [];
+  for (const family of families) {
+    const english = new Map(family.english.map((item) => [item.id, item]));
+    for (const language of TRANSLATED_LANGUAGES) {
+      const seen = new Map<string, { id: string; text: string }>();
+      for (const item of family.translated[language]) {
+        for (const entry of item.texts) {
+          const source = textOf(english.get(item.id), entry.key);
+          if (source === undefined) continue;
+          const shared = `${entry.key}\u0000${source}`;
+          const first = seen.get(shared);
+          if (!first) seen.set(shared, { id: item.id, text: entry.text });
+          else if (first.text !== entry.text) {
+            errors.push(`${language}/${item.id} ${entry.key}: differs from ${first.id} for the same English text`);
+          }
+        }
+      }
+    }
+  }
+  return errors;
+}
+
 export interface ForbiddenRule {
   pattern: string;
   reason: string;

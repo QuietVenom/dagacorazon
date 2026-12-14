@@ -1,5 +1,782 @@
 {
   "schemaVersion": 1,
   "language": "pt-br",
-  "beastforms": []
+  "beastforms": [
+    {
+      "id": "beastform.agile-scout",
+      "name": "Explorador ágil",
+      "examples": [
+        "Raposa",
+        "Camundongo",
+        "Doninha"
+      ],
+      "advantages": [
+        {
+          "id": "deceive",
+          "label": "enganar"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "sneak",
+          "label": "esgueirar-se"
+        }
+      ],
+      "features": [
+        {
+          "id": "agile",
+          "name": "Ágil",
+          "rulesText": "Seu movimento é silencioso, e você pode gastar uma Esperança para se mover até o alcance Longe sem rolar."
+        },
+        {
+          "id": "fragile",
+          "name": "Fragilidade",
+          "rulesText": "Quando você sofrer dano maior ou superior, você sai da Forma animal."
+        }
+      ]
+    },
+    {
+      "id": "beastform.household-friend",
+      "name": "Amigo doméstico",
+      "examples": [
+        "Gato",
+        "Cachorro",
+        "Coelho"
+      ],
+      "advantages": [
+        {
+          "id": "climb",
+          "label": "escalar"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "protect",
+          "label": "proteger"
+        }
+      ],
+      "features": [
+        {
+          "id": "companion",
+          "name": "Lealdade",
+          "rulesText": "Quando você usar Ajudar um aliado, pode rolar um d8 como seu dado de vantagem."
+        },
+        {
+          "id": "fragile",
+          "name": "Fragilidade",
+          "rulesText": "Quando você sofrer dano maior ou superior, você sai da Forma animal."
+        }
+      ]
+    },
+    {
+      "id": "beastform.nimble-grazer",
+      "name": "Ruminante ágil",
+      "examples": [
+        "Cervo",
+        "Gazela",
+        "Cabra"
+      ],
+      "advantages": [
+        {
+          "id": "leap",
+          "label": "saltar"
+        },
+        {
+          "id": "sneak",
+          "label": "esgueirar-se"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        }
+      ],
+      "features": [
+        {
+          "id": "elusive-prey",
+          "name": "Alvo esquivo",
+          "rulesText": "Quando um teste de ataque contra você for ter sucesso, você pode marcar um Estresse e rolar um d4. Some o resultado à sua Evasão contra esse ataque."
+        },
+        {
+          "id": "fragile",
+          "name": "Fragilidade",
+          "rulesText": "Quando você sofrer dano maior ou superior, você sai da Forma animal."
+        }
+      ]
+    },
+    {
+      "id": "beastform.pack-predator",
+      "name": "Predador de matilha",
+      "examples": [
+        "Coiote",
+        "Hiena",
+        "Lobo"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        },
+        {
+          "id": "track",
+          "label": "rastrear"
+        }
+      ],
+      "features": [
+        {
+          "id": "hobbling-strike",
+          "name": "Ataque incapacitante",
+          "rulesText": "Quando você tiver sucesso em um ataque contra um alvo dentro do alcance Corpo a corpo, pode marcar um Estresse para deixar o alvo temporariamente Vulnerável."
+        },
+        {
+          "id": "pack-hunting",
+          "name": "Caça em matilha",
+          "rulesText": "Quando você tiver sucesso em um ataque contra o mesmo alvo de um aliado que agiu imediatamente antes de você, adicione um d8 à sua rolagem de dano."
+        }
+      ]
+    },
+    {
+      "id": "beastform.aquatic-scout",
+      "name": "Explorador aquático",
+      "examples": [
+        "Enguia",
+        "Peixe",
+        "Polvo"
+      ],
+      "advantages": [
+        {
+          "id": "navigate",
+          "label": "navegar"
+        },
+        {
+          "id": "sneak",
+          "label": "esgueirar-se"
+        },
+        {
+          "id": "swim",
+          "label": "nadar"
+        }
+      ],
+      "features": [
+        {
+          "id": "aquatic",
+          "name": "Vida aquática",
+          "rulesText": "Você pode respirar e se mover naturalmente debaixo d'água."
+        }
+      ]
+    },
+    {
+      "id": "beastform.stalking-arachnid",
+      "name": "Aracnídeo espreitador",
+      "examples": [
+        "Tarântula",
+        "Aranha-lobo"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "climb",
+          "label": "escalar"
+        },
+        {
+          "id": "sneak",
+          "label": "esgueirar-se"
+        }
+      ],
+      "features": [
+        {
+          "id": "venomous-bite",
+          "name": "Mordida venenosa",
+          "rulesText": "Quando você tiver sucesso em um ataque contra um alvo dentro do alcance Corpo a corpo, o alvo fica temporariamente Envenenado. Uma criatura Envenenada sofre 1d10 de dano físico direto toda vez que age."
+        },
+        {
+          "id": "webslinger",
+          "name": "Lança-teias",
+          "rulesText": "Você pode criar um material de teia forte, útil tanto em aventuras quanto em combate. A teia é firme o bastante para sustentar uma criatura. Você pode deixar Imobilizado temporariamente um alvo dentro do alcance Perto ao ter sucesso em um teste de Finesse contra ele."
+        }
+      ]
+    },
+    {
+      "id": "beastform.armored-sentry",
+      "name": "Sentinela encouraçada",
+      "examples": [
+        "Tatu",
+        "Pangolim",
+        "Tartaruga"
+      ],
+      "advantages": [
+        {
+          "id": "dig",
+          "label": "cavar"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "protect",
+          "label": "proteger"
+        }
+      ],
+      "features": [
+        {
+          "id": "armored-shell",
+          "name": "Couraça endurecida",
+          "rulesText": "Seu exterior endurecido concede a você resistência a dano físico. Além disso, marque um Espaço de armadura para se recolher para dentro da sua carapaça. Enquanto estiver dentro da carapaça, o dano físico é reduzido em um valor igual à sua Pontuação de Armadura (após aplicar a resistência), mas você não pode realizar outras ações sem sair desta forma."
+        },
+        {
+          "id": "cannonball",
+          "name": "Bala de canhão",
+          "rulesText": "Marque um Estresse para permitir que um aliado arremesse ou lance você contra um adversário. Para isso, o aliado faz um teste de ataque usando Agilidade ou Força (à escolha dele) contra um alvo dentro do alcance Perto. Em caso de sucesso, o adversário sofre d12+2 de dano físico usando a Proficiência de quem arremessa. Você pode gastar uma Esperança para escolher como alvo um adversário adicional dentro do alcance Muito perto do primeiro. O segundo alvo sofre metade do dano causado ao primeiro alvo."
+        }
+      ]
+    },
+    {
+      "id": "beastform.powerful-beast",
+      "name": "Fera imponente",
+      "examples": [
+        "Urso",
+        "Touro",
+        "Alce"
+      ],
+      "advantages": [
+        {
+          "id": "navigate",
+          "label": "navegar"
+        },
+        {
+          "id": "protect",
+          "label": "proteger"
+        },
+        {
+          "id": "scare",
+          "label": "assustar"
+        }
+      ],
+      "features": [
+        {
+          "id": "rampage",
+          "name": "Fúria desenfreada",
+          "rulesText": "Quando você tirar 1 em um dado de dano, pode rolar um d10 e somar o resultado à rolagem de dano. Além disso, antes de fazer um teste de ataque, você pode marcar um Estresse para receber um bônus de +1 na sua Proficiência para esse ataque."
+        },
+        {
+          "id": "thick-hide",
+          "name": "Couro grosso",
+          "rulesText": "Você recebe um bônus de +2 nos seus limiares de dano."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mighty-strider",
+      "name": "Trotador poderoso",
+      "examples": [
+        "Camelo",
+        "Cavalo",
+        "Zebra"
+      ],
+      "advantages": [
+        {
+          "id": "leap",
+          "label": "saltar"
+        },
+        {
+          "id": "navigate",
+          "label": "navegar"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Montaria",
+          "rulesText": "Você pode carregar até dois aliados dispostos com você quando se mover."
+        },
+        {
+          "id": "trample",
+          "name": "Pisoteio",
+          "rulesText": "Marque um Estresse para se mover até o alcance Perto em linha reta e fazer um ataque contra todos os alvos dentro do alcance Corpo a corpo da linha. Os alvos contra os quais você tiver sucesso sofrem d8+1 de dano físico usando sua Proficiência e ficam temporariamente Vulneráveis."
+        }
+      ]
+    },
+    {
+      "id": "beastform.striking-serpent",
+      "name": "Serpente fulminante",
+      "examples": [
+        "Naja",
+        "Cascavel",
+        "Víbora"
+      ],
+      "advantages": [
+        {
+          "id": "climb",
+          "label": "escalar"
+        },
+        {
+          "id": "deceive",
+          "label": "enganar"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        }
+      ],
+      "features": [
+        {
+          "id": "venomous-strike",
+          "name": "Bote venenoso",
+          "rulesText": "Faça um ataque contra qualquer número de alvos dentro do alcance Muito perto. Em caso de sucesso, um alvo fica temporariamente Envenenado. Uma criatura Envenenada sofre 1d10 de dano físico direto toda vez que age."
+        },
+        {
+          "id": "warning-hiss",
+          "name": "Silvo de alerta",
+          "rulesText": "Marque um Estresse para obrigar qualquer número de alvos dentro do alcance Corpo a corpo a recuar até o alcance Muito perto."
+        }
+      ]
+    },
+    {
+      "id": "beastform.pouncing-predator",
+      "name": "Predador saltador",
+      "examples": [
+        "Guepardo",
+        "Leão",
+        "Pantera"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "climb",
+          "label": "escalar"
+        },
+        {
+          "id": "sneak",
+          "label": "esgueirar-se"
+        }
+      ],
+      "features": [
+        {
+          "id": "fleet",
+          "name": "Celeridade",
+          "rulesText": "Gaste uma Esperança para se mover até o alcance Longe sem rolar."
+        },
+        {
+          "id": "takedown",
+          "name": "Derrubada",
+          "rulesText": "Marque um Estresse para se mover até o alcance Corpo a corpo de um alvo e fazer um teste de ataque contra ele. Em caso de sucesso, você recebe um bônus de +2 na sua Proficiência para este ataque e o alvo deve marcar um Estresse."
+        }
+      ]
+    },
+    {
+      "id": "beastform.winged-beast",
+      "name": "Fera alada",
+      "examples": [
+        "Gavião",
+        "Coruja",
+        "Corvo"
+      ],
+      "advantages": [
+        {
+          "id": "deceive",
+          "label": "enganar"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "scare",
+          "label": "assustar"
+        }
+      ],
+      "features": [
+        {
+          "id": "birds-eye-view",
+          "name": "Vista de pássaro",
+          "rulesText": "Você pode voar à vontade. Uma vez por descanso, enquanto estiver no ar, você pode fazer uma pergunta ao MJ sobre a cena abaixo de você sem precisar rolar. Na primeira vez que um personagem fizer um teste para agir com base nessa informação, ele tem vantagem nesse teste."
+        },
+        {
+          "id": "hollow-bones",
+          "name": "Ossos ocos",
+          "rulesText": "Você recebe uma penalidade de −2 nos seus limiares de dano."
+        }
+      ]
+    },
+    {
+      "id": "beastform.great-predator",
+      "name": "Grande predador",
+      "examples": [
+        "Lobo terrível",
+        "Velociraptor",
+        "Tigre-dentes-de-sabre"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "sneak",
+          "label": "esgueirar-se"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Montaria",
+          "rulesText": "Você pode carregar até dois aliados dispostos com você quando se mover."
+        },
+        {
+          "id": "vicious-maul",
+          "name": "Dilaceração feroz",
+          "rulesText": "Quando você tiver sucesso em um ataque contra um alvo, pode gastar uma Esperança para deixá-lo temporariamente Vulnerável e receber um bônus de +1 na sua Proficiência para este ataque."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mighty-lizard",
+      "name": "Lagarto poderoso",
+      "examples": [
+        "Jacaré",
+        "Crocodilo",
+        "Monstro-de-gila"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "sneak",
+          "label": "esgueirar-se"
+        },
+        {
+          "id": "track",
+          "label": "rastrear"
+        }
+      ],
+      "features": [
+        {
+          "id": "physical-defense",
+          "name": "Defesa física",
+          "rulesText": "Você recebe um bônus de +3 nos seus limiares de dano."
+        },
+        {
+          "id": "snapping-strike",
+          "name": "Abocanhada",
+          "rulesText": "Quando você tiver sucesso em um ataque contra um alvo dentro do alcance Corpo a corpo, pode gastar uma Esperança para prender esse oponente entre suas mandíbulas, deixando-o temporariamente Imobilizado e Vulnerável."
+        }
+      ]
+    },
+    {
+      "id": "beastform.great-winged-beast",
+      "name": "Grande fera alada",
+      "examples": [
+        "Águia gigante",
+        "Falcão"
+      ],
+      "advantages": [
+        {
+          "id": "deceive",
+          "label": "enganar"
+        },
+        {
+          "id": "distract",
+          "label": "distrair"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        }
+      ],
+      "features": [
+        {
+          "id": "birds-eye-view",
+          "name": "Vista de pássaro",
+          "rulesText": "Você pode voar à vontade. Uma vez por descanso, enquanto estiver no ar, você pode fazer uma pergunta ao MJ sobre a cena abaixo de você sem precisar rolar. Na primeira vez que um personagem fizer um teste para agir com base nessa informação, ele tem vantagem nesse teste."
+        },
+        {
+          "id": "carrier",
+          "name": "Montaria",
+          "rulesText": "Você pode carregar até dois aliados dispostos com você quando se mover."
+        }
+      ]
+    },
+    {
+      "id": "beastform.aquatic-predator",
+      "name": "Predador aquático",
+      "examples": [
+        "Golfinho",
+        "Orca",
+        "Tubarão"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "swim",
+          "label": "nadar"
+        },
+        {
+          "id": "track",
+          "label": "rastrear"
+        }
+      ],
+      "features": [
+        {
+          "id": "aquatic",
+          "name": "Vida aquática",
+          "rulesText": "Você pode respirar e se mover naturalmente debaixo d'água."
+        },
+        {
+          "id": "vicious-maul",
+          "name": "Dilaceração feroz",
+          "rulesText": "Quando você tiver sucesso em um ataque contra um alvo, pode gastar uma Esperança para deixá-lo Vulnerável e receber um bônus de +1 na sua Proficiência para este ataque."
+        }
+      ]
+    },
+    {
+      "id": "beastform.legendary-beast",
+      "name": "Fera lendária",
+      "examples": [
+        "Opções aprimoradas de Tier 1"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "evolved",
+          "name": "Evoluído",
+          "rulesText": "Escolha uma opção de Forma animal de Tier 1 e se torne uma versão maior e mais poderosa dessa criatura. Enquanto estiver nesta forma, você mantém todos os traços e características da forma original e recebe os seguintes bônus:\n  - Um bônus de +6 nas rolagens de dano\n  - Um bônus de +1 no traço usado por esta forma\n  - Um bônus de +2 na Evasão"
+        }
+      ]
+    },
+    {
+      "id": "beastform.legendary-hybrid",
+      "name": "Híbrido lendário",
+      "examples": [
+        "Grifo",
+        "Esfinge"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "hybrid-features",
+          "name": "Características híbridas",
+          "rulesText": "Para se transformar nesta criatura, marque um Estresse adicional. Escolha duas opções quaisquer de Forma animal dos Tiers 1–2. Escolha um total de quatro vantagens e duas características dessas opções."
+        }
+      ]
+    },
+    {
+      "id": "beastform.massive-behemoth",
+      "name": "Beemote colossal",
+      "examples": [
+        "Elefante",
+        "Mamute",
+        "Rinoceronte"
+      ],
+      "advantages": [
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "protect",
+          "label": "proteger"
+        },
+        {
+          "id": "scare",
+          "label": "assustar"
+        },
+        {
+          "id": "sprint",
+          "label": "correr"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Montaria",
+          "rulesText": "Você pode carregar até quatro aliados dispostos com você quando se mover."
+        },
+        {
+          "id": "demolish",
+          "name": "Demolição",
+          "rulesText": "Gaste uma Esperança para se mover até o alcance Longe em linha reta e fazer um ataque contra todos os alvos dentro do alcance Corpo a corpo da linha. Os alvos contra os quais você tiver sucesso sofrem d8+10 de dano físico usando sua Proficiência e ficam temporariamente Vulneráveis."
+        },
+        {
+          "id": "undaunted",
+          "name": "Bravura",
+          "rulesText": "Você recebe um bônus de +2 em todos os seus limiares de dano."
+        }
+      ]
+    },
+    {
+      "id": "beastform.terrible-lizard",
+      "name": "Lagarto terrível",
+      "examples": [
+        "Braquiossauro",
+        "Tiranossauro"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "deceive",
+          "label": "enganar"
+        },
+        {
+          "id": "scare",
+          "label": "assustar"
+        },
+        {
+          "id": "track",
+          "label": "rastrear"
+        }
+      ],
+      "features": [
+        {
+          "id": "devastating-strikes",
+          "name": "Golpes devastadores",
+          "rulesText": "Quando você causar dano severo a um alvo dentro do alcance Corpo a corpo, pode marcar um Estresse para obrigá-lo a marcar um Ponto de Vida adicional."
+        },
+        {
+          "id": "massive-stride",
+          "name": "Marcha colossal",
+          "rulesText": "Você pode se mover até o alcance Longe sem rolar. Você ignora terreno difícil (a critério do MJ) por causa do seu tamanho."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mythic-aerial-hunter",
+      "name": "Caçador aéreo mítico",
+      "examples": [
+        "Dragão",
+        "Pterodáctilo",
+        "Roc",
+        "Serpe alada"
+      ],
+      "advantages": [
+        {
+          "id": "attack",
+          "label": "atacar"
+        },
+        {
+          "id": "deceive",
+          "label": "enganar"
+        },
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "navigate",
+          "label": "navegar"
+        }
+      ],
+      "features": [
+        {
+          "id": "carrier",
+          "name": "Montaria",
+          "rulesText": "Você pode carregar até três aliados dispostos com você quando se mover."
+        },
+        {
+          "id": "deadly-raptor",
+          "name": "Raptor letal",
+          "rulesText": "Você pode voar à vontade e se mover até o alcance Longe como parte da sua ação. Quando você se mover em linha reta até o alcance Corpo a corpo de um alvo a partir de pelo menos o alcance Perto e fizer um ataque contra esse alvo na mesma ação, pode rolar novamente todos os dados de dano que tiverem obtido um resultado menor que sua Proficiência."
+        }
+      ]
+    },
+    {
+      "id": "beastform.epic-aquatic-beast",
+      "name": "Fera aquática épica",
+      "examples": [
+        "Lula gigante",
+        "Baleia"
+      ],
+      "advantages": [
+        {
+          "id": "locate",
+          "label": "localizar"
+        },
+        {
+          "id": "protect",
+          "label": "proteger"
+        },
+        {
+          "id": "scare",
+          "label": "assustar"
+        },
+        {
+          "id": "track",
+          "label": "rastrear"
+        }
+      ],
+      "features": [
+        {
+          "id": "ocean-master",
+          "name": "Mestre do oceano",
+          "rulesText": "Você pode respirar e se mover naturalmente debaixo d'água. Quando você tiver sucesso em um ataque contra um alvo dentro do alcance Corpo a corpo, pode deixá-lo Imobilizado temporariamente."
+        },
+        {
+          "id": "unyielding",
+          "name": "Tenacidade",
+          "rulesText": "Quando você for marcar um Espaço de armadura, role um d6. Se o resultado for 5 ou mais, reduza a gravidade em um limiar sem marcar um Espaço de armadura."
+        }
+      ]
+    },
+    {
+      "id": "beastform.mythic-beast",
+      "name": "Fera mítica",
+      "examples": [
+        "Opções aprimoradas de Tier 1 ou Tier 2"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "evolved",
+          "name": "Evoluído",
+          "rulesText": "Escolha uma opção de Forma animal de Tier 1 ou Tier 2 e se torne uma versão maior e mais poderosa dessa criatura. Enquanto estiver nesta forma, você mantém todos os traços e características da forma original e recebe os seguintes bônus:\n  - Um bônus de +9 nas rolagens de dano\n  - Um bônus de +2 no traço usado por esta forma\n  - Um bônus de +3 na Evasão\n  - Seu dado de dano aumenta um tamanho (d6 vira d8, d8 vira d10, etc.)"
+        }
+      ]
+    },
+    {
+      "id": "beastform.mythic-hybrid",
+      "name": "Híbrido mítico",
+      "examples": [
+        "Quimera",
+        "Cocatriz",
+        "Mantícora"
+      ],
+      "advantages": [],
+      "features": [
+        {
+          "id": "hybrid-features",
+          "name": "Características híbridas",
+          "rulesText": "Para se transformar nesta criatura, marque 2 Estresses adicionais. Escolha três opções quaisquer de Forma animal dos Tiers 1–3. Escolha um total de cinco vantagens e três características dessas opções."
+        }
+      ]
+    }
+  ]
 }

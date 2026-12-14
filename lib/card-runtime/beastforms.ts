@@ -1,4 +1,5 @@
 import {
+  beastformEntryStress,
   getBeastformDefinition,
   isValidBeastformFavorites,
   resolveBeastformSelection,
@@ -69,7 +70,7 @@ export function enterBeastform(input: EnterBeastformInput): {
   }
   const evolution = input.evolutionTrait !== undefined;
   const hopeCost = evolution ? 3 : 0;
-  const stressCost = (evolution ? 0 : 1) + beastform.additionalStress;
+  const stressCost = beastformEntryStress(beastform.definitionId, evolution);
   let character = applyCharacterResource(
     input.character,
     input.cards,

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   BEASTFORM_DEFINITIONS,
   assertValidBeastformCatalog,
+  beastformEntryStress,
   getBeastformContent,
   resolveBeastformSelection,
 } from "@/lib/beastform-catalog";
@@ -90,7 +91,7 @@ describe("Beastform catalog", () => {
       advantageIds: advantages,
       featureIds: features,
     }, 3);
-    expect(hybrid).toMatchObject({ additionalStress: 1, sourceDefinitionIds: sources });
+    expect(hybrid).toMatchObject({ sourceDefinitionIds: sources });
     expect(hybrid.advantages).toHaveLength(4);
     expect(hybrid.features).toHaveLength(2);
 
@@ -142,6 +143,29 @@ describe("Beastform catalog", () => {
 });
 
 describe("Beastform runtime", () => {
+  it("charges a Hybrid its extra Stress on a normal entry and with Evolution", () => {
+    const sources = ["beastform.agile-scout", "beastform.pack-predator", "beastform.winged-beast"];
+    const parts = (pick: (definition: (typeof BEASTFORM_DEFINITIONS)[number]) => string[]) =>
+      sources.flatMap((id) => pick(BEASTFORM_DEFINITIONS.find((item) => item.id === id)!).map((part) => `${id}#${part}`));
+    const selection: BeastformSelection = {
+      definitionId: "beastform.mythic-hybrid",
+      sourceDefinitionIds: sources,
+      advantageIds: parts((definition) => [...definition.advantageIds]).slice(0, 5),
+      featureIds: parts((definition) => definition.features.map((feature) => feature.id)).slice(0, 3),
+    };
+    // Known from the form alone, before its parts are chosen.
+    expect(beastformEntryStress("beastform.mythic-hybrid")).toBe(3);
+    expect(beastformEntryStress("beastform.legendary-hybrid")).toBe(2);
+    expect(beastformEntryStress("beastform.agile-scout")).toBe(1);
+    expect(beastformEntryStress("beastform.mythic-hybrid", true)).toBe(2);
+    expect(beastformEntryStress("beastform.agile-scout", true)).toBe(0);
+
+    const normal = enterBeastform({ character: characterAtLevel(10), cards: druidCards(), selection });
+    expect(normal.character.marked).toMatchObject({ stress: 3, hope: 6 });
+    const evolved = enterBeastform({ character: characterAtLevel(10), cards: druidCards(), selection, evolutionTrait: "instinct" });
+    expect(evolved.character.marked).toMatchObject({ stress: 2, hope: 3 });
+  });
+
   it("enters normally or with Evolution atomically and preserves Armor Slots", () => {
     const normal = enterBeastform({
       character: characterAtLevel(1),
