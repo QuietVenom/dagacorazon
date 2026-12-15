@@ -1,5 +1,6 @@
 "use client";
 
+import { burdenCopy, burdenLabel } from "@/lib/game-terms";
 import {
   DomainCardDetails,
   domainCardMeta,
@@ -103,7 +104,7 @@ function EquipmentDetails({ item, record, language, selected, proficiency, armor
         [t(builderCopy.weaponTrait, language), item.trait ? t(traitCopy[item.trait].label, language) : null],
         [t(builderCopy.weaponRange, language), item.range ? t(rangeCopy[item.range], language) : null],
         [t(builderCopy.weaponDamage, language), item.damage ? `${damageRoll(proficiency, item.damage)} ${item.damageType ? t(damageTypeCopy[item.damageType], language) : ""}` : null],
-        [t(builderCopy.weaponBurden, language), item.burden === "One-Handed" ? t(builderCopy.oneHanded, language) : item.burden === "Two-Handed" ? t(builderCopy.twoHanded, language) : null],
+        [t(burdenLabel, language), item.burden ? t(burdenCopy[item.burden], language) : null],
       ];
   return <div className={`mt-3 rounded-lg border bg-ink p-4 ${selected ? "border-emerald/50" : "border-edge"}`}>
     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">

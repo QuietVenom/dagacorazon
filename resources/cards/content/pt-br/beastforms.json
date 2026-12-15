@@ -132,7 +132,7 @@
       "features": [
         {
           "id": "hobbling-strike",
-          "name": "Ataque incapacitante",
+          "name": "Golpe incapacitante",
           "rulesText": "Quando você tiver sucesso em um ataque contra um alvo dentro do alcance Corpo a corpo, pode marcar um Estresse para deixar o alvo temporariamente Vulnerável."
         },
         {
@@ -566,7 +566,7 @@
         {
           "id": "evolved",
           "name": "Evoluído",
-          "rulesText": "Escolha uma opção de Forma animal de Tier 1 e se torne uma versão maior e mais poderosa dessa criatura. Enquanto estiver nesta forma, você mantém todos os traços e características da forma original e recebe os seguintes bônus:\n  - Um bônus de +6 nas rolagens de dano\n  - Um bônus de +1 no traço usado por esta forma\n  - Um bônus de +2 na Evasão"
+          "rulesText": "Escolha uma opção de Forma animal de Tier 1 e se torne uma versão maior e mais poderosa dessa criatura. Enquanto estiver nesta forma, você mantém todos os Traços e características da forma original e recebe os seguintes bônus:\n  - Um bônus de +6 nas rolagens de dano\n  - Um bônus de +1 no Traço usado por esta forma\n  - Um bônus de +2 na Evasão"
         }
       ]
     },
@@ -757,7 +757,7 @@
         {
           "id": "evolved",
           "name": "Evoluído",
-          "rulesText": "Escolha uma opção de Forma animal de Tier 1 ou Tier 2 e se torne uma versão maior e mais poderosa dessa criatura. Enquanto estiver nesta forma, você mantém todos os traços e características da forma original e recebe os seguintes bônus:\n  - Um bônus de +9 nas rolagens de dano\n  - Um bônus de +2 no traço usado por esta forma\n  - Um bônus de +3 na Evasão\n  - Seu dado de dano aumenta um tamanho (d6 vira d8, d8 vira d10, etc.)"
+          "rulesText": "Escolha uma opção de Forma animal de Tier 1 ou Tier 2 e se torne uma versão maior e mais poderosa dessa criatura. Enquanto estiver nesta forma, você mantém todos os Traços e características da forma original e recebe os seguintes bônus:\n  - Um bônus de +9 nas rolagens de dano\n  - Um bônus de +2 no Traço usado por esta forma\n  - Um bônus de +3 na Evasão\n  - Seu dado de dano aumenta um tamanho (d6 vira d8, d8 vira d10, etc.)"
         }
       ]
     },

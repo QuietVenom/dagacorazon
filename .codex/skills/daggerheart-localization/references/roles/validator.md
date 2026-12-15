@@ -20,5 +20,6 @@ You judge a translation of Daggerheart card text. You have not seen how the tran
 **Output:** the findings table, the mechanics back-translation, and the name verdicts described in `.codex/skills/daggerheart-localization/references/translation-pipeline.md`, graded blocker / major / minor. If you find nothing in a card, say so explicitly; do not invent findings.
 
 - Quote any game term used as an ordinary word where another word serves (`avanço político`, `tu experiencia allí`), and any ordinary word written as a game term.
+- A feature name is the literal, short rendering of the English unless it clashes with a game term or shares its head word with a name the same character can hold. Do not dispute a literal name to propose a finer synonym, nor because an adjective for the creature or the state has a gender.
 - Compare the names of a batch with each other, not only each with its English: two names that read alike at a glance in a list, or a name that reads as another thing of the setting, is a dispute.
 - Compare the batch's names with the names of other families a character can hold with them (Communities, Transformations, and the other Ancestry of a Mixed Ancestry, which gives the top feature of one and the bottom feature of the other). Dispute a name that shares its head word with one of those, and above all one that a rule quotes as its trigger.

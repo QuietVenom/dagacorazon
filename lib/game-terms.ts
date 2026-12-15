@@ -93,3 +93,10 @@ export function rollLabel(roll: RollName, count: "one" | "many" = "one"): Locali
     pt: capitalize(text.pt),
   };
 }
+
+/** A weapon's Burden: the field's name and its two values, by the stored value. */
+export const burdenLabel: LocalizedText = { en: "Burden", es: "Carga", pt: "Carga" };
+export const burdenCopy = {
+  "One-Handed": { en: "One-Handed", es: "Una mano", pt: "Uma mão" },
+  "Two-Handed": { en: "Two-Handed", es: "Dos manos", pt: "Duas mãos" },
+} satisfies Record<"One-Handed" | "Two-Handed", LocalizedText>;

@@ -1,3 +1,4 @@
+import { burdenCopy, burdenLabel } from "@/lib/game-terms";
 import type { LocalizedText } from "@/lib/i18n";
 import {
   attackRangeOptions,
@@ -127,8 +128,8 @@ const equipmentTraitOptions: NonNullable<CreatorField["options"]> = [
 
 /** How many hands a weapon takes (canonical English; labels localized). */
 const burdenOptions: NonNullable<CreatorField["options"]> = [
-  { value: "One-Handed", label: { en: "One-Handed", es: "Una mano", pt: "Uma mão" } },
-  { value: "Two-Handed", label: { en: "Two-Handed", es: "Dos manos", pt: "Duas mãos" } },
+  { value: "One-Handed", label: burdenCopy["One-Handed"] },
+  { value: "Two-Handed", label: burdenCopy["Two-Handed"] },
 ];
 
 // Categories that carry weapon-style stats (range, damage, burden, trait).
@@ -524,7 +525,7 @@ export const schemas: CreatorSchema[] = [
       {
         key: "burden",
         type: "select",
-        label: { en: "Burden", es: "Carga", pt: "Carga" },
+        label: burdenLabel,
         width: "half",
         block: "stat",
         options: burdenOptions,

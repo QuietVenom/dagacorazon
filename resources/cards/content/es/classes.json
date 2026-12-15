@@ -1,5 +1,302 @@
 {
   "schemaVersion": 2,
   "language": "es",
-  "cards": []
+  "cards": [
+    {
+      "id": "class.bard",
+      "name": "Bardo",
+      "description": "Los bardos son las personas más carismáticas de todos los reinos. Los miembros de esta Clase son maestros de la cautivación y se especializan en diversos tipos de espectáculo, como cantar, tocar instrumentos musicales, tejer relatos o contar chistes. Ya sea actuando ante un público o hablando con una sola persona, los bardos prosperan en las situaciones sociales. Los miembros de esta profesión se unen y se forman en escuelas o gremios, pero entre quienes tienen alma de bardo corre una vena de egolatría. Aunque quizá sean la Clase con más probabilidades de unir a la gente, un bardo de mal carácter puede, con la misma facilidad, separar a un grupo.",
+      "details": {
+        "classItems": "Una novela romántica o una carta que nunca se abrió"
+      },
+      "features": [
+        {
+          "id": "hope-make-a-scene",
+          "name": "Montar una escena",
+          "rulesText": "Gasta 3 Esperanzas para dejar Distraído temporalmente a un objetivo dentro del alcance Cerca, lo que le da una penalización de -2 a su Dificultad.",
+          "labels": {
+            "action.make-a-scene": "Montar una escena"
+          }
+        },
+        {
+          "id": "rally",
+          "name": "Arenga",
+          "rulesText": "Una vez por sesión, describe cómo arengas al grupo y date a ti mismo y a cada uno de tus aliados un Dado de Arenga. En el Nivel 1, tu Dado de Arenga es un d6. Un PJ puede gastar su Dado de Arenga para tirarlo y sumar el resultado a su tirada de acción, tirada de reacción o tirada de daño, o para limpiar una cantidad de Estrés igual al resultado. Al final de cada sesión, retira todos los Dados de Arenga que no se hayan gastado. En el Nivel 5, tu Dado de Arenga aumenta a un d8.",
+          "labels": {
+            "state.rally-use": "Arenga",
+            "action.rally-die": "Dado de Arenga"
+          }
+        }
+      ]
+    },
+    {
+      "id": "class.druid",
+      "name": "Druida",
+      "description": "Convertirse en druida es más que un oficio; es una vocación para quienes desean aprender de la magia de la naturaleza salvaje y protegerla. Aunque alguien podría subestimar a un druida apacible que practica la labor, a menudo silenciosa, de cultivar la flora, los druidas que canalizan las fuerzas indómitas de la naturaleza resultan aterradores. Los druidas cultivan sus facultades en grupos pequeños, a menudo unidos por una filosofía o un lugar concretos, pero algunos eligen trabajar solos. Tras años de estudio y dedicación, los druidas pueden aprender a transformarse en bestias y a moldear la propia naturaleza.",
+      "details": {
+        "classItems": "Una bolsita de piedras y huesos o un colgante extraño encontrado en la tierra"
+      },
+      "features": [
+        {
+          "id": "hope-evolution",
+          "name": "Evolución",
+          "rulesText": "Gasta 3 Esperanzas para transformarte en una Forma animal sin marcar un Estrés. Cuando lo hagas, elige un Atributo para aumentarlo en +1 hasta que abandones esa Forma animal.",
+          "labels": {
+            "state.evolution-trait": "Atributo de Evolución",
+            "option.evolution-trait.none": "Ninguno",
+            "option.evolution-trait.agility": "Agilidad",
+            "option.evolution-trait.strength": "Fuerza",
+            "option.evolution-trait.finesse": "Fineza",
+            "option.evolution-trait.instinct": "Instinto",
+            "option.evolution-trait.presence": "Presencia",
+            "option.evolution-trait.knowledge": "Conocimiento"
+          }
+        },
+        {
+          "id": "beastform",
+          "name": "Forma animal",
+          "rulesText": "Marca un Estrés para transformarte mágicamente en una criatura de tu Tier o inferior de la lista de Formas animales. Puedes abandonar esta forma en cualquier momento. Mientras estés transformado, no puedes usar armas ni lanzar conjuros de cartas de Dominio, pero sí puedes usar otros rasgos o habilidades a los que tengas acceso. Los conjuros que lances antes de transformarte siguen activos y mantienen su duración normal, y puedes hablar y comunicarte con normalidad. Además, obtienes los rasgos de la Forma animal, sumas su bonificación de Evasión a tu Evasión y usas el Atributo indicado en sus estadísticas para tu ataque. Mientras estés en una Forma animal, tu armadura pasa a formar parte de tu cuerpo y marcas Espacios de armadura como de costumbre; cuando abandones una Forma animal, esos Espacios de armadura marcados siguen marcados. Si marcas tu último Punto de Vida, abandonas automáticamente esta forma.",
+          "labels": {
+            "state.beastform": "Forma animal"
+          }
+        },
+        {
+          "id": "wildtouch",
+          "name": "Toque salvaje",
+          "rulesText": "Puedes producir efectos sutiles e inofensivos relacionados con la naturaleza —como hacer que una flor crezca rápidamente, invocar una leve ráfaga de viento o encender una fogata— a voluntad."
+        }
+      ]
+    },
+    {
+      "id": "class.guardian",
+      "name": "Guardián",
+      "description": "El título de guardián abarca una variedad de oficios marciales y habla más de su brújula moral y su fortaleza inquebrantable que de los medios con los que luchan. Aunque muchos guardianes se unen a grupos de milicianos por un país o por una causa, es más probable que sigan a esos pocos que de verdad les importan, le pese a quien le pese. Los guardianes son conocidos por luchar con una ferocidad notable incluso contra adversidades abrumadoras, y por defender a los suyos por encima de todo. Ay de quienes dañen al aliado de un guardián, pues el guardián responderá a esa ofensa con la misma moneda.",
+      "details": {
+        "classItems": "Un tótem de tu mentor o una llave secreta"
+      },
+      "features": [
+        {
+          "id": "hope-frontline-tank",
+          "name": "Tanque de primera línea",
+          "rulesText": "Gasta 3 Esperanzas para limpiar 2 Espacios de armadura.",
+          "labels": {
+            "action.frontline-tank": "Tanque de primera línea"
+          }
+        },
+        {
+          "id": "unstoppable",
+          "name": "Imparable",
+          "rulesText": "Una vez por descanso largo, puedes volverte Imparable. Obtienes un Dado Imparable. En el Nivel 1, tu Dado Imparable es un d4. Colócalo en tu hoja de personaje, en el espacio indicado, con el valor 1 hacia arriba. Después de hacer una tirada de daño que inflija 1 o más Puntos de Vida a un objetivo, aumenta en uno el valor del Dado Imparable. Cuando el valor del dado vaya a superar su valor máximo o cuando termine la escena, retira el dado y deja de estar Imparable. En el Nivel 5, tu Dado Imparable aumenta a un d6.\n\nMientras estés Imparable, obtienes los siguientes beneficios:\n\n- Reduces la severidad del daño físico en un umbral (de severo a mayor, de mayor a menor, de menor a ninguno).\n- Sumas el valor actual del Dado Imparable a tu tirada de daño.\n- No puedes estar Inmovilizado ni Vulnerable.\n\n> **Consejo:** Si tu Dado Imparable es un d4 y el 4 está hacia arriba, retiras\n> el dado la próxima vez que debas aumentarlo. Sin embargo, si tu Dado Imparable\n> ha aumentado a un d6 y el 4 está hacia arriba, lo girarás al 5\n> la próxima vez que debas aumentarlo. En ese caso, retirarás el dado cuando\n> debas aumentarlo por encima de 6.",
+          "labels": {
+            "state.unstoppable": "Imparable",
+            "option.unstoppable.inactive": "Inactivo",
+            "option.unstoppable.active": "Activo",
+            "state.unstoppable-die": "Dado Imparable",
+            "state.unstoppable-use": "Imparable",
+            "action.become-unstoppable": "Volverse Imparable",
+            "effect.prevent-restrained-or-vulnerable": "Impedir Inmovilizado o Vulnerable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "class.ranger",
+      "name": "Explorador",
+      "description": "Los exploradores son cazadores muy hábiles que, pese a sus capacidades marciales, rara vez ponen sus destrezas al servicio de un ejército. Gracias al dominio del cuerpo y a una profunda comprensión de la naturaleza salvaje, los exploradores se convierten en astutos estrategas que persiguen a su presa con ingenio y paciencia. Muchos exploradores rastrean y luchan junto a un compañero animal con el que han forjado un poderoso vínculo espiritual. Al perfeccionar sus destrezas en la naturaleza, los exploradores se convierten en rastreadores expertos, tan capaces de atrapar a sus enemigos en una trampa como de atacarlos de frente.",
+      "details": {
+        "classItems": "Un trofeo de tu primera presa o una brújula aparentemente rota"
+      },
+      "features": [
+        {
+          "id": "hope-hold-them-off",
+          "name": "Contenerlos",
+          "rulesText": "Gasta 3 Esperanzas cuando tengas éxito en un ataque con un arma para usar esa misma tirada contra dos adversarios adicionales dentro del alcance del ataque.",
+          "labels": {
+            "action.hold-them-off": "Contenerlos"
+          }
+        },
+        {
+          "id": "rangers-focus",
+          "name": "Foco del explorador",
+          "rulesText": "Gasta una Esperanza y haz un ataque contra un objetivo. Con un éxito, inflige el daño normal de tu ataque y convierte temporalmente al objetivo del ataque en tu Foco. Hasta que este rasgo termine o conviertas a otra criatura en tu Foco, obtienes los siguientes beneficios contra tu Foco:\n\n- Sabes con precisión en qué dirección se encuentra.\n- Cuando le inflijas daño, debe marcar un Estrés.\n- Cuando falles un ataque contra él, puedes poner fin a tu rasgo Foco del explorador para volver a tirar tus Dados de Dualidad.",
+          "labels": {
+            "state.focus": "Foco del explorador",
+            "option.focus.none": "Ninguno",
+            "option.focus.active": "Activo",
+            "action.set-rangers-focus": "Fijar Foco del explorador",
+            "action.end-focus-to-reroll": "Terminar Foco para volver a tirar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "class.rogue",
+      "name": "Pícaro",
+      "description": "Los pícaros son granujas, a menudo tanto en actitud como en la práctica. Conocidos en general como mentirosos y ladrones, los mejores de esta Clase se mueven por el mundo en el anonimato. Valiéndose de su agudo ingenio y de sus hojas, los pícaros engañan a sus enemigos mediante la manipulación social con la misma facilidad con la que fuerzan cerraduras, se cuelan por ventanas o asestan golpes arteros. Estos maestros del oficio mágico manipulan las sombras y el movimiento, y añaden a su repertorio una variedad de herramientas útiles y letales. Los pícaros suelen fundar gremios para conocer a futuros cómplices, encargar trabajos y perfeccionar destrezas secretas, lo que demuestra que hay honor entre ladrones para quien sabe dónde buscar.",
+      "details": {
+        "classItems": "Un juego de herramientas de falsificación o un garfio de escalada"
+      },
+      "features": [
+        {
+          "id": "hope-rogues-dodge",
+          "name": "Esquiva del pícaro",
+          "rulesText": "Gasta 3 Esperanzas para obtener una bonificación de +2 a tu Evasión hasta la próxima vez que un ataque tenga éxito contra ti. De lo contrario, esta bonificación dura hasta tu próximo descanso.",
+          "labels": {
+            "state.dodge-active": "Esquiva del pícaro",
+            "action.rogues-dodge": "Esquiva del pícaro",
+            "action.expire-dodge": "Terminar Esquiva del pícaro"
+          }
+        },
+        {
+          "id": "cloaked",
+          "name": "Encubierto",
+          "rulesText": "Cada vez que fueras a estar Oculto, en su lugar estás Encubierto. Además de los beneficios de la condición Oculto, mientras estés Encubierto sigues sin ser visto si permaneces inmóvil cuando un adversario se mueva hasta donde normalmente te vería. Después de que hagas un ataque o termines un movimiento dentro de la línea de visión de un adversario, dejas de estar Encubierto.",
+          "labels": {
+            "state.cloaked": "Encubierto",
+            "option.cloaked.inactive": "Inactivo",
+            "option.cloaked.active": "Activo",
+            "action.become-cloaked": "Quedar Encubierto",
+            "action.reveal": "Revelarse"
+          }
+        },
+        {
+          "id": "sneak-attack",
+          "name": "Ataque furtivo",
+          "rulesText": "Cuando tengas éxito en un ataque mientras estés Encubierto o mientras un aliado esté dentro del alcance Cuerpo a cuerpo de tu objetivo, suma a tu tirada de daño una cantidad de d6 igual a tu Tier.\n\n- Nivel 1 — Tier 1\n- Niveles 2–4 — Tier 2\n- Niveles 5–7 — Tier 3\n- Niveles 8–10 — Tier 4"
+        }
+      ]
+    },
+    {
+      "id": "class.seraph",
+      "name": "Serafín",
+      "description": "Los serafines son combatientes y sanadores divinos imbuidos de un propósito sagrado. En los reinos existe una amplia variedad de deidades, y por eso estos dioses designan a numerosos tipos de serafines. Sus principios suelen alinearse con el dominio o los objetivos de su dios, como defender a los débiles, cobrar venganza, proteger una tierra o un artefacto, o sostener una fe concreta. Algunos serafines se alían con un ejército o con un lugar, para gran satisfacción de sus gobernantes, pero otros cruzados luchan contra las insensateces del Reino Mortal. Es mejor ser aliado de un serafín que su enemigo, pues resultan aterradores para quienes desafían su propósito.",
+      "details": {
+        "classItems": "Un fardo de ofrendas o un símbolo sagrado de tu dios"
+      },
+      "features": [
+        {
+          "id": "hope-life-support",
+          "name": "Soporte vital",
+          "rulesText": "Gasta 3 Esperanzas para limpiar un Punto de Vida de un aliado dentro del alcance Cerca.",
+          "labels": {
+            "action.life-support": "Soporte vital",
+            "effect.clear-hit-point": "Limpiar Punto de Vida"
+          }
+        },
+        {
+          "id": "prayer-dice",
+          "name": "Dados de Plegaria",
+          "rulesText": "Al comienzo de cada sesión, tira una cantidad de d4 igual al Atributo de Conjuro de tu Subclase y colócalos en tu hoja de personaje, en el espacio indicado. Estos son tus Dados de Plegaria. Puedes gastar cualquier cantidad de Dados de Plegaria para ayudarte a ti mismo o a un aliado dentro del alcance Lejos. Puedes usar el valor de un dado gastado para reducir el daño entrante, sumarlo al resultado de una tirada después de hacerla o ganar una cantidad de Esperanza igual al resultado. Al final de cada sesión, retira todos los Dados de Plegaria que no se hayan gastado.",
+          "labels": {
+            "state.prayer-dice": "Dados de Plegaria"
+          }
+        }
+      ]
+    },
+    {
+      "id": "class.sorcerer",
+      "name": "Hechicero",
+      "description": "No todos los usuarios de magia innata deciden perfeccionar su arte, pero quienes lo hacen pueden convertirse en hechiceros poderosos. Los dones de estos portadores se transmiten dentro de las familias, aunque la familia no sea consciente de ellos o se resista a practicarlos. Las facultades de un hechicero pueden ir de lo elemental a lo ilusorio y más allá, y muchos practicantes se agrupan en colectivos según sus talentos. Convertirse en un hechicero formidable no consiste en adquirir poder, sino en aprender a cultivar y controlar el poder que uno ya posee. La magia de un hechicero descarriado o indisciplinado es, sin duda, una fuerza peligrosa.",
+      "details": {
+        "classItems": "Un orbe que susurra o una reliquia familiar"
+      },
+      "features": [
+        {
+          "id": "hope-volatile-magic",
+          "name": "Magia volátil",
+          "rulesText": "Gasta 3 Esperanzas para volver a tirar cualquier cantidad de tus dados de daño en un ataque que inflija daño mágico.",
+          "labels": {
+            "action.volatile-magic": "Magia volátil"
+          }
+        },
+        {
+          "id": "arcane-sense",
+          "name": "Percepción arcana",
+          "rulesText": "Puedes percibir la presencia de personas y objetos mágicos dentro del alcance Cerca."
+        },
+        {
+          "id": "minor-illusion",
+          "name": "Ilusión menor",
+          "rulesText": "Haz una tirada de conjuro (10). Con un éxito, creas una ilusión visual menor, no más grande que tú, dentro del alcance Cerca. Esta ilusión resulta convincente para cualquiera que esté a alcance Cerca o más lejos.",
+          "labels": {
+            "action.minor-illusion": "Ilusión menor",
+            "effect.create-minor-illusion": "Crear ilusión menor"
+          }
+        },
+        {
+          "id": "channel-raw-power",
+          "name": "Canalizar poder puro",
+          "rulesText": "Una vez por descanso largo, puedes colocar una carta de Dominio de tu Equipamiento en tu Bóveda y elegir una de estas opciones:\n\n- Ganar una cantidad de Esperanza igual al Nivel de la carta.\n- Potenciar un conjuro que inflija daño y obtener una bonificación a tu tirada de daño igual al doble del Nivel de la carta.",
+          "labels": {
+            "state.channel-use": "Canalizar poder puro",
+            "action.channel-for-hope": "Canalizar para Esperanza",
+            "action.channel-for-damage": "Canalizar para daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "class.warrior",
+      "name": "Guerrero",
+      "description": "Convertirse en guerrero exige años, a menudo toda una vida, de entrenamiento y dedicación a la maestría de las armas y la violencia. Aunque muchos de quienes buscan combatir solo cultivan su fortaleza física, los guerreros comprenden la importancia de un cuerpo y una mente ágiles, lo que los convierte en algunos de los luchadores más solicitados de todos los reinos. Con frecuencia, los guerreros encuentran empleo en un ejército, en una banda de mercenarios o incluso en una guardia real, pero su potencial se desperdicia en cualquier puesto donde no puedan seguir mejorando y ampliando sus destrezas. Se sabe que los guerreros tienen un arma predilecta; interponerse entre ellos y su hoja sería un error grave.",
+      "details": {
+        "classItems": "El dibujo de un ser amado o una piedra de afilar"
+      },
+      "features": [
+        {
+          "id": "hope-no-mercy",
+          "name": "Sin piedad",
+          "rulesText": "Gasta 3 Esperanzas para obtener una bonificación de +1 a tus tiradas de ataque hasta tu próximo descanso.",
+          "labels": {
+            "state.no-mercy": "Sin piedad",
+            "action.no-mercy": "Sin piedad"
+          }
+        },
+        {
+          "id": "attack-of-opportunity",
+          "name": "Ataque de oportunidad",
+          "rulesText": "Si un adversario dentro del alcance Cuerpo a cuerpo intenta salir de ese alcance, haz una tirada de reacción con un Atributo de tu elección contra su Dificultad. Elige un efecto con un éxito, o dos si obtienes un éxito crítico:\n\n- No puede moverse de donde está.\n- Le infliges daño igual al daño de tu arma principal.\n- Te mueves con él."
+        },
+        {
+          "id": "combat-training",
+          "name": "Entrenamiento de combate",
+          "rulesText": "Ignoras la Carga al equipar armas. Cuando inflijas daño físico, obtienes una bonificación a tu tirada de daño igual a tu Nivel."
+        }
+      ]
+    },
+    {
+      "id": "class.wizard",
+      "name": "Mago",
+      "description": "Ya sea en una institución o mediante el estudio individual, quienes se conocen como magos adquieren y perfeccionan un inmenso poder mágico a lo largo de años de aprendizaje, usando diversas herramientas, como libros, piedras, pociones y hierbas. Algunos magos dedican su vida a dominar una escuela de magia concreta, mientras que otros aprenden de una gran variedad de disciplinas. Muchos magos se convierten en figuras sabias y poderosas en sus comunidades: aconsejan a gobernantes, proporcionan medicinas y curación, e incluso dirigen consejos de guerra. Aunque todos estos magos trabajan por el objetivo común de reunir saber mágico, los magos suelen tener los mayores conflictos dentro de sus propias filas, ya que adquirir, guardar y compartir secretos poderosos es un tema de intenso debate que ha causado innumerables muertes.",
+      "details": {
+        "classItems": "Un libro que intentas traducir o una diminuta mascota elemental inofensiva"
+      },
+      "features": [
+        {
+          "id": "hope-not-this-time",
+          "name": "Esta vez no",
+          "rulesText": "Gasta 3 Esperanzas para obligar a un adversario dentro del alcance Lejos a volver a tirar una tirada de ataque o de daño.",
+          "labels": {
+            "action.not-this-time": "Esta vez no"
+          }
+        },
+        {
+          "id": "prestidigitation",
+          "name": "Prestidigitación",
+          "rulesText": "Puedes producir efectos mágicos sutiles e inofensivos a voluntad. Por ejemplo, puedes cambiar el color de un objeto, crear un olor, encender una vela, hacer flotar un objeto diminuto, iluminar una habitación o reparar un objeto pequeño."
+        },
+        {
+          "id": "strange-patterns",
+          "name": "Patrones extraños",
+          "rulesText": "Elige un número entre 1 y 12. Cuando saques ese número en un Dado de Dualidad, gana una Esperanza o limpia un Estrés. Puedes cambiar este número cuando tomes un descanso largo.",
+          "labels": {
+            "state.pattern-number": "Número de Patrones extraños",
+            "action.resolve-strange-pattern": "Resolver Patrón extraño",
+            "alternative.resolve-strange-pattern.gain-hope": "Ganar Esperanza",
+            "alternative.resolve-strange-pattern.clear-stress": "Limpiar Estrés"
+          }
+        }
+      ]
+    }
+  ]
 }

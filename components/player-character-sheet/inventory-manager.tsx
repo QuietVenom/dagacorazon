@@ -1,5 +1,6 @@
 "use client";
 
+import { burdenCopy, burdenLabel } from "@/lib/game-terms";
 import { Pagination, paginate } from "@/components/ui/pagination";
 import { foldText } from "@/lib/text-search";
 import {
@@ -164,8 +165,8 @@ export function InventoryManager({
     }
     if (item.burden) {
       rows.push([
-        t(copy.itemBurden, language),
-        t(item.burden === "Two-Handed" ? copy.twoHanded : copy.oneHanded, language),
+        t(burdenLabel, language),
+        t(burdenCopy[item.burden], language),
       ]);
     }
     if (item.baseScore != null) rows.push([t(copy.armor, language), String(item.baseScore)]);

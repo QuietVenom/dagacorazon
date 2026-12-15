@@ -1,3 +1,4 @@
+import { burdenCopy, burdenLabel } from "@/lib/game-terms";
 import { writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CARD_DEFINITIONS, getCard, getCardContent } from "@/lib/card-catalog";
@@ -103,6 +104,14 @@ describe("shared terms", () => {
     expect(cardVocabulary("es").target("gm")).toBe("MJ");
     expect(cardVocabulary("en").trait("agility")).toBe("Agility");
   });
+  it("names a weapon's Burden and its two values in the three languages", () => {
+    for (const text of [burdenLabel, ...Object.values(burdenCopy)]) {
+      for (const language of ["en", "es", "pt"] as const) expect(text[language]).toBeTruthy();
+    }
+    // One word for the field in the Builder, the Sheet, and the Workshop.
+    expect(burdenLabel.es).toBe("Carga");
+  });
+
   it("names every card family and Domain Card type in the three languages", async () => {
     const { cardFamilyCopy, domainCardTypeCopy } = await import("@/lib/game-terms");
     const { CARD_FAMILIES, DOMAIN_CARD_TYPES } = await import("@/lib/card-types/primitives");

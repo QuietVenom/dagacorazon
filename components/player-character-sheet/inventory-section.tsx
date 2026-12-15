@@ -1,5 +1,6 @@
 "use client";
 
+import { burdenCopy, burdenLabel } from "@/lib/game-terms";
 import { CUSTOM_OBJECT_CATEGORY } from "@/lib/player-character-projection";
 import { useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
@@ -378,11 +379,8 @@ export function InventorySection({
     }
     if (item.burden) {
       lines.push([
-        t(copy.itemBurden, language),
-        t(
-          item.burden === "Two-Handed" ? copy.twoHanded : copy.oneHanded,
-          language,
-        ),
+        t(burdenLabel, language),
+        t(burdenCopy[item.burden], language),
       ]);
     }
     if (item.baseThresholds) {

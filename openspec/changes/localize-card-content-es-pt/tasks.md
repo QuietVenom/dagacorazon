@@ -28,7 +28,7 @@
 - [x] 4.5 Stage 3 — `localize-cards-communities` (archived 2026-12-13)
 - [x] 4.6 Stage 4 — `localize-cards-ancestries` (archived 2026-12-13)
 - [x] 4.7 Stage 5 — `localize-cards-beastforms` (archived 2026-12-14)
-- [ ] 4.8 Stage 6 — `localize-cards-classes`
+- [x] 4.8 Stage 6 — `localize-cards-classes` (archived 2026-12-15)
 - [ ] 4.9 Stage 7 — `localize-cards-subclasses`
 - [ ] 4.10 Stage 8 — `localize-cards-domains-arcana-blade-bone`
 - [ ] 4.11 Stage 9 — `localize-cards-domains-codex-grace-midnight`

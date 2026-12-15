@@ -95,7 +95,9 @@ Words whose everyday sense differs from their sense in this game. Add a row when
 | `vault` (chamber) | A sealed strongroom | `bóveda` | `cofre` | `abóbada` |
 | `charge` (a person in one's care) | Someone being guarded | `protegido` | `pupilo` | `carga` |
 | `court` (royal) | A ruler's court | `corte` | `corte` | `tribunal` |
-| `rally` (troops) | Regroup and rouse allies | `reagrupar` | `reagrupar` | `reunión`, `reunião` |
+| `rally` (troops) | Regroup allies; when the card rouses them instead (the Bard's Rally), the verb of the feature's name: `arengar` / `incentivar` | `reagrupar` | `reagrupar` | `reunión`, `reunião` |
+| `sigil` | A sacred sign or seal | `símbolo sagrado` | `símbolo sagrado` | `sigilo` (stealth) |
+| `militants` | Armed groups for a cause | `milicianos` | `grupos armados` | pt `milicianos` (criminal militias in Brazil) |
 | `Cumbersome` (weapon feature) | Awkward to wield; different from `Heavy` | `Engorroso` | `Desajeitado` | `Pesado` |
 | `charge` (tactic: rush at a foe) | Run in to attack | `embestir` | `investir` | `cargar`, `carregar` |
 | `deal` (damage) | Inflict damage | `infligir` | `causar` | `repartir`, `negociar` |

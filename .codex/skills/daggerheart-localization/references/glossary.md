@@ -470,7 +470,7 @@ Feature names are nouns that never agree with the reader, and share no head word
 | `Fragile` | `Fragilidad` | `Fragilidade` |
 | `Companion` | `Lealtad` | `Lealdade` |
 | `Elusive Prey` | `Presa esquiva` | `Alvo esquivo` |
-| `Hobbling Strike` | `Golpe lisiador` | `Ataque incapacitante` |
+| `Hobbling Strike` | `Golpe lisiador` | `Golpe incapacitante` |
 | `Pack Hunting` | `Caza en manada` | `Caça em matilha` |
 | `Aquatic` | `Vida acuática` | `Vida aquática` |
 | `Venomous Bite` | `Mordedura venenosa` | `Mordida venenosa` |
@@ -501,6 +501,45 @@ Feature names are nouns that never agree with the reader, and share no head word
 | `Unyielding` | `Tenacidad` | `Tenacidade` |
 
 Examples: `Dire Wolf` is `Lobo temible` / `Lobo terrível`, as the published adversary; `Hawk` `Gavilán` / `Gavião` and `Falcon` `Halcón` / `Falcão`; `Alligator` `Aligátor` / `Jacaré`; `Cobra` `Cobra` / `Naja`; `Wyvern` `Guiverno` / `Serpe alada`; `Gila Monster` `Monstruo de Gila` / `Monstro-de-gila`; `Upgraded Tier 1 Options` `Opciones mejoradas de Tier 1` / `Opções aprimoradas de Tier 1`.
+
+## Card Names: Classes
+
+Stage 6 (2026-12-14). Owner decisions, asked before translating: the class names are the Character Sheet terms above; the Ranger stays `Explorador` although two Beastforms are `Explorador ágil` and `Explorador acuático`. The owner weighed `Montaraz` on 2026-12-15 and kept `Explorador`: `Montaraz` is the Rangers of the Spanish Tolkien, and `Explorador` is the name tabletop players and the Spanish Daggerheart community use. A feature name is the literal, short rendering of the English, in sentence case; a state takes the generic masculine (`Encubierto`, `Imparable`). It is changed only for a real clash: `Arcane Sense` is `Percepción arcana` / `Percepção arcana` because `Sentido` heads the Goblin's and the Seaborne's features. `Rally` is `Arenga` in Spanish and `Incentivo` in Portuguese (`arenga` is a quarrel in regional Brazilian use); the text uses the name's verb (`arengas al grupo`, `incentiva o grupo`).
+
+A feature name the rules text uses as a state or an object is the same word with its capital in the text and in the labels: `Imparable` / `Imparável`, `Dado Imparable` / `Dado Imparável`, `Encubierto` / `Encoberto`, `Dado de Arenga` / `Dado de Incentivo`, `Dados de Plegaria` / `Dados de Oração`, `Foco` / `Foco`, `Distraído` / `Distraído`. A class is a lowercase ordinary noun in a description (`los bardos`); `Clase` keeps its capital.
+
+Control labels: the label of a limited use is the feature's name alone (`Arenga`, `Imparable`); an action is an infinitive or the name (`Volverse Imparable` / `Ficar Imparável`, `Quedar Encubierto` / `Ficar Encoberto`, `Fijar Foco del explorador` / `Definir Foco do patrulheiro`); an option is its word (`Ninguno` / `Nenhum`, `Inactivo` / `Inativo`, `Activo` / `Ativo`).
+
+| Class | English | Spanish | Portuguese |
+| --- | --- | --- | --- |
+| Bard | `Make a Scene` | `Montar una escena` | `Fazer uma cena` |
+| Bard | `Rally` | `Arenga` | `Incentivo` |
+| Druid | `Evolution` | `Evolución` | `Evolução` |
+| Druid | `Beastform` | `Forma animal` | `Forma animal` |
+| Druid | `Wildtouch` | `Toque salvaje` | `Toque selvagem` |
+| Guardian | `Frontline Tank` | `Tanque de primera línea` | `Tanque de linha de frente` |
+| Guardian | `Unstoppable` | `Imparable` | `Imparável` |
+| Ranger | `Hold Them Off` | `Contenerlos` | `Contê-los` |
+| Ranger | `Ranger's Focus` | `Foco del explorador` | `Foco do patrulheiro` |
+| Rogue | `Rogue's Dodge` | `Esquiva del pícaro` | `Esquiva do ladino` |
+| Rogue | `Cloaked` | `Encubierto` | `Encoberto` |
+| Rogue | `Sneak Attack` | `Ataque furtivo` | `Ataque furtivo` |
+| Seraph | `Life Support` | `Soporte vital` | `Suporte vital` |
+| Seraph | `Prayer Dice` | `Dados de Plegaria` | `Dados de Oração` |
+| Sorcerer | `Volatile Magic` | `Magia volátil` | `Magia volátil` |
+| Sorcerer | `Arcane Sense` | `Percepción arcana` | `Percepção arcana` |
+| Sorcerer | `Minor Illusion` | `Ilusión menor` | `Ilusão menor` |
+| Sorcerer | `Channel Raw Power` | `Canalizar poder puro` | `Canalizar poder bruto` |
+| Warrior | `No Mercy` | `Sin piedad` | `Sem piedade` |
+| Warrior | `Attack of Opportunity` | `Ataque de oportunidad` | `Ataque de oportunidade` |
+| Warrior | `Combat Training` | `Entrenamiento de combate` | `Treinamento de combate` |
+| Wizard | `Not This Time` | `Esta vez no` | `Desta vez não` |
+| Wizard | `Prestidigitation` | `Prestidigitación` | `Prestidigitação` |
+| Wizard | `Strange Patterns` | `Patrones extraños` | `Padrões estranhos` |
+
+Owner decisions after validation (2026-12-14): the Beastform feature `Hobbling Strike` is `Golpe incapacitante` in Portuguese, not `Ataque incapacitante`, so it shares no head word with `Ataque furtivo` and `Ataque de oportunidade`; a weapon's Burden is `Carga` everywhere in the interface (`lib/game-terms.ts`).
+
+Forms this stage fixed: a weapon's `burden` is `Carga` / `Carga`; `sigil` `símbolo sagrado`; `primary weapon` `arma principal`; `critically succeed` `obtener un éxito crítico` / `obter um sucesso crítico`; `line of sight` `línea de visión` / `linha de visão`; `character sheet` `hoja de personaje` / `ficha de personagem`; unspent dice are removed (`retira` / `remova`); `> **Tip:**` `> **Consejo:**` / `> **Dica:**`; a Trait keeps its capital in rules text (`Atributo` / `Traço`), also in the Beastforms.
 
 ## Level Up Terms
 
@@ -536,7 +575,7 @@ Decided by the project owner on 2026-11-17 for card text; use these forms in eve
 | `at character creation` | `al crear el personaje` | `na criação do personagem` |
 | `ability` / `spell` (kinds of card or feature) | `habilidad` / `conjuro` | `habilidade` / `feitiço` (never `magia`, which is magic in general) |
 | `your party` | `tu grupo` | `seu grupo` |
-| `incoming damage` | `daño entrante` | `dano que você for sofrer` (never `recebido`, which reads as already taken) |
+| `incoming damage` | `daño entrante` | `dano que você for sofrer` (never `recebido`, which reads as already taken); `o dano a ser sofrido` when the one who takes it may be an ally |
 | `clear all unspent tokens` (tokens are removed, not cleared) | `retira todas las fichas que no hayas gastado` | `remova todas as fichas não gastas` |
 | `your community card` / `your level` | `tu carta de Comunidad` / `tu Nivel` | `sua carta de Comunidade` / `seu Nível` |
 | `mark a Stress` / `mark a Hit Point` | `marca un Estrés` / `marca un Punto de Vida` | `marque um Estresse` / `marque um Ponto de Vida` |

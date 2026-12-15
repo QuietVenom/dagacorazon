@@ -36,12 +36,12 @@ describe("CharacterCardsPanel facade", () => {
     expect(domain).toContain("Arcana-Touched");
     expect(domain).toContain("Estructurada");
     expect(domain).toContain("Switch Hope and Fear Dice");
-    expect(domain).not.toContain("Arcane Sense");
+    expect(domain).not.toContain("Percepción arcana");
     // The other carousel holds the always-active features.
     const features = mountedMarkup(panel("features"));
-    expect(features).toContain("Sorcerer");
-    expect(features).toContain("Arcane Sense");
+    expect(features).toContain("Hechicero");
+    expect(features).toContain("Percepción arcana");
     expect(features).toContain("Manual");
-    expect(features).toContain("Channel Raw Power");
+    expect(features).toContain("Canalizar poder puro");
   });
 });

@@ -268,7 +268,7 @@ describe("character-specific initial Builder", () => {
     writeCharacterRecords(localStorage, [ranger]);
     render(<PlayerCharacterBuilderContainer language="es" characterId={ranger.id} />);
     const summary = await screen.findByRole("group", { name: "Resumen del personaje" });
-    expect(fact(summary, "Clase")).toBe("Ranger");
+    expect(fact(summary, "Clase")).toBe("Explorador");
     expect(fact(summary, "Dominios")).toBe("Hueso · Sabio");
     const numbers = screen.getByRole("group", { name: "Defensas y Atributos" });
     expect(fact(numbers, "Evasión")).toBe("12");

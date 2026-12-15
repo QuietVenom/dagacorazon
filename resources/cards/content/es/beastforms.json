@@ -566,7 +566,7 @@
         {
           "id": "evolved",
           "name": "Evolucionado",
-          "rulesText": "Elige una opción de Forma animal de Tier 1 y conviértete en una versión más grande y poderosa de esa criatura. Mientras estés en esta forma, conservas todos los atributos y rasgos de la forma original y obtienes las siguientes bonificaciones:\n  - Una bonificación de +6 a las tiradas de daño\n  - Una bonificación de +1 al atributo que usa esta forma\n  - Una bonificación de +2 a la Evasión"
+          "rulesText": "Elige una opción de Forma animal de Tier 1 y conviértete en una versión más grande y poderosa de esa criatura. Mientras estés en esta forma, conservas todos los Atributos y rasgos de la forma original y obtienes las siguientes bonificaciones:\n  - Una bonificación de +6 a las tiradas de daño\n  - Una bonificación de +1 al Atributo que usa esta forma\n  - Una bonificación de +2 a la Evasión"
         }
       ]
     },
@@ -757,7 +757,7 @@
         {
           "id": "evolved",
           "name": "Evolucionado",
-          "rulesText": "Elige una opción de Forma animal de Tier 1 o Tier 2 y conviértete en una versión más grande y poderosa de esa criatura. Mientras estés en esta forma, conservas todos los atributos y rasgos de la forma original y obtienes las siguientes bonificaciones:\n  - Una bonificación de +9 a las tiradas de daño\n  - Una bonificación de +2 al atributo que usa esta forma\n  - Una bonificación de +3 a la Evasión\n  - Tu dado de daño aumenta un tamaño (d6 pasa a d8, d8 pasa a d10, etc.)"
+          "rulesText": "Elige una opción de Forma animal de Tier 1 o Tier 2 y conviértete en una versión más grande y poderosa de esa criatura. Mientras estés en esta forma, conservas todos los Atributos y rasgos de la forma original y obtienes las siguientes bonificaciones:\n  - Una bonificación de +9 a las tiradas de daño\n  - Una bonificación de +2 al Atributo que usa esta forma\n  - Una bonificación de +3 a la Evasión\n  - Tu dado de daño aumenta un tamaño (d6 pasa a d8, d8 pasa a d10, etc.)"
         }
       ]
     },
