@@ -1,5 +1,316 @@
 {
   "schemaVersion": 2,
   "language": "es",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.grace.deft-deceiver",
+      "name": "Engañador hábil",
+      "features": [
+        {
+          "id": "main",
+          "name": "Engañador hábil",
+          "rulesText": "Gasta una Esperanza para obtener ventaja en una tirada para engañar o embaucar a alguien y hacerle creer una mentira que le cuentes.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.enrapture",
+      "name": "Embelesar",
+      "features": [
+        {
+          "id": "main",
+          "name": "Embelesar",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Cerca. Con un éxito, el objetivo queda Embelesado temporalmente. Mientras está Embelesado, la atención de un objetivo se fija en ti, lo que estrecha su campo de visión y ahoga cualquier sonido que no sea tu voz. Una vez por descanso, con un éxito, puedes marcar un Estrés para obligar al objetivo Embelesado a marcar también un Estrés.",
+          "labels": {
+            "state.enrapture-use": "Estrés de Embelesar",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.mark-stress": "Marcar Estrés"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.inspirational-words",
+      "name": "Palabras inspiradoras",
+      "features": [
+        {
+          "id": "main",
+          "name": "Palabras inspiradoras",
+          "rulesText": "Tus palabras están imbuidas de poder. Después de un descanso largo, coloca en esta carta una cantidad de fichas igual a tu Presencia. Cuando hables con un aliado, puedes gastar una ficha de esta carta para darle un beneficio de entre las siguientes opciones:\n\n- Tu aliado limpia un Estrés.\n\n- Tu aliado limpia un Punto de Vida.\n\n- Tu aliado gana una Esperanza.\n\nCuando tomes un descanso largo, retira todas las fichas que no hayas gastado.",
+          "labels": {
+            "state.inspiration-tokens": "Fichas de Palabras inspiradoras"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.tell-no-lies",
+      "name": "Nada de mentiras",
+      "features": [
+        {
+          "id": "main",
+          "name": "Nada de mentiras",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Muy cerca. Con un éxito, no puede mentirte mientras permanezca dentro del alcance Cerca, pero no está obligado a hablar. Si le haces una pregunta y se niega a responder, debe marcar un Estrés y el efecto termina. Normalmente, el objetivo no sabe que se ha lanzado este conjuro sobre él hasta que el conjuro le hace pronunciar la verdad.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.troublemaker",
+      "name": "Alborotador",
+      "features": [
+        {
+          "id": "main",
+          "name": "Alborotador",
+          "rulesText": "Cuando te burles de un objetivo dentro del alcance Lejos o lo provoques, haz una tirada de Presencia contra él. Una vez por descanso, con un éxito, tira una cantidad de d4 igual a tu Competencia. El objetivo debe marcar una cantidad de Estrés igual al resultado más alto.",
+          "labels": {
+            "state.troublemaker-use": "Alborotador",
+            "action.feature-roll": "Tirada de rasgo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.hypnotic-shimmer",
+      "name": "Destello hipnótico",
+      "features": [
+        {
+          "id": "main",
+          "name": "Destello hipnótico",
+          "rulesText": "Haz una tirada de conjuro contra todos los adversarios frente a ti dentro del alcance Cerca. Una vez por descanso, con un éxito, crea una ilusión de colores y luces centelleantes que deja Aturdidos temporalmente a los objetivos contra los que tengas éxito y los obliga a marcar un Estrés. Mientras están Aturdidos, no pueden usar reacciones ni hacer ninguna otra acción hasta que limpien esta condición.",
+          "labels": {
+            "state.hypnotic-shimmer-use": "Destello hipnótico",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.invisibility",
+      "name": "Invisibilidad",
+      "features": [
+        {
+          "id": "main",
+          "name": "Invisibilidad",
+          "rulesText": "Haz una tirada de conjuro (10). Con un éxito, marca un Estrés y elige quién se vuelve Invisible: tú o un aliado dentro del alcance Cuerpo a cuerpo. Una criatura Invisible no puede ser vista salvo por medios mágicos, y las tiradas de ataque contra ella se hacen con desventaja. Coloca en esta carta una cantidad de fichas igual a tu Atributo de Conjuro. Cuando la criatura Invisible haga una acción, gasta una ficha de esta carta. Después de que se resuelva la acción que gasta la última ficha, el efecto termina.\n\nSolo puedes mantener Invisibilidad sobre una criatura a la vez.",
+          "labels": {
+            "state.invisibility-tokens": "Fichas de Invisibilidad",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.confirm-invisibility": "Confirmar Invisibilidad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.soothing-speech",
+      "name": "Voz tranquilizadora",
+      "features": [
+        {
+          "id": "main",
+          "name": "Voz tranquilizadora",
+          "rulesText": "Durante un descanso corto, cuando te tomes el tiempo de consolar a otro personaje mientras usas en él el movimiento de descanso Atender heridas, limpia un Punto de Vida adicional a ese personaje. Cuando lo hagas, también limpias 2 Puntos de Vida.",
+          "labels": {
+            "action.clear-hit-points": "Limpiar Puntos de Vida"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.through-your-eyes",
+      "name": "A través de tus ojos",
+      "features": [
+        {
+          "id": "main",
+          "name": "A través de tus ojos",
+          "rulesText": "Elige un objetivo dentro del alcance Muy lejos. Puedes ver a través de sus ojos y oír a través de sus oídos. Puedes alternar libremente entre usar tus propios sentidos o los del objetivo hasta que lances otro conjuro o hasta tu próximo descanso."
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.thought-delver",
+      "name": "Escrutador de pensamientos",
+      "features": [
+        {
+          "id": "main",
+          "name": "Escrutador de pensamientos",
+          "rulesText": "Puedes asomarte a la mente de los demás. Gasta una Esperanza para leer los pensamientos vagos y superficiales de un objetivo dentro del alcance Lejos. Haz una tirada de conjuro contra el objetivo para ahondar en busca de pensamientos más profundos y ocultos.\n\nSi tiras con Miedo, el objetivo podría, a discreción del MJ, darse cuenta de que estás leyendo sus pensamientos.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.words-of-discord",
+      "name": "Palabras de discordia",
+      "features": [
+        {
+          "id": "main",
+          "name": "Palabras de discordia",
+          "rulesText": "Susurra palabras de discordia a un adversario dentro del alcance Cuerpo a cuerpo y haz una tirada de conjuro (13). Con un éxito, el objetivo debe marcar un Estrés y hacer un ataque contra otro adversario en lugar de contra ti o tus aliados.\n\nUna vez que termine este ataque, el objetivo se da cuenta de lo que pasó. La próxima vez que lances Palabras de discordia sobre él, sufres una penalización de −5 a la tirada de conjuro.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.never-upstaged",
+      "name": "Nunca eclipsado",
+      "features": [
+        {
+          "id": "main",
+          "name": "Nunca eclipsado",
+          "rulesText": "Cuando marques 1 o más Puntos de Vida por un ataque, puedes marcar un Estrés para colocar en esta carta una cantidad de fichas igual a la cantidad de Puntos de Vida que marcaste. En tu próximo ataque con éxito, obtienes una bonificación de +5 a tu tirada de daño por cada ficha que haya en esta carta; luego retira todas las fichas.",
+          "labels": {
+            "state.current-tokens": "Fichas actuales",
+            "action.mark-stress-and-add-tokens": "Marcar Estrés y añadir fichas",
+            "input.mark-stress-and-add-tokens.hit-points": "Puntos de Vida marcados",
+            "action.spend-tokens": "Gastar fichas",
+            "input.spend-tokens.tokens": "Fichas (+5 cada una)",
+            "effect.damage-roll-bonus": "Bonificación a la tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.share-the-burden",
+      "name": "Compartir la carga",
+      "features": [
+        {
+          "id": "main",
+          "name": "Compartir la carga",
+          "rulesText": "Una vez por descanso, carga con el Estrés de una criatura dispuesta dentro del alcance Cuerpo a cuerpo. El objetivo describe qué conocimientos íntimos o emociones se filtran telepáticamente desde su mente en este momento entre ustedes. Transfiere hacia ti cualquier cantidad de su Estrés marcado y luego gana una Esperanza por cada Estrés transferido.",
+          "labels": {
+            "state.share-burden-use": "Compartir la carga",
+            "action.transfer-stress": "Transferir Estrés",
+            "input.transfer-stress.stress": "Estrés transferido"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.endless-charisma",
+      "name": "Carisma infinito",
+      "features": [
+        {
+          "id": "main",
+          "name": "Carisma infinito",
+          "rulesText": "Después de hacer una tirada de acción para persuadir, mentir o ganarte favores, puedes gastar una Esperanza para volver a tirar el Dado de Esperanza o el Dado de Miedo.",
+          "labels": {
+            "action.spend-hope-and-reroll": "Gastar Esperanza y volver a tirar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.grace-touched",
+      "name": "Tocado por la Gracia",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado por la Gracia",
+          "rulesText": "Cuando 4 o más de las cartas de Dominio de tu Equipamiento sean del Dominio Gracia, obtienes los siguientes beneficios:\n\n- Puedes marcar un Espacio de armadura en lugar de marcar un Estrés.\n- Cuando vayas a obligar a un objetivo a marcar una cantidad de Puntos de Vida, puedes elegir en su lugar obligarlo a marcar esa cantidad de Estrés.",
+          "labels": {
+            "action.mark-armor-instead-of-stress": "Marcar armadura en lugar de Estrés"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.astral-projection",
+      "name": "Proyección astral",
+      "features": [
+        {
+          "id": "main",
+          "name": "Proyección astral",
+          "rulesText": "Una vez por descanso largo, marca un Estrés para crear una copia proyectada de ti mismo que puede aparecer en cualquier lugar en el que hayas estado antes.\n\nPuedes ver y oír a través de la proyección como si fuera tú y afectar el mundo como si estuvieras allí. Una criatura que examine la proyección puede darse cuenta de que es de origen mágico. Este efecto dura hasta tu próximo descanso o hasta que tu proyección reciba cualquier daño.",
+          "labels": {
+            "state.astral-projection-use": "Proyección astral",
+            "action.mark-stress": "Marcar Estrés"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.mass-enrapture",
+      "name": "Embelesar en masa",
+      "features": [
+        {
+          "id": "main",
+          "name": "Embelesar en masa",
+          "rulesText": "Haz una tirada de conjuro contra todos los objetivos dentro del alcance Lejos. Los objetivos contra los que tengas éxito quedan Embelesados temporalmente. Mientras está Embelesado, la atención de un objetivo se fija en ti, lo que estrecha su campo de visión y ahoga cualquier sonido que no sea tu voz. Marca un Estrés para obligar a todos los objetivos Embelesados a marcar un Estrés, lo que pone fin a este conjuro.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.mark-stress": "Marcar Estrés"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.copycat",
+      "name": "Imitador",
+      "features": [
+        {
+          "id": "main",
+          "name": "Imitador",
+          "rulesText": "Una vez por descanso largo, esta carta puede imitar los rasgos de otra carta de Dominio de Nivel 8 o inferior que esté en el Equipamiento de otro jugador. Gasta una cantidad de Esperanza igual a la mitad del Nivel de la carta para obtener acceso al rasgo. Dura hasta tu próximo descanso o hasta que ese jugador coloque la carta en su Bóveda.",
+          "labels": {
+            "state.copycat-use": "Imitador",
+            "state.copied-feature": "Carta o rasgo copiado",
+            "action.copy-feature": "Copiar rasgo",
+            "input.copy-feature.level": "Nivel de la carta copiada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.master-of-the-craft",
+      "name": "Oficio magistral",
+      "features": [
+        {
+          "id": "main",
+          "name": "Oficio magistral",
+          "rulesText": "Obtén una bonificación permanente de +2 a dos de tus Experiencias o una bonificación permanente de +3 a una de tus Experiencias. Luego coloca esta carta en tu Bóveda de forma permanente.",
+          "labels": {
+            "state.experience-bonus": "Bonificación permanente de Experiencia"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.encore",
+      "name": "Bis",
+      "features": [
+        {
+          "id": "main",
+          "name": "Bis",
+          "rulesText": "Cuando un aliado dentro del alcance Cerca inflija daño a un adversario, puedes hacer una tirada de conjuro contra ese mismo objetivo. Con un éxito, infliges al objetivo el mismo daño que infligió tu aliado. Si tu tirada de conjuro tiene éxito con Miedo, coloca esta carta en tu Bóveda.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.notorious",
+      "name": "Notorio",
+      "features": [
+        {
+          "id": "main",
+          "name": "Notorio",
+          "rulesText": "La gente sabe quién eres y lo que has hecho, y te trata de forma distinta por ello. Cuando aproveches tu notoriedad para conseguir lo que quieres, puedes marcar un Estrés antes de tirar para obtener una bonificación de +10 al resultado. Tu comida y tus bebidas son siempre gratis vayas donde vayas, y el precio de todo lo demás que compres se reduce en una bolsa de oro (hasta un mínimo de un puñado).\n\nEsta carta no cuenta para el máximo de 5 cartas de Dominio de tu Equipamiento y no puede colocarse en tu Bóveda.",
+          "labels": {
+            "action.mark-stress": "Marcar Estrés"
+          }
+        }
+      ]
+    }
+  ]
 }

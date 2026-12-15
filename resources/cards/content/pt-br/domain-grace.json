@@ -1,5 +1,316 @@
 {
   "schemaVersion": 2,
   "language": "pt-br",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.grace.deft-deceiver",
+      "name": "Enganador hábil",
+      "features": [
+        {
+          "id": "main",
+          "name": "Enganador hábil",
+          "rulesText": "Gaste uma Esperança para receber vantagem em um teste para enganar ou ludibriar alguém e fazê-lo acreditar em uma mentira que você contar.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.enrapture",
+      "name": "Enlevar",
+      "features": [
+        {
+          "id": "main",
+          "name": "Enlevar",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Perto. Em caso de sucesso, o alvo fica Enlevado temporariamente. Enquanto estiver Enlevado, a atenção de um alvo fica fixa em você, o que estreita o campo de visão dele e abafa qualquer som que não seja a sua voz. Uma vez por descanso, em caso de sucesso, você pode marcar um Estresse para obrigar o alvo Enlevado a também marcar um Estresse.",
+          "labels": {
+            "state.enrapture-use": "Estresse de Enlevar",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.mark-stress": "Marcar Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.inspirational-words",
+      "name": "Palavras inspiradoras",
+      "features": [
+        {
+          "id": "main",
+          "name": "Palavras inspiradoras",
+          "rulesText": "A sua fala é imbuída de poder. Depois de um descanso longo, coloque nesta carta um número de fichas igual à sua Presença. Quando você falar com um aliado, pode gastar uma ficha desta carta para conceder a ele um benefício entre as seguintes opções:\n\n- O seu aliado limpa um Estresse.\n\n- O seu aliado limpa um Ponto de Vida.\n\n- O seu aliado ganha uma Esperança.\n\nQuando você fizer um descanso longo, remova todas as fichas não gastas.",
+          "labels": {
+            "state.inspiration-tokens": "Fichas de Palavras inspiradoras"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.tell-no-lies",
+      "name": "Nada de mentiras",
+      "features": [
+        {
+          "id": "main",
+          "name": "Nada de mentiras",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Muito perto. Em caso de sucesso, ele não pode mentir para você enquanto permanecer dentro do alcance Perto, mas não é obrigado a falar. Se você fizer uma pergunta e ele se recusar a responder, ele deve marcar um Estresse e o efeito termina. Normalmente, o alvo não sabe que este feitiço foi lançado sobre ele até que o feitiço o faça dizer a verdade.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.troublemaker",
+      "name": "Encrenqueiro",
+      "features": [
+        {
+          "id": "main",
+          "name": "Encrenqueiro",
+          "rulesText": "Quando você zombar de um alvo dentro do alcance Longe ou provocá-lo, faça um teste de Presença contra ele. Uma vez por descanso, em caso de sucesso, role um número de d4 igual à sua Proficiência. O alvo deve marcar um número de Estresses igual ao maior resultado obtido.",
+          "labels": {
+            "state.troublemaker-use": "Encrenqueiro",
+            "action.feature-roll": "Rolagem de característica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.hypnotic-shimmer",
+      "name": "Cintilação hipnótica",
+      "features": [
+        {
+          "id": "main",
+          "name": "Cintilação hipnótica",
+          "rulesText": "Faça um teste de conjuração contra todos os adversários à sua frente dentro do alcance Perto. Uma vez por descanso, em caso de sucesso, crie uma ilusão de cores e luzes piscantes que deixa Atordoados temporariamente os alvos contra os quais você tiver sucesso e os obriga a marcar um Estresse. Enquanto estiverem Atordoados, eles não podem usar reações nem realizar nenhuma outra ação até limparem esta condição.",
+          "labels": {
+            "state.hypnotic-shimmer-use": "Cintilação hipnótica",
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.invisibility",
+      "name": "Invisibilidade",
+      "features": [
+        {
+          "id": "main",
+          "name": "Invisibilidade",
+          "rulesText": "Faça um teste de conjuração (10). Em caso de sucesso, marque um Estresse e escolha quem fica Invisível: você ou um aliado dentro do alcance Corpo a corpo. Uma criatura Invisível não pode ser vista, exceto por meios mágicos, e os testes de ataque contra ela são feitos com desvantagem. Coloque nesta carta um número de fichas igual ao seu Traço de Conjuração. Quando a criatura Invisível realizar uma ação, gaste uma ficha desta carta. Depois que a ação que gastar a última ficha for resolvida, o efeito termina.\n\nVocê só pode manter Invisibilidade em uma criatura por vez.",
+          "labels": {
+            "state.invisibility-tokens": "Fichas de Invisibilidade",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.confirm-invisibility": "Confirmar Invisibilidade"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.soothing-speech",
+      "name": "Voz tranquilizadora",
+      "features": [
+        {
+          "id": "main",
+          "name": "Voz tranquilizadora",
+          "rulesText": "Durante um descanso curto, quando você dedicar um tempo a consolar outro personagem enquanto usa nele o movimento de descanso Tratar ferimentos, limpe um Ponto de Vida adicional desse personagem. Quando fizer isso, você também limpa 2 Pontos de Vida.",
+          "labels": {
+            "action.clear-hit-points": "Limpar Pontos de Vida"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.through-your-eyes",
+      "name": "Através dos seus olhos",
+      "features": [
+        {
+          "id": "main",
+          "name": "Através dos seus olhos",
+          "rulesText": "Escolha um alvo dentro do alcance Muito longe. Você pode ver através dos olhos dele e ouvir através dos ouvidos dele. Você pode alternar livremente entre usar os seus próprios sentidos e os do alvo até lançar outro feitiço ou até o seu próximo descanso."
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.thought-delver",
+      "name": "Explorador de pensamentos",
+      "features": [
+        {
+          "id": "main",
+          "name": "Explorador de pensamentos",
+          "rulesText": "Você pode espiar a mente dos outros. Gaste uma Esperança para ler os pensamentos vagos e superficiais de um alvo dentro do alcance Longe. Faça um teste de conjuração contra o alvo para mergulhar em busca de pensamentos mais profundos e ocultos.\n\nSe você rolar com Medo, o alvo pode, a critério do MJ, perceber que você está lendo os pensamentos dele.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança",
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.words-of-discord",
+      "name": "Palavras de discórdia",
+      "features": [
+        {
+          "id": "main",
+          "name": "Palavras de discórdia",
+          "rulesText": "Sussurre palavras de discórdia para um adversário dentro do alcance Corpo a corpo e faça um teste de conjuração (13). Em caso de sucesso, o alvo deve marcar um Estresse e fazer um ataque contra outro adversário em vez de atacar você ou os seus aliados.\n\nAssim que esse ataque terminar, o alvo percebe o que aconteceu. Na próxima vez que você lançar Palavras de discórdia sobre ele, você sofre uma penalidade de −5 no teste de conjuração.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.never-upstaged",
+      "name": "Nunca ofuscado",
+      "features": [
+        {
+          "id": "main",
+          "name": "Nunca ofuscado",
+          "rulesText": "Quando você marcar 1 ou mais Pontos de Vida por causa de um ataque, pode marcar um Estresse para colocar nesta carta um número de fichas igual ao número de Pontos de Vida que você marcou. No seu próximo ataque bem-sucedido, receba um bônus de +5 na sua rolagem de dano para cada ficha nesta carta; depois, remova todas as fichas.",
+          "labels": {
+            "state.current-tokens": "Fichas atuais",
+            "action.mark-stress-and-add-tokens": "Marcar Estresse e adicionar fichas",
+            "input.mark-stress-and-add-tokens.hit-points": "Pontos de Vida marcados",
+            "action.spend-tokens": "Gastar fichas",
+            "input.spend-tokens.tokens": "Fichas (+5 cada)",
+            "effect.damage-roll-bonus": "Bônus na rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.share-the-burden",
+      "name": "Compartilhar o fardo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Compartilhar o fardo",
+          "rulesText": "Uma vez por descanso, assuma o Estresse de uma criatura disposta dentro do alcance Corpo a corpo. O alvo descreve que conhecimentos íntimos ou emoções vazam telepaticamente da mente dele neste momento entre vocês. Transfira para você qualquer número dos Estresses marcados dele e, depois, ganhe uma Esperança para cada Estresse transferido.",
+          "labels": {
+            "state.share-burden-use": "Compartilhar o fardo",
+            "action.transfer-stress": "Transferir Estresse",
+            "input.transfer-stress.stress": "Estresse transferido"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.endless-charisma",
+      "name": "Carisma infinito",
+      "features": [
+        {
+          "id": "main",
+          "name": "Carisma infinito",
+          "rulesText": "Depois de fazer um teste de ação para persuadir, mentir ou conquistar favores, você pode gastar uma Esperança para rolar novamente o Dado de Esperança ou o Dado de Medo.",
+          "labels": {
+            "action.spend-hope-and-reroll": "Gastar Esperança e rolar novamente"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.grace-touched",
+      "name": "Tocado pela Graça",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado pela Graça",
+          "rulesText": "Quando 4 ou mais das cartas de Domínio do seu Loadout forem do Domínio Graça, você recebe os seguintes benefícios:\n\n- Você pode marcar um Espaço de armadura em vez de marcar um Estresse.\n- Quando você for obrigar um alvo a marcar um número de Pontos de Vida, pode escolher, em vez disso, obrigá-lo a marcar esse número de Estresses.",
+          "labels": {
+            "action.mark-armor-instead-of-stress": "Marcar armadura em vez de Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.astral-projection",
+      "name": "Projeção astral",
+      "features": [
+        {
+          "id": "main",
+          "name": "Projeção astral",
+          "rulesText": "Uma vez por descanso longo, marque um Estresse para criar uma cópia projetada de você que pode aparecer em qualquer lugar onde você já esteve.\n\nVocê pode ver e ouvir através da projeção como se ela fosse você e afetar o mundo como se você estivesse lá. Uma criatura que investigar a projeção pode perceber que ela é de origem mágica. Este efeito dura até o seu próximo descanso ou até a sua projeção sofrer qualquer dano.",
+          "labels": {
+            "state.astral-projection-use": "Projeção astral",
+            "action.mark-stress": "Marcar Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.mass-enrapture",
+      "name": "Enlevar em massa",
+      "features": [
+        {
+          "id": "main",
+          "name": "Enlevar em massa",
+          "rulesText": "Faça um teste de conjuração contra todos os alvos dentro do alcance Longe. Os alvos contra os quais você tiver sucesso ficam Enlevados temporariamente. Enquanto estiver Enlevado, a atenção de um alvo fica fixa em você, o que estreita o campo de visão dele e abafa qualquer som que não seja a sua voz. Marque um Estresse para obrigar todos os alvos Enlevados a marcar um Estresse, o que encerra este feitiço.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.mark-stress": "Marcar Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.copycat",
+      "name": "Imitador",
+      "features": [
+        {
+          "id": "main",
+          "name": "Imitador",
+          "rulesText": "Uma vez por descanso longo, esta carta pode imitar as características de outra carta de Domínio de Nível 8 ou inferior que esteja no Loadout de outro jogador. Gaste um número de Esperanças igual à metade do Nível da carta para ter acesso à característica. Isso dura até o seu próximo descanso ou até que esse jogador coloque a carta no Cofre dele.",
+          "labels": {
+            "state.copycat-use": "Imitador",
+            "state.copied-feature": "Carta ou característica copiada",
+            "action.copy-feature": "Copiar característica",
+            "input.copy-feature.level": "Nível da carta copiada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.master-of-the-craft",
+      "name": "Mestre do ofício",
+      "features": [
+        {
+          "id": "main",
+          "name": "Mestre do ofício",
+          "rulesText": "Receba um bônus permanente de +2 em duas das suas Experiências ou um bônus permanente de +3 em uma das suas Experiências. Depois, coloque esta carta no seu Cofre permanentemente.",
+          "labels": {
+            "state.experience-bonus": "Bônus permanente de Experiência"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.encore",
+      "name": "Bis",
+      "features": [
+        {
+          "id": "main",
+          "name": "Bis",
+          "rulesText": "Quando um aliado dentro do alcance Perto causar dano a um adversário, você pode fazer um teste de conjuração contra esse mesmo alvo. Em caso de sucesso, você causa ao alvo o mesmo dano que o seu aliado causou. Se o seu teste de conjuração tiver sucesso com Medo, coloque esta carta no seu Cofre.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.grace.notorious",
+      "name": "Notório",
+      "features": [
+        {
+          "id": "main",
+          "name": "Notório",
+          "rulesText": "As pessoas sabem quem você é e o que você fez, e tratam você de forma diferente por causa disso. Quando você tirar proveito da sua notoriedade para conseguir o que quer, pode marcar um Estresse antes de rolar para receber um bônus de +10 no resultado. A sua comida e as suas bebidas são sempre de graça aonde quer que você vá, e o preço de todo o resto que você comprar é reduzido em uma bolsa de ouro (até um mínimo de um punhado).\n\nEsta carta não conta para o máximo de 5 cartas de Domínio do seu Loadout e não pode ser colocada no seu Cofre.",
+          "labels": {
+            "action.mark-stress": "Marcar Estresse"
+          }
+        }
+      ]
+    }
+  ]
 }

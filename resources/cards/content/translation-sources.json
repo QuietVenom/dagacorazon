@@ -1102,6 +1102,515 @@
       "feature.main.label.alternative.swift-step.clear-stress": "0f2163f0d0e26ba5",
       "feature.main.label.alternative.swift-step.gain-hope": "92c551f315b22a32"
     },
+    "domain.codex.book-of-ava": {
+      "name": "3efba46a910785d7",
+      "feature.power-push.name": "6fa4c89b8b23ba49",
+      "feature.power-push.rulesText": "1b0cb3ddece7afae",
+      "feature.power-push.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.power-push.label.action.damage-roll": "cbbfc632c5c21f5f",
+      "feature.tavas-armor.name": "70760f6f71401ddd",
+      "feature.tavas-armor.rulesText": "c6207ce4e27a2d76",
+      "feature.tavas-armor.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.ice-spike.name": "c06510420e65dd4f",
+      "feature.ice-spike.rulesText": "d434bbaca7ea04d7",
+      "feature.ice-spike.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.ice-spike.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.codex.book-of-illiat": {
+      "name": "9c5758212c9b8608",
+      "feature.slumber.name": "0c24b0f5793e1140",
+      "feature.slumber.rulesText": "b91f65abda767cb8",
+      "feature.slumber.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.arcane-barrage.name": "310f66132ba42ea1",
+      "feature.arcane-barrage.rulesText": "c10ecdfba0edb635",
+      "feature.arcane-barrage.label.state.arcane-barrage-use": "310f66132ba42ea1",
+      "feature.arcane-barrage.label.action.spend-hope-and-damage-roll": "e0e0bfad1e9c14a8",
+      "feature.arcane-barrage.label.input.spend-hope-and-damage-roll.hope": "8c765f98fcd0ce73",
+      "feature.telepathy.name": "6ffb124f3ca66159",
+      "feature.telepathy.rulesText": "e173d189c32af284",
+      "feature.telepathy.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.codex.book-of-tyfar": {
+      "name": "97e1e04d53c8e7db",
+      "feature.wild-flame.name": "5ee062736c26c786",
+      "feature.wild-flame.rulesText": "a837dfe9ebab1044",
+      "feature.wild-flame.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.wild-flame.label.action.damage-roll": "cbbfc632c5c21f5f",
+      "feature.magic-hand.name": "4b593ffc81685411",
+      "feature.magic-hand.rulesText": "73d1783106f5397e",
+      "feature.mysterious-mist.name": "6c6ed2920eecc74f",
+      "feature.mysterious-mist.rulesText": "4e5039d33a4e558b",
+      "feature.mysterious-mist.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.codex.book-of-sitil": {
+      "name": "169fb45b25525a5d",
+      "feature.adjust-appearance.name": "83376a70b1d95943",
+      "feature.adjust-appearance.rulesText": "c05a1d3acf8892b9",
+      "feature.parallela.name": "78dfaccb1bae89e1",
+      "feature.parallela.rulesText": "ac6ae19287aeccd1",
+      "feature.parallela.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.illusion.name": "61b1ba4f2bc2559d",
+      "feature.illusion.rulesText": "804eacda46b539a7",
+      "feature.illusion.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.codex.book-of-vagras": {
+      "name": "81bbe703317a3f3c",
+      "feature.runic-lock.name": "1cd93e66a41cf078",
+      "feature.runic-lock.rulesText": "91bdcb4a67f88311",
+      "feature.runic-lock.label.state.runic-lock-use": "1cd93e66a41cf078",
+      "feature.runic-lock.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.arcane-door.name": "90b3779fa0646e00",
+      "feature.arcane-door.rulesText": "cc7d76a883805581",
+      "feature.arcane-door.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.arcane-door.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.reveal.name": "36b830bdb447f8c7",
+      "feature.reveal.rulesText": "63152a916776eac9",
+      "feature.reveal.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.codex.book-of-korvax": {
+      "name": "8becbbdace907f2f",
+      "feature.levitation.name": "9ff114c265142d02",
+      "feature.levitation.rulesText": "71369adbdfee1915",
+      "feature.levitation.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.recant.name": "438336889441c15d",
+      "feature.recant.rulesText": "88b5c2afe567066b",
+      "feature.recant.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.rune-circle.name": "df2ad76ba39252a2",
+      "feature.rune-circle.rulesText": "c09e52f13ddb1894",
+      "feature.rune-circle.label.action.mark-stress": "a29bbfd1142fbdba",
+      "feature.rune-circle.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.codex.book-of-norai": {
+      "name": "cb1a67744a967582",
+      "feature.mystic-tether.name": "b6e9128bff33d811",
+      "feature.mystic-tether.rulesText": "edb957814a00322f",
+      "feature.mystic-tether.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.fireball.name": "cc173df6702cba90",
+      "feature.fireball.rulesText": "b54042a06a65fd28",
+      "feature.fireball.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.fireball.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.codex.book-of-exota": {
+      "name": "73a0c146bce46736",
+      "feature.repudiate.name": "1a826d3078f6d2c4",
+      "feature.repudiate.rulesText": "79692247587d6933",
+      "feature.repudiate.label.state.repudiate-use": "1a826d3078f6d2c4",
+      "feature.repudiate.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.create-construct.name": "43a9fdfe0cbdb499",
+      "feature.create-construct.rulesText": "1d5792dae4618e59",
+      "feature.create-construct.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.create-construct.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.create-construct.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.codex.book-of-grynn": {
+      "name": "e54a7b2f76c70e19",
+      "feature.arcane-deflection.name": "1e0ea1bec6fc1383",
+      "feature.arcane-deflection.rulesText": "434da8da5d536bde",
+      "feature.arcane-deflection.label.state.arcane-deflection-use": "1e0ea1bec6fc1383",
+      "feature.arcane-deflection.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.time-lock.name": "0b10755f1f592f17",
+      "feature.time-lock.rulesText": "532b19b3a65d4a02",
+      "feature.time-lock.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.wall-of-flame.name": "46183976d4baaa13",
+      "feature.wall-of-flame.rulesText": "18c1dcfa9cbed485",
+      "feature.wall-of-flame.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.wall-of-flame.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.codex.manifest-wall": {
+      "name": "fc929033fda85705",
+      "feature.main.name": "fc929033fda85705",
+      "feature.main.rulesText": "32a2ebd1013ea695",
+      "feature.main.label.state.manifest-wall-use": "fc929033fda85705",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.confirm-wall": "9d93eb174d588970"
+    },
+    "domain.codex.teleport": {
+      "name": "e68b3b94586dd2cc",
+      "feature.main.name": "e68b3b94586dd2cc",
+      "feature.main.rulesText": "828b71af07dda2e7",
+      "feature.main.label.state.teleport-use": "e68b3b94586dd2cc",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.codex.banish": {
+      "name": "37bae5c7966cd0b1",
+      "feature.main.name": "37bae5c7966cd0b1",
+      "feature.main.rulesText": "76996ea4d2cfae7c",
+      "feature.main.label.state.difficulty": "be44133ed57f9e44",
+      "feature.main.label.state.banished": "2fb6439328da3e29",
+      "feature.main.label.state.banish-use": "37bae5c7966cd0b1",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.feature-roll": "0fe1322a0efc1df2"
+    },
+    "domain.codex.sigil-of-retribution": {
+      "name": "a32521bcb8c45f30",
+      "feature.main.name": "a32521bcb8c45f30",
+      "feature.main.rulesText": "d0441bc6e913d987",
+      "feature.main.label.state.retribution-tokens": "51380d36b48ffda9"
+    },
+    "domain.codex.book-of-homet": {
+      "name": "a6fa077bf876364c",
+      "feature.pass-through.name": "56da3016fc4dbcd7",
+      "feature.pass-through.rulesText": "9ff94e7aa0e2a2cc",
+      "feature.pass-through.label.state.pass-through-use": "56da3016fc4dbcd7",
+      "feature.pass-through.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.plane-gate.name": "3b50992ade19cfff",
+      "feature.plane-gate.rulesText": "667639e71d1e113b",
+      "feature.plane-gate.label.state.plane-gate-use": "3b50992ade19cfff",
+      "feature.plane-gate.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.codex.codex-touched": {
+      "name": "f6ce9647f4fcd348",
+      "feature.main.name": "f6ce9647f4fcd348",
+      "feature.main.rulesText": "525c184fcc6624d8",
+      "feature.main.label.state.free-recall-use": "897b42d5fb8bc257",
+      "feature.main.label.action.empower-spellcast": "ded4ef06fe8cf0f4",
+      "feature.main.label.action.free-recall": "897b42d5fb8bc257"
+    },
+    "domain.codex.book-of-vyola": {
+      "name": "93925f1d972e2062",
+      "feature.memory-delve.name": "8fd34974f3614d2c",
+      "feature.memory-delve.rulesText": "9baa67990e05f44d",
+      "feature.memory-delve.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.shared-clarity.name": "17f50ae2ecce7d51",
+      "feature.shared-clarity.rulesText": "792bd7f66cb3264f",
+      "feature.shared-clarity.label.state.shared-clarity-use": "17f50ae2ecce7d51",
+      "feature.shared-clarity.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.codex.safe-haven": {
+      "name": "78b1c29c9e201b68",
+      "feature.main.name": "78b1c29c9e201b68",
+      "feature.main.rulesText": "181b6b8b90f4d294",
+      "feature.main.label.state.resting": "5e226cc36a0a1b6e",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.codex.book-of-ronin": {
+      "name": "e5cca099c672982b",
+      "feature.transform.name": "d2d68041b53daa75",
+      "feature.transform.rulesText": "8bed4fd52c7ee4a8",
+      "feature.transform.label.action.transform-spellcast-roll": "75a6ebd30d4c7783",
+      "feature.eternal-enervation.name": "50b4f69085c3690e",
+      "feature.eternal-enervation.rulesText": "a7b92af4df14c024",
+      "feature.eternal-enervation.label.state.enervation-use": "50b4f69085c3690e",
+      "feature.eternal-enervation.label.action.enervation-spellcast-roll": "cafb86f52afb83e4"
+    },
+    "domain.codex.disintegration-wave": {
+      "name": "9ab335996f183996",
+      "feature.main.name": "9ab335996f183996",
+      "feature.main.rulesText": "14af3f8fe0541a52",
+      "feature.main.label.state.disintegration-use": "9ab335996f183996",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.mark-target-stress": "af0498881f49b673",
+      "feature.main.label.input.mark-target-stress.targets": "27445f6ab61d9a5c"
+    },
+    "domain.codex.book-of-yarrow": {
+      "name": "4c5ea85e6e3a487e",
+      "feature.timejammer.name": "facb8af7cd356ec3",
+      "feature.timejammer.rulesText": "4efadc236da8f0d6",
+      "feature.timejammer.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.magic-immunity.name": "becbd927a2da6a0f",
+      "feature.magic-immunity.rulesText": "e4afe1bd138798b1",
+      "feature.magic-immunity.label.state.immune": "becbd927a2da6a0f",
+      "feature.magic-immunity.label.action.spend-hope-and-activate": "b0a9a0c0e74de802"
+    },
+    "domain.codex.transcendent-union": {
+      "name": "5698efcacd377150",
+      "feature.main.name": "5698efcacd377150",
+      "feature.main.rulesText": "5e5f6a02368dcbf9",
+      "feature.main.label.state.union-use": "5698efcacd377150",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.grace.deft-deceiver": {
+      "name": "9c9f6266aa605476",
+      "feature.main.name": "9c9f6266aa605476",
+      "feature.main.rulesText": "64b9fdefa8e99828",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.grace.enrapture": {
+      "name": "e484f86a136d207f",
+      "feature.main.name": "e484f86a136d207f",
+      "feature.main.rulesText": "109e16297c84631b",
+      "feature.main.label.state.enrapture-use": "4c23e29f6e9eb05b",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.grace.inspirational-words": {
+      "name": "88352034004d7217",
+      "feature.main.name": "88352034004d7217",
+      "feature.main.rulesText": "01b7671f8898c659",
+      "feature.main.label.state.inspiration-tokens": "e51d5c5faa06935e"
+    },
+    "domain.grace.tell-no-lies": {
+      "name": "8bd036ccad41e9d0",
+      "feature.main.name": "8bd036ccad41e9d0",
+      "feature.main.rulesText": "39caf6f45d073e54",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.grace.troublemaker": {
+      "name": "bf310d9f1747b81b",
+      "feature.main.name": "bf310d9f1747b81b",
+      "feature.main.rulesText": "36e2e482603a7fb9",
+      "feature.main.label.state.troublemaker-use": "bf310d9f1747b81b",
+      "feature.main.label.action.feature-roll": "0fe1322a0efc1df2"
+    },
+    "domain.grace.hypnotic-shimmer": {
+      "name": "54d998922ebcbb38",
+      "feature.main.name": "54d998922ebcbb38",
+      "feature.main.rulesText": "c2fd20a73a1ed1bc",
+      "feature.main.label.state.hypnotic-shimmer-use": "54d998922ebcbb38",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.grace.invisibility": {
+      "name": "d53895c6eb7816fb",
+      "feature.main.name": "d53895c6eb7816fb",
+      "feature.main.rulesText": "f227448ea0866d74",
+      "feature.main.label.state.invisibility-tokens": "83606d542d379558",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.confirm-invisibility": "c4401f283b01791a"
+    },
+    "domain.grace.soothing-speech": {
+      "name": "0d8b33b74cfd651a",
+      "feature.main.name": "0d8b33b74cfd651a",
+      "feature.main.rulesText": "b73c5572a8eb3088",
+      "feature.main.label.action.clear-hit-points": "af7dc79ff8146644"
+    },
+    "domain.grace.through-your-eyes": {
+      "name": "4e5613b575638b9e",
+      "feature.main.name": "4e5613b575638b9e",
+      "feature.main.rulesText": "4f4fa08b022661c3"
+    },
+    "domain.grace.thought-delver": {
+      "name": "9c86f1c32fac232f",
+      "feature.main.name": "9c86f1c32fac232f",
+      "feature.main.rulesText": "617a238df3c1d89e",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.grace.words-of-discord": {
+      "name": "d236ec8ac544cc36",
+      "feature.main.name": "d236ec8ac544cc36",
+      "feature.main.rulesText": "9039ede2099f4455",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.grace.never-upstaged": {
+      "name": "07ad4cfe3603f967",
+      "feature.main.name": "07ad4cfe3603f967",
+      "feature.main.rulesText": "24d44d2634d9b0d1",
+      "feature.main.label.state.current-tokens": "9a5634c35ded4e6a",
+      "feature.main.label.action.mark-stress-and-add-tokens": "9a7b908ad9b48032",
+      "feature.main.label.input.mark-stress-and-add-tokens.hit-points": "fff6c6364edd89a7",
+      "feature.main.label.action.spend-tokens": "76198ae9e954c863",
+      "feature.main.label.input.spend-tokens.tokens": "0a4e1f7c85f3e55e",
+      "feature.main.label.effect.damage-roll-bonus": "e895818897072d1a"
+    },
+    "domain.grace.share-the-burden": {
+      "name": "8861300212614ef9",
+      "feature.main.name": "8861300212614ef9",
+      "feature.main.rulesText": "2e011080b141ef4c",
+      "feature.main.label.state.share-burden-use": "8861300212614ef9",
+      "feature.main.label.action.transfer-stress": "9f52c8146c909cda",
+      "feature.main.label.input.transfer-stress.stress": "f5d413b9e6685698"
+    },
+    "domain.grace.endless-charisma": {
+      "name": "68f21f602168310b",
+      "feature.main.name": "68f21f602168310b",
+      "feature.main.rulesText": "fca43f4975bcadaa",
+      "feature.main.label.action.spend-hope-and-reroll": "eee162bfda0a13b9"
+    },
+    "domain.grace.grace-touched": {
+      "name": "5932bcb1a3a3a55a",
+      "feature.main.name": "5932bcb1a3a3a55a",
+      "feature.main.rulesText": "019df65477f77858",
+      "feature.main.label.action.mark-armor-instead-of-stress": "583c40f11468d869"
+    },
+    "domain.grace.astral-projection": {
+      "name": "9730138914358887",
+      "feature.main.name": "9730138914358887",
+      "feature.main.rulesText": "702ca71df085af2c",
+      "feature.main.label.state.astral-projection-use": "9730138914358887",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.grace.mass-enrapture": {
+      "name": "5619489d54ba0945",
+      "feature.main.name": "5619489d54ba0945",
+      "feature.main.rulesText": "19bb37d7bfae4c63",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.grace.copycat": {
+      "name": "535651699486b8f0",
+      "feature.main.name": "535651699486b8f0",
+      "feature.main.rulesText": "815f7d2ea41f6f31",
+      "feature.main.label.state.copycat-use": "535651699486b8f0",
+      "feature.main.label.state.copied-feature": "43d916a0a7b0c0cc",
+      "feature.main.label.action.copy-feature": "7c4566395b97e2b4",
+      "feature.main.label.input.copy-feature.level": "76db22ea857d3fb0"
+    },
+    "domain.grace.master-of-the-craft": {
+      "name": "70c920c5b6a61a54",
+      "feature.main.name": "70c920c5b6a61a54",
+      "feature.main.rulesText": "f17a42b07f0a21ca",
+      "feature.main.label.state.experience-bonus": "c2c03a9d014713e0"
+    },
+    "domain.grace.encore": {
+      "name": "3812004b1ace905a",
+      "feature.main.name": "3812004b1ace905a",
+      "feature.main.rulesText": "2d2a8f220bcca5d9",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.grace.notorious": {
+      "name": "1e269af75eb05544",
+      "feature.main.name": "1e269af75eb05544",
+      "feature.main.rulesText": "4a0ed90431456e4e",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.midnight.pick-and-pull": {
+      "name": "3da1eed758cfcf07",
+      "feature.main.name": "3da1eed758cfcf07",
+      "feature.main.rulesText": "b9d11f0b600e0d10"
+    },
+    "domain.midnight.rain-of-blades": {
+      "name": "19bfff84b0654e31",
+      "feature.main.name": "19bfff84b0654e31",
+      "feature.main.rulesText": "7a9ed74dd5253216",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.midnight.uncanny-disguise": {
+      "name": "b8de614bf067a12f",
+      "feature.main.name": "b8de614bf067a12f",
+      "feature.main.rulesText": "e6b5a826986297f7",
+      "feature.main.label.state.disguise-tokens": "e1f7ccdf22f33c71",
+      "feature.main.label.action.assume-disguise": "ecf352ae94b07cdd"
+    },
+    "domain.midnight.midnight-spirit": {
+      "name": "f878807728a21be8",
+      "feature.main.name": "f878807728a21be8",
+      "feature.main.rulesText": "8e7c22d2a0860178",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.midnight.shadowbind": {
+      "name": "46b7cb32f0d5fbd2",
+      "feature.main.name": "46b7cb32f0d5fbd2",
+      "feature.main.rulesText": "854ebe4c4bf20e47",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.midnight.chokehold": {
+      "name": "75782731d2cd59d2",
+      "feature.main.name": "75782731d2cd59d2",
+      "feature.main.rulesText": "e7d3379ddf20f7c8",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.midnight.veil-of-night": {
+      "name": "39ea4217c96b6697",
+      "feature.main.name": "39ea4217c96b6697",
+      "feature.main.rulesText": "3bb943765dd66c6e",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.midnight.stealth-expertise": {
+      "name": "e088bd0416138b25",
+      "feature.main.name": "e088bd0416138b25",
+      "feature.main.rulesText": "29bb95fe6a1ac61d",
+      "feature.main.label.action.self-roll-with-hope": "9f9f772616b92763",
+      "feature.main.label.action.ally-roll-with-hope": "2fe5c1337bb91415",
+      "feature.main.label.effect.roll-with-hope-reminder": "e2a2351caad26e59"
+    },
+    "domain.midnight.glyph-of-nightfall": {
+      "name": "ab9a21c4e4ddae10",
+      "feature.main.name": "ab9a21c4e4ddae10",
+      "feature.main.rulesText": "2951bbe794478c62",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.midnight.hush": {
+      "name": "9687e50570fa9c4d",
+      "feature.main.name": "9687e50570fa9c4d",
+      "feature.main.rulesText": "be6ddc8d17056122",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.midnight.phantom-retreat": {
+      "name": "ba4b33d96f03884c",
+      "feature.main.name": "ba4b33d96f03884c",
+      "feature.main.rulesText": "39b78a143e797aa7",
+      "feature.main.label.state.charged": "a171a1a6b63c44d4",
+      "feature.main.label.action.activate-retreat": "de7283ac1ed2098c",
+      "feature.main.label.action.return-to-retreat": "0426bb081bd21b19"
+    },
+    "domain.midnight.dark-whispers": {
+      "name": "d317610a071b5fa9",
+      "feature.main.name": "d317610a071b5fa9",
+      "feature.main.rulesText": "504fcc7a386fe4e9",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.midnight.mass-disguise": {
+      "name": "85fc8ea70e7cc605",
+      "feature.main.name": "85fc8ea70e7cc605",
+      "feature.main.rulesText": "ada82bef48edd4c8",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.midnight.midnight-touched": {
+      "name": "a133316b1434171e",
+      "feature.main.name": "a133316b1434171e",
+      "feature.main.rulesText": "b248a2bd6c401065",
+      "feature.main.label.state.zero-hope-use": "5af10f9249d44f74",
+      "feature.main.label.action.gain-hope-at-zero": "32b9789d03417cea",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.midnight.vanishing-dodge": {
+      "name": "396ac8e51b004ba8",
+      "feature.main.name": "396ac8e51b004ba8",
+      "feature.main.rulesText": "1b55e4d3f2a29330",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.midnight.shadowhunter": {
+      "name": "e666bbf8aee4d7e0",
+      "feature.main.name": "e666bbf8aee4d7e0",
+      "feature.main.rulesText": "bbc05b675a373d62",
+      "feature.main.label.state.in-shadow": "dbc2632cda1c1a9f"
+    },
+    "domain.midnight.spellcharge": {
+      "name": "1fc1c186ef3e9d9c",
+      "feature.main.name": "1fc1c186ef3e9d9c",
+      "feature.main.rulesText": "5ee99f4e56dd90b3",
+      "feature.main.label.state.spellcharge-tokens": "9a5634c35ded4e6a",
+      "feature.main.label.action.spend-tokens-and-damage-roll": "93683c897d820df2",
+      "feature.main.label.input.spend-tokens-and-damage-roll.tokens": "76198ae9e954c863"
+    },
+    "domain.midnight.night-terror": {
+      "name": "ea1b94aa518d3744",
+      "feature.main.name": "ea1b94aa518d3744",
+      "feature.main.rulesText": "2505f99b4c821b46",
+      "feature.main.label.state.night-terror-use": "ea1b94aa518d3744",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f",
+      "feature.main.label.input.damage-roll.fear": "9bfaf8fba0ee97bf"
+    },
+    "domain.midnight.twilight-toll": {
+      "name": "25f68b2e48a3a79d",
+      "feature.main.name": "25f68b2e48a3a79d",
+      "feature.main.rulesText": "18841039fa9474fa",
+      "feature.main.label.state.twilight-tokens": "9a5634c35ded4e6a",
+      "feature.main.label.action.spend-tokens-and-damage-roll": "93683c897d820df2",
+      "feature.main.label.input.spend-tokens-and-damage-roll.tokens": "76198ae9e954c863"
+    },
+    "domain.midnight.eclipse": {
+      "name": "de24e677d5541604",
+      "feature.main.name": "de24e677d5541604",
+      "feature.main.rulesText": "c8c1088728768454",
+      "feature.main.label.state.eclipse-use": "de24e677d5541604",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.midnight.specter-of-the-dark": {
+      "name": "c2a1b2e6eb926acd",
+      "feature.main.name": "c2a1b2e6eb926acd",
+      "feature.main.rulesText": "d1b0096724c21122",
+      "feature.main.label.state.spectral": "4356463e3e0aa70b",
+      "feature.main.label.action.mark-stress-and-become-spectral": "7610ff0d74fc6e15"
+    },
     "subclass.bard.troubadour.foundation": {
       "name": "f4778c834ee80155",
       "description": "3c31c5fad2bb4f95",
@@ -2775,6 +3284,515 @@
       "feature.main.label.action.swift-step": "fb9a8e0deea5f3b6",
       "feature.main.label.alternative.swift-step.clear-stress": "0f2163f0d0e26ba5",
       "feature.main.label.alternative.swift-step.gain-hope": "92c551f315b22a32"
+    },
+    "domain.codex.book-of-ava": {
+      "name": "3efba46a910785d7",
+      "feature.power-push.name": "6fa4c89b8b23ba49",
+      "feature.power-push.rulesText": "1b0cb3ddece7afae",
+      "feature.power-push.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.power-push.label.action.damage-roll": "cbbfc632c5c21f5f",
+      "feature.tavas-armor.name": "70760f6f71401ddd",
+      "feature.tavas-armor.rulesText": "c6207ce4e27a2d76",
+      "feature.tavas-armor.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.ice-spike.name": "c06510420e65dd4f",
+      "feature.ice-spike.rulesText": "d434bbaca7ea04d7",
+      "feature.ice-spike.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.ice-spike.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.codex.book-of-illiat": {
+      "name": "9c5758212c9b8608",
+      "feature.slumber.name": "0c24b0f5793e1140",
+      "feature.slumber.rulesText": "b91f65abda767cb8",
+      "feature.slumber.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.arcane-barrage.name": "310f66132ba42ea1",
+      "feature.arcane-barrage.rulesText": "c10ecdfba0edb635",
+      "feature.arcane-barrage.label.state.arcane-barrage-use": "310f66132ba42ea1",
+      "feature.arcane-barrage.label.action.spend-hope-and-damage-roll": "e0e0bfad1e9c14a8",
+      "feature.arcane-barrage.label.input.spend-hope-and-damage-roll.hope": "8c765f98fcd0ce73",
+      "feature.telepathy.name": "6ffb124f3ca66159",
+      "feature.telepathy.rulesText": "e173d189c32af284",
+      "feature.telepathy.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.codex.book-of-tyfar": {
+      "name": "97e1e04d53c8e7db",
+      "feature.wild-flame.name": "5ee062736c26c786",
+      "feature.wild-flame.rulesText": "a837dfe9ebab1044",
+      "feature.wild-flame.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.wild-flame.label.action.damage-roll": "cbbfc632c5c21f5f",
+      "feature.magic-hand.name": "4b593ffc81685411",
+      "feature.magic-hand.rulesText": "73d1783106f5397e",
+      "feature.mysterious-mist.name": "6c6ed2920eecc74f",
+      "feature.mysterious-mist.rulesText": "4e5039d33a4e558b",
+      "feature.mysterious-mist.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.codex.book-of-sitil": {
+      "name": "169fb45b25525a5d",
+      "feature.adjust-appearance.name": "83376a70b1d95943",
+      "feature.adjust-appearance.rulesText": "c05a1d3acf8892b9",
+      "feature.parallela.name": "78dfaccb1bae89e1",
+      "feature.parallela.rulesText": "ac6ae19287aeccd1",
+      "feature.parallela.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.illusion.name": "61b1ba4f2bc2559d",
+      "feature.illusion.rulesText": "804eacda46b539a7",
+      "feature.illusion.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.codex.book-of-vagras": {
+      "name": "81bbe703317a3f3c",
+      "feature.runic-lock.name": "1cd93e66a41cf078",
+      "feature.runic-lock.rulesText": "91bdcb4a67f88311",
+      "feature.runic-lock.label.state.runic-lock-use": "1cd93e66a41cf078",
+      "feature.runic-lock.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.arcane-door.name": "90b3779fa0646e00",
+      "feature.arcane-door.rulesText": "cc7d76a883805581",
+      "feature.arcane-door.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.arcane-door.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.reveal.name": "36b830bdb447f8c7",
+      "feature.reveal.rulesText": "63152a916776eac9",
+      "feature.reveal.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.codex.book-of-korvax": {
+      "name": "8becbbdace907f2f",
+      "feature.levitation.name": "9ff114c265142d02",
+      "feature.levitation.rulesText": "71369adbdfee1915",
+      "feature.levitation.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.recant.name": "438336889441c15d",
+      "feature.recant.rulesText": "88b5c2afe567066b",
+      "feature.recant.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.rune-circle.name": "df2ad76ba39252a2",
+      "feature.rune-circle.rulesText": "c09e52f13ddb1894",
+      "feature.rune-circle.label.action.mark-stress": "a29bbfd1142fbdba",
+      "feature.rune-circle.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.codex.book-of-norai": {
+      "name": "cb1a67744a967582",
+      "feature.mystic-tether.name": "b6e9128bff33d811",
+      "feature.mystic-tether.rulesText": "edb957814a00322f",
+      "feature.mystic-tether.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.fireball.name": "cc173df6702cba90",
+      "feature.fireball.rulesText": "b54042a06a65fd28",
+      "feature.fireball.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.fireball.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.codex.book-of-exota": {
+      "name": "73a0c146bce46736",
+      "feature.repudiate.name": "1a826d3078f6d2c4",
+      "feature.repudiate.rulesText": "79692247587d6933",
+      "feature.repudiate.label.state.repudiate-use": "1a826d3078f6d2c4",
+      "feature.repudiate.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.create-construct.name": "43a9fdfe0cbdb499",
+      "feature.create-construct.rulesText": "1d5792dae4618e59",
+      "feature.create-construct.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.create-construct.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.create-construct.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.codex.book-of-grynn": {
+      "name": "e54a7b2f76c70e19",
+      "feature.arcane-deflection.name": "1e0ea1bec6fc1383",
+      "feature.arcane-deflection.rulesText": "434da8da5d536bde",
+      "feature.arcane-deflection.label.state.arcane-deflection-use": "1e0ea1bec6fc1383",
+      "feature.arcane-deflection.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.time-lock.name": "0b10755f1f592f17",
+      "feature.time-lock.rulesText": "532b19b3a65d4a02",
+      "feature.time-lock.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.wall-of-flame.name": "46183976d4baaa13",
+      "feature.wall-of-flame.rulesText": "18c1dcfa9cbed485",
+      "feature.wall-of-flame.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.wall-of-flame.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.codex.manifest-wall": {
+      "name": "fc929033fda85705",
+      "feature.main.name": "fc929033fda85705",
+      "feature.main.rulesText": "32a2ebd1013ea695",
+      "feature.main.label.state.manifest-wall-use": "fc929033fda85705",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.confirm-wall": "9d93eb174d588970"
+    },
+    "domain.codex.teleport": {
+      "name": "e68b3b94586dd2cc",
+      "feature.main.name": "e68b3b94586dd2cc",
+      "feature.main.rulesText": "828b71af07dda2e7",
+      "feature.main.label.state.teleport-use": "e68b3b94586dd2cc",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.codex.banish": {
+      "name": "37bae5c7966cd0b1",
+      "feature.main.name": "37bae5c7966cd0b1",
+      "feature.main.rulesText": "76996ea4d2cfae7c",
+      "feature.main.label.state.difficulty": "be44133ed57f9e44",
+      "feature.main.label.state.banished": "2fb6439328da3e29",
+      "feature.main.label.state.banish-use": "37bae5c7966cd0b1",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.feature-roll": "0fe1322a0efc1df2"
+    },
+    "domain.codex.sigil-of-retribution": {
+      "name": "a32521bcb8c45f30",
+      "feature.main.name": "a32521bcb8c45f30",
+      "feature.main.rulesText": "d0441bc6e913d987",
+      "feature.main.label.state.retribution-tokens": "51380d36b48ffda9"
+    },
+    "domain.codex.book-of-homet": {
+      "name": "a6fa077bf876364c",
+      "feature.pass-through.name": "56da3016fc4dbcd7",
+      "feature.pass-through.rulesText": "9ff94e7aa0e2a2cc",
+      "feature.pass-through.label.state.pass-through-use": "56da3016fc4dbcd7",
+      "feature.pass-through.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.plane-gate.name": "3b50992ade19cfff",
+      "feature.plane-gate.rulesText": "667639e71d1e113b",
+      "feature.plane-gate.label.state.plane-gate-use": "3b50992ade19cfff",
+      "feature.plane-gate.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.codex.codex-touched": {
+      "name": "f6ce9647f4fcd348",
+      "feature.main.name": "f6ce9647f4fcd348",
+      "feature.main.rulesText": "525c184fcc6624d8",
+      "feature.main.label.state.free-recall-use": "897b42d5fb8bc257",
+      "feature.main.label.action.empower-spellcast": "ded4ef06fe8cf0f4",
+      "feature.main.label.action.free-recall": "897b42d5fb8bc257"
+    },
+    "domain.codex.book-of-vyola": {
+      "name": "93925f1d972e2062",
+      "feature.memory-delve.name": "8fd34974f3614d2c",
+      "feature.memory-delve.rulesText": "9baa67990e05f44d",
+      "feature.memory-delve.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.shared-clarity.name": "17f50ae2ecce7d51",
+      "feature.shared-clarity.rulesText": "792bd7f66cb3264f",
+      "feature.shared-clarity.label.state.shared-clarity-use": "17f50ae2ecce7d51",
+      "feature.shared-clarity.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.codex.safe-haven": {
+      "name": "78b1c29c9e201b68",
+      "feature.main.name": "78b1c29c9e201b68",
+      "feature.main.rulesText": "181b6b8b90f4d294",
+      "feature.main.label.state.resting": "5e226cc36a0a1b6e",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.codex.book-of-ronin": {
+      "name": "e5cca099c672982b",
+      "feature.transform.name": "d2d68041b53daa75",
+      "feature.transform.rulesText": "8bed4fd52c7ee4a8",
+      "feature.transform.label.action.transform-spellcast-roll": "75a6ebd30d4c7783",
+      "feature.eternal-enervation.name": "50b4f69085c3690e",
+      "feature.eternal-enervation.rulesText": "a7b92af4df14c024",
+      "feature.eternal-enervation.label.state.enervation-use": "50b4f69085c3690e",
+      "feature.eternal-enervation.label.action.enervation-spellcast-roll": "cafb86f52afb83e4"
+    },
+    "domain.codex.disintegration-wave": {
+      "name": "9ab335996f183996",
+      "feature.main.name": "9ab335996f183996",
+      "feature.main.rulesText": "14af3f8fe0541a52",
+      "feature.main.label.state.disintegration-use": "9ab335996f183996",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.mark-target-stress": "af0498881f49b673",
+      "feature.main.label.input.mark-target-stress.targets": "27445f6ab61d9a5c"
+    },
+    "domain.codex.book-of-yarrow": {
+      "name": "4c5ea85e6e3a487e",
+      "feature.timejammer.name": "facb8af7cd356ec3",
+      "feature.timejammer.rulesText": "4efadc236da8f0d6",
+      "feature.timejammer.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.magic-immunity.name": "becbd927a2da6a0f",
+      "feature.magic-immunity.rulesText": "e4afe1bd138798b1",
+      "feature.magic-immunity.label.state.immune": "becbd927a2da6a0f",
+      "feature.magic-immunity.label.action.spend-hope-and-activate": "b0a9a0c0e74de802"
+    },
+    "domain.codex.transcendent-union": {
+      "name": "5698efcacd377150",
+      "feature.main.name": "5698efcacd377150",
+      "feature.main.rulesText": "5e5f6a02368dcbf9",
+      "feature.main.label.state.union-use": "5698efcacd377150",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.grace.deft-deceiver": {
+      "name": "9c9f6266aa605476",
+      "feature.main.name": "9c9f6266aa605476",
+      "feature.main.rulesText": "64b9fdefa8e99828",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.grace.enrapture": {
+      "name": "e484f86a136d207f",
+      "feature.main.name": "e484f86a136d207f",
+      "feature.main.rulesText": "109e16297c84631b",
+      "feature.main.label.state.enrapture-use": "4c23e29f6e9eb05b",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.grace.inspirational-words": {
+      "name": "88352034004d7217",
+      "feature.main.name": "88352034004d7217",
+      "feature.main.rulesText": "01b7671f8898c659",
+      "feature.main.label.state.inspiration-tokens": "e51d5c5faa06935e"
+    },
+    "domain.grace.tell-no-lies": {
+      "name": "8bd036ccad41e9d0",
+      "feature.main.name": "8bd036ccad41e9d0",
+      "feature.main.rulesText": "39caf6f45d073e54",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.grace.troublemaker": {
+      "name": "bf310d9f1747b81b",
+      "feature.main.name": "bf310d9f1747b81b",
+      "feature.main.rulesText": "36e2e482603a7fb9",
+      "feature.main.label.state.troublemaker-use": "bf310d9f1747b81b",
+      "feature.main.label.action.feature-roll": "0fe1322a0efc1df2"
+    },
+    "domain.grace.hypnotic-shimmer": {
+      "name": "54d998922ebcbb38",
+      "feature.main.name": "54d998922ebcbb38",
+      "feature.main.rulesText": "c2fd20a73a1ed1bc",
+      "feature.main.label.state.hypnotic-shimmer-use": "54d998922ebcbb38",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.grace.invisibility": {
+      "name": "d53895c6eb7816fb",
+      "feature.main.name": "d53895c6eb7816fb",
+      "feature.main.rulesText": "f227448ea0866d74",
+      "feature.main.label.state.invisibility-tokens": "83606d542d379558",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.confirm-invisibility": "c4401f283b01791a"
+    },
+    "domain.grace.soothing-speech": {
+      "name": "0d8b33b74cfd651a",
+      "feature.main.name": "0d8b33b74cfd651a",
+      "feature.main.rulesText": "b73c5572a8eb3088",
+      "feature.main.label.action.clear-hit-points": "af7dc79ff8146644"
+    },
+    "domain.grace.through-your-eyes": {
+      "name": "4e5613b575638b9e",
+      "feature.main.name": "4e5613b575638b9e",
+      "feature.main.rulesText": "4f4fa08b022661c3"
+    },
+    "domain.grace.thought-delver": {
+      "name": "9c86f1c32fac232f",
+      "feature.main.name": "9c86f1c32fac232f",
+      "feature.main.rulesText": "617a238df3c1d89e",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.grace.words-of-discord": {
+      "name": "d236ec8ac544cc36",
+      "feature.main.name": "d236ec8ac544cc36",
+      "feature.main.rulesText": "9039ede2099f4455",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.grace.never-upstaged": {
+      "name": "07ad4cfe3603f967",
+      "feature.main.name": "07ad4cfe3603f967",
+      "feature.main.rulesText": "24d44d2634d9b0d1",
+      "feature.main.label.state.current-tokens": "9a5634c35ded4e6a",
+      "feature.main.label.action.mark-stress-and-add-tokens": "9a7b908ad9b48032",
+      "feature.main.label.input.mark-stress-and-add-tokens.hit-points": "fff6c6364edd89a7",
+      "feature.main.label.action.spend-tokens": "76198ae9e954c863",
+      "feature.main.label.input.spend-tokens.tokens": "0a4e1f7c85f3e55e",
+      "feature.main.label.effect.damage-roll-bonus": "e895818897072d1a"
+    },
+    "domain.grace.share-the-burden": {
+      "name": "8861300212614ef9",
+      "feature.main.name": "8861300212614ef9",
+      "feature.main.rulesText": "2e011080b141ef4c",
+      "feature.main.label.state.share-burden-use": "8861300212614ef9",
+      "feature.main.label.action.transfer-stress": "9f52c8146c909cda",
+      "feature.main.label.input.transfer-stress.stress": "f5d413b9e6685698"
+    },
+    "domain.grace.endless-charisma": {
+      "name": "68f21f602168310b",
+      "feature.main.name": "68f21f602168310b",
+      "feature.main.rulesText": "fca43f4975bcadaa",
+      "feature.main.label.action.spend-hope-and-reroll": "eee162bfda0a13b9"
+    },
+    "domain.grace.grace-touched": {
+      "name": "5932bcb1a3a3a55a",
+      "feature.main.name": "5932bcb1a3a3a55a",
+      "feature.main.rulesText": "019df65477f77858",
+      "feature.main.label.action.mark-armor-instead-of-stress": "583c40f11468d869"
+    },
+    "domain.grace.astral-projection": {
+      "name": "9730138914358887",
+      "feature.main.name": "9730138914358887",
+      "feature.main.rulesText": "702ca71df085af2c",
+      "feature.main.label.state.astral-projection-use": "9730138914358887",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.grace.mass-enrapture": {
+      "name": "5619489d54ba0945",
+      "feature.main.name": "5619489d54ba0945",
+      "feature.main.rulesText": "19bb37d7bfae4c63",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.grace.copycat": {
+      "name": "535651699486b8f0",
+      "feature.main.name": "535651699486b8f0",
+      "feature.main.rulesText": "815f7d2ea41f6f31",
+      "feature.main.label.state.copycat-use": "535651699486b8f0",
+      "feature.main.label.state.copied-feature": "43d916a0a7b0c0cc",
+      "feature.main.label.action.copy-feature": "7c4566395b97e2b4",
+      "feature.main.label.input.copy-feature.level": "76db22ea857d3fb0"
+    },
+    "domain.grace.master-of-the-craft": {
+      "name": "70c920c5b6a61a54",
+      "feature.main.name": "70c920c5b6a61a54",
+      "feature.main.rulesText": "f17a42b07f0a21ca",
+      "feature.main.label.state.experience-bonus": "c2c03a9d014713e0"
+    },
+    "domain.grace.encore": {
+      "name": "3812004b1ace905a",
+      "feature.main.name": "3812004b1ace905a",
+      "feature.main.rulesText": "2d2a8f220bcca5d9",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.grace.notorious": {
+      "name": "1e269af75eb05544",
+      "feature.main.name": "1e269af75eb05544",
+      "feature.main.rulesText": "4a0ed90431456e4e",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.midnight.pick-and-pull": {
+      "name": "3da1eed758cfcf07",
+      "feature.main.name": "3da1eed758cfcf07",
+      "feature.main.rulesText": "b9d11f0b600e0d10"
+    },
+    "domain.midnight.rain-of-blades": {
+      "name": "19bfff84b0654e31",
+      "feature.main.name": "19bfff84b0654e31",
+      "feature.main.rulesText": "7a9ed74dd5253216",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.midnight.uncanny-disguise": {
+      "name": "b8de614bf067a12f",
+      "feature.main.name": "b8de614bf067a12f",
+      "feature.main.rulesText": "e6b5a826986297f7",
+      "feature.main.label.state.disguise-tokens": "e1f7ccdf22f33c71",
+      "feature.main.label.action.assume-disguise": "ecf352ae94b07cdd"
+    },
+    "domain.midnight.midnight-spirit": {
+      "name": "f878807728a21be8",
+      "feature.main.name": "f878807728a21be8",
+      "feature.main.rulesText": "8e7c22d2a0860178",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.midnight.shadowbind": {
+      "name": "46b7cb32f0d5fbd2",
+      "feature.main.name": "46b7cb32f0d5fbd2",
+      "feature.main.rulesText": "854ebe4c4bf20e47",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.midnight.chokehold": {
+      "name": "75782731d2cd59d2",
+      "feature.main.name": "75782731d2cd59d2",
+      "feature.main.rulesText": "e7d3379ddf20f7c8",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.midnight.veil-of-night": {
+      "name": "39ea4217c96b6697",
+      "feature.main.name": "39ea4217c96b6697",
+      "feature.main.rulesText": "3bb943765dd66c6e",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.midnight.stealth-expertise": {
+      "name": "e088bd0416138b25",
+      "feature.main.name": "e088bd0416138b25",
+      "feature.main.rulesText": "29bb95fe6a1ac61d",
+      "feature.main.label.action.self-roll-with-hope": "9f9f772616b92763",
+      "feature.main.label.action.ally-roll-with-hope": "2fe5c1337bb91415",
+      "feature.main.label.effect.roll-with-hope-reminder": "e2a2351caad26e59"
+    },
+    "domain.midnight.glyph-of-nightfall": {
+      "name": "ab9a21c4e4ddae10",
+      "feature.main.name": "ab9a21c4e4ddae10",
+      "feature.main.rulesText": "2951bbe794478c62",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.midnight.hush": {
+      "name": "9687e50570fa9c4d",
+      "feature.main.name": "9687e50570fa9c4d",
+      "feature.main.rulesText": "be6ddc8d17056122",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.midnight.phantom-retreat": {
+      "name": "ba4b33d96f03884c",
+      "feature.main.name": "ba4b33d96f03884c",
+      "feature.main.rulesText": "39b78a143e797aa7",
+      "feature.main.label.state.charged": "a171a1a6b63c44d4",
+      "feature.main.label.action.activate-retreat": "de7283ac1ed2098c",
+      "feature.main.label.action.return-to-retreat": "0426bb081bd21b19"
+    },
+    "domain.midnight.dark-whispers": {
+      "name": "d317610a071b5fa9",
+      "feature.main.name": "d317610a071b5fa9",
+      "feature.main.rulesText": "504fcc7a386fe4e9",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.midnight.mass-disguise": {
+      "name": "85fc8ea70e7cc605",
+      "feature.main.name": "85fc8ea70e7cc605",
+      "feature.main.rulesText": "ada82bef48edd4c8",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.midnight.midnight-touched": {
+      "name": "a133316b1434171e",
+      "feature.main.name": "a133316b1434171e",
+      "feature.main.rulesText": "b248a2bd6c401065",
+      "feature.main.label.state.zero-hope-use": "5af10f9249d44f74",
+      "feature.main.label.action.gain-hope-at-zero": "32b9789d03417cea",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.midnight.vanishing-dodge": {
+      "name": "396ac8e51b004ba8",
+      "feature.main.name": "396ac8e51b004ba8",
+      "feature.main.rulesText": "1b55e4d3f2a29330",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d"
+    },
+    "domain.midnight.shadowhunter": {
+      "name": "e666bbf8aee4d7e0",
+      "feature.main.name": "e666bbf8aee4d7e0",
+      "feature.main.rulesText": "bbc05b675a373d62",
+      "feature.main.label.state.in-shadow": "dbc2632cda1c1a9f"
+    },
+    "domain.midnight.spellcharge": {
+      "name": "1fc1c186ef3e9d9c",
+      "feature.main.name": "1fc1c186ef3e9d9c",
+      "feature.main.rulesText": "5ee99f4e56dd90b3",
+      "feature.main.label.state.spellcharge-tokens": "9a5634c35ded4e6a",
+      "feature.main.label.action.spend-tokens-and-damage-roll": "93683c897d820df2",
+      "feature.main.label.input.spend-tokens-and-damage-roll.tokens": "76198ae9e954c863"
+    },
+    "domain.midnight.night-terror": {
+      "name": "ea1b94aa518d3744",
+      "feature.main.name": "ea1b94aa518d3744",
+      "feature.main.rulesText": "2505f99b4c821b46",
+      "feature.main.label.state.night-terror-use": "ea1b94aa518d3744",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f",
+      "feature.main.label.input.damage-roll.fear": "9bfaf8fba0ee97bf"
+    },
+    "domain.midnight.twilight-toll": {
+      "name": "25f68b2e48a3a79d",
+      "feature.main.name": "25f68b2e48a3a79d",
+      "feature.main.rulesText": "18841039fa9474fa",
+      "feature.main.label.state.twilight-tokens": "9a5634c35ded4e6a",
+      "feature.main.label.action.spend-tokens-and-damage-roll": "93683c897d820df2",
+      "feature.main.label.input.spend-tokens-and-damage-roll.tokens": "76198ae9e954c863"
+    },
+    "domain.midnight.eclipse": {
+      "name": "de24e677d5541604",
+      "feature.main.name": "de24e677d5541604",
+      "feature.main.rulesText": "c8c1088728768454",
+      "feature.main.label.state.eclipse-use": "de24e677d5541604",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.midnight.specter-of-the-dark": {
+      "name": "c2a1b2e6eb926acd",
+      "feature.main.name": "c2a1b2e6eb926acd",
+      "feature.main.rulesText": "d1b0096724c21122",
+      "feature.main.label.state.spectral": "4356463e3e0aa70b",
+      "feature.main.label.action.mark-stress-and-become-spectral": "7610ff0d74fc6e15"
     },
     "subclass.bard.troubadour.foundation": {
       "name": "f4778c834ee80155",

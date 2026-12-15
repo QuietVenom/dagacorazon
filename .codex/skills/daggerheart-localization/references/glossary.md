@@ -725,6 +725,190 @@ Rules phrasing fixed in this stage:
 
 Owner decisions, 2026-12-15: the fourteen names that left the literal are accepted. `Frenzy` keeps `Frenesí` / `Frenesi`, and the Werewolf's `Howling Rampage` became `Furia aullante` / `Fúria uivante` (`entras en furia` / `entra em fúria`), the literal of Rampage, because the Wolf Form rule quotes that name as its ending and the English does not share the word.
 
+## Card Names: Domains — Codex, Grace, Midnight
+
+Stage 9, validated 2026-12-15. Names follow the rule of the earlier Domains: the literal, short rendering first, left only for a real clash or a misleading literal. Owner decision (2026-12-15): a grimoire is `Libro de <Name>` | `Livro de <Name>`; proper names (Ava, Tava, Illiat…) and the coined spell `Parallela` are kept.
+
+### Codex
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Book of Ava` | `Libro de Ava` | `Livro de Ava` |
+| `Power Push` (spell of Book of Ava) | `Empujón de poder` | `Empurrão de poder` |
+| `Tava’s Armor` (spell of Book of Ava) | `Armadura de Tava` | `Armadura de Tava` |
+| `Ice Spike` (spell of Book of Ava) | `Estaca de hielo` | `Estaca de gelo` |
+| `Book of Illiat` | `Libro de Illiat` | `Livro de Illiat` |
+| `Slumber` (spell of Book of Illiat) | `Sueño` | `Sono` |
+| `Arcane Barrage` (spell of Book of Illiat) | `Andanada arcana` | `Saraivada arcana` |
+| `Telepathy` (spell of Book of Illiat) | `Telepatía` | `Telepatia` |
+| `Book of Tyfar` | `Libro de Tyfar` | `Livro de Tyfar` |
+| `Wild Flame` (spell of Book of Tyfar) | `Llama salvaje` | `Chama selvagem` |
+| `Magic Hand` (spell of Book of Tyfar) | `Mano mágica` | `Mão mágica` |
+| `Mysterious Mist` (spell of Book of Tyfar) | `Bruma misteriosa` | `Névoa misteriosa` |
+| `Book of Sitil` | `Libro de Sitil` | `Livro de Sitil` |
+| `Adjust Appearance` (spell of Book of Sitil) | `Ajustar la apariencia` | `Ajustar a aparência` |
+| `Parallela` (spell of Book of Sitil) | `Parallela` | `Parallela` |
+| `Illusion` (spell of Book of Sitil) | `Ilusión` | `Ilusão` |
+| `Book of Vagras` | `Libro de Vagras` | `Livro de Vagras` |
+| `Runic Lock` (spell of Book of Vagras) | `Cerradura rúnica` | `Fechadura rúnica` |
+| `Arcane Door` (spell of Book of Vagras) | `Puerta arcana` | `Porta arcana` |
+| `Reveal` (spell of Book of Vagras) | `Revelar` | `Revelar` |
+| `Book of Korvax` | `Libro de Korvax` | `Livro de Korvax` |
+| `Levitation` (spell of Book of Korvax) | `Levitación` | `Levitação` |
+| `Recant` (spell of Book of Korvax) | `Retractarse` | `Retratar-se` |
+| `Rune Circle` (spell of Book of Korvax) | `Círculo rúnico` | `Círculo rúnico` |
+| `Book of Norai` | `Libro de Norai` | `Livro de Norai` |
+| `Mystic Tether` (spell of Book of Norai) | `Atadura mística` | `Amarra mística` |
+| `Fireball` (spell of Book of Norai) | `Bola de fuego` | `Bola de fogo` |
+| `Book of Exota` | `Libro de Exota` | `Livro de Exota` |
+| `Repudiate` (spell of Book of Exota) | `Repudiar` | `Repudiar` |
+| `Create Construct` (spell of Book of Exota) | `Crear constructo` | `Criar constructo` |
+| `Book of Grynn` | `Libro de Grynn` | `Livro de Grynn` |
+| `Arcane Deflection` (spell of Book of Grynn) | `Desvío arcano` | `Desvio arcano` |
+| `Time Lock` (spell of Book of Grynn) | `Bloqueo del tiempo` | `Bloqueio do tempo` |
+| `Wall of Flame` (spell of Book of Grynn) | `Muro de llamas` | `Muralha de chamas` |
+| `Manifest Wall` | `Manifestar muro` | `Manifestar muralha` |
+| `Teleport` | `Teletransporte` | `Teletransporte` |
+| `Banish` | `Destierro` | `Banimento` |
+| `Sigil of Retribution` | `Sello de represalia` | `Selo de represália` |
+| `Book of Homet` | `Libro de Homet` | `Livro de Homet` |
+| `Pass Through` (spell of Book of Homet) | `Atravesar` | `Atravessar` |
+| `Plane Gate` (spell of Book of Homet) | `Portal planar` | `Portal planar` |
+| `Codex-Touched` | `Tocado por el Códice` | `Tocado pelo Códice` |
+| `Book of Vyola` | `Libro de Vyola` | `Livro de Vyola` |
+| `Memory Delve` (spell of Book of Vyola) | `Sondeo de memoria` | `Sondagem de memória` |
+| `Shared Clarity` (spell of Book of Vyola) | `Claridad compartida` | `Clareza compartilhada` |
+| `Safe Haven` | `Refugio seguro` | `Refúgio seguro` |
+| `Book of Ronin` | `Libro de Ronin` | `Livro de Ronin` |
+| `Transform` (spell of Book of Ronin) | `Transformarse` | `Transformar-se` |
+| `Eternal Enervation` (spell of Book of Ronin) | `Debilitamiento eterno` | `Enfraquecimento eterno` |
+| `Disintegration Wave` | `Onda de desintegración` | `Onda de desintegração` |
+| `Book of Yarrow` | `Libro de Yarrow` | `Livro de Yarrow` |
+| `Timejammer` (spell of Book of Yarrow) | `Cronotraba` | `Cronotrava` |
+| `Magic Immunity` (spell of Book of Yarrow) | `Inmunidad a la magia` | `Imunidade à magia` |
+| `Transcendent Union` | `Unión trascendente` | `União transcendente` |
+
+### Grace
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Deft Deceiver` | `Engañador hábil` | `Enganador hábil` |
+| `Enrapture` | `Embelesar` | `Enlevar` |
+| `Inspirational Words` | `Palabras inspiradoras` | `Palavras inspiradoras` |
+| `Tell No Lies` | `Nada de mentiras` | `Nada de mentiras` |
+| `Troublemaker` | `Alborotador` | `Encrenqueiro` |
+| `Hypnotic Shimmer` | `Destello hipnótico` | `Cintilação hipnótica` |
+| `Invisibility` | `Invisibilidad` | `Invisibilidade` |
+| `Soothing Speech` | `Voz tranquilizadora` | `Voz tranquilizadora` |
+| `Through Your Eyes` | `A través de tus ojos` | `Através dos seus olhos` |
+| `Thought Delver` | `Escrutador de pensamientos` | `Explorador de pensamentos` |
+| `Words of Discord` | `Palabras de discordia` | `Palavras de discórdia` |
+| `Never Upstaged` | `Nunca eclipsado` | `Nunca ofuscado` |
+| `Share The Burden` | `Compartir la carga` | `Compartilhar o fardo` |
+| `Endless Charisma` | `Carisma infinito` | `Carisma infinito` |
+| `Grace-Touched` | `Tocado por la Gracia` | `Tocado pela Graça` |
+| `Astral Projection` | `Proyección astral` | `Projeção astral` |
+| `Mass Enrapture` | `Embelesar en masa` | `Enlevar em massa` |
+| `Copycat` | `Imitador` | `Imitador` |
+| `Master of The Craft` | `Oficio magistral` | `Mestre do ofício` |
+| `Encore` | `Bis` | `Bis` |
+| `Notorious` | `Notorio` | `Notório` |
+
+### Midnight
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Pick and Pull` | `Forzar y robar` | `Arrombar e roubar` |
+| `Rain of Blades` | `Lluvia de cuchillas` | `Chuva de lâminas` |
+| `Uncanny Disguise` | `Disfraz sobrenatural` | `Disfarce sobrenatural` |
+| `Midnight Spirit` | `Espíritu de medianoche` | `Espírito da meia-noite` |
+| `Shadowbind` | `Atadura de sombra` | `Amarras de sombra` |
+| `Chokehold` | `Llave de estrangulamiento` | `Mata-leão` |
+| `Veil of Night` | `Velo nocturno` | `Véu noturno` |
+| `Stealth Expertise` | `Pericia en sigilo` | `Perícia em furtividade` |
+| `Glyph of Nightfall` | `Glifo del anochecer` | `Glifo do anoitecer` |
+| `Hush` | `Silencio` | `Silêncio` |
+| `Phantom Retreat` | `Retirada fantasmal` | `Retirada fantasma` |
+| `Dark Whispers` | `Susurros oscuros` | `Sussurros sombrios` |
+| `Mass Disguise` | `Disfraz colectivo` | `Disfarce coletivo` |
+| `Midnight-Touched` | `Tocado por la Medianoche` | `Tocado pela Meia-noite` |
+| `Vanishing Dodge` | `Esquiva evanescente` | `Esquiva evanescente` |
+| `Shadowhunter` | `Cazador de sombras` | `Caçador de sombras` |
+| `Spellcharge` | `Carga de conjuro` | `Carga de feitiço` |
+| `Night Terror` | `Terror nocturno` | `Terror noturno` |
+| `Twilight Toll` | `Tañido crepuscular` | `Badalada crepuscular` |
+| `Eclipse` | `Eclipse` | `Eclipse` |
+| `Specter of The Dark` | `Espectro de la oscuridad` | `Espectro da escuridão` |
+
+### Names that left the literal, and why
+
+| English | Spanish | Portuguese | Reason |
+| --- | --- | --- | --- |
+| `Time Lock` | `Bloqueo del tiempo` | `Bloqueio do tempo` | `temporal` would read as "temporary" |
+| `Plane Gate` | `Portal planar` | `Portal planar` | `Puerta planar` read like the sibling `Puerta arcana` |
+| `Wall of Flame`, `Manifest Wall` | `Muro de llamas`, `Manifestar muro` | `Muralha de chamas`, `Manifestar muralha` | In Brazilian Portuguese `muro` is a boundary wall; a magical wall is `muralha` |
+| `Encore` | `Bis` | `Bis` | The theatre call |
+| `Copycat` | `Imitador` | `Imitador` | The colloquial word is childish |
+| `Soothing Speech` | `Voz tranquilizadora` | `Voz tranquilizadora` | `discurso` is an address to a group; this comforts one character |
+| `Master of The Craft` | `Oficio magistral` | `Mestre do ofício` | Spanish only: the Troubadour holds `Maestro`; Portuguese `Mestre` clashes with nothing |
+| `Thought Delver` | `Escrutador de pensamientos` | `Explorador de pensamentos` | Spanish only: `Explorador` is the Ranger |
+| `Tell No Lies` | `Nada de mentiras` | `Nada de mentiras` | The literal reads as a scolding |
+| `Pick and Pull` | `Forzar y robar` | `Arrombar e roubar` | "pick" is picking locks, "pull" is taking items |
+| `Uncanny Disguise` | `Disfraz sobrenatural` | `Disfarce sobrenatural` | "eerie" would read as a disguise that draws attention |
+| `Mass Disguise` | `Disfraz colectivo` | `Disfarce coletivo` | `masivo` / `massivo` reads as huge |
+| `Chokehold` | `Llave de estrangulamiento` | `Mata-leão` | The standard Brazilian name of the hold |
+| `Shadowbind` | `Atadura de sombra` | `Amarras de sombra` | Portuguese `atadura` is a bandage |
+
+Accepted shared head words, because the English shares them: `Esquiva evanescente` with the Rogue's `Esquiva del pícaro`; `Carga de conjuro` with the Sorcerer's `Carga arcana`; `Palabras inspiradoras` / `Palabras de discordia`; `Embelesar` / `Embelesar en masa`; the two `Disfraz` cards. `Claridad compartida` stays literal: its clash with the Druid needs a multiclass.
+
+### Owner decisions, 2026-12-15
+
+The owner accepted the names above that left the literal and returned seven to the literal or to a coined form:
+
+| English | Spanish | Portuguese | Note |
+| --- | --- | --- | --- |
+| `Veil of Night` | `Velo nocturno` | `Véu noturno` | Shares `Velo` with Arcana's `Velo de confusión`; accepted |
+| `Repudiate` | `Repudiar` | `Repudiar` | The English name does not describe the effect either |
+| `Notorious` | `Notorio` | `Notório` | "notoriety" in the text is `notoriedad` / `notoriedade` |
+| `Timejammer` | `Cronotraba` | `Cronotrava` | Coined, like the English |
+| `Transform` | `Transformarse` | `Transformar-se` | The verb; `Transformación` is the card kind |
+| `Slumber` | `Sueño` | `Sono` | The state stays `Dormido` / `Adormecido` |
+| `Recant` | `Retractarse` | `Retratar-se` | To take back what was said; not the "retract into a shell" sense of the false-friends register |
+
+The Portuguese `Metamorfose` question (beside the Transformation `Metamorfo`) is closed by `Transformar-se`.
+
+### States these cards name
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Asleep` | `Dormido` | `Adormecido` |
+| `Enraptured` | `Embelesado` | `Enlevado` |
+| `Stunned` | `Aturdido` | `Atordoado` |
+| `Invisible` | `Invisible` | `Invisível` |
+| `Silenced` | `Silenciado` | `Silenciado` |
+| `Horrified` | `Horrorizado` | `Horrorizado` |
+| `Spectral` | `Espectral` | `Espectral` |
+
+### Rules phrasing fixed in this stage
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| knocked back to X range | `repelido hasta el alcance X` | `repelido até o alcance X` |
+| using your Proficiency | `usando tu Competencia` | `usando sua Proficiência` (no article, the published form) |
+| sigil (a magical brand) | `sello`; to brand: `señalar` | `selo`; `assinalar` (never the game's `marcar`, never `sigilo`) |
+| retribution | `represalia` | `represália` |
+| enervation | `debilitamiento` | `enfraquecimento` |
+| the range of failure | `el margen del fallo` | `a margem da falha` |
+| lock (a spell seals an object) | `sellar` | `trancar` |
+| wall's path | `trazado` | `caminho` |
+| the Fear in the GM's pool | `la reserva de Miedo del MJ` | `a reserva de Medo do MJ` |
+| bag of gold / handful | `bolsa de oro` / `puñado` | `bolsa de ouro` / `punhado` |
+| countdown ticks down / triggers | `disminuye` / `se dispara` | `diminui` / `dispara` |
+| Free Recall (label) | `Recuperación gratuita` | `Recuperação gratuita` |
+| 50 feet | `15 metros (50 pies)` | `15 metros (50 pés)` |
+
+Labels: a combined label keeps the roll name the glossary gives, as the English label does (`Gastar fichas y tirada de daño` | `Gastar fichas e rolagem de dano`); the machine check requires it. A card name inside a label keeps its capital (`Fichas de Invisibilidad`).
+
 ## Card Names: Classes
 
 Stage 6 (2026-12-14). Owner decisions, asked before translating: the class names are the Character Sheet terms above; the Ranger stays `Explorador` although two Beastforms are `Explorador ágil` and `Explorador acuático`. The owner weighed `Montaraz` on 2026-12-15 and kept `Explorador`: `Montaraz` is the Rangers of the Spanish Tolkien, and `Explorador` is the name tabletop players and the Spanish Daggerheart community use. A feature name is the literal, short rendering of the English, in sentence case; a state takes the generic masculine (`Encubierto`, `Imparable`). It is changed only for a real clash: `Arcane Sense` is `Percepción arcana` / `Percepção arcana` because `Sentido` heads the Goblin's and the Seaborne's features. `Rally` is `Arenga` in Spanish and `Incentivo` in Portuguese (`arenga` is a quarrel in regional Brazilian use); the text uses the name's verb (`arengas al grupo`, `incentiva o grupo`).

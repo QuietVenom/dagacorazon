@@ -1,5 +1,320 @@
 {
   "schemaVersion": 2,
   "language": "es",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.midnight.pick-and-pull",
+      "name": "Forzar y robar",
+      "features": [
+        {
+          "id": "main",
+          "name": "Forzar y robar",
+          "rulesText": "Tienes ventaja en las tiradas de acción para forzar cerraduras no mágicas, desactivar trampas no mágicas o robar objetos a un objetivo (ya sea con sigilo o por la fuerza)."
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.rain-of-blades",
+      "name": "Lluvia de cuchillas",
+      "features": [
+        {
+          "id": "main",
+          "name": "Lluvia de cuchillas",
+          "rulesText": "Gasta una Esperanza para hacer una tirada de conjuro y conjurar cuchillas arrojadizas que arremeten contra todos los objetivos dentro del alcance Muy cerca. Los objetivos contra los que tengas éxito reciben d8+2 de daño mágico usando tu Competencia.\n\nSi un objetivo al que impactes está Vulnerable, recibe 1d8 de daño adicional.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.uncanny-disguise",
+      "name": "Disfraz sobrenatural",
+      "features": [
+        {
+          "id": "main",
+          "name": "Disfraz sobrenatural",
+          "rulesText": "Cuando tengas unos minutos para prepararte, puedes marcar un Estrés para adoptar la apariencia de cualquier humanoide que puedas visualizar con claridad en tu mente. Mientras estés disfrazado, tienes ventaja en las tiradas de Presencia para evitar el escrutinio.\n\nColoca en esta carta una cantidad de fichas igual a tu Atributo de Conjuro. Cuando realices una acción mientras estés disfrazado, gasta una ficha de esta carta. Después de que se resuelva la acción que gasta la última ficha, el disfraz se deshace.",
+          "labels": {
+            "state.disguise-tokens": "Fichas de disfraz",
+            "action.assume-disguise": "Adoptar disfraz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.midnight-spirit",
+      "name": "Espíritu de medianoche",
+      "features": [
+        {
+          "id": "main",
+          "name": "Espíritu de medianoche",
+          "rulesText": "Gasta una Esperanza para invocar un espíritu de tamaño humanoide que puede mover o llevar cosas por ti hasta tu próximo descanso.\n\nTambién puedes enviarlo a atacar a un adversario. Cuando lo hagas, haz una tirada de conjuro contra un objetivo dentro del alcance Muy lejos. Con un éxito, el espíritu se mueve hasta el alcance Cuerpo a cuerpo de ese objetivo. Tira tantos d6 como el valor de tu Atributo de Conjuro e inflige al objetivo el resultado como daño mágico. Después, el espíritu se disipa. Solo puedes tener un espíritu a la vez.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.shadowbind",
+      "name": "Atadura de sombra",
+      "features": [
+        {
+          "id": "main",
+          "name": "Atadura de sombra",
+          "rulesText": "Haz una tirada de conjuro contra todos los adversarios dentro del alcance Muy cerca. Los objetivos contra los que tengas éxito quedan Inmovilizados temporalmente, ya que su sombra los sujeta donde están.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.chokehold",
+      "name": "Llave de estrangulamiento",
+      "features": [
+        {
+          "id": "main",
+          "name": "Llave de estrangulamiento",
+          "rulesText": "Cuando te coloques detrás de una criatura de aproximadamente tu tamaño, puedes marcar un Estrés para atraparla en una llave de estrangulamiento, lo que la deja Vulnerable temporalmente.\n\nCuando una criatura ataque a un objetivo que esté Vulnerable de esta manera, inflige 2d6 de daño adicional.",
+          "labels": {
+            "action.mark-stress": "Marcar Estrés",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.veil-of-night",
+      "name": "Velo nocturno",
+      "features": [
+        {
+          "id": "main",
+          "name": "Velo nocturno",
+          "rulesText": "Haz una tirada de conjuro (13). Con un éxito, puedes crear una cortina temporal de oscuridad entre dos puntos dentro del alcance Lejos. Solo tú puedes ver a través de esta oscuridad. Se te considera Oculto para los adversarios que están al otro lado de la cortina, y tienes ventaja en los ataques que hagas a través de la oscuridad. La cortina permanece hasta que lances otro conjuro.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.stealth-expertise",
+      "name": "Pericia en sigilo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Pericia en sigilo",
+          "rulesText": "Cuando tires con Miedo mientras intentas moverte sin ser detectado por una zona peligrosa, puedes marcar un Estrés para tirar con Esperanza en su lugar.\n\nSi un aliado dentro del alcance Cerca también intenta moverse sin ser detectado y tira con Miedo, puedes marcar un Estrés para cambiar su resultado a una tirada con Esperanza.",
+          "labels": {
+            "action.self-roll-with-hope": "Tirar con Esperanza",
+            "action.ally-roll-with-hope": "Tirada de aliado con Esperanza",
+            "effect.roll-with-hope-reminder": "Recordatorio de tirada con Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.glyph-of-nightfall",
+      "name": "Glifo del anochecer",
+      "features": [
+        {
+          "id": "main",
+          "name": "Glifo del anochecer",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Muy cerca. Con un éxito, gasta una Esperanza para conjurar un glifo oscuro sobre su cuerpo que expone sus puntos débiles y reduce temporalmente la Dificultad del objetivo en un valor igual a tu Conocimiento (mínimo 1).",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.hush",
+      "name": "Silencio",
+      "features": [
+        {
+          "id": "main",
+          "name": "Silencio",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Cerca. Con un éxito, gasta una Esperanza para conjurar magia supresora alrededor del objetivo que abarca todo lo que está dentro del alcance Muy cerca de él y lo sigue cuando se mueve.\n\nEl objetivo y todo lo que esté dentro del área quedan Silenciados hasta que el MJ gaste un Miedo en su turno para limpiar esta condición, vuelvas a lanzar Silencio o recibas daño mayor. Mientras estén Silenciados, no pueden hacer ruido ni lanzar conjuros.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.phantom-retreat",
+      "name": "Retirada fantasmal",
+      "features": [
+        {
+          "id": "main",
+          "name": "Retirada fantasmal",
+          "rulesText": "Gasta una Esperanza para activar Retirada fantasmal en el lugar donde te encuentras. Gasta otra Esperanza en cualquier momento antes de tu próximo descanso para desaparecer de donde estés y reaparecer donde estabas cuando activaste Retirada fantasmal. Este conjuro termina después de que reaparezcas.",
+          "labels": {
+            "state.charged": "Retirada fantasmal preparada",
+            "action.activate-retreat": "Activar retirada",
+            "action.return-to-retreat": "Volver al punto de retirada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.dark-whispers",
+      "name": "Susurros oscuros",
+      "features": [
+        {
+          "id": "main",
+          "name": "Susurros oscuros",
+          "rulesText": "Puedes hablar en la mente de cualquier persona con la que hayas tenido contacto físico. Una vez que hayas abierto un canal con ella, puede responderte en tu mente. Además, puedes marcar un Estrés para hacer una tirada de conjuro contra ella. Con un éxito, puedes hacerle al MJ una de las siguientes preguntas y recibir una respuesta:\n\n- ¿Dónde está?\n- ¿Qué está haciendo?\n- ¿A qué le teme?\n\n- ¿Qué es lo que más atesora en el mundo?",
+          "labels": {
+            "action.mark-stress": "Marcar Estrés",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.mass-disguise",
+      "name": "Disfraz colectivo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Disfraz colectivo",
+          "rulesText": "Cuando tengas unos minutos de silencio para concentrarte, puedes marcar un Estrés para cambiar la apariencia de todas las criaturas dispuestas dentro del alcance Cerca. Sus nuevas formas deben compartir una estructura corporal y un tamaño generales, y pueden ser alguien o algo que hayas visto antes o algo totalmente inventado. Una criatura disfrazada tiene ventaja en las tiradas de Presencia para evitar el escrutinio.\n\nActiva una cuenta regresiva (8). Disminuye como una consecuencia que elige el MJ. Cuando se dispare, el disfraz se deshace.",
+          "labels": {
+            "action.mark-stress": "Marcar Estrés"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.midnight-touched",
+      "name": "Tocado por la Medianoche",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado por la Medianoche",
+          "rulesText": "Cuando 4 o más de las cartas de Dominio de tu Equipamiento sean del Dominio Medianoche, obtienes los siguientes beneficios:\n\n- Una vez por descanso, cuando tengas 0 Esperanzas y el MJ vaya a ganar un Miedo, puedes ganar una Esperanza en su lugar.\n\n- Cuando tengas éxito en un ataque, puedes marcar un Estrés para sumar el resultado de tu Dado de Miedo a tu tirada de daño.",
+          "labels": {
+            "state.zero-hope-use": "Esperanza en vez de Miedo",
+            "action.gain-hope-at-zero": "Ganar Esperanza en cero",
+            "action.mark-stress": "Marcar Estrés"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.vanishing-dodge",
+      "name": "Esquiva evanescente",
+      "features": [
+        {
+          "id": "main",
+          "name": "Esquiva evanescente",
+          "rulesText": "Cuando falle un ataque hecho contra ti que fuera a infligir daño físico, puedes gastar una Esperanza para envolverte en sombras, lo que te deja Oculto y te teletransporta a un punto dentro del alcance Cerca del atacante. Permaneces Oculto hasta la próxima vez que hagas una tirada de acción.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.shadowhunter",
+      "name": "Cazador de sombras",
+      "features": [
+        {
+          "id": "main",
+          "name": "Cazador de sombras",
+          "rulesText": "Tu destreza aumenta al amparo de las sombras. Mientras estés envuelto en poca luz u oscuridad, obtienes una bonificación de +1 a tu Evasión y haces las tiradas de ataque con ventaja.",
+          "labels": {
+            "state.in-shadow": "Poca luz u oscuridad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.spellcharge",
+      "name": "Carga de conjuro",
+      "features": [
+        {
+          "id": "main",
+          "name": "Carga de conjuro",
+          "rulesText": "Cuando recibas daño mágico, coloca una cantidad de fichas igual a la cantidad de Puntos de Vida que marcaste en esta carta. Puedes almacenar una cantidad de fichas igual a tu Atributo de Conjuro.\n\nCuando tengas éxito en un ataque contra un objetivo, puedes gastar cualquier cantidad de fichas para sumar un d6 por cada ficha gastada a tu tirada de daño.",
+          "labels": {
+            "state.spellcharge-tokens": "Fichas actuales",
+            "action.spend-tokens-and-damage-roll": "Gastar fichas y tirada de daño",
+            "input.spend-tokens-and-damage-roll.tokens": "Fichas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.night-terror",
+      "name": "Terror nocturno",
+      "features": [
+        {
+          "id": "main",
+          "name": "Terror nocturno",
+          "rulesText": "Una vez por descanso largo, elige cualquier cantidad de objetivos dentro del alcance Muy cerca para que te perciban como un horror de pesadilla. Los objetivos deben tener éxito en una tirada de reacción (16) o quedar Horrorizados temporalmente. Mientras estén Horrorizados, están Vulnerables. Róbale al MJ una cantidad de Miedos igual a la cantidad de objetivos Horrorizados (hasta la cantidad de Miedos que haya en la reserva de Miedo del MJ). Tira tantos d6 como Miedos robados e inflige el resultado como daño a cada objetivo Horrorizado. Descarta los Miedos robados.",
+          "labels": {
+            "state.night-terror-use": "Terror nocturno",
+            "action.damage-roll": "Tirada de daño",
+            "input.damage-roll.fear": "Miedos robados"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.twilight-toll",
+      "name": "Tañido crepuscular",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tañido crepuscular",
+          "rulesText": "Elige un objetivo dentro del alcance Lejos. Cuando tengas éxito en una tirada de acción contra él que no derive en hacer una tirada de daño, coloca una ficha en esta carta. Cuando inflijas daño a este objetivo, gasta cualquier cantidad de fichas para sumar un d12 por cada ficha gastada a tu tirada de daño. Solo puedes mantener Tañido crepuscular sobre una criatura a la vez.\n\nCuando elijas un nuevo objetivo o tomes un descanso, retira todas las fichas que no hayas gastado.",
+          "labels": {
+            "state.twilight-tokens": "Fichas actuales",
+            "action.spend-tokens-and-damage-roll": "Gastar fichas y tirada de daño",
+            "input.spend-tokens-and-damage-roll.tokens": "Fichas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.eclipse",
+      "name": "Eclipse",
+      "features": [
+        {
+          "id": "main",
+          "name": "Eclipse",
+          "rulesText": "Haz una tirada de conjuro (16). Una vez por descanso largo, con un éxito, sumerge toda el área dentro del alcance Lejos en una oscuridad total a través de la cual solo tú y tus aliados pueden ver. Las tiradas de ataque contra ti o contra un aliado dentro de esta sombra tienen desventaja.\n\nAdemás, cuando tú o un aliado tengan éxito con Esperanza contra un adversario dentro de esta sombra, el objetivo debe marcar un Estrés.\n\nEste conjuro dura hasta que el MJ gaste un Miedo en su turno para limpiar este efecto o recibas daño severo.",
+          "labels": {
+            "state.eclipse-use": "Eclipse",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.specter-of-the-dark",
+      "name": "Espectro de la oscuridad",
+      "features": [
+        {
+          "id": "main",
+          "name": "Espectro de la oscuridad",
+          "rulesText": "Marca un Estrés para volverte Espectral hasta que hagas una tirada de acción que tenga como objetivo a otra criatura. Mientras estés Espectral, eres inmune al daño físico y puedes flotar y atravesar objetos sólidos. Las demás criaturas aún pueden verte mientras estás en esta forma.",
+          "labels": {
+            "state.spectral": "Espectral",
+            "action.mark-stress-and-become-spectral": "Marcar Estrés y quedar Espectral"
+          }
+        }
+      ]
+    }
+  ]
 }

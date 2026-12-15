@@ -97,6 +97,7 @@ Words whose everyday sense differs from their sense in this game. Add a row when
 | `court` (royal) | A ruler's court | `corte` | `corte` | `tribunal` |
 | `rally` (troops) | Regroup allies; when the card rouses them instead (the Bard's Rally), the verb of the feature's name: `arengar` / `incentivar` | `reagrupar` | `reagrupar` | `reunión`, `reunião` |
 | `sigil` | A sacred sign or seal | `símbolo sagrado` | `símbolo sagrado` | `sigilo` (stealth) |
+| `sigil` (a brand a spell puts on a target) | A magical mark | `sello` | `selo` | `sigilo` (stealth) |
 | `militants` | Armed groups for a cause | `milicianos` | `grupos armados` | pt `milicianos` (criminal militias in Brazil) |
 | `Cumbersome` (weapon feature) | Awkward to wield; different from `Heavy` | `Engorroso` | `Desajeitado` | `Pesado` |
 | `charge` (tactic: rush at a foe) | Run in to attack | `embestir` | `investir` | `cargar`, `carregar` |

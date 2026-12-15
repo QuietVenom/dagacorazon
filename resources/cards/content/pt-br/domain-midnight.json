@@ -1,5 +1,320 @@
 {
   "schemaVersion": 2,
   "language": "pt-br",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.midnight.pick-and-pull",
+      "name": "Arrombar e roubar",
+      "features": [
+        {
+          "id": "main",
+          "name": "Arrombar e roubar",
+          "rulesText": "Você tem vantagem em testes de ação para arrombar fechaduras não mágicas, desarmar armadilhas não mágicas ou roubar itens de um alvo (seja com furtividade ou pela força)."
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.rain-of-blades",
+      "name": "Chuva de lâminas",
+      "features": [
+        {
+          "id": "main",
+          "name": "Chuva de lâminas",
+          "rulesText": "Gaste uma Esperança para fazer um teste de conjuração e conjurar lâminas de arremesso que se lançam contra todos os alvos dentro do alcance Muito perto. Os alvos contra os quais você tiver sucesso sofrem d8+2 de dano mágico usando sua Proficiência.\n\nSe um alvo que você atingir estiver Vulnerável, ele sofre 1d8 de dano adicional.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.uncanny-disguise",
+      "name": "Disfarce sobrenatural",
+      "features": [
+        {
+          "id": "main",
+          "name": "Disfarce sobrenatural",
+          "rulesText": "Quando você tiver alguns minutos para se preparar, pode marcar um Estresse para assumir a aparência de qualquer humanoide que você consiga visualizar com clareza na sua mente. Enquanto durar o disfarce, você tem vantagem em testes de Presença para evitar o escrutínio.\n\nColoque nesta carta um número de fichas igual ao seu Traço de Conjuração. Quando você realizar uma ação enquanto estiver disfarçado, gaste uma ficha desta carta. Depois que a ação que gastar a última ficha for resolvida, o disfarce se desfaz.",
+          "labels": {
+            "state.disguise-tokens": "Fichas de disfarce",
+            "action.assume-disguise": "Assumir disfarce"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.midnight-spirit",
+      "name": "Espírito da meia-noite",
+      "features": [
+        {
+          "id": "main",
+          "name": "Espírito da meia-noite",
+          "rulesText": "Gaste uma Esperança para invocar um espírito de tamanho humanoide que pode mover ou carregar coisas para você até o seu próximo descanso.\n\nVocê também pode enviá-lo para atacar um adversário. Quando fizer isso, faça um teste de conjuração contra um alvo dentro do alcance Muito longe. Em caso de sucesso, o espírito se move até o alcance Corpo a corpo desse alvo. Role tantos d6 quanto o valor do seu Traço de Conjuração e cause ao alvo o resultado como dano mágico. Então, o espírito se dissipa. Você só pode ter um espírito por vez.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.shadowbind",
+      "name": "Amarras de sombra",
+      "features": [
+        {
+          "id": "main",
+          "name": "Amarras de sombra",
+          "rulesText": "Faça um teste de conjuração contra todos os adversários dentro do alcance Muito perto. Os alvos contra os quais você tiver sucesso ficam Imobilizados temporariamente, pois a própria sombra os prende no lugar.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.chokehold",
+      "name": "Mata-leão",
+      "features": [
+        {
+          "id": "main",
+          "name": "Mata-leão",
+          "rulesText": "Quando você se posicionar atrás de uma criatura mais ou menos do seu tamanho, pode marcar um Estresse para prendê-la em um mata-leão, deixando-a Vulnerável temporariamente.\n\nQuando uma criatura atacar um alvo que esteja Vulnerável dessa forma, ela causa 2d6 de dano adicional.",
+          "labels": {
+            "action.mark-stress": "Marcar Estresse",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.veil-of-night",
+      "name": "Véu noturno",
+      "features": [
+        {
+          "id": "main",
+          "name": "Véu noturno",
+          "rulesText": "Faça um teste de conjuração (13). Em caso de sucesso, você pode criar uma cortina temporária de escuridão entre dois pontos dentro do alcance Longe. Só você consegue ver através dessa escuridão. Você conta como Oculto para os adversários do outro lado da cortina e tem vantagem nos ataques que fizer através da escuridão. A cortina permanece até você lançar outro feitiço.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.stealth-expertise",
+      "name": "Perícia em furtividade",
+      "features": [
+        {
+          "id": "main",
+          "name": "Perícia em furtividade",
+          "rulesText": "Quando você rolar com Medo enquanto tenta se mover por uma área perigosa sem que ninguém perceba, pode marcar um Estresse para rolar com Esperança em vez disso.\n\nSe um aliado dentro do alcance Perto também estiver tentando se mover sem que ninguém perceba e rolar com Medo, você pode marcar um Estresse para mudar o resultado dele para um teste com Esperança.",
+          "labels": {
+            "action.self-roll-with-hope": "Rolar com Esperança",
+            "action.ally-roll-with-hope": "Teste do aliado com Esperança",
+            "effect.roll-with-hope-reminder": "Lembrete de teste com Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.glyph-of-nightfall",
+      "name": "Glifo do anoitecer",
+      "features": [
+        {
+          "id": "main",
+          "name": "Glifo do anoitecer",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Muito perto. Em caso de sucesso, gaste uma Esperança para conjurar um glifo sombrio sobre o corpo dele que expõe os pontos fracos dele, reduzindo temporariamente a Dificuldade do alvo em um valor igual ao seu Conhecimento (mínimo 1).",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.spend-hope": "Gastar Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.hush",
+      "name": "Silêncio",
+      "features": [
+        {
+          "id": "main",
+          "name": "Silêncio",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Perto. Em caso de sucesso, gaste uma Esperança para conjurar uma magia supressora ao redor do alvo, que abrange tudo dentro do alcance Muito perto dele e o acompanha enquanto ele se move.\n\nO alvo e tudo o que estiver dentro da área ficam Silenciados até que o MJ gaste um Medo no turno dele para limpar essa condição, você lance Silêncio novamente ou sofra dano maior. Enquanto estiverem Silenciados, eles não podem fazer barulho nem lançar feitiços.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.spend-hope": "Gastar Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.phantom-retreat",
+      "name": "Retirada fantasma",
+      "features": [
+        {
+          "id": "main",
+          "name": "Retirada fantasma",
+          "rulesText": "Gaste uma Esperança para ativar Retirada fantasma onde você está agora. Gaste outra Esperança a qualquer momento antes do seu próximo descanso para desaparecer de onde estiver e reaparecer onde estava quando ativou Retirada fantasma. Este feitiço termina depois que você reaparecer.",
+          "labels": {
+            "state.charged": "Retirada fantasma preparada",
+            "action.activate-retreat": "Ativar retirada",
+            "action.return-to-retreat": "Voltar ao ponto de retirada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.dark-whispers",
+      "name": "Sussurros sombrios",
+      "features": [
+        {
+          "id": "main",
+          "name": "Sussurros sombrios",
+          "rulesText": "Você pode falar na mente de qualquer pessoa com quem você tenha feito contato físico. Depois que você abrir um canal com ela, ela pode responder na sua mente. Além disso, você pode marcar um Estresse para fazer um teste de conjuração contra ela. Em caso de sucesso, você pode fazer ao MJ uma das seguintes perguntas e receber uma resposta:\n\n- Onde ela está?\n- O que ela está fazendo?\n- Do que ela tem medo?\n\n- O que ela mais preza no mundo?",
+          "labels": {
+            "action.mark-stress": "Marcar Estresse",
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.mass-disguise",
+      "name": "Disfarce coletivo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Disfarce coletivo",
+          "rulesText": "Quando você tiver alguns minutos de silêncio para se concentrar, pode marcar um Estresse para mudar a aparência de todas as criaturas dispostas dentro do alcance Perto. As novas formas delas devem compartilhar a mesma estrutura corporal geral e o mesmo tamanho, e podem ser alguém ou algo que você já tenha visto ou algo totalmente inventado. Uma criatura disfarçada tem vantagem em testes de Presença para evitar o escrutínio.\n\nAtive uma contagem regressiva (8). Ela diminui como uma consequência que o MJ escolhe. Quando ela disparar, o disfarce se desfaz.",
+          "labels": {
+            "action.mark-stress": "Marcar Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.midnight-touched",
+      "name": "Tocado pela Meia-noite",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado pela Meia-noite",
+          "rulesText": "Quando 4 ou mais das cartas de Domínio do seu Loadout forem do Domínio Meia-noite, você recebe os seguintes benefícios:\n\n- Uma vez por descanso, quando você tiver 0 Esperanças e o MJ for ganhar um Medo, você pode ganhar uma Esperança em vez disso.\n\n- Quando você fizer um ataque bem-sucedido, pode marcar um Estresse para somar o resultado do seu Dado de Medo à sua rolagem de dano.",
+          "labels": {
+            "state.zero-hope-use": "Esperança em vez de Medo",
+            "action.gain-hope-at-zero": "Ganhar Esperança com zero",
+            "action.mark-stress": "Marcar Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.vanishing-dodge",
+      "name": "Esquiva evanescente",
+      "features": [
+        {
+          "id": "main",
+          "name": "Esquiva evanescente",
+          "rulesText": "Quando falhar um ataque feito contra você que causaria dano físico, você pode gastar uma Esperança para se envolver em sombras, ficando Oculto e se teletransportando para um ponto dentro do alcance Perto do atacante. Você permanece Oculto até a próxima vez que fizer um teste de ação.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.shadowhunter",
+      "name": "Caçador de sombras",
+      "features": [
+        {
+          "id": "main",
+          "name": "Caçador de sombras",
+          "rulesText": "O seu talento se aprimora sob o manto das sombras. Enquanto estiver em meio à pouca luz ou à escuridão, você recebe um bônus de +1 na sua Evasão e faz testes de ataque com vantagem.",
+          "labels": {
+            "state.in-shadow": "Pouca luz ou escuridão"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.spellcharge",
+      "name": "Carga de feitiço",
+      "features": [
+        {
+          "id": "main",
+          "name": "Carga de feitiço",
+          "rulesText": "Quando você sofrer dano mágico, coloque um número de fichas igual ao número de Pontos de Vida que você marcou nesta carta. Você pode armazenar um número de fichas igual ao seu Traço de Conjuração.\n\nQuando você tiver sucesso em um ataque contra um alvo, pode gastar qualquer número de fichas para somar um d6 por ficha gasta à sua rolagem de dano.",
+          "labels": {
+            "state.spellcharge-tokens": "Fichas atuais",
+            "action.spend-tokens-and-damage-roll": "Gastar fichas e rolagem de dano",
+            "input.spend-tokens-and-damage-roll.tokens": "Fichas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.night-terror",
+      "name": "Terror noturno",
+      "features": [
+        {
+          "id": "main",
+          "name": "Terror noturno",
+          "rulesText": "Uma vez por descanso longo, escolha quaisquer alvos dentro do alcance Muito perto para que eles percebam você como um horror de pesadelo. Os alvos devem ter sucesso em um teste de reação (16) ou ficar Horrorizados temporariamente. Enquanto estiverem Horrorizados, eles ficam Vulneráveis. Roube do MJ um número de Medos igual ao número de alvos Horrorizados (até o número de Medos na reserva de Medo do MJ). Role tantos d6 quantos forem os Medos roubados e cause o resultado como dano a cada alvo Horrorizado. Descarte os Medos roubados.",
+          "labels": {
+            "state.night-terror-use": "Terror noturno",
+            "action.damage-roll": "Rolagem de dano",
+            "input.damage-roll.fear": "Medos roubados"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.twilight-toll",
+      "name": "Badalada crepuscular",
+      "features": [
+        {
+          "id": "main",
+          "name": "Badalada crepuscular",
+          "rulesText": "Escolha um alvo dentro do alcance Longe. Quando você tiver sucesso em um teste de ação contra ele que não resulte em fazer uma rolagem de dano, coloque uma ficha nesta carta. Quando você causar dano a esse alvo, gaste qualquer número de fichas para somar um d12 por ficha gasta à sua rolagem de dano. Você só pode manter Badalada crepuscular sobre uma criatura por vez.\n\nQuando você escolher um novo alvo ou fizer um descanso, remova todas as fichas não gastas.",
+          "labels": {
+            "state.twilight-tokens": "Fichas atuais",
+            "action.spend-tokens-and-damage-roll": "Gastar fichas e rolagem de dano",
+            "input.spend-tokens-and-damage-roll.tokens": "Fichas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.eclipse",
+      "name": "Eclipse",
+      "features": [
+        {
+          "id": "main",
+          "name": "Eclipse",
+          "rulesText": "Faça um teste de conjuração (16). Uma vez por descanso longo, em caso de sucesso, mergulhe toda a área dentro do alcance Longe em uma escuridão completa através da qual só você e os seus aliados conseguem ver. Testes de ataque têm desvantagem quando têm como alvo você ou um aliado dentro dessa sombra.\n\nAlém disso, quando você ou um aliado tiver sucesso com Esperança contra um adversário dentro dessa sombra, o alvo deve marcar um Estresse.\n\nEste feitiço dura até que o MJ gaste um Medo no turno dele para limpar esse efeito ou você sofra dano severo.",
+          "labels": {
+            "state.eclipse-use": "Eclipse",
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.midnight.specter-of-the-dark",
+      "name": "Espectro da escuridão",
+      "features": [
+        {
+          "id": "main",
+          "name": "Espectro da escuridão",
+          "rulesText": "Marque um Estresse para ficar Espectral até fazer um teste de ação que tenha como alvo outra criatura. Enquanto estiver Espectral, você é imune a dano físico e pode flutuar e atravessar objetos sólidos. As outras criaturas ainda conseguem ver você enquanto estiver nessa forma.",
+          "labels": {
+            "state.spectral": "Espectral",
+            "action.mark-stress-and-become-spectral": "Marcar Estresse e ficar Espectral"
+          }
+        }
+      ]
+    }
+  ]
 }

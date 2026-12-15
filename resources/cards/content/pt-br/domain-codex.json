@@ -1,5 +1,487 @@
 {
   "schemaVersion": 2,
   "language": "pt-br",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.codex.book-of-ava",
+      "name": "Livro de Ava",
+      "features": [
+        {
+          "id": "power-push",
+          "name": "Empurrão de poder",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Corpo a corpo. Em caso de sucesso, o alvo é repelido até o alcance Longe e sofre d10+2 de dano mágico usando sua Proficiência.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        },
+        {
+          "id": "tavas-armor",
+          "name": "Armadura de Tava",
+          "rulesText": "Gaste uma Esperança para dar a um alvo que você possa tocar um bônus de +1 na Pontuação de Armadura dele até o próximo descanso desse alvo ou até que você lance Armadura de Tava novamente.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança"
+          }
+        },
+        {
+          "id": "ice-spike",
+          "name": "Estaca de gelo",
+          "rulesText": "Faça um teste de conjuração (12) para invocar uma grande estaca de gelo dentro do alcance Longe. Se você a usar como arma, faça o teste de conjuração contra a Dificuldade do alvo em vez disso. Em caso de sucesso, cause d6 de dano físico usando sua Proficiência.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-illiat",
+      "name": "Livro de Illiat",
+      "features": [
+        {
+          "id": "slumber",
+          "name": "Sono",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Muito perto. Em caso de sucesso, o alvo fica Adormecido até sofrer dano ou até que o MJ gaste um Medo no turno dele para limpar esta condição.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        },
+        {
+          "id": "arcane-barrage",
+          "name": "Saraivada arcana",
+          "rulesText": "Uma vez por descanso, gaste qualquer número de Esperanças e dispare projéteis mágicos que atingem um alvo à sua escolha dentro do alcance Perto. Role tantos d6 quantas forem as Esperanças gastas e cause ao alvo o resultado como dano mágico.",
+          "labels": {
+            "state.arcane-barrage-use": "Saraivada arcana",
+            "action.spend-hope-and-damage-roll": "Gastar Esperança e rolagem de dano",
+            "input.spend-hope-and-damage-roll.hope": "Esperança"
+          }
+        },
+        {
+          "id": "telepathy",
+          "name": "Telepatia",
+          "rulesText": "Gaste uma Esperança para abrir uma linha de comunicação mental com um alvo que você possa ver. Essa conexão dura até o seu próximo descanso ou até que você lance Telepatia novamente.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-tyfar",
+      "name": "Livro de Tyfar",
+      "features": [
+        {
+          "id": "wild-flame",
+          "name": "Chama selvagem",
+          "rulesText": "Faça um teste de conjuração contra até três adversários dentro do alcance Corpo a corpo. Os alvos contra os quais você tiver sucesso sofrem 2d6 de dano mágico e devem marcar um Estresse enquanto as chamas irrompem da sua mão.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        },
+        {
+          "id": "magic-hand",
+          "name": "Mão mágica",
+          "rulesText": "Você conjura uma mão mágica com o mesmo tamanho e a mesma força da sua dentro do alcance Longe."
+        },
+        {
+          "id": "mysterious-mist",
+          "name": "Névoa misteriosa",
+          "rulesText": "Faça um teste de conjuração (13) para lançar uma neblina espessa e temporária que se concentra em uma área fixa dentro do alcance Muito perto. A neblina obscurece densamente essa área e tudo o que há nela.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-sitil",
+      "name": "Livro de Sitil",
+      "features": [
+        {
+          "id": "adjust-appearance",
+          "name": "Ajustar a aparência",
+          "rulesText": "Você altera magicamente a sua aparência e as suas roupas para evitar o reconhecimento."
+        },
+        {
+          "id": "parallela",
+          "name": "Parallela",
+          "rulesText": "Gaste 2 Esperanças para lançar este feitiço sobre si ou sobre um aliado dentro do alcance Perto. Na próxima vez que o alvo fizer um ataque, ele pode atingir um alvo adicional dentro do alcance contra o qual o teste de ataque dele teria sucesso. Você só pode manter este feitiço sobre uma criatura por vez.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança"
+          }
+        },
+        {
+          "id": "illusion",
+          "name": "Ilusão",
+          "rulesText": "Faça um teste de conjuração (14). Em caso de sucesso, crie uma ilusão visual temporária, não maior que você, dentro do alcance Perto, que dura enquanto você olhar para ela. Ela resiste a um exame minucioso até que um observador esteja dentro do alcance Corpo a corpo.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-vagras",
+      "name": "Livro de Vagras",
+      "features": [
+        {
+          "id": "runic-lock",
+          "name": "Fechadura rúnica",
+          "rulesText": "Faça um teste de conjuração (15) em um objeto que você esteja tocando e que possa ser fechado (como uma fechadura, um baú ou uma caixa). Uma vez por descanso, em caso de sucesso, você pode trancar o objeto para que ele só possa ser aberto por criaturas à sua escolha. Alguém com acesso à magia e uma hora para estudar o feitiço pode quebrá-lo.",
+          "labels": {
+            "state.runic-lock-use": "Fechadura rúnica",
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        },
+        {
+          "id": "arcane-door",
+          "name": "Porta arcana",
+          "rulesText": "Quando você não tiver adversários dentro do alcance Corpo a corpo, faça um teste de conjuração (13). Em caso de sucesso, gaste uma Esperança para criar um portal de onde você está até um ponto que você possa ver dentro do alcance Longe. O portal se fecha assim que uma criatura tiver passado por ele.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.spend-hope": "Gastar Esperança"
+          }
+        },
+        {
+          "id": "reveal",
+          "name": "Revelar",
+          "rulesText": "Faça um teste de conjuração. Se houver algo escondido magicamente dentro do alcance Perto, isso é revelado.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-korvax",
+      "name": "Livro de Korvax",
+      "features": [
+        {
+          "id": "levitation",
+          "name": "Levitação",
+          "rulesText": "Faça um teste de conjuração para erguer temporariamente no ar um alvo que você possa ver e movê-lo dentro do alcance Perto da posição original dele.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        },
+        {
+          "id": "recant",
+          "name": "Retratar-se",
+          "rulesText": "Gaste uma Esperança para forçar um alvo dentro do alcance Corpo a corpo a fazer um teste de reação (15). Em caso de falha, o alvo esquece o último minuto da conversa de vocês.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança"
+          }
+        },
+        {
+          "id": "rune-circle",
+          "name": "Círculo rúnico",
+          "rulesText": "Marque um Estresse para criar um círculo mágico temporário no chão onde você está. Todos os adversários dentro do alcance Corpo a corpo, ou que entrarem no alcance Corpo a corpo, sofrem 2d12+4 de dano mágico e são repelidos até o alcance Muito perto.",
+          "labels": {
+            "action.mark-stress": "Marcar Estresse",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-norai",
+      "name": "Livro de Norai",
+      "features": [
+        {
+          "id": "mystic-tether",
+          "name": "Amarra mística",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Longe. Em caso de sucesso, o alvo fica Imobilizado temporariamente e deve marcar um Estresse. Se você escolher como alvo uma criatura voadora, este feitiço a traz para o chão e a deixa Imobilizada temporariamente.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        },
+        {
+          "id": "fireball",
+          "name": "Bola de fogo",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Muito longe. Em caso de sucesso, arremesse em direção a ele uma esfera de fogo que explode no impacto. O alvo e todas as criaturas dentro do alcance Muito perto dele devem fazer um teste de reação (13). Os alvos que falharem sofrem d20+5 de dano mágico usando sua Proficiência. Os alvos que tiverem sucesso sofrem metade do dano.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-exota",
+      "name": "Livro de Exota",
+      "features": [
+        {
+          "id": "repudiate",
+          "name": "Repudiar",
+          "rulesText": "Você pode interromper um efeito mágico em andamento. Faça um teste de reação usando o seu Traço de Conjuração. Uma vez por descanso, em caso de sucesso, o efeito para e quaisquer consequências são evitadas.",
+          "labels": {
+            "state.repudiate-use": "Repudiar",
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        },
+        {
+          "id": "create-construct",
+          "name": "Criar constructo",
+          "rulesText": "Gaste uma Esperança para escolher um grupo de objetos ao seu redor e criar com eles um constructo animado que obedece a comandos básicos. Faça um teste de conjuração para ordenar que ele aja. Quando necessário, ele compartilha a sua Evasão e os seus Traços, e os ataques dele causam 2d10+3 de dano físico. Você só pode manter um constructo por vez, e ele se desfaz quando sofre qualquer quantidade de dano.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-grynn",
+      "name": "Livro de Grynn",
+      "features": [
+        {
+          "id": "arcane-deflection",
+          "name": "Desvio arcano",
+          "rulesText": "Uma vez por descanso longo, gaste uma Esperança para anular o dano de um ataque que tenha como alvo você ou um aliado dentro do alcance Muito perto.",
+          "labels": {
+            "state.arcane-deflection-use": "Desvio arcano",
+            "action.spend-hope": "Gastar Esperança"
+          }
+        },
+        {
+          "id": "time-lock",
+          "name": "Bloqueio do tempo",
+          "rulesText": "Escolha como alvo um objeto dentro do alcance Longe. Esse objeto para no tempo e no espaço exatamente onde está até o seu próximo descanso. Se uma criatura tentar movê-lo, faça um teste de conjuração contra ela para manter este feitiço.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        },
+        {
+          "id": "wall-of-flame",
+          "name": "Muralha de chamas",
+          "rulesText": "Faça um teste de conjuração (15). Em caso de sucesso, crie uma muralha temporária de chamas mágicas entre dois pontos dentro do alcance Longe. Todas as criaturas no caminho dela devem escolher de que lado ficar, e tudo o que atravessar a muralha depois sofre 4d10+3 de dano mágico.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.manifest-wall",
+      "name": "Manifestar muralha",
+      "features": [
+        {
+          "id": "main",
+          "name": "Manifestar muralha",
+          "rulesText": "Faça um teste de conjuração (15). Uma vez por descanso, em caso de sucesso, gaste uma Esperança para criar uma muralha mágica temporária entre dois pontos dentro do alcance Longe. Ela pode ter até 15 metros (50 pés) de altura e se formar em qualquer ângulo. Criaturas ou objetos no caminho dela são deslocados para um lado à sua escolha. A muralha permanece de pé até o seu próximo descanso ou até que você lance Manifestar muralha novamente.",
+          "labels": {
+            "state.manifest-wall-use": "Manifestar muralha",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.confirm-wall": "Confirmar muralha"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.teleport",
+      "name": "Teletransporte",
+      "features": [
+        {
+          "id": "main",
+          "name": "Teletransporte",
+          "rulesText": "Uma vez por descanso longo, você pode teletransportar instantaneamente a si mesmo e qualquer número de alvos dispostos dentro do alcance Perto para um lugar onde você já esteve antes. Escolha uma das opções a seguir e então faça um teste de conjuração (16):\n\n- Se você conhece muito bem o lugar, você recebe um bônus de +3.\n- Se você visitou o lugar com frequência, você recebe um bônus de +1.\n- Se você visitou o lugar poucas vezes, você não recebe nenhum modificador.\n\n- Se você só esteve lá uma vez, você recebe uma penalidade de −2.\n\nEm caso de sucesso, você aparece onde pretendia ir. Em caso de falha, você aparece fora do rumo, e a margem da falha determina o quanto você se desvia.",
+          "labels": {
+            "state.teleport-use": "Teletransporte",
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.banish",
+      "name": "Banimento",
+      "features": [
+        {
+          "id": "main",
+          "name": "Banimento",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Perto. Em caso de sucesso, role uma quantidade de d20 igual ao seu Traço de Conjuração. O alvo deve fazer um teste de reação com uma Dificuldade igual ao maior resultado que você obteve. Em caso de sucesso, o alvo deve marcar um Estresse, mas não é banido. Uma vez por descanso, em caso de falha, ele é banido deste plano.\n\nQuando os PJs rolarem com Medo, a Dificuldade recebe uma penalidade de −1 e o alvo faz outro teste de reação. Em caso de sucesso, ele retorna do banimento.",
+          "labels": {
+            "state.difficulty": "Dificuldade",
+            "state.banished": "Lembrete de banimento",
+            "state.banish-use": "Banimento",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.feature-roll": "Rolagem de característica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.sigil-of-retribution",
+      "name": "Selo de represália",
+      "features": [
+        {
+          "id": "main",
+          "name": "Selo de represália",
+          "rulesText": "Assinale um adversário dentro do alcance Perto com um selo de represália. O MJ ganha um Medo. Quando o adversário assinalado causar dano a você ou aos seus aliados, coloque um d8 nesta carta. Você pode manter uma quantidade de d8 igual ao seu Nível. Quando você atacar com sucesso o adversário assinalado, role os dados desta carta e some o total à sua rolagem de dano; depois, retire os dados. Este efeito termina quando o adversário assinalado for derrotado ou quando você lançar Selo de represália de novo.",
+          "labels": {
+            "state.retribution-tokens": "Fichas de represália (d8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-homet",
+      "name": "Livro de Homet",
+      "features": [
+        {
+          "id": "pass-through",
+          "name": "Atravessar",
+          "rulesText": "Faça um teste de conjuração (13). Uma vez por descanso, em caso de sucesso, você e todas as criaturas que estiverem tocando você podem atravessar uma parede ou porta dentro do alcance Perto. O efeito termina quando todos estiverem do outro lado.",
+          "labels": {
+            "state.pass-through-use": "Atravessar",
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        },
+        {
+          "id": "plane-gate",
+          "name": "Portal planar",
+          "rulesText": "Faça um teste de conjuração (14). Uma vez por descanso longo, em caso de sucesso, abra um portal para um local em outra dimensão ou plano de existência onde você já esteve antes. Esse portal dura até o seu próximo descanso.",
+          "labels": {
+            "state.plane-gate-use": "Portal planar",
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.codex-touched",
+      "name": "Tocado pelo Códice",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado pelo Códice",
+          "rulesText": "Quando 4 ou mais das cartas de Domínio do seu Loadout forem do Domínio Códice, você recebe os seguintes benefícios:\n\n- Você pode marcar um Estresse para somar sua Proficiência a um teste de conjuração.\n- Uma vez por descanso, substitua esta carta por qualquer carta do seu Cofre sem pagar o custo de recuperação dela.",
+          "labels": {
+            "state.free-recall-use": "Recuperação gratuita",
+            "action.empower-spellcast": "Potencializar conjuração",
+            "action.free-recall": "Recuperação gratuita"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-vyola",
+      "name": "Livro de Vyola",
+      "features": [
+        {
+          "id": "memory-delve",
+          "name": "Sondagem de memória",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Longe. Em caso de sucesso, perscrute a mente do alvo e faça uma pergunta ao MJ. O MJ descreve quaisquer lembranças que o alvo tenha relacionadas à resposta.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        },
+        {
+          "id": "shared-clarity",
+          "name": "Clareza compartilhada",
+          "rulesText": "Uma vez por descanso longo, gaste uma Esperança para escolher duas criaturas dispostas. Quando uma delas for marcar Estresse, elas podem escolher qual das duas marca. Este feitiço dura até o próximo descanso delas.",
+          "labels": {
+            "state.shared-clarity-use": "Clareza compartilhada",
+            "action.spend-hope": "Gastar Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.safe-haven",
+      "name": "Refúgio seguro",
+      "features": [
+        {
+          "id": "main",
+          "name": "Refúgio seguro",
+          "rulesText": "Quando você tiver alguns minutos de calma para se concentrar, você pode gastar 2 Esperanças para invocar seu Refúgio seguro, um grande lar interdimensional onde você e seus aliados podem se abrigar. Ao fazer isso, uma porta mágica aparece em algum lugar dentro do alcance Perto. Somente criaturas que você escolher podem entrar. Uma vez lá dentro, você pode tornar a entrada invisível. Você e qualquer outra criatura que esteja lá dentro sempre podem sair. Depois que você sair, a passagem precisa ser invocada de novo.\n\nQuando você fizer um descanso dentro do seu próprio Refúgio seguro, você pode escolher um movimento de descanso adicional.",
+          "labels": {
+            "state.resting": "Lembrete de descanso",
+            "action.spend-hope": "Gastar Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-ronin",
+      "name": "Livro de Ronin",
+      "features": [
+        {
+          "id": "transform",
+          "name": "Transformar-se",
+          "rulesText": "Faça um teste de conjuração (15). Em caso de sucesso, transforme-se em um objeto inanimado não maior que o dobro do seu tamanho normal. Você pode permanecer nessa forma até sofrer dano.",
+          "labels": {
+            "action.transform-spellcast-roll": "Teste de conjuração de Transformar-se"
+          }
+        },
+        {
+          "id": "eternal-enervation",
+          "name": "Enfraquecimento eterno",
+          "rulesText": "Uma vez por descanso longo, faça um teste de conjuração contra um alvo dentro do alcance Perto. Em caso de sucesso, o alvo fica permanentemente Vulnerável. Ele não pode limpar essa condição por nenhum meio.",
+          "labels": {
+            "state.enervation-use": "Enfraquecimento eterno",
+            "action.enervation-spellcast-roll": "Teste de conjuração de Enfraquecimento"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.disintegration-wave",
+      "name": "Onda de desintegração",
+      "features": [
+        {
+          "id": "main",
+          "name": "Onda de desintegração",
+          "rulesText": "Faça um teste de conjuração (18). Uma vez por descanso longo, em caso de sucesso, o MJ diz a você quais adversários dentro do alcance Longe têm uma Dificuldade de 18 ou menos. Marque um Estresse para cada um que você quiser atingir com este feitiço. Eles morrem e não podem voltar à vida por nenhum meio.",
+          "labels": {
+            "state.disintegration-use": "Onda de desintegração",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.mark-target-stress": "Marcar Estresse por alvo",
+            "input.mark-target-stress.targets": "Alvos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-yarrow",
+      "name": "Livro de Yarrow",
+      "features": [
+        {
+          "id": "timejammer",
+          "name": "Cronotrava",
+          "rulesText": "Faça um teste de conjuração (18). Em caso de sucesso, o tempo desacelera temporariamente até parar para todos dentro do alcance Longe, exceto você. Ele volta a correr na próxima vez que você fizer um teste de ação que tenha outra criatura como alvo.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        },
+        {
+          "id": "magic-immunity",
+          "name": "Imunidade à magia",
+          "rulesText": "Gaste 5 Esperanças para se tornar imune a dano mágico até o seu próximo descanso.",
+          "labels": {
+            "state.immune": "Imunidade à magia",
+            "action.spend-hope-and-activate": "Gastar Esperança e ativar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.transcendent-union",
+      "name": "União transcendente",
+      "features": [
+        {
+          "id": "main",
+          "name": "União transcendente",
+          "rulesText": "Uma vez por descanso longo, gaste 5 Esperanças para lançar este feitiço sobre duas ou mais criaturas dispostas. Até o seu próximo descanso, quando uma criatura conectada por esta união for marcar Estresse ou Pontos de Vida, as criaturas conectadas podem escolher quem marca.",
+          "labels": {
+            "state.union-use": "União transcendente",
+            "action.spend-hope": "Gastar Esperança"
+          }
+        }
+      ]
+    }
+  ]
 }

@@ -169,7 +169,9 @@ describe("card controls with unresolved Traits", () => {
   it("shows a Trait-derived roll as unavailable instead of a dice expression", () => {
     renderPanel(false, ["domain.codex.banish"], "pt");
     // The roll is prepared in the action's module.
-    fireEvent.click(within(card("Banish")).getByRole("button", { name: /^Feature Roll/ }));
+    fireEvent.click(
+      within(card("Banish")).getByRole("button", { name: /^Rolagem de característica/ }),
+    );
     const banish = within(screen.getByRole("dialog"));
     expect(banish.getAllByText(/Atribua seus Traços/).length).toBeGreaterThan(0);
     expect(banish.queryByText(/\dd20/)).toBeNull();

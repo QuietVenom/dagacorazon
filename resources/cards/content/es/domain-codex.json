@@ -1,5 +1,487 @@
 {
   "schemaVersion": 2,
   "language": "es",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.codex.book-of-ava",
+      "name": "Libro de Ava",
+      "features": [
+        {
+          "id": "power-push",
+          "name": "Empujón de poder",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Cuerpo a cuerpo. Con un éxito, el objetivo es repelido hasta el alcance Lejos y recibe d10+2 de daño mágico usando tu Competencia.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        },
+        {
+          "id": "tavas-armor",
+          "name": "Armadura de Tava",
+          "rulesText": "Gasta una Esperanza para darle a un objetivo que puedas tocar una bonificación de +1 a su Puntuación de Armadura hasta su próximo descanso o hasta que vuelvas a lanzar Armadura de Tava.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        },
+        {
+          "id": "ice-spike",
+          "name": "Estaca de hielo",
+          "rulesText": "Haz una tirada de conjuro (12) para invocar una gran estaca de hielo dentro del alcance Lejos. Si la usas como arma, haz en su lugar la tirada de conjuro contra la Dificultad del objetivo. Con un éxito, inflige d6 de daño físico usando tu Competencia.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-illiat",
+      "name": "Libro de Illiat",
+      "features": [
+        {
+          "id": "slumber",
+          "name": "Sueño",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Muy cerca. Con un éxito, el objetivo queda Dormido hasta que reciba daño o hasta que el MJ gaste un Miedo en su turno para limpiar esta condición.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        },
+        {
+          "id": "arcane-barrage",
+          "name": "Andanada arcana",
+          "rulesText": "Una vez por descanso, gasta cualquier cantidad de Esperanzas y dispara proyectiles mágicos que impactan a un objetivo de tu elección dentro del alcance Cerca. Tira tantos d6 como Esperanzas hayas gastado e inflige al objetivo el resultado como daño mágico.",
+          "labels": {
+            "state.arcane-barrage-use": "Andanada arcana",
+            "action.spend-hope-and-damage-roll": "Gastar Esperanza y tirada de daño",
+            "input.spend-hope-and-damage-roll.hope": "Esperanza"
+          }
+        },
+        {
+          "id": "telepathy",
+          "name": "Telepatía",
+          "rulesText": "Gasta una Esperanza para abrir una línea de comunicación mental con un objetivo que puedas ver. Esta conexión dura hasta tu próximo descanso o hasta que vuelvas a lanzar Telepatía.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-tyfar",
+      "name": "Libro de Tyfar",
+      "features": [
+        {
+          "id": "wild-flame",
+          "name": "Llama salvaje",
+          "rulesText": "Haz una tirada de conjuro contra hasta tres adversarios dentro del alcance Cuerpo a cuerpo. Los objetivos contra los que tengas éxito reciben 2d6 de daño mágico y deben marcar un Estrés mientras las llamas brotan de tu mano.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        },
+        {
+          "id": "magic-hand",
+          "name": "Mano mágica",
+          "rulesText": "Conjuras una mano mágica del mismo tamaño y fuerza que la tuya dentro del alcance Lejos."
+        },
+        {
+          "id": "mysterious-mist",
+          "name": "Bruma misteriosa",
+          "rulesText": "Haz una tirada de conjuro (13) para lanzar una niebla espesa y temporal que se concentra en un área fija dentro del alcance Muy cerca. La niebla oscurece densamente esta área y todo lo que hay en ella.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-sitil",
+      "name": "Libro de Sitil",
+      "features": [
+        {
+          "id": "adjust-appearance",
+          "name": "Ajustar la apariencia",
+          "rulesText": "Cambias mágicamente tu apariencia y tu ropa para evitar que te reconozcan."
+        },
+        {
+          "id": "parallela",
+          "name": "Parallela",
+          "rulesText": "Gasta 2 Esperanzas para lanzar este conjuro sobre ti o sobre un aliado dentro del alcance Cerca. La próxima vez que el objetivo haga un ataque, puede impactar a un objetivo adicional dentro del alcance contra el que su tirada de ataque tendría éxito. Solo puedes mantener este conjuro sobre una criatura a la vez.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        },
+        {
+          "id": "illusion",
+          "name": "Ilusión",
+          "rulesText": "Haz una tirada de conjuro (14). Con un éxito, creas una ilusión visual temporal, no más grande que tú, dentro del alcance Cerca, que dura mientras la mires. Resiste el escrutinio hasta que un observador esté dentro del alcance Cuerpo a cuerpo.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-vagras",
+      "name": "Libro de Vagras",
+      "features": [
+        {
+          "id": "runic-lock",
+          "name": "Cerradura rúnica",
+          "rulesText": "Haz una tirada de conjuro (15) sobre un objeto que estés tocando y que pueda cerrarse (como una cerradura, un cofre o una caja). Una vez por descanso, con un éxito, puedes sellar el objeto para que solo puedan abrirlo las criaturas que elijas. Alguien con acceso a la magia y una hora para estudiar el conjuro puede romperlo.",
+          "labels": {
+            "state.runic-lock-use": "Cerradura rúnica",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        },
+        {
+          "id": "arcane-door",
+          "name": "Puerta arcana",
+          "rulesText": "Cuando no tengas adversarios dentro del alcance Cuerpo a cuerpo, haz una tirada de conjuro (13). Con un éxito, gasta una Esperanza para crear un portal desde donde estás hasta un punto que puedas ver dentro del alcance Lejos. El portal se cierra en cuanto una criatura lo haya atravesado.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        },
+        {
+          "id": "reveal",
+          "name": "Revelar",
+          "rulesText": "Haz una tirada de conjuro. Si hay algo escondido mágicamente dentro del alcance Cerca, queda revelado.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-korvax",
+      "name": "Libro de Korvax",
+      "features": [
+        {
+          "id": "levitation",
+          "name": "Levitación",
+          "rulesText": "Haz una tirada de conjuro para elevar temporalmente por los aires a un objetivo que puedas ver y moverlo dentro del alcance Cerca de su posición original.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        },
+        {
+          "id": "recant",
+          "name": "Retractarse",
+          "rulesText": "Gasta una Esperanza para obligar a un objetivo dentro del alcance Cuerpo a cuerpo a hacer una tirada de reacción (15). Con un fallo, el objetivo olvida el último minuto de su conversación contigo.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        },
+        {
+          "id": "rune-circle",
+          "name": "Círculo rúnico",
+          "rulesText": "Marca un Estrés para crear un círculo mágico temporal en el suelo donde te encuentras. Todos los adversarios dentro del alcance Cuerpo a cuerpo, o que entren en el alcance Cuerpo a cuerpo, reciben 2d12+4 de daño mágico y son repelidos hasta el alcance Muy cerca.",
+          "labels": {
+            "action.mark-stress": "Marcar Estrés",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-norai",
+      "name": "Libro de Norai",
+      "features": [
+        {
+          "id": "mystic-tether",
+          "name": "Atadura mística",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Lejos. Con un éxito, el objetivo queda Inmovilizado temporalmente y debe marcar un Estrés. Si tomas como objetivo a una criatura voladora, este conjuro la hace descender al suelo y la deja Inmovilizada temporalmente.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        },
+        {
+          "id": "fireball",
+          "name": "Bola de fuego",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Muy lejos. Con un éxito, arrojas hacia él una esfera de fuego que explota al impactar. El objetivo y todas las criaturas dentro del alcance Muy cerca de él deben hacer una tirada de reacción (13). Los objetivos que fallen reciben d20+5 de daño mágico usando tu Competencia. Los objetivos que tengan éxito reciben la mitad del daño.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-exota",
+      "name": "Libro de Exota",
+      "features": [
+        {
+          "id": "repudiate",
+          "name": "Repudiar",
+          "rulesText": "Puedes interrumpir un efecto mágico en curso. Haz una tirada de reacción usando tu Atributo de Conjuro. Una vez por descanso, con un éxito, el efecto se detiene y se evita cualquier consecuencia.",
+          "labels": {
+            "state.repudiate-use": "Repudiar",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        },
+        {
+          "id": "create-construct",
+          "name": "Crear constructo",
+          "rulesText": "Gasta una Esperanza para elegir un grupo de objetos a tu alrededor y crear con ellos un constructo animado que obedece órdenes básicas. Haz una tirada de conjuro para ordenarle que actúe. Cuando sea necesario, comparte tu Evasión y tus Atributos, y sus ataques infligen 2d10+3 de daño físico. Solo puedes mantener un constructo a la vez, y se desmorona cuando recibe cualquier cantidad de daño.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-grynn",
+      "name": "Libro de Grynn",
+      "features": [
+        {
+          "id": "arcane-deflection",
+          "name": "Desvío arcano",
+          "rulesText": "Una vez por descanso largo, gasta una Esperanza para anular el daño de un ataque dirigido a ti o a un aliado dentro del alcance Muy cerca.",
+          "labels": {
+            "state.arcane-deflection-use": "Desvío arcano",
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        },
+        {
+          "id": "time-lock",
+          "name": "Bloqueo del tiempo",
+          "rulesText": "Toma como objetivo un objeto dentro del alcance Lejos. Ese objeto se detiene en el tiempo y el espacio exactamente donde está hasta tu próximo descanso. Si una criatura intenta moverlo, haz una tirada de conjuro contra ella para mantener este conjuro.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        },
+        {
+          "id": "wall-of-flame",
+          "name": "Muro de llamas",
+          "rulesText": "Haz una tirada de conjuro (15). Con un éxito, creas un muro temporal de llamas mágicas entre dos puntos dentro del alcance Lejos. Todas las criaturas en su trazado deben elegir de qué lado quedarse, y todo lo que atraviese el muro después recibe 4d10+3 de daño mágico.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.manifest-wall",
+      "name": "Manifestar muro",
+      "features": [
+        {
+          "id": "main",
+          "name": "Manifestar muro",
+          "rulesText": "Haz una tirada de conjuro (15). Una vez por descanso, con un éxito, gasta una Esperanza para crear un muro mágico temporal entre dos puntos dentro del alcance Lejos. Puede tener hasta 15 metros (50 pies) de altura y formarse en cualquier ángulo. Las criaturas u objetos en su trazado son desplazados hacia un lado de tu elección. El muro se mantiene en pie hasta tu próximo descanso o hasta que vuelvas a lanzar Manifestar muro.",
+          "labels": {
+            "state.manifest-wall-use": "Manifestar muro",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.confirm-wall": "Confirmar muro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.teleport",
+      "name": "Teletransporte",
+      "features": [
+        {
+          "id": "main",
+          "name": "Teletransporte",
+          "rulesText": "Una vez por descanso largo, puedes teletransportarte al instante, junto con cualquier cantidad de objetivos dispuestos dentro del alcance Cerca, a un lugar en el que hayas estado antes. Elige una de las siguientes opciones y luego haz una tirada de conjuro (16):\n\n- Si conoces muy bien el lugar, obtienes una bonificación de +3.\n- Si has visitado el lugar con frecuencia, obtienes una bonificación de +1.\n- Si has visitado el lugar pocas veces, no obtienes ningún modificador.\n\n- Si solo has estado allí una vez, sufres una penalización de −2.\n\nCon un éxito, apareces donde tenías intención de ir. Con un fallo, apareces fuera de rumbo, y el margen del fallo determina cuánto te desvías.",
+          "labels": {
+            "state.teleport-use": "Teletransporte",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.banish",
+      "name": "Destierro",
+      "features": [
+        {
+          "id": "main",
+          "name": "Destierro",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Cerca. Con un éxito, tira una cantidad de d20 igual a tu Atributo de Conjuro. El objetivo debe hacer una tirada de reacción con una Dificultad igual a tu resultado más alto. Con un éxito, el objetivo debe marcar un Estrés, pero no es desterrado. Una vez por descanso, con un fallo, es desterrado de este plano.\n\nCuando los PJ tiren con Miedo, la Dificultad sufre una penalización de −1 y el objetivo hace otra tirada de reacción. Con un éxito, regresa del destierro.",
+          "labels": {
+            "state.difficulty": "Dificultad",
+            "state.banished": "Recordatorio de destierro",
+            "state.banish-use": "Destierro",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.feature-roll": "Tirada de rasgo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.sigil-of-retribution",
+      "name": "Sello de represalia",
+      "features": [
+        {
+          "id": "main",
+          "name": "Sello de represalia",
+          "rulesText": "Señala a un adversario dentro del alcance Cerca con un sello de represalia. El MJ gana un Miedo. Cuando el adversario señalado les inflija daño a ti o a tus aliados, coloca un d8 en esta carta. Puedes tener una cantidad de d8 igual a tu Nivel. Cuando ataques con éxito al adversario señalado, tira los dados de esta carta y suma el total a tu tirada de daño; después, retira los dados. Este efecto termina cuando el adversario señalado sea derrotado o cuando vuelvas a lanzar Sello de represalia.",
+          "labels": {
+            "state.retribution-tokens": "Fichas de represalia (d8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-homet",
+      "name": "Libro de Homet",
+      "features": [
+        {
+          "id": "pass-through",
+          "name": "Atravesar",
+          "rulesText": "Haz una tirada de conjuro (13). Una vez por descanso, con un éxito, tú y todas las criaturas que te estén tocando pueden atravesar una pared o una puerta dentro del alcance Cerca. El efecto termina cuando todos estén al otro lado.",
+          "labels": {
+            "state.pass-through-use": "Atravesar",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        },
+        {
+          "id": "plane-gate",
+          "name": "Portal planar",
+          "rulesText": "Haz una tirada de conjuro (14). Una vez por descanso largo, con un éxito, abre un portal a un lugar de otra dimensión o plano de existencia en el que hayas estado antes. Este portal dura hasta tu próximo descanso.",
+          "labels": {
+            "state.plane-gate-use": "Portal planar",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.codex-touched",
+      "name": "Tocado por el Códice",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado por el Códice",
+          "rulesText": "Cuando 4 o más de las cartas de Dominio de tu Equipamiento sean del Dominio Códice, obtienes los siguientes beneficios:\n\n- Puedes marcar un Estrés para sumar tu Competencia a una tirada de conjuro.\n- Una vez por descanso, reemplaza esta carta por cualquier carta de tu Bóveda sin pagar su coste de recuperación.",
+          "labels": {
+            "state.free-recall-use": "Recuperación gratuita",
+            "action.empower-spellcast": "Potenciar conjuro",
+            "action.free-recall": "Recuperación gratuita"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-vyola",
+      "name": "Libro de Vyola",
+      "features": [
+        {
+          "id": "memory-delve",
+          "name": "Sondeo de memoria",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Lejos. Con un éxito, escudriña la mente del objetivo y hazle una pregunta al MJ. El MJ describe cualquier recuerdo que el objetivo tenga relacionado con la respuesta.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        },
+        {
+          "id": "shared-clarity",
+          "name": "Claridad compartida",
+          "rulesText": "Una vez por descanso largo, gasta una Esperanza para elegir a dos criaturas dispuestas. Cuando una de ellas vaya a marcar Estrés, pueden elegir entre las dos quién lo marca. Este conjuro dura hasta su próximo descanso.",
+          "labels": {
+            "state.shared-clarity-use": "Claridad compartida",
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.safe-haven",
+      "name": "Refugio seguro",
+      "features": [
+        {
+          "id": "main",
+          "name": "Refugio seguro",
+          "rulesText": "Cuando tengas unos minutos de calma para concentrarte, puedes gastar 2 Esperanzas para invocar tu Refugio seguro, un gran hogar interdimensional donde tú y tus aliados pueden resguardarse. Cuando lo haces, aparece una puerta mágica en algún lugar dentro del alcance Cerca. Solo pueden entrar las criaturas que elijas. Una vez dentro, puedes hacer invisible la entrada. Tú y cualquiera que esté dentro siempre pueden salir. Una vez que salgas, el acceso debe invocarse de nuevo.\n\nCuando tomes un descanso dentro de tu propio Refugio seguro, puedes elegir un movimiento de descanso adicional.",
+          "labels": {
+            "state.resting": "Recordatorio de descanso",
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-ronin",
+      "name": "Libro de Ronin",
+      "features": [
+        {
+          "id": "transform",
+          "name": "Transformarse",
+          "rulesText": "Haz una tirada de conjuro (15). Con un éxito, transfórmate en un objeto inanimado no más grande que el doble de tu tamaño normal. Puedes permanecer con esta forma hasta que recibas daño.",
+          "labels": {
+            "action.transform-spellcast-roll": "Tirada de conjuro de Transformarse"
+          }
+        },
+        {
+          "id": "eternal-enervation",
+          "name": "Debilitamiento eterno",
+          "rulesText": "Una vez por descanso largo, haz una tirada de conjuro contra un objetivo dentro del alcance Cerca. Con un éxito, el objetivo queda Vulnerable de forma permanente. No puede limpiar esta condición por ningún medio.",
+          "labels": {
+            "state.enervation-use": "Debilitamiento eterno",
+            "action.enervation-spellcast-roll": "Tirada de conjuro de Debilitamiento"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.disintegration-wave",
+      "name": "Onda de desintegración",
+      "features": [
+        {
+          "id": "main",
+          "name": "Onda de desintegración",
+          "rulesText": "Haz una tirada de conjuro (18). Una vez por descanso largo, con un éxito, el MJ te dice qué adversarios dentro del alcance Lejos tienen una Dificultad de 18 o menos. Marca un Estrés por cada uno al que quieras alcanzar con este conjuro. Mueren y no pueden volver a la vida por ningún medio.",
+          "labels": {
+            "state.disintegration-use": "Onda de desintegración",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.mark-target-stress": "Marcar Estrés por objetivo",
+            "input.mark-target-stress.targets": "Objetivos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.book-of-yarrow",
+      "name": "Libro de Yarrow",
+      "features": [
+        {
+          "id": "timejammer",
+          "name": "Cronotraba",
+          "rulesText": "Haz una tirada de conjuro (18). Con un éxito, el tiempo se ralentiza temporalmente hasta detenerse para todos dentro del alcance Lejos, excepto para ti. Se reanuda la próxima vez que hagas una tirada de acción que tenga como objetivo a otra criatura.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        },
+        {
+          "id": "magic-immunity",
+          "name": "Inmunidad a la magia",
+          "rulesText": "Gasta 5 Esperanzas para volverte inmune al daño mágico hasta tu próximo descanso.",
+          "labels": {
+            "state.immune": "Inmunidad a la magia",
+            "action.spend-hope-and-activate": "Gastar Esperanza y activar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.codex.transcendent-union",
+      "name": "Unión trascendente",
+      "features": [
+        {
+          "id": "main",
+          "name": "Unión trascendente",
+          "rulesText": "Una vez por descanso largo, gasta 5 Esperanzas para lanzar este conjuro sobre dos o más criaturas dispuestas. Hasta tu próximo descanso, cuando una criatura conectada por esta unión vaya a marcar Estrés o Puntos de Vida, las criaturas conectadas pueden elegir quién lo marca.",
+          "labels": {
+            "state.union-use": "Unión trascendente",
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        }
+      ]
+    }
+  ]
 }
