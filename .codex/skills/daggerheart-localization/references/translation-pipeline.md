@@ -17,7 +17,7 @@ Subagents return their output as their answer. They never edit the repository. T
 
 ## Batch
 
-A batch is one family file or at most ~1,500 English source words, whichever is smaller; the pack states the batch's word count. Subclasses: up to three Classes per batch while it stays under the word limit (Stage 7 ran three batches of eighteen cards), with one fixed block common to the stage. Domains: split a Domain into batches under the limit. Class guides: one batch per Class.
+A batch is one family file or at most ~1,500 English source words, whichever is smaller; the pack states the batch's word count. Domain Cards: one Domain per batch, the three of a stage run in parallel, each Portuguese validator given the sibling candidates for head-word clashes. A form in the fixed block is copied from a published card, never retyped; a clash note quotes the English of both names. Subclasses: up to three Classes per batch while it stays under the word limit (Stage 7 ran three batches of eighteen cards), with one fixed block common to the stage. Domains: split a Domain into batches under the limit. Class guides: one batch per Class.
 
 ## Before a stage: source check
 

@@ -110,7 +110,7 @@
         {
           "id": "wolf-form",
           "name": "Forma de lobo",
-          "rulesText": "Cuando marcas 1 o más Puntos de Vida, puedes marcar un Estrés para entrar en tu Forma de lobo. Mientras estás en esta forma, obtienes una bonificación de 1d10 a las tiradas de ataque y de daño. Cuando tires con Esperanza mientras estés en Forma de lobo, debes marcar un Estrés. Tu Forma de lobo dura hasta que entres en tu “Frenesí aullante” o tomes un descanso.",
+          "rulesText": "Cuando marcas 1 o más Puntos de Vida, puedes marcar un Estrés para entrar en tu Forma de lobo. Mientras estás en esta forma, obtienes una bonificación de 1d10 a las tiradas de ataque y de daño. Cuando tires con Esperanza mientras estés en Forma de lobo, debes marcar un Estrés. Tu Forma de lobo dura hasta que entres en tu “Furia aullante” o tomes un descanso.",
           "labels": {
             "state.wolf-form-active": "Forma de lobo",
             "action.enter-wolf-form": "Entrar en Forma de lobo"
@@ -118,8 +118,8 @@
         },
         {
           "id": "howling-rampage",
-          "name": "Frenesí aullante",
-          "rulesText": "Cuando marcas tu último Estrés mientras estás en Forma de lobo, entras en frenesí. Tira tantos d20 como tu Tier e inflige el resultado como daño físico a todas las criaturas dentro del alcance Muy cerca; después, sales de la Forma de lobo."
+          "name": "Furia aullante",
+          "rulesText": "Cuando marcas tu último Estrés mientras estás en Forma de lobo, entras en furia. Tira tantos d20 como tu Tier e inflige el resultado como daño físico a todas las criaturas dentro del alcance Muy cerca; después, sales de la Forma de lobo."
         }
       ]
     }

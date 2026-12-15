@@ -1,5 +1,340 @@
 {
   "schemaVersion": 2,
   "language": "pt-br",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.arcana.rune-ward",
+      "name": "Salvaguarda rúnica",
+      "features": [
+        {
+          "id": "main",
+          "name": "Salvaguarda rúnica",
+          "rulesText": "Você tem um pequeno objeto profundamente pessoal que pode ser imbuído de magia protetora e portado como salvaguarda por você ou por um aliado. Descreva o que ele é e por que é importante para você. O portador da salvaguarda pode gastar uma Esperança para reduzir em 1d8 o dano a ser sofrido.\n\nSe o resultado do Dado de Salvaguarda for 8, o poder da salvaguarda termina depois que ela reduzir o dano neste turno. Ela pode ser recarregada de graça no seu próximo descanso.",
+          "labels": {
+            "state.charged": "Carregada",
+            "action.charge": "Carregar",
+            "action.ward-roll": "Rolagem de salvaguarda"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.unleash-chaos",
+      "name": "Desencadear o caos",
+      "features": [
+        {
+          "id": "main",
+          "name": "Desencadear o caos",
+          "rulesText": "No início de uma sessão, coloque nesta carta um número de fichas igual ao seu Traço de Conjuração.\n\nFaça um teste de conjuração contra um alvo dentro do alcance Longe e gaste qualquer número de fichas para canalizar energia bruta de dentro de você e desencadeá-la contra ele. Em caso de sucesso, role tantos d10 quantas fichas tiver gasto e cause ao alvo o resultado como dano mágico. Marque um Estresse para repor fichas nesta carta (até o seu Traço de Conjuração).\n\nNo fim de cada sessão, remova todas as fichas não gastas.",
+          "labels": {
+            "state.chaos-tokens": "Fichas de caos",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.spend-chaos": "Gastar caos",
+            "input.spend-chaos.tokens": "Fichas",
+            "action.refill-chaos": "Repor caos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.wall-walk",
+      "name": "Caminhar pelas paredes",
+      "features": [
+        {
+          "id": "main",
+          "name": "Caminhar pelas paredes",
+          "rulesText": "Gaste uma Esperança para permitir que uma criatura que você possa tocar escale paredes e tetos com a mesma facilidade com que anda pelo chão. Isso dura até o fim da cena ou até você lançar Caminhar pelas paredes de novo.",
+          "labels": {
+            "action.wall-walk": "Caminhar pelas paredes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.cinder-grasp",
+      "name": "Aperto de brasas",
+      "features": [
+        {
+          "id": "main",
+          "name": "Aperto de brasas",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Corpo a corpo. Em caso de sucesso, o alvo irrompe em chamas instantaneamente, sofre 1d20+3 de dano mágico e fica Em chamas temporariamente.\n\nQuando uma criatura agir enquanto estiver Em chamas, ela deve sofrer 2d6 de dano mágico extra se ainda estiver Em chamas no fim da sua ação.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.floating-eye",
+      "name": "Olho flutuante",
+      "features": [
+        {
+          "id": "main",
+          "name": "Olho flutuante",
+          "rulesText": "Gaste uma Esperança para criar um único orbe pequeno e flutuante que você pode mover para qualquer lugar dentro do alcance Muito longe. Enquanto este feitiço estiver ativo, você pode ver através do orbe como se estivesse olhando a partir da posição dele. Você pode alternar livremente entre usar os seus próprios sentidos e ver através do orbe. Se o orbe sofrer dano ou sair do alcance, o feitiço termina.",
+          "labels": {
+            "action.create-floating-eye": "Criar Olho flutuante"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.counterspell",
+      "name": "Contrafeitiço",
+      "features": [
+        {
+          "id": "main",
+          "name": "Contrafeitiço",
+          "rulesText": "Você pode interromper um efeito mágico em andamento fazendo um teste de reação usando o seu Traço de Conjuração. Em caso de sucesso, o efeito para, quaisquer consequências são evitadas e esta carta é colocada no seu Cofre.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.flight",
+      "name": "Voo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Voo",
+          "rulesText": "Faça um teste de conjuração (15). Em caso de sucesso, coloque nesta carta um número de fichas igual à sua Agilidade (mínimo 1). Quando você fizer um teste de ação enquanto estiver voando, gaste uma ficha desta carta. Depois que a ação que gastar a última ficha for resolvida, você desce até o chão logo abaixo de você.",
+          "labels": {
+            "state.flight-tokens": "Fichas de voo",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.confirm-flight": "Confirmar Voo",
+            "action.spend-flight-token": "Gastar ficha de voo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.blink-out",
+      "name": "Desaparecer",
+      "features": [
+        {
+          "id": "main",
+          "name": "Desaparecer",
+          "rulesText": "Faça um teste de conjuração (12). Em caso de sucesso, gaste uma Esperança para se teletransportar para outro ponto que você possa ver dentro do alcance Longe. Se houver criaturas dispostas dentro do alcance Muito perto, gaste uma Esperança adicional para cada criatura para levá-las com você.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.blink-out": "Desaparecer",
+            "input.blink-out.hope": "Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.preservation-blast",
+      "name": "Explosão protetora",
+      "features": [
+        {
+          "id": "main",
+          "name": "Explosão protetora",
+          "rulesText": "Faça um teste de conjuração contra todos os alvos dentro do alcance Corpo a corpo. Os alvos contra os quais você tiver sucesso são repelidos até o alcance Longe e sofrem d8+3 de dano mágico usando o seu Traço de Conjuração.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.chain-lightning",
+      "name": "Relâmpago em cadeia",
+      "features": [
+        {
+          "id": "main",
+          "name": "Relâmpago em cadeia",
+          "rulesText": "Marque 2 Estresses para fazer um teste de conjuração, desencadeando relâmpagos sobre todos os alvos dentro do alcance Perto. Os alvos contra os quais você tiver sucesso devem fazer um teste de reação com Dificuldade igual ao resultado do seu teste de conjuração. Os alvos que falharem sofrem 2d8+4 de dano mágico. Adversários adicionais que ainda não tenham sido alvo de Relâmpago em cadeia e que estejam dentro do alcance Perto de alvos anteriores que sofreram dano também devem fazer o teste de reação. Os alvos que falharem sofrem 2d8+4 de dano mágico. Essa cadeia continua até que não haja mais adversários dentro do alcance.",
+          "labels": {
+            "action.cast-chain-lightning": "Lançar Relâmpago em cadeia",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.premonition",
+      "name": "Premonição",
+      "features": [
+        {
+          "id": "main",
+          "name": "Premonição",
+          "rulesText": "Você pode canalizar energia arcana para ter visões do futuro. Uma vez por descanso longo, imediatamente depois que o MJ comunicar as consequências de uma rolagem que você fez, você pode anular o movimento e as consequências como se nunca tivessem acontecido e fazer outro movimento no lugar.",
+          "labels": {
+            "state.premonition-use": "Premonição",
+            "action.use-premonition": "Usar Premonição"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.rift-walker",
+      "name": "Caminhante de fendas",
+      "features": [
+        {
+          "id": "main",
+          "name": "Caminhante de fendas",
+          "rulesText": "Faça um teste de conjuração (15). Em caso de sucesso, você coloca uma marca arcana no chão onde está agora. Na próxima vez que você lançar Caminhante de fendas com sucesso, uma fenda no espaço se abre, oferecendo uma passagem segura de volta ao ponto exato onde a marca foi colocada. Essa fenda permanece aberta até você decidir fechá-la ou lançar outro feitiço.\n\nVocê pode encerrar o feitiço a qualquer momento para lançar Caminhante de fendas de novo e colocar a marca em outro lugar.",
+          "labels": {
+            "state.rift": "Fenda",
+            "option.rift.none": "Nenhum",
+            "option.rift.marked": "Marcado",
+            "option.rift.rift-open": "Fenda aberta",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.mark-location": "Marcar local",
+            "action.open-rift": "Abrir fenda",
+            "action.close-rift": "Fechar fenda"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.telekinesis",
+      "name": "Telecinese",
+      "features": [
+        {
+          "id": "main",
+          "name": "Telecinese",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Longe. Em caso de sucesso, você pode usar a mente para movê-lo para qualquer lugar dentro do alcance Longe da posição original dele. Você pode arremessar o alvo erguido como um ataque fazendo um teste de conjuração adicional contra o segundo alvo que você está tentando atacar. Em caso de sucesso, cause d12+4 de dano físico ao segundo alvo usando a sua Proficiência. Então, este feitiço termina.",
+          "labels": {
+            "action.move-object": "Mover objeto",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.arcana-touched",
+      "name": "Tocado por Arcana",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado por Arcana",
+          "rulesText": "Quando 4 ou mais das cartas de Domínio do seu Loadout forem do Domínio Arcana, você recebe os seguintes benefícios:\n\n- Bônus de +1 nos seus testes de conjuração\n- Uma vez por descanso, você pode trocar os resultados dos seus Dados de Esperança e de Medo.",
+          "labels": {
+            "state.swap-dice-use": "Trocar Dados de Esperança e de Medo",
+            "action.swap-duality-dice": "Trocar Dados de Dualidade"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.cloaking-blast",
+      "name": "Explosão encobridora",
+      "features": [
+        {
+          "id": "main",
+          "name": "Explosão encobridora",
+          "rulesText": "Quando você tiver sucesso em um teste de conjuração para lançar um feitiço diferente, pode gastar uma Esperança para ficar Encoberto. Enquanto estiver Encoberto, você continua sem ser visto se permanecer no lugar quando um adversário se mover até onde normalmente veria você. Quando você se mover para a linha de visão de um adversário ou dentro dela, ou fizer um ataque, deixa de estar Encoberto.",
+          "labels": {
+            "state.cloaked": "Encoberto",
+            "action.become-cloaked": "Ficar Encoberto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.arcane-reflection",
+      "name": "Espelho arcano",
+      "features": [
+        {
+          "id": "main",
+          "name": "Espelho arcano",
+          "rulesText": "Quando você for sofrer dano mágico, pode gastar qualquer número de Esperanças para rolar a mesma quantidade de d6. Se algum deles resultar em 6, o ataque é refletido de volta para quem o lançou, que sofre o dano no seu lugar.",
+          "labels": {
+            "action.reflect": "Refletir",
+            "input.reflect.hope": "Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.confusing-aura",
+      "name": "Véu de confusão",
+      "features": [
+        {
+          "id": "main",
+          "name": "Véu de confusão",
+          "rulesText": "Faça um teste de conjuração (14). Uma vez por descanso longo, em caso de sucesso, você cria uma camada de ilusão sobre o seu corpo que torna difícil saber exatamente onde você está. Marque qualquer número de Estresses para criar a mesma quantidade de camadas adicionais. Quando um adversário fizer um ataque contra você, role um número de d6 igual ao número de camadas ativas no momento. Se algum deles resultar em 5 ou mais, uma camada do véu é destruída e o ataque falha. Se todos os resultados forem 4 ou menos, você sofre o dano e este feitiço termina.",
+          "labels": {
+            "state.active-layers": "Camadas ativas",
+            "state.confusing-aura-use": "Véu de confusão",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.confirm-activation": "Confirmar ativação",
+            "action.add-layers": "Adicionar camadas",
+            "input.add-layers.layers": "Camadas",
+            "action.feature-roll": "Rolagem de característica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.earthquake",
+      "name": "Terremoto",
+      "features": [
+        {
+          "id": "main",
+          "name": "Terremoto",
+          "rulesText": "Faça um teste de conjuração (16). Uma vez por descanso, em caso de sucesso, todos os alvos dentro do alcance Muito longe que não estejam voando devem fazer um teste de reação (18). Os alvos que falharem sofrem 3d10+8 de dano físico e ficam Vulneráveis temporariamente. Os alvos que tiverem sucesso sofrem metade do dano.\n\nAlém disso, quando você tiver sucesso no teste de conjuração, todo o terreno dentro do alcance Muito longe fica difícil de atravessar, e as estruturas dentro desse alcance podem sofrer danos ou desmoronar.",
+          "labels": {
+            "state.earthquake-use": "Terremoto",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.confirm-earthquake": "Confirmar Terremoto",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.sensory-projection",
+      "name": "Projeção sensorial",
+      "features": [
+        {
+          "id": "main",
+          "name": "Projeção sensorial",
+          "rulesText": "Uma vez por descanso, faça um teste de conjuração (15). Em caso de sucesso, você entra em uma visão que permite ver e ouvir com clareza qualquer lugar onde você já esteve, como se estivesse lá neste momento. Você pode se mover livremente nessa visão e não está sujeito à física nem aos impedimentos de um corpo físico. Este feitiço não pode ser detectado por meios comuns nem mágicos. Você sai dessa visão ao sofrer dano ou lançar outro feitiço.",
+          "labels": {
+            "state.projection-use": "Projeção sensorial",
+            "state.projecting": "Em projeção",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.start-projection": "Iniciar projeção"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.adjust-reality",
+      "name": "Ajustar a realidade",
+      "features": [
+        {
+          "id": "main",
+          "name": "Ajustar a realidade",
+          "rulesText": "Depois que você ou um aliado disposto fizer qualquer rolagem, você pode gastar 5 Esperanças para mudar o resultado numérico dessa rolagem para um resultado à sua escolha. O resultado deve ser plausível dentro dos valores que os dados podem mostrar.",
+          "labels": {
+            "action.adjust-reality": "Ajustar a realidade"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.falling-sky",
+      "name": "Céu que cai",
+      "features": [
+        {
+          "id": "main",
+          "name": "Céu que cai",
+          "rulesText": "Faça um teste de conjuração contra todos os adversários dentro do alcance Longe. Marque qualquer número de Estresses para fazer chover estilhaços arcanos do alto. Os alvos contra os quais você tiver sucesso sofrem 1d20+2 de dano mágico para cada Estresse marcado.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.falling-sky-damage": "Dano de Céu que cai",
+            "input.falling-sky-damage.stress": "Estresse"
+          }
+        }
+      ]
+    }
+  ]
 }

@@ -1,5 +1,340 @@
 {
   "schemaVersion": 2,
   "language": "es",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.arcana.rune-ward",
+      "name": "Salvaguarda rúnica",
+      "features": [
+        {
+          "id": "main",
+          "name": "Salvaguarda rúnica",
+          "rulesText": "Tienes un pequeño objeto muy personal que puede imbuirse de magia protectora y que tú o un aliado pueden portar como salvaguarda. Describe qué es y por qué es importante para ti. El portador de la salvaguarda puede gastar una Esperanza para reducir el daño entrante en 1d8.\n\nSi el resultado del Dado de Salvaguarda es 8, el poder de la salvaguarda termina después de que reduzca el daño este turno. Puede recargarse gratis en tu próximo descanso.",
+          "labels": {
+            "state.charged": "Cargada",
+            "action.charge": "Cargar",
+            "action.ward-roll": "Tirada de salvaguarda"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.unleash-chaos",
+      "name": "Desatar el caos",
+      "features": [
+        {
+          "id": "main",
+          "name": "Desatar el caos",
+          "rulesText": "Al comienzo de una sesión, coloca en esta carta una cantidad de fichas igual a tu Atributo de Conjuro.\n\nHaz una tirada de conjuro contra un objetivo dentro del alcance Lejos y gasta cualquier cantidad de fichas para canalizar energía pura desde tu interior y desatarla contra él. Con un éxito, tira tantos d10 como fichas hayas gastado e inflige al objetivo el resultado como daño mágico. Marca un Estrés para reponer fichas en esta carta (hasta tu Atributo de Conjuro).\n\nAl final de cada sesión, retira todas las fichas que no hayas gastado.",
+          "labels": {
+            "state.chaos-tokens": "Fichas de caos",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.spend-chaos": "Gastar caos",
+            "input.spend-chaos.tokens": "Fichas",
+            "action.refill-chaos": "Reponer caos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.wall-walk",
+      "name": "Caminar por las paredes",
+      "features": [
+        {
+          "id": "main",
+          "name": "Caminar por las paredes",
+          "rulesText": "Gasta una Esperanza para permitir que una criatura que puedas tocar trepe por paredes y techos con la misma facilidad con que camina por el suelo. Esto dura hasta el final de la escena o hasta que vuelvas a lanzar Caminar por las paredes.",
+          "labels": {
+            "action.wall-walk": "Caminar por las paredes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.cinder-grasp",
+      "name": "Agarre de brasas",
+      "features": [
+        {
+          "id": "main",
+          "name": "Agarre de brasas",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Cuerpo a cuerpo. Con un éxito, el objetivo estalla en llamas al instante, recibe 1d20+3 de daño mágico y queda En llamas temporalmente.\n\nCuando una criatura actúe mientras está En llamas, debe recibir 2d6 de daño mágico adicional si sigue En llamas al final de su acción.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.floating-eye",
+      "name": "Ojo flotante",
+      "features": [
+        {
+          "id": "main",
+          "name": "Ojo flotante",
+          "rulesText": "Gasta una Esperanza para crear un único orbe pequeño y flotante que puedes mover a cualquier lugar dentro del alcance Muy lejos. Mientras este conjuro esté activo, puedes ver a través del orbe como si miraras desde su posición. Puedes alternar libremente entre usar tus propios sentidos y ver a través del orbe. Si el orbe recibe daño o sale del alcance, el conjuro termina.",
+          "labels": {
+            "action.create-floating-eye": "Crear Ojo flotante"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.counterspell",
+      "name": "Contraconjuro",
+      "features": [
+        {
+          "id": "main",
+          "name": "Contraconjuro",
+          "rulesText": "Puedes interrumpir un efecto mágico en curso haciendo una tirada de reacción usando tu Atributo de Conjuro. Con un éxito, el efecto se detiene, se evita cualquier consecuencia y esta carta se coloca en tu Bóveda.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.flight",
+      "name": "Vuelo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Vuelo",
+          "rulesText": "Haz una tirada de conjuro (15). Con un éxito, coloca en esta carta una cantidad de fichas igual a tu Agilidad (mínimo 1). Cuando hagas una tirada de acción mientras vuelas, gasta una ficha de esta carta. Después de que se resuelva la acción que gasta la última ficha, desciendes al suelo justo debajo de ti.",
+          "labels": {
+            "state.flight-tokens": "Fichas de vuelo",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.confirm-flight": "Confirmar Vuelo",
+            "action.spend-flight-token": "Gastar ficha de vuelo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.blink-out",
+      "name": "Esfumarse",
+      "features": [
+        {
+          "id": "main",
+          "name": "Esfumarse",
+          "rulesText": "Haz una tirada de conjuro (12). Con un éxito, gasta una Esperanza para teletransportarte a otro punto que puedas ver dentro del alcance Lejos. Si hay criaturas dispuestas dentro del alcance Muy cerca, gasta una Esperanza adicional por cada criatura para llevarlas contigo.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.blink-out": "Esfumarse",
+            "input.blink-out.hope": "Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.preservation-blast",
+      "name": "Explosión protectora",
+      "features": [
+        {
+          "id": "main",
+          "name": "Explosión protectora",
+          "rulesText": "Haz una tirada de conjuro contra todos los objetivos dentro del alcance Cuerpo a cuerpo. Los objetivos contra los que tengas éxito son repelidos hasta el alcance Lejos y reciben d8+3 de daño mágico usando tu Atributo de Conjuro.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.chain-lightning",
+      "name": "Relámpago en cadena",
+      "features": [
+        {
+          "id": "main",
+          "name": "Relámpago en cadena",
+          "rulesText": "Marca 2 Estrés para hacer una tirada de conjuro y desatar relámpagos sobre todos los objetivos dentro del alcance Cerca. Los objetivos contra los que tengas éxito deben hacer una tirada de reacción con una Dificultad igual al resultado de tu tirada de conjuro. Los objetivos que fallen reciben 2d8+4 de daño mágico. Los adversarios adicionales que Relámpago en cadena aún no haya tomado como objetivo y que estén dentro del alcance Cerca de objetivos anteriores que recibieron daño también deben hacer la tirada de reacción. Los objetivos que fallen reciben 2d8+4 de daño mágico. Esta cadena continúa hasta que no queden más adversarios dentro del alcance.",
+          "labels": {
+            "action.cast-chain-lightning": "Lanzar Relámpago en cadena",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.premonition",
+      "name": "Premonición",
+      "features": [
+        {
+          "id": "main",
+          "name": "Premonición",
+          "rulesText": "Puedes canalizar energía arcana para tener visiones del futuro. Una vez por descanso largo, inmediatamente después de que el MJ comunique las consecuencias de una tirada que hiciste, puedes anular el movimiento y sus consecuencias como si nunca hubieran ocurrido y hacer otro movimiento en su lugar.",
+          "labels": {
+            "state.premonition-use": "Premonición",
+            "action.use-premonition": "Usar Premonición"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.rift-walker",
+      "name": "Caminante de grietas",
+      "features": [
+        {
+          "id": "main",
+          "name": "Caminante de grietas",
+          "rulesText": "Haz una tirada de conjuro (15). Con un éxito, colocas una marca arcana en el suelo donde te encuentras. La próxima vez que lances con éxito Caminante de grietas, se abre una grieta en el espacio que ofrece un paso seguro de regreso al punto exacto donde se colocó la marca. Esta grieta permanece abierta hasta que decidas cerrarla o lances otro conjuro.\n\nPuedes poner fin al conjuro en cualquier momento para volver a lanzar Caminante de grietas y colocar la marca en otro lugar.",
+          "labels": {
+            "state.rift": "Grieta",
+            "option.rift.none": "Ninguno",
+            "option.rift.marked": "Marcado",
+            "option.rift.rift-open": "Grieta abierta",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.mark-location": "Marcar ubicación",
+            "action.open-rift": "Abrir grieta",
+            "action.close-rift": "Cerrar grieta"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.telekinesis",
+      "name": "Telequinesis",
+      "features": [
+        {
+          "id": "main",
+          "name": "Telequinesis",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Lejos. Con un éxito, puedes usar tu mente para moverlo a cualquier lugar dentro del alcance Lejos de su posición original. Puedes arrojar al objetivo levantado como un ataque haciendo una tirada de conjuro adicional contra el segundo objetivo al que intentas atacar. Con un éxito, inflige d12+4 de daño físico al segundo objetivo usando tu Competencia. Después, este conjuro termina.",
+          "labels": {
+            "action.move-object": "Mover objeto",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.arcana-touched",
+      "name": "Tocado por Arcana",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado por Arcana",
+          "rulesText": "Cuando 4 o más de las cartas de Dominio de tu Equipamiento sean del Dominio Arcana, obtienes los siguientes beneficios:\n\n- Bonificación de +1 a tus tiradas de conjuro\n- Una vez por descanso, puedes intercambiar los resultados de tus Dados de Esperanza y de Miedo.",
+          "labels": {
+            "state.swap-dice-use": "Intercambiar Dados de Esperanza y de Miedo",
+            "action.swap-duality-dice": "Intercambiar Dados de Dualidad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.cloaking-blast",
+      "name": "Estallido encubridor",
+      "features": [
+        {
+          "id": "main",
+          "name": "Estallido encubridor",
+          "rulesText": "Cuando tengas éxito en una tirada de conjuro para lanzar un conjuro diferente, puedes gastar una Esperanza para quedar Encubierto. Mientras estés Encubierto, sigues sin ser visto si permaneces inmóvil cuando un adversario se mueva hasta donde normalmente te vería. Cuando te muevas hacia la línea de visión de un adversario o dentro de ella, o hagas un ataque, dejas de estar Encubierto.",
+          "labels": {
+            "state.cloaked": "Encubierto",
+            "action.become-cloaked": "Quedar Encubierto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.arcane-reflection",
+      "name": "Espejo arcano",
+      "features": [
+        {
+          "id": "main",
+          "name": "Espejo arcano",
+          "rulesText": "Cuando vayas a recibir daño mágico, puedes gastar cualquier cantidad de Esperanzas para tirar esa misma cantidad de d6. Si alguno saca un 6, el ataque se refleja de vuelta hacia quien lo lanzó y le inflige el daño a él en tu lugar.",
+          "labels": {
+            "action.reflect": "Reflejar",
+            "input.reflect.hope": "Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.confusing-aura",
+      "name": "Velo de confusión",
+      "features": [
+        {
+          "id": "main",
+          "name": "Velo de confusión",
+          "rulesText": "Haz una tirada de conjuro (14). Una vez por descanso largo, con un éxito, creas una capa de ilusión sobre tu cuerpo que hace difícil saber exactamente dónde estás. Marca cualquier cantidad de Estrés para crear esa misma cantidad de capas adicionales. Cuando un adversario haga un ataque contra ti, tira una cantidad de d6 igual a la cantidad de capas activas en ese momento. Si alguno saca 5 o más, se destruye una capa del velo y el ataque falla. Si todos los resultados son 4 o menos, recibes el daño y este conjuro termina.",
+          "labels": {
+            "state.active-layers": "Capas activas",
+            "state.confusing-aura-use": "Velo de confusión",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.confirm-activation": "Confirmar activación",
+            "action.add-layers": "Agregar capas",
+            "input.add-layers.layers": "Capas",
+            "action.feature-roll": "Tirada de rasgo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.earthquake",
+      "name": "Terremoto",
+      "features": [
+        {
+          "id": "main",
+          "name": "Terremoto",
+          "rulesText": "Haz una tirada de conjuro (16). Una vez por descanso, con un éxito, todos los objetivos dentro del alcance Muy lejos que no estén volando deben hacer una tirada de reacción (18). Los objetivos que fallen reciben 3d10+8 de daño físico y quedan Vulnerables temporalmente. Los objetivos que tengan éxito reciben la mitad del daño.\n\nAdemás, cuando tengas éxito en la tirada de conjuro, todo el terreno dentro del alcance Muy lejos se vuelve difícil de atravesar y las estructuras dentro de este alcance podrían sufrir daños o derrumbarse.",
+          "labels": {
+            "state.earthquake-use": "Terremoto",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.confirm-earthquake": "Confirmar Terremoto",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.sensory-projection",
+      "name": "Proyección sensorial",
+      "features": [
+        {
+          "id": "main",
+          "name": "Proyección sensorial",
+          "rulesText": "Una vez por descanso, haz una tirada de conjuro (15). Con un éxito, entras en una visión que te permite ver y oír con claridad cualquier lugar en el que hayas estado antes, como si estuvieras allí en este momento. Puedes moverte libremente en esta visión y no estás sujeto a la física ni a los impedimentos de un cuerpo físico. Este conjuro no puede detectarse por medios corrientes ni mágicos. Sales de esta visión al recibir daño o al lanzar otro conjuro.",
+          "labels": {
+            "state.projection-use": "Proyección sensorial",
+            "state.projecting": "En proyección",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.start-projection": "Iniciar proyección"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.adjust-reality",
+      "name": "Ajustar la realidad",
+      "features": [
+        {
+          "id": "main",
+          "name": "Ajustar la realidad",
+          "rulesText": "Después de que tú o un aliado dispuesto hagan cualquier tirada, puedes gastar 5 Esperanzas para cambiar el resultado numérico de esa tirada por un resultado de tu elección. El resultado debe ser plausible dentro de los valores que pueden dar los dados.",
+          "labels": {
+            "action.adjust-reality": "Ajustar la realidad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.arcana.falling-sky",
+      "name": "Cielo que cae",
+      "features": [
+        {
+          "id": "main",
+          "name": "Cielo que cae",
+          "rulesText": "Haz una tirada de conjuro contra todos los adversarios dentro del alcance Lejos. Marca cualquier cantidad de Estrés para que lluevan esquirlas arcanas desde lo alto. Los objetivos contra los que tengas éxito reciben 1d20+2 de daño mágico por cada Estrés marcado.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.falling-sky-damage": "Daño de Cielo que cae",
+            "input.falling-sky-damage.stress": "Estrés"
+          }
+        }
+      ]
+    }
+  ]
 }

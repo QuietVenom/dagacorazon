@@ -33,9 +33,9 @@ describe("CharacterCardsPanel facade", () => {
     expect(domain).toContain("Dominio");
     expect(domain).toContain("Rasgos");
     expect(domain).toContain("Bóveda");
-    expect(domain).toContain("Arcana-Touched");
+    expect(domain).toContain("Tocado por Arcana");
     expect(domain).toContain("Estructurada");
-    expect(domain).toContain("Switch Hope and Fear Dice");
+    expect(domain).toContain("Intercambiar Dados de Esperanza y de Miedo");
     expect(domain).not.toContain("Percepción arcana");
     // The other carousel holds the always-active features.
     const features = mountedMarkup(panel("features"));

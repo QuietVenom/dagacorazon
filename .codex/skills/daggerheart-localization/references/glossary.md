@@ -300,7 +300,7 @@ Decided by the owner on 2026-12-13 (Stage 2). A quoted name inside another featu
 | `Fangs` | `Colmillos` | `Presas` |
 | `Feed`; `Feed tokens` | `Alimentarse`; `Fichas de alimentación` | `Alimentar-se`; `Fichas de alimentação` |
 | `Wolf Form` | `Forma de lobo` | `Forma de lobo` |
-| `Howling Rampage` | `Frenesí aullante` | `Frenesi uivante` |
+| `Howling Rampage` | `Furia aullante` | `Fúria uivante` |
 
 Owner rulings on these cards, recorded for the table and not written into the card text:
 
@@ -608,6 +608,122 @@ Feature names, the literal short rendering first; the owner accepted on 2026-12-
 | `Have No Fear` | `Sin Miedo` | `Sem Medo` |
 
 Rules phrasing fixed in this stage: the Duality outcome keeps its capital (`tirar con Miedo`, `tener éxito con Miedo`, `fallar una tirada con Miedo` | `rolar com Medo`, `ter sucesso com Medo`, `falhar em um teste com Medo`) and the emotion is lowercase (`asombro y miedo`); `Canalizar` / `Canalización`, `Priorizar` / `Priorizado`, `Cargado` / `Carregado` with `gastar tu Carga` / `gastar a sua Carga`; `Dados de Verdugo` / `Dados de Carrasco`; `usar una Experiencia`, `modificador de Experiencia`; `reserva de Miedo del MJ` / `reserva de Medo do MJ`; one range step is `ampliar en un grado el alcance` / `ampliar em um grau o alcance`; `hover` is `flotar` / `flutuar` and `fly` is `volar` / `voar`; "would mark / would take" is `vaya a marcar` / `for marcar`, `for sofrer dano`; Portuguese `take damage` is `sofrer dano`; `mundane object` is `objeto corriente` / `objeto comum`; a quoted feature name takes curly quotes; a label never writes a digit the English label does not have (`los unos`, `os uns`).
+
+## Card Names: Domains — Arcana, Blade, Bone
+
+Stage 8 (2026-12-15). A Domain Card has one feature and shares its name with it: one string for both. Names are the literal, short rendering first, in sentence case.
+
+### Arcana
+
+| English | Spanish | Brazilian Portuguese |
+| --- | --- | --- |
+| `Rune Ward` | `Salvaguarda rúnica` | `Salvaguarda rúnica` |
+| `Unleash Chaos` | `Desatar el caos` | `Desencadear o caos` |
+| `Wall Walk` | `Caminar por las paredes` | `Caminhar pelas paredes` |
+| `Cinder Grasp` | `Agarre de brasas` | `Aperto de brasas` |
+| `Floating Eye` | `Ojo flotante` | `Olho flutuante` |
+| `Counterspell` | `Contraconjuro` | `Contrafeitiço` |
+| `Flight` | `Vuelo` | `Voo` |
+| `Blink Out` | `Esfumarse` | `Desaparecer` |
+| `Preservation Blast` | `Explosión protectora` | `Explosão protetora` |
+| `Chain Lightning` | `Relámpago en cadena` | `Relâmpago em cadeia` |
+| `Premonition` | `Premonición` | `Premonição` |
+| `Rift Walker` | `Caminante de grietas` | `Caminhante de fendas` |
+| `Telekinesis` | `Telequinesis` | `Telecinese` |
+| `Arcana-Touched` | `Tocado por Arcana` | `Tocado por Arcana` |
+| `Cloaking Blast` | `Estallido encubridor` | `Explosão encobridora` |
+| `Arcane Reflection` | `Espejo arcano` | `Espelho arcano` |
+| `Confusing Aura` | `Velo de confusión` | `Véu de confusão` |
+| `Earthquake` | `Terremoto` | `Terremoto` |
+| `Sensory Projection` | `Proyección sensorial` | `Projeção sensorial` |
+| `Adjust Reality` | `Ajustar la realidad` | `Ajustar a realidade` |
+| `Falling Sky` | `Cielo que cae` | `Céu que cai` |
+
+### Blade
+
+| English | Spanish | Brazilian Portuguese |
+| --- | --- | --- |
+| `Get Back Up` | `Levántate` | `Levante-se` |
+| `Not Good Enough` | `No es suficiente` | `Não é o bastante` |
+| `Whirlwind` | `Torbellino` | `Redemoinho` |
+| `A Soldier’s Bond` | `Lazo de soldado` | `Laço de soldado` |
+| `Reckless` | `Temerario` | `Temerário` |
+| `Scramble` | `Escabullirse` | `Escapulir` |
+| `Versatile Fighter` | `Luchador versátil` | `Lutador versátil` |
+| `Deadly Focus` | `Concentración letal` | `Concentração letal` |
+| `Fortified Armor` | `Armadura fortificada` | `Armadura fortificada` |
+| `Champion’s Edge` | `Filo del campeón` | `Gume do campeão` |
+| `Vitality` | `Vitalidad` | `Vitalidade` |
+| `Battle-Hardened` | `Curtido en batalla` | `Calejado em batalha` |
+| `Rage Up` | `Enfurecerse` | `Enfurecer-se` |
+| `Blade-Touched` | `Tocado por el Filo` | `Tocado pela Lâmina` |
+| `Glancing Blow` | `Golpe de refilón` | `Golpe de raspão` |
+| `Battle Cry` | `Grito de batalla` | `Grito de batalha` |
+| `Frenzy` | `Frenesí` | `Frenesi` |
+| `Gore and Glory` | `Sangre y gloria` | `Sangue e glória` |
+| `Reaper’s Strike` | `Golpe de la Parca` | `Golpe do Ceifador` |
+| `Battle Monster` | `Monstruo de batalla` | `Monstro de batalha` |
+| `Onslaught` | `Arremetida` | `Arremetida` |
+
+### Bone
+
+| English | Spanish | Brazilian Portuguese |
+| --- | --- | --- |
+| `Deft Maneuvers` | `Maniobras hábiles` | `Manobras hábeis` |
+| `I See It Coming` | `Lo veo venir` | `Vejo isso vindo` |
+| `Untouchable` | `Intocable` | `Intocável` |
+| `Ferocity` | `Ferocidad` | `Ferocidade` |
+| `Strategic Approach` | `Aproximación estratégica` | `Abordagem estratégica` |
+| `Brace` | `Afianzarse` | `Firmar-se` |
+| `Tactician` | `Táctico` | `Tático` |
+| `Boost` | `Impulso` | `Impulso` |
+| `Redirect` | `Redirigir` | `Redirecionar` |
+| `Know Thy Enemy` | `Conoce a tu enemigo` | `Conheça seu inimigo` |
+| `Signature Move` | `Movimiento característico` | `Movimento característico` |
+| `Rapid Riposte` | `Respuesta rápida` | `Riposta rápida` |
+| `Recovery` | `Restablecimiento` | `Restabelecimento` |
+| `Bone-Touched` | `Tocado por el Hueso` | `Tocado pelo Osso` |
+| `Cruel Precision` | `Precisión cruel` | `Precisão cruel` |
+| `Breaking Blow` | `Golpe quebrantador` | `Golpe quebrantador` |
+| `Wrangle` | `Arrear` | `Arrebanhar` |
+| `On The Brink` | `Al límite` | `No limite` |
+| `Splintering Strike` | `Golpe fragmentado` | `Golpe fragmentado` |
+| `Deathrun` | `Carrera mortal` | `Corrida mortal` |
+| `Swift Step` | `Pisada veloz` | `Passada veloz` |
+
+Names that left the literal, each for a real clash or a misleading literal:
+
+| English | Form | Why |
+| --- | --- | --- |
+| `X-Touched` | `Tocado por Arcana / el Filo / el Hueso` · `Tocado por Arcana / pela Lâmina / pelo Osso` | Owner decision, 2026-12-15; the same pattern for the six Domains to come |
+| `Rune Ward` | `Salvaguarda rúnica` (both) | `guarda` reads as a guard; `Protección` / `Proteção` heads the Druid's Warden feature. The die is `Dado de Salvaguarda`; its state is feminine (`Cargada` / `Carregada`) |
+| `Blink Out` | `Esfumarse` · `Desaparecer` | An eye blink misleads |
+| `Confusing Aura` | `Velo de confusión` · `Véu de confusão` | The Druid's `Aura elemental` |
+| `Arcane Reflection` | `Espejo arcano` · `Espelho arcano` | The Elf's `Reflejos rápidos` / `Reflexos rápidos`; `reflejo` reads as a reflex |
+| `Preservation Blast` | `Explosión protectora` · `Explosão protetora` | `preservación` reads as conservation |
+| `A Soldier's Bond` | `Lazo de soldado` · `Laço de soldado` | The Fungril's `Vínculo con los muertos` |
+| `Deadly Focus` | `Concentración letal` · `Concentração letal` | The Ranger's `Foco do patrulheiro`; `foco` is a lamp in Spanish |
+| `Champion's Edge` | `Filo del campeón` · `Gume do campeão` | A blade's edge; the Portuguese Domain is `Lâmina` |
+| `Reaper's Strike` | `Golpe de la Parca` · `Golpe do Ceifador` | The Grim Reaper; `segador` reads as a farm hand |
+| `Battle-Hardened` | `Curtido en batalla` · `Calejado em batalha` | `curtido` in Portuguese is tanned |
+| `Recovery` | `Restablecimiento` · `Restabelecimento` | `Recuperación` is the Recall term |
+| `Swift Step` | `Pisada veloz` · `Passada veloz` | The Wildborne's `Paso sigiloso` |
+| `Brace` | `Afianzarse` · `Firmar-se` | To steel oneself; the cognates are devices |
+
+Rules phrasing fixed in this stage:
+
+| English | Spanish | Brazilian Portuguese |
+| --- | --- | --- |
+| `When 4 or more of the domain cards in your loadout are from the X domain` | `Cuando 4 o más de las cartas de Dominio de tu Equipamiento sean del Dominio X` | `Quando 4 ou mais das cartas de Domínio do seu Loadout forem do Domínio X` |
+| `gain the following benefits` | `obtienes los siguientes beneficios` | `você recebe os seguintes benefícios` |
+| `reduce the severity by one threshold` | `reducir la severidad en un umbral` | `reduzir a gravidade em um limiar` |
+| `roll a number of dN equal to … and deal that much damage` | `tira tantos dN como … e inflige el resultado como daño` | `role tantos dN quantas … e cause o resultado como dano` |
+| `willing` (creature, ally) | `dispuesto` | `disposto` (never `voluntário`) |
+| `throw` (an object, a target) | `arrojar` | `arremessar` |
+| `divide the damage among` | `reparte` | `divida` (`distribuir` is a forbidden rendering) |
+| a state a card names (`Frenzied`, `On Fire`) | `En Frenesí`, `En llamas` | `Em Frenesi`, `Em chamas` |
+
+Owner decisions, 2026-12-15: the fourteen names that left the literal are accepted. `Frenzy` keeps `Frenesí` / `Frenesi`, and the Werewolf's `Howling Rampage` became `Furia aullante` / `Fúria uivante` (`entras en furia` / `entra em fúria`), the literal of Rampage, because the Wolf Form rule quotes that name as its ending and the English does not share the word.
 
 ## Card Names: Classes
 

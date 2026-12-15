@@ -1,5 +1,297 @@
 {
   "schemaVersion": 2,
   "language": "pt-br",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.bone.deft-maneuvers",
+      "name": "Manobras hábeis",
+      "features": [
+        {
+          "id": "main",
+          "name": "Manobras hábeis",
+          "rulesText": "Uma vez por descanso, marque um Estresse para correr até qualquer lugar dentro do alcance Longe sem fazer um teste de Agilidade para chegar lá.\n\nSe você terminar esse movimento dentro do alcance Corpo a corpo de um adversário e fizer imediatamente um ataque contra ele, você recebe um bônus de +1 no teste de ataque.",
+          "labels": {
+            "state.deft-use": "Manobras hábeis",
+            "action.deft-maneuvers": "Manobras hábeis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.i-see-it-coming",
+      "name": "Vejo isso vindo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Vejo isso vindo",
+          "rulesText": "Quando você for alvo de um ataque feito de além do alcance Corpo a corpo, pode marcar um Estresse para rolar um d4 e receber, contra esse ataque, um bônus na sua Evasão igual ao resultado.",
+          "labels": {
+            "action.i-see-it-coming": "Vejo isso vindo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.untouchable",
+      "name": "Intocável",
+      "features": [
+        {
+          "id": "main",
+          "name": "Intocável",
+          "rulesText": "Você recebe um bônus na sua Evasão igual à metade da sua Agilidade."
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.ferocity",
+      "name": "Ferocidade",
+      "features": [
+        {
+          "id": "main",
+          "name": "Ferocidade",
+          "rulesText": "Quando você fizer um adversário marcar 1 ou mais Pontos de Vida, pode gastar 2 Esperanças para aumentar a sua Evasão em um valor igual ao número de Pontos de Vida que ele marcou. Esse bônus dura até depois do próximo ataque feito contra você.",
+          "labels": {
+            "action.ferocity": "Ferocidade"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.strategic-approach",
+      "name": "Abordagem estratégica",
+      "features": [
+        {
+          "id": "main",
+          "name": "Abordagem estratégica",
+          "rulesText": "Depois de um descanso longo, coloque nesta carta um número de fichas igual ao seu Conhecimento (mínimo 1). Na primeira vez que você se mover para dentro do alcance Perto de um adversário e fizer um ataque contra ele, pode gastar uma ficha para escolher uma das seguintes opções:\n\n- Você faz o ataque com vantagem.\n\n- Você limpa um Estresse de um aliado dentro do alcance Corpo a corpo do adversário.\n\n- Você soma um d8 à sua rolagem de dano.\n\nQuando você fizer um descanso longo, remova todas as fichas não gastas.",
+          "labels": {
+            "state.strategy-tokens": "Fichas de estratégia",
+            "action.spend-strategy-token": "Gastar ficha de estratégia"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.brace",
+      "name": "Firmar-se",
+      "features": [
+        {
+          "id": "main",
+          "name": "Firmar-se",
+          "rulesText": "Quando você marcar um Espaço de armadura para reduzir o dano que você for sofrer, pode marcar um Estresse para marcar um Espaço de armadura adicional.",
+          "labels": {
+            "action.brace": "Firmar-se"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.tactician",
+      "name": "Tático",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tático",
+          "rulesText": "Quando você usar Ajudar um aliado, ele pode gastar uma Esperança para somar uma das suas Experiências ao teste dele, junto com o seu dado de vantagem.\n\nAo fazer um teste em equipe, você pode rolar um d20 como o seu Dado de Esperança."
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.boost",
+      "name": "Impulso",
+      "features": [
+        {
+          "id": "main",
+          "name": "Impulso",
+          "rulesText": "Marque um Estresse para tomar impulso em um aliado disposto dentro do alcance Perto, se lançar no ar e fazer um ataque aéreo contra um alvo dentro do alcance Longe. Você tem vantagem no ataque, soma um d10 à rolagem de dano e termina o seu movimento dentro do alcance Corpo a corpo do alvo.",
+          "labels": {
+            "action.boost": "Impulso"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.redirect",
+      "name": "Redirecionar",
+      "features": [
+        {
+          "id": "main",
+          "name": "Redirecionar",
+          "rulesText": "Quando um ataque feito contra você de além do alcance Corpo a corpo falhar, role um número de d6 igual à sua Proficiência. Se algum dado tirar 6, você pode marcar um Estresse para redirecionar o ataque de modo que, em vez disso, ele cause dano a um adversário dentro do alcance Muito perto.",
+          "labels": {
+            "action.feature-roll": "Rolagem de característica",
+            "action.mark-stress": "Marcar Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.know-thy-enemy",
+      "name": "Conheça seu inimigo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Conheça seu inimigo",
+          "rulesText": "Ao observar uma criatura, você pode fazer um teste de Instinto contra ela. Em caso de sucesso, gaste uma Esperança e peça ao MJ um conjunto de informações sobre o alvo entre as seguintes opções:\n\n- Os Pontos de Vida e o Estresse não marcados dele.\n\n- A Dificuldade e os limiares de dano dele.\n\n- As táticas e os dados de dano do ataque padrão dele.\n\n- As características e as Experiências dele.\n\nAlém disso, em caso de sucesso, você pode marcar um Estresse para remover um Medo da reserva de Medo do MJ.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança",
+            "action.mark-stress": "Marcar Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.signature-move",
+      "name": "Movimento característico",
+      "features": [
+        {
+          "id": "main",
+          "name": "Movimento característico",
+          "rulesText": "Nomeie e descreva o seu movimento de combate característico. Uma vez por descanso, quando você executar esse movimento característico como parte de uma ação que estiver realizando, pode rolar um d20 como o seu Dado de Esperança. Em caso de sucesso, limpe um Estresse.",
+          "labels": {
+            "state.signature-use": "Movimento característico",
+            "action.signature-move": "Movimento característico"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.rapid-riposte",
+      "name": "Riposta rápida",
+      "features": [
+        {
+          "id": "main",
+          "name": "Riposta rápida",
+          "rulesText": "Quando um ataque feito contra você de dentro do alcance Corpo a corpo falhar, você pode marcar um Estresse e aproveitar a oportunidade para causar ao atacante o dano de arma de uma das suas armas ativas.",
+          "labels": {
+            "action.rapid-riposte": "Riposta rápida"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.recovery",
+      "name": "Restabelecimento",
+      "features": [
+        {
+          "id": "main",
+          "name": "Restabelecimento",
+          "rulesText": "Durante um descanso curto, você pode escolher um movimento de descanso longo em vez disso. Você pode gastar uma Esperança para permitir que um aliado faça o mesmo.",
+          "labels": {
+            "action.recovery": "Restabelecimento"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.bone-touched",
+      "name": "Tocado pelo Osso",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado pelo Osso",
+          "rulesText": "Quando 4 ou mais das cartas de Domínio do seu Loadout forem do Domínio Osso, você recebe os seguintes benefícios:\n\n- Bônus de +1 na Agilidade\n\n- Uma vez por descanso, você pode gastar 3 Esperanças para fazer um ataque que teve sucesso contra você falhar em vez disso.",
+          "labels": {
+            "state.avoid-attack-use": "Fazer um ataque falhar",
+            "action.avoid-attack": "Evitar ataque"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.cruel-precision",
+      "name": "Precisão cruel",
+      "features": [
+        {
+          "id": "main",
+          "name": "Precisão cruel",
+          "rulesText": "Quando você tiver sucesso em um ataque com uma arma, recebe um bônus na sua rolagem de dano igual à sua Finesse ou à sua Agilidade."
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.breaking-blow",
+      "name": "Golpe quebrantador",
+      "features": [
+        {
+          "id": "main",
+          "name": "Golpe quebrantador",
+          "rulesText": "Quando você tiver sucesso em um ataque, pode marcar um Estresse para fazer o próximo ataque bem-sucedido contra esse mesmo alvo causar 2d12 de dano adicional.",
+          "labels": {
+            "action.breaking-blow": "Golpe quebrantador"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.wrangle",
+      "name": "Arrebanhar",
+      "features": [
+        {
+          "id": "main",
+          "name": "Arrebanhar",
+          "rulesText": "Faça um teste de Agilidade contra todos os alvos dentro do alcance Perto. Gaste uma Esperança para mover os alvos contra os quais você tiver sucesso, e quaisquer aliados dispostos dentro do alcance Perto, para outro ponto dentro do alcance Perto.",
+          "labels": {
+            "action.wrangle": "Arrebanhar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.on-the-brink",
+      "name": "No limite",
+      "features": [
+        {
+          "id": "main",
+          "name": "No limite",
+          "rulesText": "Quando você tiver 2 ou menos Pontos de Vida não marcados, você não sofre dano menor."
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.splintering-strike",
+      "name": "Golpe fragmentado",
+      "features": [
+        {
+          "id": "main",
+          "name": "Golpe fragmentado",
+          "rulesText": "Gaste uma Esperança e faça um ataque contra todos os adversários dentro do alcance da sua arma. Uma vez por descanso longo, em caso de sucesso contra qualquer um dos alvos, role o dano da sua arma e divida esse dano como quiser entre os alvos contra os quais você teve sucesso. Antes de causar dano a cada alvo, role um dado de dano adicional e some o resultado ao dano que você causa a ele.",
+          "labels": {
+            "state.splintering-use": "Golpe fragmentado",
+            "action.splintering-strike": "Golpe fragmentado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.deathrun",
+      "name": "Corrida mortal",
+      "features": [
+        {
+          "id": "main",
+          "name": "Corrida mortal",
+          "rulesText": "Gaste 3 Esperanças para correr em linha reta pelo campo de batalha até um ponto dentro do alcance Longe, fazendo um ataque contra todos os adversários dentro do alcance da sua arma ao longo desse caminho. Escolha a ordem em que você causa dano aos alvos contra os quais teve sucesso. Para o primeiro, role o dano da sua arma com um bônus de +1 na sua Proficiência. Depois, remova um dado da sua rolagem de dano e cause o dano restante ao próximo alvo. Continue removendo um dado para cada alvo seguinte até não restarem mais dados de dano ou adversários.\n\nVocê não pode escolher o mesmo adversário como alvo mais de uma vez por ataque.",
+          "labels": {
+            "action.deathrun": "Corrida mortal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.bone.swift-step",
+      "name": "Passada veloz",
+      "features": [
+        {
+          "id": "main",
+          "name": "Passada veloz",
+          "rulesText": "Quando um ataque feito contra você falhar, limpe um Estresse. Se você não puder limpar um Estresse, ganhe uma Esperança.",
+          "labels": {
+            "action.swift-step": "Passada veloz",
+            "alternative.swift-step.clear-stress": "Limpar 1 Estresse",
+            "alternative.swift-step.gain-hope": "Ganhar 1 Esperança"
+          }
+        }
+      ]
+    }
+  ]
 }

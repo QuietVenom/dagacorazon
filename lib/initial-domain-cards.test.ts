@@ -76,15 +76,22 @@ describe("initial Domain Card reference catalog", () => {
     );
   });
 
-  it("keeps canonical IDs and falls back to English card content for Spanish", () => {
+  it("keeps canonical IDs in Spanish, translated where the Domain is and English where it is not", () => {
     const options = initialDomainCardOptions("class.ranger", "es");
-    expect(options.map((card) => card.id)).toEqual(
-      initialDomainCardOptions("class.ranger", "en").map((card) => card.id),
+    // The list is ordered by the displayed name, so the order follows the language.
+    expect(options.map((card) => card.id).sort()).toEqual(
+      initialDomainCardOptions("class.ranger", "en")
+        .map((card) => card.id)
+        .sort(),
     );
     for (const card of options) {
-      expect(card.contentLanguage).toBe("en");
+      expect(["es", "en"]).toContain(card.contentLanguage);
       expect(card.content.features[0].rulesText.length).toBeGreaterThan(0);
     }
+    expect(
+      options.find((card) => card.id === "domain.bone.untouchable")
+        ?.contentLanguage,
+    ).toBe("es");
   });
 
   it("offers no cards without a selected canonical Class", () => {

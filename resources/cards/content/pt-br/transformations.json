@@ -110,7 +110,7 @@
         {
           "id": "wolf-form",
           "name": "Forma de lobo",
-          "rulesText": "Quando você marcar 1 ou mais Pontos de Vida, você pode marcar um Estresse para entrar na sua Forma de lobo. Enquanto estiver nessa forma, você recebe um bônus de 1d10 nos testes de ataque e nas rolagens de dano. Quando você rolar com Esperança enquanto estiver na Forma de lobo, você deve marcar um Estresse. Sua Forma de lobo dura até você entrar no seu “Frenesi uivante” ou fazer um descanso.",
+          "rulesText": "Quando você marcar 1 ou mais Pontos de Vida, você pode marcar um Estresse para entrar na sua Forma de lobo. Enquanto estiver nessa forma, você recebe um bônus de 1d10 nos testes de ataque e nas rolagens de dano. Quando você rolar com Esperança enquanto estiver na Forma de lobo, você deve marcar um Estresse. Sua Forma de lobo dura até você entrar na sua “Fúria uivante” ou fazer um descanso.",
           "labels": {
             "state.wolf-form-active": "Forma de lobo",
             "action.enter-wolf-form": "Entrar na Forma de lobo"
@@ -118,8 +118,8 @@
         },
         {
           "id": "howling-rampage",
-          "name": "Frenesi uivante",
-          "rulesText": "Quando você marcar seu último Estresse enquanto estiver na Forma de lobo, você entra em frenesi. Role um número de d20 igual ao seu Tier e cause dano físico igual ao total obtido nesses dados a todas as criaturas dentro do alcance Muito perto. Em seguida, você sai da Forma de lobo."
+          "name": "Fúria uivante",
+          "rulesText": "Quando você marcar seu último Estresse enquanto estiver na Forma de lobo, você entra em fúria. Role um número de d20 igual ao seu Tier e cause dano físico igual ao total obtido nesses dados a todas as criaturas dentro do alcance Muito perto. Em seguida, você sai da Forma de lobo."
         }
       ]
     }

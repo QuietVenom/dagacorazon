@@ -259,7 +259,8 @@ describe("Rules & guidance dialogs", () => {
     const list = await screen.findByRole("region", {
       name: "Cartas de nivel 1 elegibles",
     });
-    fireEvent.click(within(list).getByRole("button", { name: /Untouchable/ }));
+    // Sage is not translated yet, so its card still carries the English notice.
+    fireEvent.click(within(list).getByRole("button", { name: /Gifted Tracker/ }));
     expect(screen.getByText("Vista previa · sin guardar")).not.toBeNull();
     expect(
       screen.getByText("El texto oficial de la carta se muestra en inglés."),

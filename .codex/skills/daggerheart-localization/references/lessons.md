@@ -54,3 +54,11 @@ One row per lesson, written when it is identified (see "Learning loop" in [trans
 | 7 Subclasses | `mundane` was calqued as `mundano` in both languages although the Communities already say `corriente` / `comum` | Corrected; recorded as a fixed form | `glossary.md`, `subclasses.json` |
 | 7 Subclasses | A label wrote the digit `1` where the English label has the word "Ones", and the parity check failed | Labels spell the number when the English does | `glossary.md` |
 | 7 Subclasses | A runtime test pinned the English state label `Channeling` inside a Spanish message | Updated to the Spanish label it renders | `card-runtime-actions.test.ts` |
+| 8 Domains A/B/B | The orchestrator's fixed block gave the Portuguese word (`gravedad`) in the Spanish column for "severity"; the translator used the published `severidad` | A fixed form is copied from a published card, never retyped | `translation-pipeline.md` |
+| 8 Domains A/B/B | "roll a number of d10s … and deal that much damage" was translated so the damage read as the number of dice | The damage points to the roll's result; form fixed in the glossary | `glossary.md` |
+| 8 Domains A/B/B | A Portuguese sentence joined two verbs so the player, not the redirected attack, dealt the damage | The validator compares who acts in each clause; recorded as a check in the validator's prompt | `translation-pipeline.md` |
+| 8 Domains A/B/B | The pack said a published name "shares the word as the English does" when the English did not (Frenzy / Howling Rampage) | A clash note quotes the English of both names | `translation-pipeline.md` |
+| 8 Domains A/B/B | The translator proposed `voluntário` for "willing" while published Portuguese says `disposto` | Published form searched before accepting a D2 proposal; fixed in the glossary | `glossary.md` |
+| 8 Domains A/B/B | `distribua esse dano` tripped the forbidden rendering for "deal damage" | `divida`; recorded as the form for dividing damage | `glossary.md` |
+| 8 Domains A/B/B | Three tests pinned English Domain text or order under a Spanish interface | Updated to the text they render; the English-notice test moved to a Domain not yet translated | tests |
+| 8 Domains A/B/B | An attack-profile label (`Telekinetic Throw`, `Spirit`) has no text key, so no pack carries it | Reported to the owner; no surface shows it today | `stages.md` |

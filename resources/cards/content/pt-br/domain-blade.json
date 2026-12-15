@@ -1,5 +1,315 @@
 {
   "schemaVersion": 2,
   "language": "pt-br",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.blade.get-back-up",
+      "name": "Levante-se",
+      "features": [
+        {
+          "id": "main",
+          "name": "Levante-se",
+          "rulesText": "Quando você sofrer dano severo, você pode marcar um Estresse para reduzir a gravidade em um limiar.",
+          "labels": {
+            "action.get-back-up": "Levante-se"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.not-good-enough",
+      "name": "Não é o bastante",
+      "features": [
+        {
+          "id": "main",
+          "name": "Não é o bastante",
+          "rulesText": "Quando você rolar seus dados de dano, você pode rolar novamente qualquer 1 ou 2 que obtiver.",
+          "labels": {
+            "action.reroll-ones-twos": "Rolar novamente uns e dois"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.whirlwind",
+      "name": "Redemoinho",
+      "features": [
+        {
+          "id": "main",
+          "name": "Redemoinho",
+          "rulesText": "Quando você fizer um ataque bem-sucedido contra um alvo dentro do alcance Muito perto, você pode gastar uma Esperança para usar o ataque contra todos os outros alvos dentro do alcance Muito perto. Todos os adversários adicionais contra os quais você tiver sucesso com esta habilidade sofrem metade do dano.",
+          "labels": {
+            "action.whirlwind": "Redemoinho"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.a-soldiers-bond",
+      "name": "Laço de soldado",
+      "features": [
+        {
+          "id": "main",
+          "name": "Laço de soldado",
+          "rulesText": "Uma vez por descanso longo, quando você elogiar alguém ou perguntar a essa pessoa sobre algo que ela faz bem, vocês dois podem ganhar 3 Esperanças.",
+          "labels": {
+            "state.bond-use": "Laço de soldado",
+            "action.use-bond": "Usar laço",
+            "effect.allies-gain-hope": "Os aliados ganham Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.reckless",
+      "name": "Temerário",
+      "features": [
+        {
+          "id": "main",
+          "name": "Temerário",
+          "rulesText": "Marque um Estresse para ter vantagem em um ataque.",
+          "labels": {
+            "action.reckless": "Temerário"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.scramble",
+      "name": "Escapulir",
+      "features": [
+        {
+          "id": "main",
+          "name": "Escapulir",
+          "rulesText": "Uma vez por descanso, quando uma criatura dentro do alcance Corpo a corpo for causar dano a você, você pode evitar o ataque e sair em segurança do alcance Corpo a corpo do inimigo.",
+          "labels": {
+            "state.scramble-use": "Escapulir",
+            "action.scramble": "Escapulir"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.versatile-fighter",
+      "name": "Lutador versátil",
+      "features": [
+        {
+          "id": "main",
+          "name": "Lutador versátil",
+          "rulesText": "Você pode usar um Traço de personagem diferente para uma arma equipada, em vez do Traço que a arma pede.\n\nQuando você causar dano, você pode marcar um Estresse para usar o resultado máximo de um dos seus dados de dano em vez de rolá-lo.",
+          "labels": {
+            "action.versatile-fighter": "Lutador versátil"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.deadly-focus",
+      "name": "Concentração letal",
+      "features": [
+        {
+          "id": "main",
+          "name": "Concentração letal",
+          "rulesText": "Uma vez por descanso, você pode concentrar toda a sua atenção em um alvo à sua escolha. Até que você ataque outra criatura, derrote o alvo ou a batalha termine, você recebe um bônus de +1 na sua Proficiência.",
+          "labels": {
+            "state.focus-use": "Concentração letal",
+            "state.focused": "Lembrete do alvo escolhido",
+            "action.focus-target": "Concentrar-se no alvo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.fortified-armor",
+      "name": "Armadura fortificada",
+      "features": [
+        {
+          "id": "main",
+          "name": "Armadura fortificada",
+          "rulesText": "Enquanto estiver usando uma armadura, você recebe um bônus de +2 nos seus limiares de dano."
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.champions-edge",
+      "name": "Gume do campeão",
+      "features": [
+        {
+          "id": "main",
+          "name": "Gume do campeão",
+          "rulesText": "Quando você obtiver um sucesso crítico em um ataque, você pode gastar até 3 Esperanças e escolher uma das opções a seguir para cada Esperança gasta:\n\n- Você limpa um Ponto de Vida.\n\n- Você limpa um Espaço de armadura.\n\n- O alvo deve marcar um Ponto de Vida adicional.\n\nVocê não pode escolher a mesma opção mais de uma vez.",
+          "labels": {
+            "action.champions-edge": "Gume do campeão",
+            "alternative.champions-edge.clear-hp": "Limpar 1 Ponto de Vida",
+            "alternative.champions-edge.clear-armor": "Limpar 1 Espaço de armadura",
+            "alternative.champions-edge.target": "O alvo marca 1 Ponto de Vida",
+            "effect.target-marks-hit-point": "O alvo marca um Ponto de Vida"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.vitality",
+      "name": "Vitalidade",
+      "features": [
+        {
+          "id": "main",
+          "name": "Vitalidade",
+          "rulesText": "Quando você escolher esta carta, receba permanentemente dois dos seguintes benefícios:\n\n- Um espaço de Estresse\n\n- Um espaço de Ponto de Vida\n\n- Bônus de +2 nos seus limiares de dano\n\nDepois, coloque esta carta no seu Cofre permanentemente.",
+          "labels": {
+            "state.benefits": "Benefícios permanentes",
+            "option.benefits.stress-slot": "Espaço de Estresse",
+            "option.benefits.hit-point-slot": "Espaço de Ponto de Vida",
+            "option.benefits.damage-thresholds": "Limiares de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.battle-hardened",
+      "name": "Calejado em batalha",
+      "features": [
+        {
+          "id": "main",
+          "name": "Calejado em batalha",
+          "rulesText": "Uma vez por descanso longo, quando você for fazer um movimento de morte, você pode gastar uma Esperança para limpar um Ponto de Vida em vez disso.",
+          "labels": {
+            "state.battle-hardened-use": "Calejado em batalha",
+            "action.battle-hardened": "Calejado em batalha"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.rage-up",
+      "name": "Enfurecer-se",
+      "features": [
+        {
+          "id": "main",
+          "name": "Enfurecer-se",
+          "rulesText": "Antes de fazer um ataque, você pode marcar um Estresse para receber um bônus na sua rolagem de dano igual ao dobro da sua Força.\n\nVocê pode se enfurecer duas vezes por ataque.",
+          "labels": {
+            "action.rage-up": "Enfurecer-se"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.blade-touched",
+      "name": "Tocado pela Lâmina",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado pela Lâmina",
+          "rulesText": "Quando 4 ou mais das cartas de Domínio do seu Loadout forem do Domínio Lâmina, você recebe os seguintes benefícios:\n\n- Bônus de +2 nos seus testes de ataque\n\n- Bônus de +4 no seu limiar de dano severo"
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.glancing-blow",
+      "name": "Golpe de raspão",
+      "features": [
+        {
+          "id": "main",
+          "name": "Golpe de raspão",
+          "rulesText": "Quando você falhar em um ataque, você pode marcar um Estresse para causar dano de arma usando metade da sua Proficiência.",
+          "labels": {
+            "action.glancing-blow": "Golpe de raspão"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.battle-cry",
+      "name": "Grito de batalha",
+      "features": [
+        {
+          "id": "main",
+          "name": "Grito de batalha",
+          "rulesText": "Uma vez por descanso longo, enquanto estiver investindo contra o perigo, você pode dar um grito empolgante que inspira seus aliados. Todos os aliados que puderem ouvir você limpam um Estresse e ganham uma Esperança cada um. Além disso, seus aliados têm vantagem nos testes de ataque até que você ou um aliado falhe em um teste com Medo.",
+          "labels": {
+            "state.battle-cry-use": "Grito de batalha",
+            "action.battle-cry": "Grito de batalha",
+            "effect.battle-cry-benefits": "Benefícios do Grito de batalha"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.frenzy",
+      "name": "Frenesi",
+      "features": [
+        {
+          "id": "main",
+          "name": "Frenesi",
+          "rulesText": "Uma vez por descanso longo, você pode entrar em Frenesi até que não haja mais adversários à vista.\n\nEnquanto estiver em Frenesi, você não pode usar Espaços de armadura e recebe um bônus de +10 nas suas rolagens de dano e um bônus de +8 no seu limiar de dano severo.",
+          "labels": {
+            "state.frenzied": "Em Frenesi",
+            "state.frenzy-use": "Frenesi",
+            "action.enter-frenzy": "Entrar em Frenesi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.gore-and-glory",
+      "name": "Sangue e glória",
+      "features": [
+        {
+          "id": "main",
+          "name": "Sangue e glória",
+          "rulesText": "Quando você obtiver um sucesso crítico em um ataque com arma, ganhe uma Esperança adicional ou limpe um Estresse adicional.\n\nAlém disso, quando você causar dano suficiente para derrotar um inimigo, ganhe uma Esperança ou limpe um Estresse.",
+          "labels": {
+            "action.gore-and-glory": "Sangue e glória",
+            "alternative.gore-and-glory.hope": "Ganhar 1 Esperança",
+            "alternative.gore-and-glory.stress": "Limpar 1 Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.reapers-strike",
+      "name": "Golpe do Ceifador",
+      "features": [
+        {
+          "id": "main",
+          "name": "Golpe do Ceifador",
+          "rulesText": "Uma vez por descanso longo, gaste uma Esperança para fazer um teste de ataque. O MJ diz contra quais alvos dentro do alcance ele teria sucesso. Escolha um desses alvos e obrigue-o a marcar 5 Pontos de Vida.",
+          "labels": {
+            "state.reapers-strike-use": "Golpe do Ceifador",
+            "action.reapers-strike": "Golpe do Ceifador",
+            "effect.reapers-strike-resolution": "Resolução do Golpe do Ceifador"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.battle-monster",
+      "name": "Monstro de batalha",
+      "features": [
+        {
+          "id": "main",
+          "name": "Monstro de batalha",
+          "rulesText": "Quando você fizer um ataque bem-sucedido contra um adversário, você pode marcar 4 Estresses para obrigar o alvo a marcar um número de Pontos de Vida igual ao número de Pontos de Vida que você tem marcados no momento, em vez de rolar o dano.",
+          "labels": {
+            "action.battle-monster": "Monstro de batalha"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.blade.onslaught",
+      "name": "Arremetida",
+      "features": [
+        {
+          "id": "main",
+          "name": "Arremetida",
+          "rulesText": "Quando você tiver sucesso em um ataque com a sua arma, você nunca causa dano abaixo do limiar de dano maior do alvo (o alvo sempre marca no mínimo 2 Pontos de Vida).\n\nAlém disso, quando uma criatura dentro do alcance da sua arma causar dano a um aliado com um ataque que não inclua você, você pode marcar um Estresse para obrigá-la a fazer um teste de reação (15). Em caso de falha, o alvo deve marcar um Ponto de Vida.",
+          "labels": {
+            "action.onslaught": "Arremetida"
+          }
+        }
+      ]
+    }
+  ]
 }

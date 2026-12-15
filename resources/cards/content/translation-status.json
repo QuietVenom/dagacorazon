@@ -1,5 +1,5 @@
 {
-  "complete": { "es": ["ancestries", "beastforms", "classes", "communities", "subclasses", "transformations"], "pt-br": ["ancestries", "beastforms", "classes", "communities", "subclasses", "transformations"] },
+  "complete": { "es": ["ancestries", "beastforms", "classes", "communities", "domain-arcana", "domain-blade", "domain-bone", "subclasses", "transformations"], "pt-br": ["ancestries", "beastforms", "classes", "communities", "domain-arcana", "domain-blade", "domain-bone", "subclasses", "transformations"] },
   "guidesComplete": { "es": ["transformations"], "pt-br": ["transformations"] },
   "allowedParityDifferences": []
 }

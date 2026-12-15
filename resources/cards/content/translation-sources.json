@@ -660,6 +660,448 @@
       "feature.lightfoot.name": "fef6374780eabf71",
       "feature.lightfoot.rulesText": "619b3a174e7a09e7"
     },
+    "domain.arcana.rune-ward": {
+      "name": "bc13a0a34eeffd81",
+      "feature.main.name": "bc13a0a34eeffd81",
+      "feature.main.rulesText": "6dcfc5d7f3efc13b",
+      "feature.main.label.state.charged": "4d640df4f7ceace2",
+      "feature.main.label.action.charge": "ff9f88ce353a2228",
+      "feature.main.label.action.ward-roll": "4b0842ba92a18859"
+    },
+    "domain.arcana.unleash-chaos": {
+      "name": "06987b84bff6deca",
+      "feature.main.name": "06987b84bff6deca",
+      "feature.main.rulesText": "3db473d48c75f292",
+      "feature.main.label.state.chaos-tokens": "44fd1874bb8982d4",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.spend-chaos": "a7fb7d5c15660f3d",
+      "feature.main.label.input.spend-chaos.tokens": "a039dfb9628b53dd",
+      "feature.main.label.action.refill-chaos": "4a95fb2b2febc18b"
+    },
+    "domain.arcana.wall-walk": {
+      "name": "83c396728878aa84",
+      "feature.main.name": "83c396728878aa84",
+      "feature.main.rulesText": "b20484c792dd5684",
+      "feature.main.label.action.wall-walk": "83c396728878aa84"
+    },
+    "domain.arcana.cinder-grasp": {
+      "name": "0ea32241d7ab1172",
+      "feature.main.name": "0ea32241d7ab1172",
+      "feature.main.rulesText": "367b1fcd9d36c2f7",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.arcana.floating-eye": {
+      "name": "0700ee4d546b2641",
+      "feature.main.name": "0700ee4d546b2641",
+      "feature.main.rulesText": "7e4b0d937560909d",
+      "feature.main.label.action.create-floating-eye": "e0c5b70e1d1463a9"
+    },
+    "domain.arcana.counterspell": {
+      "name": "8cf3154ed50fbd29",
+      "feature.main.name": "8cf3154ed50fbd29",
+      "feature.main.rulesText": "7cda9839af58ee5c",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.arcana.flight": {
+      "name": "d839f0fdd5d94c9b",
+      "feature.main.name": "d839f0fdd5d94c9b",
+      "feature.main.rulesText": "ac47049a735dc33e",
+      "feature.main.label.state.flight-tokens": "20d940ec010bfb83",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.confirm-flight": "79a4cf247f521c7c",
+      "feature.main.label.action.spend-flight-token": "7b96522ee6d8f6c1"
+    },
+    "domain.arcana.blink-out": {
+      "name": "db3cc4364e2d7c8c",
+      "feature.main.name": "db3cc4364e2d7c8c",
+      "feature.main.rulesText": "b224ae0381c3e571",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.blink-out": "db3cc4364e2d7c8c",
+      "feature.main.label.input.blink-out.hope": "8c765f98fcd0ce73"
+    },
+    "domain.arcana.preservation-blast": {
+      "name": "0c5bfd6c2f901b34",
+      "feature.main.name": "0c5bfd6c2f901b34",
+      "feature.main.rulesText": "594ff046b6743f1c",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.arcana.chain-lightning": {
+      "name": "36951c674a8da47f",
+      "feature.main.name": "36951c674a8da47f",
+      "feature.main.rulesText": "ceed36bee40c8f14",
+      "feature.main.label.action.cast-chain-lightning": "74e8fdd6bcc298bd",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.arcana.premonition": {
+      "name": "281e4f29c74b8ba7",
+      "feature.main.name": "281e4f29c74b8ba7",
+      "feature.main.rulesText": "469ddcf08d312404",
+      "feature.main.label.state.premonition-use": "281e4f29c74b8ba7",
+      "feature.main.label.action.use-premonition": "58901d39b6cb0317"
+    },
+    "domain.arcana.rift-walker": {
+      "name": "b8700a02cd4f2902",
+      "feature.main.name": "b8700a02cd4f2902",
+      "feature.main.rulesText": "879d43285f5800be",
+      "feature.main.label.state.rift": "8d32ce4fa87722ed",
+      "feature.main.label.option.rift.none": "dc937b59892604f5",
+      "feature.main.label.option.rift.marked": "9a2e1f2d2519b988",
+      "feature.main.label.option.rift.rift-open": "ea5e89242fd4f3ea",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.mark-location": "1f699dfd2f0186d1",
+      "feature.main.label.action.open-rift": "7cbed855f53f9720",
+      "feature.main.label.action.close-rift": "b66863e49cd6e1c8"
+    },
+    "domain.arcana.telekinesis": {
+      "name": "f410d53a7a4787a7",
+      "feature.main.name": "f410d53a7a4787a7",
+      "feature.main.rulesText": "fbc1a5af9b626cf9",
+      "feature.main.label.action.move-object": "1874cf1336711517",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.arcana.arcana-touched": {
+      "name": "10b0b09022d3a839",
+      "feature.main.name": "10b0b09022d3a839",
+      "feature.main.rulesText": "0bd7cbdf836f468a",
+      "feature.main.label.state.swap-dice-use": "975100f9b20d8949",
+      "feature.main.label.action.swap-duality-dice": "31cdba340de83761"
+    },
+    "domain.arcana.cloaking-blast": {
+      "name": "bec37100a76c51f1",
+      "feature.main.name": "bec37100a76c51f1",
+      "feature.main.rulesText": "ef2b43259c80ea4a",
+      "feature.main.label.state.cloaked": "bb3f24020ad7d391",
+      "feature.main.label.action.become-cloaked": "d077499f52c7152d"
+    },
+    "domain.arcana.arcane-reflection": {
+      "name": "90517fe1ab9bb5ad",
+      "feature.main.name": "90517fe1ab9bb5ad",
+      "feature.main.rulesText": "756919c60bcc1d47",
+      "feature.main.label.action.reflect": "9bd75a3fb14a6e1d",
+      "feature.main.label.input.reflect.hope": "8c765f98fcd0ce73"
+    },
+    "domain.arcana.confusing-aura": {
+      "name": "0450929fa78fd5f0",
+      "feature.main.name": "0450929fa78fd5f0",
+      "feature.main.rulesText": "842e125e02171d2c",
+      "feature.main.label.state.active-layers": "bc2813b72eb59620",
+      "feature.main.label.state.confusing-aura-use": "0450929fa78fd5f0",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.confirm-activation": "bc136119b451f3c8",
+      "feature.main.label.action.add-layers": "137f83b7dad6bfa4",
+      "feature.main.label.input.add-layers.layers": "0bcd66e677f4ee72",
+      "feature.main.label.action.feature-roll": "0fe1322a0efc1df2"
+    },
+    "domain.arcana.earthquake": {
+      "name": "7f65878d43af1631",
+      "feature.main.name": "7f65878d43af1631",
+      "feature.main.rulesText": "05c9194fe5c4c5ab",
+      "feature.main.label.state.earthquake-use": "7f65878d43af1631",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.confirm-earthquake": "e7c920d8fb6e187b",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.arcana.sensory-projection": {
+      "name": "41d24157dfba9693",
+      "feature.main.name": "41d24157dfba9693",
+      "feature.main.rulesText": "b774212df8ec5197",
+      "feature.main.label.state.projection-use": "41d24157dfba9693",
+      "feature.main.label.state.projecting": "6f2abe2d1afb94a7",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.start-projection": "6b57eb91ec985ac7"
+    },
+    "domain.arcana.adjust-reality": {
+      "name": "a892bc81cdd5d49b",
+      "feature.main.name": "a892bc81cdd5d49b",
+      "feature.main.rulesText": "09e7d193c458770b",
+      "feature.main.label.action.adjust-reality": "a892bc81cdd5d49b"
+    },
+    "domain.arcana.falling-sky": {
+      "name": "aa17a1d756b1da08",
+      "feature.main.name": "aa17a1d756b1da08",
+      "feature.main.rulesText": "8f9f190abab98a59",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.falling-sky-damage": "92645f56ce649fc3",
+      "feature.main.label.input.falling-sky-damage.stress": "2319cd90fbab1065"
+    },
+    "domain.blade.get-back-up": {
+      "name": "ef0c33c1af291d1a",
+      "feature.main.name": "ef0c33c1af291d1a",
+      "feature.main.rulesText": "eecb5e4d6281db23",
+      "feature.main.label.action.get-back-up": "ef0c33c1af291d1a"
+    },
+    "domain.blade.not-good-enough": {
+      "name": "da093d47838b0674",
+      "feature.main.name": "da093d47838b0674",
+      "feature.main.rulesText": "8c642c2406047c9d",
+      "feature.main.label.action.reroll-ones-twos": "5d0b0a013b1b8735"
+    },
+    "domain.blade.whirlwind": {
+      "name": "c976afe002884825",
+      "feature.main.name": "c976afe002884825",
+      "feature.main.rulesText": "5620f33fe34edd19",
+      "feature.main.label.action.whirlwind": "c976afe002884825"
+    },
+    "domain.blade.a-soldiers-bond": {
+      "name": "b8ab914b6d8d06f9",
+      "feature.main.name": "b8ab914b6d8d06f9",
+      "feature.main.rulesText": "9429e326f94ebaa5",
+      "feature.main.label.state.bond-use": "701a097acf6b9cf7",
+      "feature.main.label.action.use-bond": "95a18c8c4051f589",
+      "feature.main.label.effect.allies-gain-hope": "4648f038a973f807"
+    },
+    "domain.blade.reckless": {
+      "name": "fea7c0c9678f7725",
+      "feature.main.name": "fea7c0c9678f7725",
+      "feature.main.rulesText": "e308d9d4990cc9b4",
+      "feature.main.label.action.reckless": "fea7c0c9678f7725"
+    },
+    "domain.blade.scramble": {
+      "name": "d0900e36f474d1e4",
+      "feature.main.name": "d0900e36f474d1e4",
+      "feature.main.rulesText": "0216a70a293f3e0e",
+      "feature.main.label.state.scramble-use": "d0900e36f474d1e4",
+      "feature.main.label.action.scramble": "d0900e36f474d1e4"
+    },
+    "domain.blade.versatile-fighter": {
+      "name": "8d02533ba47bd427",
+      "feature.main.name": "8d02533ba47bd427",
+      "feature.main.rulesText": "c9970e53cbe02edb",
+      "feature.main.label.action.versatile-fighter": "8d02533ba47bd427"
+    },
+    "domain.blade.deadly-focus": {
+      "name": "88dfdb34d250ad28",
+      "feature.main.name": "88dfdb34d250ad28",
+      "feature.main.rulesText": "d9299633a02db687",
+      "feature.main.label.state.focus-use": "88dfdb34d250ad28",
+      "feature.main.label.state.focused": "aea24736564c9634",
+      "feature.main.label.action.focus-target": "576ac2e7fc1ca699"
+    },
+    "domain.blade.fortified-armor": {
+      "name": "a78f0ef570c32af8",
+      "feature.main.name": "a78f0ef570c32af8",
+      "feature.main.rulesText": "371b993d5e3c8747"
+    },
+    "domain.blade.champions-edge": {
+      "name": "8eb245fc257df566",
+      "feature.main.name": "8eb245fc257df566",
+      "feature.main.rulesText": "495234bef4849c35",
+      "feature.main.label.action.champions-edge": "7556856d4e8f2c80",
+      "feature.main.label.alternative.champions-edge.clear-hp": "a742570e47d3b8aa",
+      "feature.main.label.alternative.champions-edge.clear-armor": "986043cacff4e39a",
+      "feature.main.label.alternative.champions-edge.target": "5c8d9ca9cd5c68c1",
+      "feature.main.label.effect.target-marks-hit-point": "cf0c10e82df9d5ed"
+    },
+    "domain.blade.vitality": {
+      "name": "33a4c26b8a711c86",
+      "feature.main.name": "33a4c26b8a711c86",
+      "feature.main.rulesText": "7751c2c1de6e121a",
+      "feature.main.label.state.benefits": "0e3ea3adada8a82c",
+      "feature.main.label.option.benefits.stress-slot": "fed3189573c6fe0e",
+      "feature.main.label.option.benefits.hit-point-slot": "874af4ba92c57d8e",
+      "feature.main.label.option.benefits.damage-thresholds": "507ec4e82b1c259d"
+    },
+    "domain.blade.battle-hardened": {
+      "name": "d7e6e7a181e77865",
+      "feature.main.name": "d7e6e7a181e77865",
+      "feature.main.rulesText": "1d85c5f22f1a29f0",
+      "feature.main.label.state.battle-hardened-use": "d7e6e7a181e77865",
+      "feature.main.label.action.battle-hardened": "77b2d835d717e65c"
+    },
+    "domain.blade.rage-up": {
+      "name": "af34f1857b471526",
+      "feature.main.name": "af34f1857b471526",
+      "feature.main.rulesText": "7cdfb44780da6584",
+      "feature.main.label.action.rage-up": "af34f1857b471526"
+    },
+    "domain.blade.blade-touched": {
+      "name": "e403b4b5be266fc2",
+      "feature.main.name": "e403b4b5be266fc2",
+      "feature.main.rulesText": "a09ebe0327e5f1ed"
+    },
+    "domain.blade.glancing-blow": {
+      "name": "be48f3c0b9ba88d1",
+      "feature.main.name": "be48f3c0b9ba88d1",
+      "feature.main.rulesText": "bfcde322a6cae925",
+      "feature.main.label.action.glancing-blow": "be48f3c0b9ba88d1"
+    },
+    "domain.blade.battle-cry": {
+      "name": "4ec2d6b540d9e7b4",
+      "feature.main.name": "4ec2d6b540d9e7b4",
+      "feature.main.rulesText": "02aa28be451729e0",
+      "feature.main.label.state.battle-cry-use": "4ec2d6b540d9e7b4",
+      "feature.main.label.action.battle-cry": "4ec2d6b540d9e7b4",
+      "feature.main.label.effect.battle-cry-benefits": "684ddfb349623f05"
+    },
+    "domain.blade.frenzy": {
+      "name": "148b8f01ccb30c07",
+      "feature.main.name": "148b8f01ccb30c07",
+      "feature.main.rulesText": "c436bdd959894aff",
+      "feature.main.label.state.frenzied": "8463f9fa6b6cdde0",
+      "feature.main.label.state.frenzy-use": "148b8f01ccb30c07",
+      "feature.main.label.action.enter-frenzy": "813c315f87c09ac5"
+    },
+    "domain.blade.gore-and-glory": {
+      "name": "7e204b5716e95850",
+      "feature.main.name": "7e204b5716e95850",
+      "feature.main.rulesText": "74cd0c941b12f338",
+      "feature.main.label.action.gore-and-glory": "91bb0df7ad288b64",
+      "feature.main.label.alternative.gore-and-glory.hope": "92c551f315b22a32",
+      "feature.main.label.alternative.gore-and-glory.stress": "0f2163f0d0e26ba5"
+    },
+    "domain.blade.reapers-strike": {
+      "name": "16b362bc2bc2b751",
+      "feature.main.name": "16b362bc2bc2b751",
+      "feature.main.rulesText": "95e33a37cdb70940",
+      "feature.main.label.state.reapers-strike-use": "402faca822aafe39",
+      "feature.main.label.action.reapers-strike": "d11f92edce1f26c8",
+      "feature.main.label.effect.reapers-strike-resolution": "c41547c68bda713e"
+    },
+    "domain.blade.battle-monster": {
+      "name": "e38dfe1bc3d901e2",
+      "feature.main.name": "e38dfe1bc3d901e2",
+      "feature.main.rulesText": "772cd218a597a15d",
+      "feature.main.label.action.battle-monster": "e38dfe1bc3d901e2"
+    },
+    "domain.blade.onslaught": {
+      "name": "3d956150539f05ac",
+      "feature.main.name": "3d956150539f05ac",
+      "feature.main.rulesText": "f84afdbb5ea9154d",
+      "feature.main.label.action.onslaught": "3d956150539f05ac"
+    },
+    "domain.bone.deft-maneuvers": {
+      "name": "94599133ddd3665b",
+      "feature.main.name": "94599133ddd3665b",
+      "feature.main.rulesText": "33403e0ddc9ccb82",
+      "feature.main.label.state.deft-use": "94599133ddd3665b",
+      "feature.main.label.action.deft-maneuvers": "94599133ddd3665b"
+    },
+    "domain.bone.i-see-it-coming": {
+      "name": "aee308e39a17f5ae",
+      "feature.main.name": "aee308e39a17f5ae",
+      "feature.main.rulesText": "a14676060d2fcaf7",
+      "feature.main.label.action.i-see-it-coming": "aee308e39a17f5ae"
+    },
+    "domain.bone.untouchable": {
+      "name": "fc035c587b70ecc7",
+      "feature.main.name": "fc035c587b70ecc7",
+      "feature.main.rulesText": "9f5befb7db808a16"
+    },
+    "domain.bone.ferocity": {
+      "name": "486847688441273b",
+      "feature.main.name": "486847688441273b",
+      "feature.main.rulesText": "12065112bcf2bac6",
+      "feature.main.label.action.ferocity": "486847688441273b"
+    },
+    "domain.bone.strategic-approach": {
+      "name": "f5c07156c6c16f32",
+      "feature.main.name": "f5c07156c6c16f32",
+      "feature.main.rulesText": "06710f8fdba1d964",
+      "feature.main.label.state.strategy-tokens": "e15da70905855547",
+      "feature.main.label.action.spend-strategy-token": "3ca09efad3ba56ae"
+    },
+    "domain.bone.brace": {
+      "name": "ccd3a5a8dece1d8a",
+      "feature.main.name": "ccd3a5a8dece1d8a",
+      "feature.main.rulesText": "f9d74ec971bc6ab1",
+      "feature.main.label.action.brace": "ccd3a5a8dece1d8a"
+    },
+    "domain.bone.tactician": {
+      "name": "cd70ffa102e5380c",
+      "feature.main.name": "cd70ffa102e5380c",
+      "feature.main.rulesText": "ec7d0935837b2f63"
+    },
+    "domain.bone.boost": {
+      "name": "0d791a0a6f011001",
+      "feature.main.name": "0d791a0a6f011001",
+      "feature.main.rulesText": "8024040c906d8a31",
+      "feature.main.label.action.boost": "0d791a0a6f011001"
+    },
+    "domain.bone.redirect": {
+      "name": "171a10659e4f5541",
+      "feature.main.name": "171a10659e4f5541",
+      "feature.main.rulesText": "d91f2787c40dff7a",
+      "feature.main.label.action.feature-roll": "0fe1322a0efc1df2",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.bone.know-thy-enemy": {
+      "name": "97474758b0fe233e",
+      "feature.main.name": "97474758b0fe233e",
+      "feature.main.rulesText": "203b765ef53820e7",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.bone.signature-move": {
+      "name": "be9dab529db9bb1d",
+      "feature.main.name": "be9dab529db9bb1d",
+      "feature.main.rulesText": "04d71bd00cea2e36",
+      "feature.main.label.state.signature-use": "be9dab529db9bb1d",
+      "feature.main.label.action.signature-move": "be9dab529db9bb1d"
+    },
+    "domain.bone.rapid-riposte": {
+      "name": "a2aee0c1761ed446",
+      "feature.main.name": "a2aee0c1761ed446",
+      "feature.main.rulesText": "4425cb01b43c195e",
+      "feature.main.label.action.rapid-riposte": "a2aee0c1761ed446"
+    },
+    "domain.bone.recovery": {
+      "name": "48f6a8d5688b0cf5",
+      "feature.main.name": "48f6a8d5688b0cf5",
+      "feature.main.rulesText": "701813bd4821bb1c",
+      "feature.main.label.action.recovery": "48f6a8d5688b0cf5"
+    },
+    "domain.bone.bone-touched": {
+      "name": "ac8077933770e976",
+      "feature.main.name": "ac8077933770e976",
+      "feature.main.rulesText": "64bba4291a8ba0dc",
+      "feature.main.label.state.avoid-attack-use": "c4dd1328d4aaa92e",
+      "feature.main.label.action.avoid-attack": "cfd1d744810972bf"
+    },
+    "domain.bone.cruel-precision": {
+      "name": "3b265ee166ab1b9f",
+      "feature.main.name": "3b265ee166ab1b9f",
+      "feature.main.rulesText": "7588adf9051bd4f4"
+    },
+    "domain.bone.breaking-blow": {
+      "name": "3a269bb5479010e3",
+      "feature.main.name": "3a269bb5479010e3",
+      "feature.main.rulesText": "f4e3032844e72225",
+      "feature.main.label.action.breaking-blow": "3a269bb5479010e3"
+    },
+    "domain.bone.wrangle": {
+      "name": "530a19747a52fcf3",
+      "feature.main.name": "530a19747a52fcf3",
+      "feature.main.rulesText": "de0a1536f83d7bc4",
+      "feature.main.label.action.wrangle": "530a19747a52fcf3"
+    },
+    "domain.bone.on-the-brink": {
+      "name": "3d4cde77648f57a7",
+      "feature.main.name": "3d4cde77648f57a7",
+      "feature.main.rulesText": "9e1664cfd0a7abf3"
+    },
+    "domain.bone.splintering-strike": {
+      "name": "c60c862970253555",
+      "feature.main.name": "c60c862970253555",
+      "feature.main.rulesText": "0691813824b61f1c",
+      "feature.main.label.state.splintering-use": "c60c862970253555",
+      "feature.main.label.action.splintering-strike": "c60c862970253555"
+    },
+    "domain.bone.deathrun": {
+      "name": "abb3169b3e9a5938",
+      "feature.main.name": "abb3169b3e9a5938",
+      "feature.main.rulesText": "7c97df4b1610aaaa",
+      "feature.main.label.action.deathrun": "abb3169b3e9a5938"
+    },
+    "domain.bone.swift-step": {
+      "name": "fb9a8e0deea5f3b6",
+      "feature.main.name": "fb9a8e0deea5f3b6",
+      "feature.main.rulesText": "9387b0e68b3a2970",
+      "feature.main.label.action.swift-step": "fb9a8e0deea5f3b6",
+      "feature.main.label.alternative.swift-step.clear-stress": "0f2163f0d0e26ba5",
+      "feature.main.label.alternative.swift-step.gain-hope": "92c551f315b22a32"
+    },
     "subclass.bard.troubadour.foundation": {
       "name": "f4778c834ee80155",
       "description": "3c31c5fad2bb4f95",
@@ -1891,6 +2333,448 @@
       "description": "ca173ad454b6cb8e",
       "feature.lightfoot.name": "fef6374780eabf71",
       "feature.lightfoot.rulesText": "619b3a174e7a09e7"
+    },
+    "domain.arcana.rune-ward": {
+      "name": "bc13a0a34eeffd81",
+      "feature.main.name": "bc13a0a34eeffd81",
+      "feature.main.rulesText": "6dcfc5d7f3efc13b",
+      "feature.main.label.state.charged": "4d640df4f7ceace2",
+      "feature.main.label.action.charge": "ff9f88ce353a2228",
+      "feature.main.label.action.ward-roll": "4b0842ba92a18859"
+    },
+    "domain.arcana.unleash-chaos": {
+      "name": "06987b84bff6deca",
+      "feature.main.name": "06987b84bff6deca",
+      "feature.main.rulesText": "3db473d48c75f292",
+      "feature.main.label.state.chaos-tokens": "44fd1874bb8982d4",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.spend-chaos": "a7fb7d5c15660f3d",
+      "feature.main.label.input.spend-chaos.tokens": "a039dfb9628b53dd",
+      "feature.main.label.action.refill-chaos": "4a95fb2b2febc18b"
+    },
+    "domain.arcana.wall-walk": {
+      "name": "83c396728878aa84",
+      "feature.main.name": "83c396728878aa84",
+      "feature.main.rulesText": "b20484c792dd5684",
+      "feature.main.label.action.wall-walk": "83c396728878aa84"
+    },
+    "domain.arcana.cinder-grasp": {
+      "name": "0ea32241d7ab1172",
+      "feature.main.name": "0ea32241d7ab1172",
+      "feature.main.rulesText": "367b1fcd9d36c2f7",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.arcana.floating-eye": {
+      "name": "0700ee4d546b2641",
+      "feature.main.name": "0700ee4d546b2641",
+      "feature.main.rulesText": "7e4b0d937560909d",
+      "feature.main.label.action.create-floating-eye": "e0c5b70e1d1463a9"
+    },
+    "domain.arcana.counterspell": {
+      "name": "8cf3154ed50fbd29",
+      "feature.main.name": "8cf3154ed50fbd29",
+      "feature.main.rulesText": "7cda9839af58ee5c",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff"
+    },
+    "domain.arcana.flight": {
+      "name": "d839f0fdd5d94c9b",
+      "feature.main.name": "d839f0fdd5d94c9b",
+      "feature.main.rulesText": "ac47049a735dc33e",
+      "feature.main.label.state.flight-tokens": "20d940ec010bfb83",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.confirm-flight": "79a4cf247f521c7c",
+      "feature.main.label.action.spend-flight-token": "7b96522ee6d8f6c1"
+    },
+    "domain.arcana.blink-out": {
+      "name": "db3cc4364e2d7c8c",
+      "feature.main.name": "db3cc4364e2d7c8c",
+      "feature.main.rulesText": "b224ae0381c3e571",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.blink-out": "db3cc4364e2d7c8c",
+      "feature.main.label.input.blink-out.hope": "8c765f98fcd0ce73"
+    },
+    "domain.arcana.preservation-blast": {
+      "name": "0c5bfd6c2f901b34",
+      "feature.main.name": "0c5bfd6c2f901b34",
+      "feature.main.rulesText": "594ff046b6743f1c",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.arcana.chain-lightning": {
+      "name": "36951c674a8da47f",
+      "feature.main.name": "36951c674a8da47f",
+      "feature.main.rulesText": "ceed36bee40c8f14",
+      "feature.main.label.action.cast-chain-lightning": "74e8fdd6bcc298bd",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.arcana.premonition": {
+      "name": "281e4f29c74b8ba7",
+      "feature.main.name": "281e4f29c74b8ba7",
+      "feature.main.rulesText": "469ddcf08d312404",
+      "feature.main.label.state.premonition-use": "281e4f29c74b8ba7",
+      "feature.main.label.action.use-premonition": "58901d39b6cb0317"
+    },
+    "domain.arcana.rift-walker": {
+      "name": "b8700a02cd4f2902",
+      "feature.main.name": "b8700a02cd4f2902",
+      "feature.main.rulesText": "879d43285f5800be",
+      "feature.main.label.state.rift": "8d32ce4fa87722ed",
+      "feature.main.label.option.rift.none": "dc937b59892604f5",
+      "feature.main.label.option.rift.marked": "9a2e1f2d2519b988",
+      "feature.main.label.option.rift.rift-open": "ea5e89242fd4f3ea",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.mark-location": "1f699dfd2f0186d1",
+      "feature.main.label.action.open-rift": "7cbed855f53f9720",
+      "feature.main.label.action.close-rift": "b66863e49cd6e1c8"
+    },
+    "domain.arcana.telekinesis": {
+      "name": "f410d53a7a4787a7",
+      "feature.main.name": "f410d53a7a4787a7",
+      "feature.main.rulesText": "fbc1a5af9b626cf9",
+      "feature.main.label.action.move-object": "1874cf1336711517",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.arcana.arcana-touched": {
+      "name": "10b0b09022d3a839",
+      "feature.main.name": "10b0b09022d3a839",
+      "feature.main.rulesText": "0bd7cbdf836f468a",
+      "feature.main.label.state.swap-dice-use": "975100f9b20d8949",
+      "feature.main.label.action.swap-duality-dice": "31cdba340de83761"
+    },
+    "domain.arcana.cloaking-blast": {
+      "name": "bec37100a76c51f1",
+      "feature.main.name": "bec37100a76c51f1",
+      "feature.main.rulesText": "ef2b43259c80ea4a",
+      "feature.main.label.state.cloaked": "bb3f24020ad7d391",
+      "feature.main.label.action.become-cloaked": "d077499f52c7152d"
+    },
+    "domain.arcana.arcane-reflection": {
+      "name": "90517fe1ab9bb5ad",
+      "feature.main.name": "90517fe1ab9bb5ad",
+      "feature.main.rulesText": "756919c60bcc1d47",
+      "feature.main.label.action.reflect": "9bd75a3fb14a6e1d",
+      "feature.main.label.input.reflect.hope": "8c765f98fcd0ce73"
+    },
+    "domain.arcana.confusing-aura": {
+      "name": "0450929fa78fd5f0",
+      "feature.main.name": "0450929fa78fd5f0",
+      "feature.main.rulesText": "842e125e02171d2c",
+      "feature.main.label.state.active-layers": "bc2813b72eb59620",
+      "feature.main.label.state.confusing-aura-use": "0450929fa78fd5f0",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.confirm-activation": "bc136119b451f3c8",
+      "feature.main.label.action.add-layers": "137f83b7dad6bfa4",
+      "feature.main.label.input.add-layers.layers": "0bcd66e677f4ee72",
+      "feature.main.label.action.feature-roll": "0fe1322a0efc1df2"
+    },
+    "domain.arcana.earthquake": {
+      "name": "7f65878d43af1631",
+      "feature.main.name": "7f65878d43af1631",
+      "feature.main.rulesText": "05c9194fe5c4c5ab",
+      "feature.main.label.state.earthquake-use": "7f65878d43af1631",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.confirm-earthquake": "e7c920d8fb6e187b",
+      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+    },
+    "domain.arcana.sensory-projection": {
+      "name": "41d24157dfba9693",
+      "feature.main.name": "41d24157dfba9693",
+      "feature.main.rulesText": "b774212df8ec5197",
+      "feature.main.label.state.projection-use": "41d24157dfba9693",
+      "feature.main.label.state.projecting": "6f2abe2d1afb94a7",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.start-projection": "6b57eb91ec985ac7"
+    },
+    "domain.arcana.adjust-reality": {
+      "name": "a892bc81cdd5d49b",
+      "feature.main.name": "a892bc81cdd5d49b",
+      "feature.main.rulesText": "09e7d193c458770b",
+      "feature.main.label.action.adjust-reality": "a892bc81cdd5d49b"
+    },
+    "domain.arcana.falling-sky": {
+      "name": "aa17a1d756b1da08",
+      "feature.main.name": "aa17a1d756b1da08",
+      "feature.main.rulesText": "8f9f190abab98a59",
+      "feature.main.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.main.label.action.falling-sky-damage": "92645f56ce649fc3",
+      "feature.main.label.input.falling-sky-damage.stress": "2319cd90fbab1065"
+    },
+    "domain.blade.get-back-up": {
+      "name": "ef0c33c1af291d1a",
+      "feature.main.name": "ef0c33c1af291d1a",
+      "feature.main.rulesText": "eecb5e4d6281db23",
+      "feature.main.label.action.get-back-up": "ef0c33c1af291d1a"
+    },
+    "domain.blade.not-good-enough": {
+      "name": "da093d47838b0674",
+      "feature.main.name": "da093d47838b0674",
+      "feature.main.rulesText": "8c642c2406047c9d",
+      "feature.main.label.action.reroll-ones-twos": "5d0b0a013b1b8735"
+    },
+    "domain.blade.whirlwind": {
+      "name": "c976afe002884825",
+      "feature.main.name": "c976afe002884825",
+      "feature.main.rulesText": "5620f33fe34edd19",
+      "feature.main.label.action.whirlwind": "c976afe002884825"
+    },
+    "domain.blade.a-soldiers-bond": {
+      "name": "b8ab914b6d8d06f9",
+      "feature.main.name": "b8ab914b6d8d06f9",
+      "feature.main.rulesText": "9429e326f94ebaa5",
+      "feature.main.label.state.bond-use": "701a097acf6b9cf7",
+      "feature.main.label.action.use-bond": "95a18c8c4051f589",
+      "feature.main.label.effect.allies-gain-hope": "4648f038a973f807"
+    },
+    "domain.blade.reckless": {
+      "name": "fea7c0c9678f7725",
+      "feature.main.name": "fea7c0c9678f7725",
+      "feature.main.rulesText": "e308d9d4990cc9b4",
+      "feature.main.label.action.reckless": "fea7c0c9678f7725"
+    },
+    "domain.blade.scramble": {
+      "name": "d0900e36f474d1e4",
+      "feature.main.name": "d0900e36f474d1e4",
+      "feature.main.rulesText": "0216a70a293f3e0e",
+      "feature.main.label.state.scramble-use": "d0900e36f474d1e4",
+      "feature.main.label.action.scramble": "d0900e36f474d1e4"
+    },
+    "domain.blade.versatile-fighter": {
+      "name": "8d02533ba47bd427",
+      "feature.main.name": "8d02533ba47bd427",
+      "feature.main.rulesText": "c9970e53cbe02edb",
+      "feature.main.label.action.versatile-fighter": "8d02533ba47bd427"
+    },
+    "domain.blade.deadly-focus": {
+      "name": "88dfdb34d250ad28",
+      "feature.main.name": "88dfdb34d250ad28",
+      "feature.main.rulesText": "d9299633a02db687",
+      "feature.main.label.state.focus-use": "88dfdb34d250ad28",
+      "feature.main.label.state.focused": "aea24736564c9634",
+      "feature.main.label.action.focus-target": "576ac2e7fc1ca699"
+    },
+    "domain.blade.fortified-armor": {
+      "name": "a78f0ef570c32af8",
+      "feature.main.name": "a78f0ef570c32af8",
+      "feature.main.rulesText": "371b993d5e3c8747"
+    },
+    "domain.blade.champions-edge": {
+      "name": "8eb245fc257df566",
+      "feature.main.name": "8eb245fc257df566",
+      "feature.main.rulesText": "495234bef4849c35",
+      "feature.main.label.action.champions-edge": "7556856d4e8f2c80",
+      "feature.main.label.alternative.champions-edge.clear-hp": "a742570e47d3b8aa",
+      "feature.main.label.alternative.champions-edge.clear-armor": "986043cacff4e39a",
+      "feature.main.label.alternative.champions-edge.target": "5c8d9ca9cd5c68c1",
+      "feature.main.label.effect.target-marks-hit-point": "cf0c10e82df9d5ed"
+    },
+    "domain.blade.vitality": {
+      "name": "33a4c26b8a711c86",
+      "feature.main.name": "33a4c26b8a711c86",
+      "feature.main.rulesText": "7751c2c1de6e121a",
+      "feature.main.label.state.benefits": "0e3ea3adada8a82c",
+      "feature.main.label.option.benefits.stress-slot": "fed3189573c6fe0e",
+      "feature.main.label.option.benefits.hit-point-slot": "874af4ba92c57d8e",
+      "feature.main.label.option.benefits.damage-thresholds": "507ec4e82b1c259d"
+    },
+    "domain.blade.battle-hardened": {
+      "name": "d7e6e7a181e77865",
+      "feature.main.name": "d7e6e7a181e77865",
+      "feature.main.rulesText": "1d85c5f22f1a29f0",
+      "feature.main.label.state.battle-hardened-use": "d7e6e7a181e77865",
+      "feature.main.label.action.battle-hardened": "77b2d835d717e65c"
+    },
+    "domain.blade.rage-up": {
+      "name": "af34f1857b471526",
+      "feature.main.name": "af34f1857b471526",
+      "feature.main.rulesText": "7cdfb44780da6584",
+      "feature.main.label.action.rage-up": "af34f1857b471526"
+    },
+    "domain.blade.blade-touched": {
+      "name": "e403b4b5be266fc2",
+      "feature.main.name": "e403b4b5be266fc2",
+      "feature.main.rulesText": "a09ebe0327e5f1ed"
+    },
+    "domain.blade.glancing-blow": {
+      "name": "be48f3c0b9ba88d1",
+      "feature.main.name": "be48f3c0b9ba88d1",
+      "feature.main.rulesText": "bfcde322a6cae925",
+      "feature.main.label.action.glancing-blow": "be48f3c0b9ba88d1"
+    },
+    "domain.blade.battle-cry": {
+      "name": "4ec2d6b540d9e7b4",
+      "feature.main.name": "4ec2d6b540d9e7b4",
+      "feature.main.rulesText": "02aa28be451729e0",
+      "feature.main.label.state.battle-cry-use": "4ec2d6b540d9e7b4",
+      "feature.main.label.action.battle-cry": "4ec2d6b540d9e7b4",
+      "feature.main.label.effect.battle-cry-benefits": "684ddfb349623f05"
+    },
+    "domain.blade.frenzy": {
+      "name": "148b8f01ccb30c07",
+      "feature.main.name": "148b8f01ccb30c07",
+      "feature.main.rulesText": "c436bdd959894aff",
+      "feature.main.label.state.frenzied": "8463f9fa6b6cdde0",
+      "feature.main.label.state.frenzy-use": "148b8f01ccb30c07",
+      "feature.main.label.action.enter-frenzy": "813c315f87c09ac5"
+    },
+    "domain.blade.gore-and-glory": {
+      "name": "7e204b5716e95850",
+      "feature.main.name": "7e204b5716e95850",
+      "feature.main.rulesText": "74cd0c941b12f338",
+      "feature.main.label.action.gore-and-glory": "91bb0df7ad288b64",
+      "feature.main.label.alternative.gore-and-glory.hope": "92c551f315b22a32",
+      "feature.main.label.alternative.gore-and-glory.stress": "0f2163f0d0e26ba5"
+    },
+    "domain.blade.reapers-strike": {
+      "name": "16b362bc2bc2b751",
+      "feature.main.name": "16b362bc2bc2b751",
+      "feature.main.rulesText": "95e33a37cdb70940",
+      "feature.main.label.state.reapers-strike-use": "402faca822aafe39",
+      "feature.main.label.action.reapers-strike": "d11f92edce1f26c8",
+      "feature.main.label.effect.reapers-strike-resolution": "c41547c68bda713e"
+    },
+    "domain.blade.battle-monster": {
+      "name": "e38dfe1bc3d901e2",
+      "feature.main.name": "e38dfe1bc3d901e2",
+      "feature.main.rulesText": "772cd218a597a15d",
+      "feature.main.label.action.battle-monster": "e38dfe1bc3d901e2"
+    },
+    "domain.blade.onslaught": {
+      "name": "3d956150539f05ac",
+      "feature.main.name": "3d956150539f05ac",
+      "feature.main.rulesText": "f84afdbb5ea9154d",
+      "feature.main.label.action.onslaught": "3d956150539f05ac"
+    },
+    "domain.bone.deft-maneuvers": {
+      "name": "94599133ddd3665b",
+      "feature.main.name": "94599133ddd3665b",
+      "feature.main.rulesText": "33403e0ddc9ccb82",
+      "feature.main.label.state.deft-use": "94599133ddd3665b",
+      "feature.main.label.action.deft-maneuvers": "94599133ddd3665b"
+    },
+    "domain.bone.i-see-it-coming": {
+      "name": "aee308e39a17f5ae",
+      "feature.main.name": "aee308e39a17f5ae",
+      "feature.main.rulesText": "a14676060d2fcaf7",
+      "feature.main.label.action.i-see-it-coming": "aee308e39a17f5ae"
+    },
+    "domain.bone.untouchable": {
+      "name": "fc035c587b70ecc7",
+      "feature.main.name": "fc035c587b70ecc7",
+      "feature.main.rulesText": "9f5befb7db808a16"
+    },
+    "domain.bone.ferocity": {
+      "name": "486847688441273b",
+      "feature.main.name": "486847688441273b",
+      "feature.main.rulesText": "12065112bcf2bac6",
+      "feature.main.label.action.ferocity": "486847688441273b"
+    },
+    "domain.bone.strategic-approach": {
+      "name": "f5c07156c6c16f32",
+      "feature.main.name": "f5c07156c6c16f32",
+      "feature.main.rulesText": "06710f8fdba1d964",
+      "feature.main.label.state.strategy-tokens": "e15da70905855547",
+      "feature.main.label.action.spend-strategy-token": "3ca09efad3ba56ae"
+    },
+    "domain.bone.brace": {
+      "name": "ccd3a5a8dece1d8a",
+      "feature.main.name": "ccd3a5a8dece1d8a",
+      "feature.main.rulesText": "f9d74ec971bc6ab1",
+      "feature.main.label.action.brace": "ccd3a5a8dece1d8a"
+    },
+    "domain.bone.tactician": {
+      "name": "cd70ffa102e5380c",
+      "feature.main.name": "cd70ffa102e5380c",
+      "feature.main.rulesText": "ec7d0935837b2f63"
+    },
+    "domain.bone.boost": {
+      "name": "0d791a0a6f011001",
+      "feature.main.name": "0d791a0a6f011001",
+      "feature.main.rulesText": "8024040c906d8a31",
+      "feature.main.label.action.boost": "0d791a0a6f011001"
+    },
+    "domain.bone.redirect": {
+      "name": "171a10659e4f5541",
+      "feature.main.name": "171a10659e4f5541",
+      "feature.main.rulesText": "d91f2787c40dff7a",
+      "feature.main.label.action.feature-roll": "0fe1322a0efc1df2",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.bone.know-thy-enemy": {
+      "name": "97474758b0fe233e",
+      "feature.main.name": "97474758b0fe233e",
+      "feature.main.rulesText": "203b765ef53820e7",
+      "feature.main.label.action.spend-hope": "a107c023108e7e2d",
+      "feature.main.label.action.mark-stress": "a29bbfd1142fbdba"
+    },
+    "domain.bone.signature-move": {
+      "name": "be9dab529db9bb1d",
+      "feature.main.name": "be9dab529db9bb1d",
+      "feature.main.rulesText": "04d71bd00cea2e36",
+      "feature.main.label.state.signature-use": "be9dab529db9bb1d",
+      "feature.main.label.action.signature-move": "be9dab529db9bb1d"
+    },
+    "domain.bone.rapid-riposte": {
+      "name": "a2aee0c1761ed446",
+      "feature.main.name": "a2aee0c1761ed446",
+      "feature.main.rulesText": "4425cb01b43c195e",
+      "feature.main.label.action.rapid-riposte": "a2aee0c1761ed446"
+    },
+    "domain.bone.recovery": {
+      "name": "48f6a8d5688b0cf5",
+      "feature.main.name": "48f6a8d5688b0cf5",
+      "feature.main.rulesText": "701813bd4821bb1c",
+      "feature.main.label.action.recovery": "48f6a8d5688b0cf5"
+    },
+    "domain.bone.bone-touched": {
+      "name": "ac8077933770e976",
+      "feature.main.name": "ac8077933770e976",
+      "feature.main.rulesText": "64bba4291a8ba0dc",
+      "feature.main.label.state.avoid-attack-use": "c4dd1328d4aaa92e",
+      "feature.main.label.action.avoid-attack": "cfd1d744810972bf"
+    },
+    "domain.bone.cruel-precision": {
+      "name": "3b265ee166ab1b9f",
+      "feature.main.name": "3b265ee166ab1b9f",
+      "feature.main.rulesText": "7588adf9051bd4f4"
+    },
+    "domain.bone.breaking-blow": {
+      "name": "3a269bb5479010e3",
+      "feature.main.name": "3a269bb5479010e3",
+      "feature.main.rulesText": "f4e3032844e72225",
+      "feature.main.label.action.breaking-blow": "3a269bb5479010e3"
+    },
+    "domain.bone.wrangle": {
+      "name": "530a19747a52fcf3",
+      "feature.main.name": "530a19747a52fcf3",
+      "feature.main.rulesText": "de0a1536f83d7bc4",
+      "feature.main.label.action.wrangle": "530a19747a52fcf3"
+    },
+    "domain.bone.on-the-brink": {
+      "name": "3d4cde77648f57a7",
+      "feature.main.name": "3d4cde77648f57a7",
+      "feature.main.rulesText": "9e1664cfd0a7abf3"
+    },
+    "domain.bone.splintering-strike": {
+      "name": "c60c862970253555",
+      "feature.main.name": "c60c862970253555",
+      "feature.main.rulesText": "0691813824b61f1c",
+      "feature.main.label.state.splintering-use": "c60c862970253555",
+      "feature.main.label.action.splintering-strike": "c60c862970253555"
+    },
+    "domain.bone.deathrun": {
+      "name": "abb3169b3e9a5938",
+      "feature.main.name": "abb3169b3e9a5938",
+      "feature.main.rulesText": "7c97df4b1610aaaa",
+      "feature.main.label.action.deathrun": "abb3169b3e9a5938"
+    },
+    "domain.bone.swift-step": {
+      "name": "fb9a8e0deea5f3b6",
+      "feature.main.name": "fb9a8e0deea5f3b6",
+      "feature.main.rulesText": "9387b0e68b3a2970",
+      "feature.main.label.action.swift-step": "fb9a8e0deea5f3b6",
+      "feature.main.label.alternative.swift-step.clear-stress": "0f2163f0d0e26ba5",
+      "feature.main.label.alternative.swift-step.gain-hope": "92c551f315b22a32"
     },
     "subclass.bard.troubadour.foundation": {
       "name": "f4778c834ee80155",
