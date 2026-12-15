@@ -502,6 +502,113 @@ Feature names are nouns that never agree with the reader, and share no head word
 
 Examples: `Dire Wolf` is `Lobo temible` / `Lobo terrível`, as the published adversary; `Hawk` `Gavilán` / `Gavião` and `Falcon` `Halcón` / `Falcão`; `Alligator` `Aligátor` / `Jacaré`; `Cobra` `Cobra` / `Naja`; `Wyvern` `Guiverno` / `Serpe alada`; `Gila Monster` `Monstruo de Gila` / `Monstro-de-gila`; `Upgraded Tier 1 Options` `Opciones mejoradas de Tier 1` / `Opções aprimoradas de Tier 1`.
 
+## Card Names: Subclasses
+
+Stage 7 (2026-12-15). Owner decisions, asked before translating: literal subclass names; `Warden` is `Custodio` / `Custódio` (`Guardián` is the class); the Ranger's subclasses are `Vínculo bestial` and `Rastreador`; `Slayer` is `Verdugo` / `Carrasco` (`matador` reads as a bullfighter in Spanish). A card is `<subclass> — Fundación / Especialización / Maestría` | `Fundação / Especialização / Maestria`. `Sentinela` is feminine in Portuguese: `Sentinela alada`.
+
+| English | Spanish | Brazilian Portuguese |
+| --- | --- | --- |
+| `Troubadour` | `Trovador` | `Trovador` |
+| `Wordsmith` | `Forjador de palabras` | `Forjador de palavras` |
+| `Warden of the Elements` | `Custodio de los elementos` | `Custódio dos elementos` |
+| `Warden of Renewal` | `Custodio de la renovación` | `Custódio da renovação` |
+| `Stalwart` | `Baluarte` | `Baluarte` |
+| `Vengeance` | `Venganza` | `Vingança` |
+| `Beastbound` | `Vínculo bestial` | `Vínculo bestial` |
+| `Wayfinder` | `Rastreador` | `Rastreador` |
+| `Nightwalker` | `Caminante nocturno` | `Andarilho noturno` |
+| `Syndicate` | `Sindicato` | `Sindicato` |
+| `Divine Wielder` | `Portador divino` | `Portador divino` |
+| `Winged Sentinel` | `Centinela alado` | `Sentinela alada` |
+| `Elemental Origin` | `Origen elemental` | `Origem elemental` |
+| `Primal Origin` | `Origen primigenio` | `Origem primordial` |
+| `Call of the Brave` | `Llamada del valiente` | `Chamado do bravo` |
+| `Call of the Slayer` | `Llamada del verdugo` | `Chamado do carrasco` |
+| `School of Knowledge` | `Escuela del conocimiento` | `Escola do conhecimento` |
+| `School of War` | `Escuela de guerra` | `Escola de guerra` |
+
+Feature names, the literal short rendering first; the owner accepted on 2026-12-15 the twelve that left the literal. Left the literal for a real clash only: `Voo de luz` / `Vuelo de luz` (the Faerie's `Alas` / `Asas`), `Semblante celestial` (the Ghost's `Etéreo`), `Señorío elemental` / `Soberania elemental` (`Dominio` is Domain), `Saltasombras` / `Salta-sombras` (the subclass's head word and `Paso sigiloso`), `Unido en batalla` (`Vinculado` is a companion option), `Coraje` / `Coragem` (`Valor` is a Domain), `Entrenamiento experto` / `Treinamento especializado` and `Entrenamiento avanzado` / `Treinamento avançado` (the interface's names in `level-up-copy.ts`).
+
+| English | Spanish | Brazilian Portuguese |
+| --- | --- | --- |
+| `Gifted Performer` | `Intérprete talentoso` | `Intérprete talentoso` |
+| `Maestro` | `Maestro` | `Maestro` |
+| `Virtuoso` | `Virtuoso` | `Virtuoso` |
+| `Rousing Speech` | `Discurso enardecedor` | `Discurso empolgante` |
+| `Heart of a Poet` | `Corazón de poeta` | `Coração de poeta` |
+| `Eloquent` | `Elocuente` | `Eloquente` |
+| `Epic Poetry` | `Poesía épica` | `Poesia épica` |
+| `Elemental Incarnation` | `Encarnación elemental` | `Encarnação elemental` |
+| `Elemental Aura` | `Aura elemental` | `Aura elemental` |
+| `Elemental Dominion` | `Señorío elemental` | `Soberania elemental` |
+| `Clarity of Nature` | `Claridad de la naturaleza` | `Clareza da natureza` |
+| `Regeneration` | `Regeneración` | `Regeneração` |
+| `Regenerative Reach` | `Alcance regenerador` | `Alcance regenerador` |
+| `Warden's Protection` | `Protección del custodio` | `Proteção do custódio` |
+| `Defender` | `Defensor` | `Defensor` |
+| `Unwavering` | `Inquebrantable` | `Inabalável` |
+| `Iron Will` | `Voluntad de hierro` | `Vontade de ferro` |
+| `Unrelenting` | `Incansable` | `Incansável` |
+| `Partners-in-Arms` | `Camaradas de armas` | `Camaradas de armas` |
+| `Undaunted` | `Entereza` | `Bravura` |
+| `Loyal Protector` | `Protector leal` | `Protetor leal` |
+| `At Ease` | `En calma` | `Em calma` |
+| `Revenge` | `Desquite` | `Desforra` |
+| `Act of Reprisal` | `Acto de represalia` | `Ato de represália` |
+| `Nemesis` | `Némesis` | `Nêmesis` |
+| `Companion` | `Compañero` | `Companheiro` |
+| `Expert Training` | `Entrenamiento experto` | `Treinamento especializado` |
+| `Battle-Bonded` | `Unido en batalla` | `Unido em batalha` |
+| `Advanced Training` | `Entrenamiento avanzado` | `Treinamento avançado` |
+| `Loyal Friend` | `Amigo leal` | `Amigo leal` |
+| `Ruthless Predator` | `Depredador despiadado` | `Predador implacável` |
+| `Path Forward` | `Camino a seguir` | `Caminho a seguir` |
+| `Elusive Predator` | `Depredador esquivo` | `Predador esquivo` |
+| `Apex Predator` | `Depredador supremo` | `Predador supremo` |
+| `Shadow Stepper` | `Saltasombras` | `Salta-sombras` |
+| `Dark Cloud` | `Nube oscura` | `Nuvem escura` |
+| `Adrenaline` | `Adrenalina` | `Adrenalina` |
+| `Fleeting Shadow` | `Sombra fugaz` | `Sombra fugaz` |
+| `Vanishing Act` | `Acto de desaparición` | `Ato de desaparecimento` |
+| `Well-Connected` | `Bien relacionado` | `Bem relacionado` |
+| `Contacts Everywhere` | `Contactos en todas partes` | `Contatos em toda parte` |
+| `Reliable Backup` | `Refuerzos confiables` | `Reforços confiáveis` |
+| `Spirit Weapon` | `Arma espiritual` | `Arma espiritual` |
+| `Sparing Touch` | `Toque mesurado` | `Toque comedido` |
+| `Devout` | `Devoto` | `Devoto` |
+| `Sacred Resonance` | `Resonancia sagrada` | `Ressonância sagrada` |
+| `Wings of Light` | `Vuelo de luz` | `Voo de luz` |
+| `Ethereal Visage` | `Semblante celestial` | `Semblante celestial` |
+| `Ascendant` | `Ascendido` | `Ascendido` |
+| `Power of the Gods` | `Poder de los dioses` | `Poder dos deuses` |
+| `Elementalist` | `Elementalista` | `Elementalista` |
+| `Natural Evasion` | `Evasión natural` | `Evasão natural` |
+| `Transcendence` | `Trascendencia` | `Transcendência` |
+| `Manipulate Magic` | `Manipular la magia` | `Manipular a magia` |
+| `Enchanted Aid` | `Ayuda encantada` | `Ajuda encantada` |
+| `Arcane Charge` | `Carga arcana` | `Carga arcana` |
+| `Courage` | `Coraje` | `Coragem` |
+| `Battle Ritual` | `Ritual de batalla` | `Ritual de batalha` |
+| `Rise to the Challenge` | `A la altura del desafío` | `À altura do desafio` |
+| `Camaraderie` | `Camaradería` | `Camaradagem` |
+| `Slayer` | `Verdugo` | `Carrasco` |
+| `Weapon Specialist` | `Especialista en armas` | `Especialista em armas` |
+| `Martial Preparation` | `Preparación marcial` | `Preparação marcial` |
+| `Prepared` | `Preparado` | `Preparado` |
+| `Adept` | `Adepto` | `Adepto` |
+| `Accomplished` | `Consumado` | `Consumado` |
+| `Perfect Recall` | `Recuperación perfecta` | `Recuperação perfeita` |
+| `Brilliant` | `Brillante` | `Brilhante` |
+| `Honed Expertise` | `Pericia afinada` | `Perícia afiada` |
+| `Battlemage` | `Mago de batalla` | `Mago de batalha` |
+| `Face Your Fear` | `Enfrenta tu Miedo` | `Enfrente seu Medo` |
+| `Conjure Shield` | `Escudo conjurado` | `Escudo conjurado` |
+| `Fueled by Fear` | `Impulsado por el Miedo` | `Impulsionado pelo Medo` |
+| `Thrive in Chaos` | `Prosperar en el caos` | `Prosperar no caos` |
+| `Have No Fear` | `Sin Miedo` | `Sem Medo` |
+
+Rules phrasing fixed in this stage: the Duality outcome keeps its capital (`tirar con Miedo`, `tener éxito con Miedo`, `fallar una tirada con Miedo` | `rolar com Medo`, `ter sucesso com Medo`, `falhar em um teste com Medo`) and the emotion is lowercase (`asombro y miedo`); `Canalizar` / `Canalización`, `Priorizar` / `Priorizado`, `Cargado` / `Carregado` with `gastar tu Carga` / `gastar a sua Carga`; `Dados de Verdugo` / `Dados de Carrasco`; `usar una Experiencia`, `modificador de Experiencia`; `reserva de Miedo del MJ` / `reserva de Medo do MJ`; one range step is `ampliar en un grado el alcance` / `ampliar em um grau o alcance`; `hover` is `flotar` / `flutuar` and `fly` is `volar` / `voar`; "would mark / would take" is `vaya a marcar` / `for marcar`, `for sofrer dano`; Portuguese `take damage` is `sofrer dano`; `mundane object` is `objeto corriente` / `objeto comum`; a quoted feature name takes curly quotes; a label never writes a digit the English label does not have (`los unos`, `os uns`).
+
 ## Card Names: Classes
 
 Stage 6 (2026-12-14). Owner decisions, asked before translating: the class names are the Character Sheet terms above; the Ranger stays `Explorador` although two Beastforms are `Explorador ágil` and `Explorador acuático`. The owner weighed `Montaraz` on 2026-12-15 and kept `Explorador`: `Montaraz` is the Rangers of the Spanish Tolkien, and `Explorador` is the name tabletop players and the Spanish Daggerheart community use. A feature name is the literal, short rendering of the English, in sentence case; a state takes the generic masculine (`Encubierto`, `Imparable`). It is changed only for a real clash: `Arcane Sense` is `Percepción arcana` / `Percepção arcana` because `Sentido` heads the Goblin's and the Seaborne's features. `Rally` is `Arenga` in Spanish and `Incentivo` in Portuguese (`arenga` is a quarrel in regional Brazilian use); the text uses the name's verb (`arengas al grupo`, `incentiva o grupo`).
@@ -584,7 +691,7 @@ Decided by the project owner on 2026-11-17 for card text; use these forms in eve
 | `spend a Hope` | `gasta una Esperanza` | `gaste uma Esperança` |
 | Counting resources: `spend 3 Hope`, `mark 2 Stress`, `gains 2 Fear` | Count noun: `gasta 3 Esperanzas`, `marca 2 Estrés`, `gana 2 Miedos` | Count noun: `gaste 3 Esperanças`, `marque 2 Estresses`, `ganha 2 Medos` |
 | `deal X damage` | `inflige X de daño` | `causa X de dano` |
-| `take damage` | `recibe daño` | `recebe dano` |
+| `take damage` | `recibe daño` | `sofre dano` |
 | `within Far range` (in a sentence) | `dentro del alcance Lejos`; also `a alcance Cerca`, `hasta alcance Cerca`. Range name unchanged, capitalised, no `de`. | `dentro do alcance Longe`; also `a alcance Perto`. Range name unchanged, capitalised, no `de`. |
 | `Range` (field label) | `Rango` | `Alcance` |
 | `countdown` | `cuenta regresiva` | `contagem regressiva` |
@@ -645,7 +752,7 @@ Decided by the project owner on 2026-11-17 for card text; use these forms in eve
 | `feature` | `rasgo` (reserved for features; a character Trait is `Atributo`) | `característica` |
 | `trigger` (of a feature or countdown) | `disparador` | `gatilho` |
 | `Hidden` (condition) | `Oculto` | `Oculto` |
-| `Recall Cost` | `costo de recuperación` | `custo de recuperação` |
+| `Recall Cost` | `coste de recuperación` (`Coste de recuperación` as an interface label) | `custo de recuperação` |
 | `Tag Team Roll` | `tirada de equipo` | `teste em equipe` |
 | `Ooze` (creature family) | `Exudado` | `Lodo` |
 | `Sellsword` | `Mercenario` | `Mercenário` |

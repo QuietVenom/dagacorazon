@@ -1,5 +1,982 @@
 {
   "schemaVersion": 2,
   "language": "es",
-  "cards": []
+  "cards": [
+    {
+      "id": "subclass.bard.troubadour.foundation",
+      "name": "Trovador — Fundación",
+      "description": "Juega con el Trovador si quieres tocar música para fortalecer a tus aliados.",
+      "features": [
+        {
+          "id": "gifted-performer",
+          "name": "Intérprete talentoso",
+          "rulesText": "Puedes interpretar tres tipos distintos de canciones, una vez cada una por descanso largo; describe cómo actúas ante los demás para obtener el beneficio indicado:\n  - *Canción relajante:* Tú y todos los aliados dentro del alcance Cerca limpian un Punto de Vida.\n  - *Canción épica:* Deja Vulnerable temporalmente a un objetivo dentro del alcance Cerca.\n  - *Canción desgarradora:* Tú y todos los aliados dentro del alcance Cerca ganan una Esperanza.",
+          "labels": {
+            "state.relaxing-song": "Canción relajante",
+            "state.epic-song": "Canción épica",
+            "state.heartbreaking-song": "Canción desgarradora",
+            "action.perform-relaxing-song": "Interpretar Canción relajante",
+            "action.perform-epic-song": "Interpretar Canción épica",
+            "action.perform-heartbreaking-song": "Interpretar Canción desgarradora"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.bard.troubadour.specialization",
+      "name": "Trovador — Especialización",
+      "description": "Juega con el Trovador si quieres tocar música para fortalecer a tus aliados.",
+      "features": [
+        {
+          "id": "maestro",
+          "name": "Maestro",
+          "rulesText": "Tus canciones de arenga templan el valor de quienes las escuchan. Cuando le des un Dado de Arenga a un aliado, este puede ganar una Esperanza o limpiar un Estrés."
+        }
+      ]
+    },
+    {
+      "id": "subclass.bard.troubadour.mastery",
+      "name": "Trovador — Maestría",
+      "description": "Juega con el Trovador si quieres tocar música para fortalecer a tus aliados.",
+      "features": [
+        {
+          "id": "virtuoso",
+          "name": "Virtuoso",
+          "rulesText": "Estás entre los más grandes de tu oficio y tu destreza no tiene límites. Puedes interpretar cada una de las canciones de tu rasgo “Intérprete talentoso” dos veces por descanso largo."
+        }
+      ]
+    },
+    {
+      "id": "subclass.bard.wordsmith.foundation",
+      "name": "Forjador de palabras — Fundación",
+      "description": "Juega con el Forjador de palabras si quieres usar ingeniosos juegos de palabras y cautivar multitudes.",
+      "features": [
+        {
+          "id": "rousing-speech",
+          "name": "Discurso enardecedor",
+          "rulesText": "Una vez por descanso largo, puedes dar un discurso sentido e inspirador. Todos los aliados dentro del alcance Lejos limpian 2 Estrés.",
+          "labels": {
+            "state.rousing-speech": "Discurso enardecedor",
+            "action.give-rousing-speech": "Dar Discurso enardecedor"
+          }
+        },
+        {
+          "id": "heart-of-a-poet",
+          "name": "Corazón de poeta",
+          "rulesText": "Después de hacer una tirada de acción para impresionar, persuadir u ofender a alguien, puedes gastar una Esperanza para sumar un d4 a la tirada.",
+          "labels": {
+            "action.inspire-attack": "Inspirar tirada de ataque",
+            "action.inspire-spellcast": "Inspirar tirada de conjuro",
+            "action.inspire-trait": "Inspirar tirada de atributo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.bard.wordsmith.specialization",
+      "name": "Forjador de palabras — Especialización",
+      "description": "Juega con el Forjador de palabras si quieres usar ingeniosos juegos de palabras y cautivar multitudes.",
+      "features": [
+        {
+          "id": "eloquent",
+          "name": "Elocuente",
+          "rulesText": "Tus palabras conmovedoras levantan la moral. Una vez por sesión, cuando animes a un aliado, puedes hacer una de las siguientes cosas:\n  - Permitirle encontrar un objeto o una herramienta comunes que necesite.\n  - Ayudar a un aliado sin gastar Esperanza.\n  - Darle un movimiento de descanso adicional durante su próximo descanso.",
+          "labels": {
+            "state.eloquent-use": "Elocuente",
+            "action.encourage-ally": "Animar a un aliado",
+            "effect.resolve-eloquent-benefit": "Resolver beneficio de Elocuente"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.bard.wordsmith.mastery",
+      "name": "Forjador de palabras — Maestría",
+      "description": "Juega con el Forjador de palabras si quieres usar ingeniosos juegos de palabras y cautivar multitudes.",
+      "features": [
+        {
+          "id": "epic-poetry",
+          "name": "Poesía épica",
+          "rulesText": "Tu Dado de Arenga aumenta a un d10. Además, cuando Ayudes a un aliado, puedes narrar el momento como si escribieras la historia de su heroísmo en unas memorias. Cuando lo hagas, tira un d10 como tu dado de ventaja."
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-the-elements.foundation",
+      "name": "Custodio de los elementos — Fundación",
+      "description": "Juega con el Custodio de los elementos si quieres encarnar los elementos naturales de lo salvaje.",
+      "features": [
+        {
+          "id": "elemental-incarnation",
+          "name": "Encarnación elemental",
+          "rulesText": "Marca un Estrés para Canalizar uno de los siguientes elementos hasta que recibas daño severo o hasta tu próximo descanso:\n  - *Fuego:* Cuando un adversario dentro del alcance Cuerpo a cuerpo te inflija daño, recibe 1d10 de daño mágico.\n  - *Tierra:* Obtienes una bonificación a tus umbrales de daño igual a tu Competencia.\n  - *Agua:* Cuando inflijas daño a un adversario dentro del alcance Cuerpo a cuerpo, todos los demás adversarios dentro del alcance Muy cerca deben marcar un Estrés.\n  - *Aire:* Puedes flotar, lo que te da ventaja en las tiradas de Agilidad.",
+          "labels": {
+            "state.channeling": "Canalización",
+            "option.channeling.none": "Ninguno",
+            "option.channeling.fire": "Fuego",
+            "option.channeling.earth": "Tierra",
+            "option.channeling.water": "Agua",
+            "option.channeling.air": "Aire",
+            "action.channel-fire": "Canalizar Fuego",
+            "action.channel-earth": "Canalizar Tierra",
+            "action.channel-water": "Canalizar Agua",
+            "action.channel-air": "Canalizar Aire",
+            "action.fire-damage-roll": "Tirada de daño de Fuego"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-the-elements.specialization",
+      "name": "Custodio de los elementos — Especialización",
+      "description": "Juega con el Custodio de los elementos si quieres encarnar los elementos naturales de lo salvaje.",
+      "features": [
+        {
+          "id": "elemental-aura",
+          "name": "Aura elemental",
+          "rulesText": "Una vez por descanso, durante tu Canalización, puedes adoptar un aura acorde con tu elemento. El aura afecta a los objetivos dentro del alcance Cerca hasta que termine tu Canalización.\n  - *Fuego:* Cuando un adversario marque 1 o más Puntos de Vida, también debe marcar un Estrés.\n  - *Tierra:* Tus aliados obtienen una bonificación de +1 a la Fuerza.\n  - *Agua:* Cuando un adversario te inflija daño, puedes marcar un Estrés para moverlo a cualquier lugar dentro del alcance Muy cerca de donde está.\n  - *Aire:* Cuando tú o un aliado reciban daño de un ataque desde más allá del alcance Cuerpo a cuerpo, reduce el daño en 1d8.",
+          "labels": {
+            "state.elemental-aura-use": "Aura elemental",
+            "action.assume-aura": "Adoptar aura",
+            "effect.resolve-elemental-aura": "Resolver Aura elemental"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-the-elements.mastery",
+      "name": "Custodio de los elementos — Maestría",
+      "description": "Juega con el Custodio de los elementos si quieres encarnar los elementos naturales de lo salvaje.",
+      "features": [
+        {
+          "id": "elemental-dominion",
+          "name": "Señorío elemental",
+          "rulesText": "Encarnas aún más tu elemento. Durante tu Canalización, obtienes el siguiente beneficio:\n  - *Fuego:* Obtienes una bonificación de +1 a tu Competencia en los ataques y conjuros que inflijan daño.\n  - *Tierra:* Cuando vayas a marcar Puntos de Vida, tira un d6 por cada Punto de Vida marcado. Por cada resultado de 6, reduce en 1 la cantidad de Puntos de Vida que marcas.\n  - *Agua:* Cuando un ataque contra ti tenga éxito, puedes marcar un Estrés para dejar Vulnerable temporalmente al atacante.\n  - *Aire:* Obtienes una bonificación de +1 a tu Evasión y puedes volar."
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-renewal.foundation",
+      "name": "Custodio de la renovación — Fundación",
+      "description": "Juega con el Custodio de la renovación si quieres usar magia poderosa para sanar a tu grupo.",
+      "features": [
+        {
+          "id": "clarity-of-nature",
+          "name": "Claridad de la naturaleza",
+          "rulesText": "Una vez por descanso largo, puedes crear un espacio de serenidad natural dentro del alcance Cerca. Cuando pases unos minutos reposando dentro del espacio, limpia una cantidad de Estrés igual a tu Instinto, repartida como elijas entre tú y tus aliados.",
+          "labels": {
+            "state.clarity-of-nature": "Claridad de la naturaleza",
+            "state.self-clear": "Estrés limpiado en ti",
+            "action.use-clarity-of-nature": "Usar Claridad de la naturaleza"
+          }
+        },
+        {
+          "id": "regeneration",
+          "name": "Regeneración",
+          "rulesText": "Toca a una criatura y gasta 3 Esperanzas. Esa criatura limpia 1d4 Puntos de Vida.",
+          "labels": {
+            "action.regenerate-ally": "Regenerar a un aliado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-renewal.specialization",
+      "name": "Custodio de la renovación — Especialización",
+      "description": "Juega con el Custodio de la renovación si quieres usar magia poderosa para sanar a tu grupo.",
+      "features": [
+        {
+          "id": "regenerative-reach",
+          "name": "Alcance regenerador",
+          "rulesText": "Puedes elegir como objetivo a criaturas dentro del alcance Muy cerca con tu rasgo “Regeneración”."
+        },
+        {
+          "id": "wardens-protection",
+          "name": "Protección del custodio",
+          "rulesText": "Una vez por descanso largo, gasta 2 Esperanzas para limpiar 2 Puntos de Vida de 1d4 aliados dentro del alcance Cerca.",
+          "labels": {
+            "state.wardens-protection-use": "Protección del custodio",
+            "action.wardens-protection": "Protección del custodio",
+            "effect.clear-2-hp-on-rolled-allies": "Limpiar 2 Puntos de Vida de los aliados de la tirada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.druid.warden-of-renewal.mastery",
+      "name": "Custodio de la renovación — Maestría",
+      "description": "Juega con el Custodio de la renovación si quieres usar magia poderosa para sanar a tu grupo.",
+      "features": [
+        {
+          "id": "defender",
+          "name": "Defensor",
+          "rulesText": "Tu transformación animal encarna un espíritu protector sanador. Cuando estés en Forma animal y un aliado dentro del alcance Cerca marque 2 o más Puntos de Vida, puedes marcar un Estrés para reducir en 1 la cantidad de Puntos de Vida que marca.",
+          "labels": {
+            "action.defend-ally": "Defender a un aliado",
+            "effect.reduce-ally-hp-marked-by-1": "Reducir en 1 los Puntos de Vida que marca el aliado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.stalwart.foundation",
+      "name": "Baluarte — Fundación",
+      "description": "Juega con el Baluarte si quieres soportar golpes duros y seguir luchando.",
+      "features": [
+        {
+          "id": "unwavering",
+          "name": "Inquebrantable",
+          "rulesText": "Obtienes una bonificación permanente de +1 a tus umbrales de daño."
+        },
+        {
+          "id": "iron-will",
+          "name": "Voluntad de hierro",
+          "rulesText": "Cuando recibas daño físico, puedes marcar un Espacio de armadura adicional para reducir la severidad.",
+          "labels": {
+            "action.use-iron-will": "Usar Voluntad de hierro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.stalwart.specialization",
+      "name": "Baluarte — Especialización",
+      "description": "Juega con el Baluarte si quieres soportar golpes duros y seguir luchando.",
+      "features": [
+        {
+          "id": "unrelenting",
+          "name": "Incansable",
+          "rulesText": "Obtienes una bonificación permanente de +2 a tus umbrales de daño."
+        },
+        {
+          "id": "partners-in-arms",
+          "name": "Camaradas de armas",
+          "rulesText": "Cuando un aliado dentro del alcance Muy cerca reciba daño, puedes marcar un Espacio de armadura para reducir la severidad en un umbral.",
+          "labels": {
+            "action.protect-partner": "Proteger a un camarada",
+            "effect.reduce-ally-damage-severity": "Reducir la severidad del daño del aliado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.stalwart.mastery",
+      "name": "Baluarte — Maestría",
+      "description": "Juega con el Baluarte si quieres soportar golpes duros y seguir luchando.",
+      "features": [
+        {
+          "id": "undaunted",
+          "name": "Entereza",
+          "rulesText": "Obtienes una bonificación permanente de +3 a tus umbrales de daño."
+        },
+        {
+          "id": "loyal-protector",
+          "name": "Protector leal",
+          "rulesText": "Cuando un aliado dentro del alcance Cerca tenga 2 Puntos de Vida o menos y vaya a recibir daño, puedes marcar un Estrés para correr a su lado y recibir el daño en su lugar.",
+          "labels": {
+            "action.protect-ally": "Proteger a un aliado",
+            "effect.take-ally-damage-instead": "Recibir el daño en lugar del aliado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.vengeance.foundation",
+      "name": "Venganza — Fundación",
+      "description": "Juega con la Venganza si quieres abatir a los enemigos que te dañan a ti o a tus aliados.",
+      "features": [
+        {
+          "id": "at-ease",
+          "name": "En calma",
+          "rulesText": "Obtienes un espacio de Estrés adicional."
+        },
+        {
+          "id": "revenge",
+          "name": "Desquite",
+          "rulesText": "Cuando un adversario dentro del alcance Cuerpo a cuerpo tenga éxito en un ataque contra ti, puedes marcar 2 Estrés para obligar al atacante a marcar un Punto de Vida.",
+          "labels": {
+            "action.take-revenge": "Desquitarse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.vengeance.specialization",
+      "name": "Venganza — Especialización",
+      "description": "Juega con la Venganza si quieres abatir a los enemigos que te dañan a ti o a tus aliados.",
+      "features": [
+        {
+          "id": "act-of-reprisal",
+          "name": "Acto de represalia",
+          "rulesText": "Cuando un adversario dañe a un aliado dentro del alcance Cuerpo a cuerpo, obtienes una bonificación de +1 a tu Competencia en el siguiente ataque exitoso que hagas contra ese adversario."
+        }
+      ]
+    },
+    {
+      "id": "subclass.guardian.vengeance.mastery",
+      "name": "Venganza — Maestría",
+      "description": "Juega con la Venganza si quieres abatir a los enemigos que te dañan a ti o a tus aliados.",
+      "features": [
+        {
+          "id": "nemesis",
+          "name": "Némesis",
+          "rulesText": "Gasta 2 Esperanzas para Priorizar a un adversario hasta tu próximo descanso. Cuando hagas un ataque contra tu adversario Priorizado, puedes intercambiar los resultados de tu Dado de Esperanza y tu Dado de Miedo. Solo puedes Priorizar a un adversario a la vez.",
+          "labels": {
+            "state.prioritized": "Priorizado",
+            "option.prioritized.inactive": "Inactivo",
+            "option.prioritized.active": "Activo",
+            "action.prioritize": "Priorizar",
+            "action.swap-against-prioritized": "Intercambiar dados ante el Priorizado",
+            "action.end-prioritized": "Terminar Priorizado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.beastbound.foundation",
+      "name": "Vínculo bestial — Fundación",
+      "description": "Juega con el Vínculo bestial si quieres formar un lazo profundo con un aliado animal.",
+      "features": [
+        {
+          "id": "companion",
+          "name": "Compañero",
+          "rulesText": "Tienes un compañero animal de tu elección (a criterio del MJ). Permanece a tu lado a menos que le indiques lo contrario. Toma la hoja de Compañero del Explorador. Cuando tu personaje suba de nivel, elige también en esta hoja una opción de subida de nivel para tu compañero. (Consulta Compañero del Explorador más abajo.)"
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.beastbound.specialization",
+      "name": "Vínculo bestial — Especialización",
+      "description": "Juega con el Vínculo bestial si quieres formar un lazo profundo con un aliado animal.",
+      "features": [
+        {
+          "id": "expert-training",
+          "name": "Entrenamiento experto",
+          "rulesText": "Elige una opción de subida de nivel adicional para tu compañero."
+        },
+        {
+          "id": "battle-bonded",
+          "name": "Unido en batalla",
+          "rulesText": "Cuando un adversario te ataque mientras esté dentro del alcance Cuerpo a cuerpo de tu compañero, obtienes una bonificación de +2 a tu Evasión contra ese ataque."
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.beastbound.mastery",
+      "name": "Vínculo bestial — Maestría",
+      "description": "Juega con el Vínculo bestial si quieres formar un lazo profundo con un aliado animal.",
+      "features": [
+        {
+          "id": "advanced-training",
+          "name": "Entrenamiento avanzado",
+          "rulesText": "Elige dos opciones de subida de nivel adicionales para tu compañero."
+        },
+        {
+          "id": "loyal-friend",
+          "name": "Amigo leal",
+          "rulesText": "Una vez por descanso largo, cuando el daño de un ataque vaya a marcar el último Estrés de tu compañero o tu último Punto de Vida y tu compañero y tú estén dentro del alcance Cerca el uno del otro, tú o tu compañero pueden acudir corriendo al lado del otro y recibir ese daño en su lugar.",
+          "labels": {
+            "state.use": "Amigo leal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.wayfinder.foundation",
+      "name": "Rastreador — Fundación",
+      "description": "Juega con el Rastreador si quieres cazar a tu presa y golpear con una fuerza letal.",
+      "features": [
+        {
+          "id": "ruthless-predator",
+          "name": "Depredador despiadado",
+          "rulesText": "Cuando hagas una tirada de daño, puedes marcar un Estrés para obtener una bonificación de +1 a tu Competencia. Además, cuando inflijas daño severo a un adversario, este debe marcar un Estrés.",
+          "labels": {
+            "action.use-ruthless-predator": "Usar Depredador despiadado"
+          }
+        },
+        {
+          "id": "path-forward",
+          "name": "Camino a seguir",
+          "rulesText": "Cuando viajes a un lugar que ya hayas visitado o lleves contigo un objeto que haya estado antes en ese lugar, puedes encontrar el camino más corto y directo hasta tu destino."
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.wayfinder.specialization",
+      "name": "Rastreador — Especialización",
+      "description": "Juega con el Rastreador si quieres cazar a tu presa y golpear con una fuerza letal.",
+      "features": [
+        {
+          "id": "elusive-predator",
+          "name": "Depredador esquivo",
+          "rulesText": "Cuando tu Foco haga un ataque contra ti, obtienes una bonificación de +2 a tu Evasión contra ese ataque."
+        }
+      ]
+    },
+    {
+      "id": "subclass.ranger.wayfinder.mastery",
+      "name": "Rastreador — Maestría",
+      "description": "Juega con el Rastreador si quieres cazar a tu presa y golpear con una fuerza letal.",
+      "features": [
+        {
+          "id": "apex-predator",
+          "name": "Depredador supremo",
+          "rulesText": "Antes de hacer una tirada de ataque contra tu Foco, puedes gastar una Esperanza. Con un ataque exitoso, retiras un Miedo de la reserva de Miedo del MJ.",
+          "labels": {
+            "action.hunt-the-focus": "Cazar al Foco",
+            "effect.remove-fear-on-successful-attack": "Retirar Miedo con un ataque exitoso"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.nightwalker.foundation",
+      "name": "Caminante nocturno — Fundación",
+      "description": "Juega con el Caminante nocturno si quieres manipular las sombras para desplazarte por el entorno.",
+      "features": [
+        {
+          "id": "shadow-stepper",
+          "name": "Saltasombras",
+          "rulesText": "Puedes moverte de sombra en sombra. Cuando te muevas a una zona de oscuridad o a una sombra proyectada por otra criatura u objeto, puedes marcar un Estrés para desaparecer de donde estás y reaparecer en otra sombra dentro del alcance Lejos. Cuando reaparezcas, estás Encubierto.",
+          "labels": {
+            "state.cloaked": "Encubierto",
+            "action.shadow-step": "Saltar entre sombras"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.nightwalker.specialization",
+      "name": "Caminante nocturno — Especialización",
+      "description": "Juega con el Caminante nocturno si quieres manipular las sombras para desplazarte por el entorno.",
+      "features": [
+        {
+          "id": "dark-cloud",
+          "name": "Nube oscura",
+          "rulesText": "Haz una tirada de conjuro (15). Con un éxito, creas una nube oscura temporal que cubre cualquier área dentro del alcance Cerca. Quien esté dentro de esta nube no puede ver hacia afuera, y quien esté fuera de ella no puede ver hacia adentro. Se te considera Encubierto frente a cualquier adversario al que la nube le bloquee la línea de visión.",
+          "labels": {
+            "action.create-dark-cloud": "Crear nube oscura",
+            "effect.resolve-dark-cloud-area": "Resolver área de la nube oscura"
+          }
+        },
+        {
+          "id": "adrenaline",
+          "name": "Adrenalina",
+          "rulesText": "Mientras estés Vulnerable, suma tu Nivel a tus tiradas de daño."
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.nightwalker.mastery",
+      "name": "Caminante nocturno — Maestría",
+      "description": "Juega con el Caminante nocturno si quieres manipular las sombras para desplazarte por el entorno.",
+      "features": [
+        {
+          "id": "fleeting-shadow",
+          "name": "Sombra fugaz",
+          "rulesText": "Obtienes una bonificación permanente de +1 a tu Evasión. Puedes usar tu rasgo “Saltasombras” para moverte dentro del alcance Muy lejos."
+        },
+        {
+          "id": "vanishing-act",
+          "name": "Acto de desaparición",
+          "rulesText": "Marca un Estrés para quedar Encubierto en cualquier momento. Cuando estés Encubierto por este rasgo, limpias automáticamente la condición Inmovilizado si la tienes. Permaneces Encubierto de este modo hasta que tires con Miedo o hasta tu próximo descanso.",
+          "labels": {
+            "state.cloaked": "Encubierto (Acto de desaparición)",
+            "option.cloaked.inactive": "Inactivo",
+            "option.cloaked.active": "Activo",
+            "action.vanish": "Desaparecer",
+            "action.end-vanish": "Terminar desaparición"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.syndicate.foundation",
+      "name": "Sindicato — Fundación",
+      "description": "Juega con el Sindicato si quieres tener una red de contactos dondequiera que vayas.",
+      "features": [
+        {
+          "id": "well-connected",
+          "name": "Bien relacionado",
+          "rulesText": "Cuando llegues a una población o un entorno destacados, conoces a alguien que considera ese lugar su hogar. Dale un nombre, anota de qué manera crees que podría serte útil y elige un hecho de la siguiente lista:\n  - Me debe un favor, pero será difícil de encontrar.\n  - Me va a pedir algo a cambio.\n  - Siempre está metido en muchos problemas.\n  - Estuvimos juntos. Es una larga historia.\n  - No nos separamos en buenos términos."
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.syndicate.specialization",
+      "name": "Sindicato — Especialización",
+      "description": "Juega con el Sindicato si quieres tener una red de contactos dondequiera que vayas.",
+      "features": [
+        {
+          "id": "contacts-everywhere",
+          "name": "Contactos en todas partes",
+          "rulesText": "Una vez por sesión, puedes recurrir brevemente a un contacto turbio. Elige uno de los siguientes beneficios y describe qué lo trajo aquí para ayudarte en este momento:\n  - Te proporciona 1 puñado de oro, una herramienta única o un objeto corriente que la situación requiera.\n  - En tu próxima tirada de acción, su ayuda proporciona una bonificación de +3 al resultado de tu Dado de Esperanza o de Miedo.\n  - La próxima vez que inflijas daño, dispara desde las sombras y suma 2d8 a tu tirada de daño.",
+          "labels": {
+            "state.contacts-everywhere-use": "Contactos en todas partes",
+            "action.call-contact": "Recurrir a un contacto",
+            "effect.resolve-contact-benefit": "Resolver beneficio del contacto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.rogue.syndicate.mastery",
+      "name": "Sindicato — Maestría",
+      "description": "Juega con el Sindicato si quieres tener una red de contactos dondequiera que vayas.",
+      "features": [
+        {
+          "id": "reliable-backup",
+          "name": "Refuerzos confiables",
+          "rulesText": "Puedes usar tu rasgo “Contactos en todas partes” tres veces por sesión. Se añaden las siguientes opciones a la lista de beneficios entre los que puedes elegir cuando uses ese rasgo:\n  - Cuando marques 1 o más Puntos de Vida, puede salir corriendo a protegerte, lo que reduce en 1 los Puntos de Vida marcados.\n  - Cuando hagas una tirada de Presencia en una conversación, te respalda. Puedes tirar un d20 como tu Dado de Esperanza."
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.divine-wielder.foundation",
+      "name": "Portador divino — Fundación",
+      "description": "Juega con el Portador divino si quieres dominar el campo de batalla con un arma legendaria.",
+      "features": [
+        {
+          "id": "spirit-weapon",
+          "name": "Arma espiritual",
+          "rulesText": "Cuando tengas equipada un arma de alcance Cuerpo a cuerpo o Muy cerca, puede salir volando de tu mano para atacar a un adversario dentro del alcance Cerca y luego regresar a ti. Puedes marcar un Estrés para elegir como objetivo a un adversario adicional dentro del alcance con la misma tirada de ataque.",
+          "labels": {
+            "action.attack-additional-target": "Atacar a un objetivo adicional"
+          }
+        },
+        {
+          "id": "sparing-touch",
+          "name": "Toque mesurado",
+          "rulesText": "Una vez por descanso largo, toca a una criatura y límpiale 2 Puntos de Vida o 2 Estrés.",
+          "labels": {
+            "state.sparing-touch": "Toque mesurado",
+            "action.use-sparing-touch": "Usar Toque mesurado",
+            "alternative.use-sparing-touch.self-hp": "Limpiar 2 Puntos de Vida",
+            "alternative.use-sparing-touch.self-stress": "Limpiar 2 Estrés",
+            "alternative.use-sparing-touch.ally": "Aplicar a otra criatura manualmente"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.divine-wielder.specialization",
+      "name": "Portador divino — Especialización",
+      "description": "Juega con el Portador divino si quieres dominar el campo de batalla con un arma legendaria.",
+      "features": [
+        {
+          "id": "devout",
+          "name": "Devoto",
+          "rulesText": "Cuando tires tus Dados de Plegaria, puedes tirar un dado adicional y descartar el resultado más bajo. Además, puedes usar tu rasgo “Toque mesurado” dos veces por descanso largo en lugar de una."
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.divine-wielder.mastery",
+      "name": "Portador divino — Maestría",
+      "description": "Juega con el Portador divino si quieres dominar el campo de batalla con un arma legendaria.",
+      "features": [
+        {
+          "id": "sacred-resonance",
+          "name": "Resonancia sagrada",
+          "rulesText": "Cuando hagas la tirada de daño de tu rasgo “Arma espiritual”, si algunos resultados de los dados coinciden entre sí, duplica el valor de cada dado coincidente. Por ejemplo, si sacas dos 5, cuentan como dos 10."
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.winged-sentinel.foundation",
+      "name": "Centinela alado — Fundación",
+      "description": "Juega con el Centinela alado si quieres alzar el vuelo y asestar golpes demoledores desde el cielo.",
+      "features": [
+        {
+          "id": "wings-of-light",
+          "name": "Vuelo de luz",
+          "rulesText": "Puedes volar. Mientras vueles, puedes hacer lo siguiente:\n  - Marcar un Estrés para levantar y llevar a otra criatura voluntaria de aproximadamente tu tamaño o menor.\n  - Gastar una Esperanza para infligir 1d8 de daño adicional con un ataque exitoso.",
+          "labels": {
+            "state.flying": "Volando",
+            "action.take-flight": "Alzar el vuelo",
+            "action.carry-ally": "Llevar a un aliado",
+            "action.wing-strike": "Golpe alado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.winged-sentinel.specialization",
+      "name": "Centinela alado — Especialización",
+      "description": "Juega con el Centinela alado si quieres alzar el vuelo y asestar golpes demoledores desde el cielo.",
+      "features": [
+        {
+          "id": "ethereal-visage",
+          "name": "Semblante celestial",
+          "rulesText": "Tu semblante sobrenatural infunde asombro y miedo. Mientras vueles, tienes ventaja en las tiradas de Presencia. Cuando tengas éxito con Esperanza en una tirada de Presencia, puedes retirar un Miedo de la reserva de Miedo del MJ en lugar de ganar Esperanza."
+        }
+      ]
+    },
+    {
+      "id": "subclass.seraph.winged-sentinel.mastery",
+      "name": "Centinela alado — Maestría",
+      "description": "Juega con el Centinela alado si quieres alzar el vuelo y asestar golpes demoledores desde el cielo.",
+      "features": [
+        {
+          "id": "ascendant",
+          "name": "Ascendido",
+          "rulesText": "Obtienes una bonificación permanente de +4 a tu umbral de daño severo."
+        },
+        {
+          "id": "power-of-the-gods",
+          "name": "Poder de los dioses",
+          "rulesText": "Mientras vueles, infliges 1d12 de daño adicional en lugar de 1d8 con tu rasgo “Vuelo de luz”."
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.elemental-origin.foundation",
+      "name": "Origen elemental — Fundación",
+      "description": "Juega con el Origen elemental si quieres canalizar magia pura para que adopte la forma de un elemento concreto.",
+      "features": [
+        {
+          "id": "elementalist",
+          "name": "Elementalista",
+          "rulesText": "Elige uno de los siguientes elementos al crear el personaje: aire, tierra, fuego, relámpago, agua. Puedes dar forma a este elemento para crear efectos inofensivos. Además, gasta una Esperanza y describe cómo tu control sobre este elemento te ayuda en una tirada de acción que estés a punto de hacer; luego obtén una bonificación de +2 a la tirada o una bonificación de +3 al daño de la tirada.",
+          "labels": {
+            "state.element": "Elemento",
+            "option.element.air": "Aire",
+            "option.element.earth": "Tierra",
+            "option.element.fire": "Fuego",
+            "option.element.lightning": "Relámpago",
+            "option.element.water": "Agua",
+            "action.elemental-action": "Acción elemental",
+            "action.elemental-damage": "Daño elemental"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.elemental-origin.specialization",
+      "name": "Origen elemental — Especialización",
+      "description": "Juega con el Origen elemental si quieres canalizar magia pura para que adopte la forma de un elemento concreto.",
+      "features": [
+        {
+          "id": "natural-evasion",
+          "name": "Evasión natural",
+          "rulesText": "Puedes invocar a tu elemento para que te proteja del peligro. Cuando una tirada de ataque contra ti tenga éxito, puedes marcar un Estrés y describir cómo usas tu elemento para defenderte. Cuando lo hagas, tira un d6 y suma su resultado a tu Evasión contra ese ataque.",
+          "labels": {
+            "action.natural-evasion": "Evasión natural",
+            "effect.add-result-to-evasion-against-attack": "Sumar el resultado a la Evasión contra el ataque"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.elemental-origin.mastery",
+      "name": "Origen elemental — Maestría",
+      "description": "Juega con el Origen elemental si quieres canalizar magia pura para que adopte la forma de un elemento concreto.",
+      "features": [
+        {
+          "id": "transcendence",
+          "name": "Trascendencia",
+          "rulesText": "Una vez por descanso largo, puedes transformarte en una manifestación física de tu elemento. Cuando lo hagas, describe tu transformación y elige dos de los siguientes beneficios, que obtienes hasta tu próximo descanso:\n  - Bonificación de +4 a tu umbral severo\n  - Bonificación de +1 a un Atributo de tu elección\n  - Bonificación de +1 a tu Competencia\n  - Bonificación de +2 a tu Evasión",
+          "labels": {
+            "state.transcendence-use": "Trascendencia",
+            "state.transcendence": "Trascendencia",
+            "option.transcendence.inactive": "Inactivo",
+            "option.transcendence.active": "Activo",
+            "state.first-benefit": "Primer beneficio",
+            "option.first-benefit.none": "Ninguno",
+            "option.first-benefit.severe-threshold": "Umbral severo",
+            "option.first-benefit.trait-agility": "Atributo: Agilidad",
+            "option.first-benefit.trait-strength": "Atributo: Fuerza",
+            "option.first-benefit.trait-finesse": "Atributo: Fineza",
+            "option.first-benefit.trait-instinct": "Atributo: Instinto",
+            "option.first-benefit.trait-presence": "Atributo: Presencia",
+            "option.first-benefit.trait-knowledge": "Atributo: Conocimiento",
+            "option.first-benefit.proficiency": "Competencia",
+            "option.first-benefit.evasion": "Evasión",
+            "state.second-benefit": "Segundo beneficio",
+            "option.second-benefit.none": "Ninguno",
+            "option.second-benefit.severe-threshold": "Umbral severo",
+            "option.second-benefit.trait-agility": "Atributo: Agilidad",
+            "option.second-benefit.trait-strength": "Atributo: Fuerza",
+            "option.second-benefit.trait-finesse": "Atributo: Fineza",
+            "option.second-benefit.trait-instinct": "Atributo: Instinto",
+            "option.second-benefit.trait-presence": "Atributo: Presencia",
+            "option.second-benefit.trait-knowledge": "Atributo: Conocimiento",
+            "option.second-benefit.proficiency": "Competencia",
+            "option.second-benefit.evasion": "Evasión",
+            "action.become-transcendent": "Trascender"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.primal-origin.foundation",
+      "name": "Origen primigenio — Fundación",
+      "description": "Juega con el Origen primigenio si quieres ampliar la versatilidad de tus conjuros de formas poderosas.",
+      "features": [
+        {
+          "id": "manipulate-magic",
+          "name": "Manipular la magia",
+          "rulesText": "Tu origen primigenio te permite modificar la esencia misma de la magia. Después de lanzar un conjuro o de hacer un ataque con un arma que inflija daño mágico, puedes marcar un Estrés para hacer una de las siguientes cosas:\n  - Ampliar en un grado el alcance del conjuro o del ataque\n  - Obtener una bonificación de +2 al resultado de la tirada de acción\n  - Duplicar un dado de daño de tu elección\n  - Impactar a un objetivo adicional dentro del alcance",
+          "labels": {
+            "action.manipulate-magic": "Manipular la magia",
+            "alternative.manipulate-magic.action-bonus": "Sumar +2 a la tirada de acción",
+            "alternative.manipulate-magic.other-option": "Alcance u objetivo adicional (manual)",
+            "action.double-magic-damage": "Duplicar daño mágico"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.primal-origin.specialization",
+      "name": "Origen primigenio — Especialización",
+      "description": "Juega con el Origen primigenio si quieres ampliar la versatilidad de tus conjuros de formas poderosas.",
+      "features": [
+        {
+          "id": "enchanted-aid",
+          "name": "Ayuda encantada",
+          "rulesText": "Puedes potenciar la magia de otros con tu esencia. Cuando uses Ayudar a un aliado en una tirada de conjuro, puedes tirar un d8 como tu dado de ventaja. Una vez por descanso largo, después de que un aliado haya hecho una tirada de conjuro con tu ayuda, puedes intercambiar los resultados de sus Dados de Dualidad.",
+          "labels": {
+            "state.enchanted-aid-swap": "Ayuda encantada",
+            "action.swap-ally-duality": "Intercambiar Dualidad del aliado",
+            "effect.swap-ally-duality-results": "Intercambiar los resultados de Dualidad del aliado"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.sorcerer.primal-origin.mastery",
+      "name": "Origen primigenio — Maestría",
+      "description": "Juega con el Origen primigenio si quieres ampliar la versatilidad de tus conjuros de formas poderosas.",
+      "features": [
+        {
+          "id": "arcane-charge",
+          "name": "Carga arcana",
+          "rulesText": "Puedes acumular energía mágica para potenciar tus capacidades. Cuando recibas daño mágico, quedas Cargado. Como alternativa, puedes gastar 2 Esperanzas para quedar Cargado. Cuando tengas éxito en un ataque que inflija daño mágico mientras estés Cargado, puedes gastar tu Carga para obtener una bonificación de +10 a la tirada de daño o una bonificación de +3 a la Dificultad de una tirada de reacción que el conjuro obligue a hacer al objetivo. Dejas de estar Cargado en tu próximo descanso largo.",
+          "labels": {
+            "state.charged": "Cargado",
+            "option.charged.inactive": "Inactivo",
+            "option.charged.active": "Activo",
+            "action.charge-from-magic-damage": "Cargar por daño mágico",
+            "action.charge-with-hope": "Cargar gastando Esperanza",
+            "action.empower-damage": "Potenciar daño",
+            "action.raise-reaction-difficulty": "Aumentar Dificultad de reacción",
+            "effect.reaction-difficulty-plus-3": "Dificultad de reacción +3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-brave.foundation",
+      "name": "Llamada del valiente — Fundación",
+      "description": "Juega con la Llamada del valiente si quieres usar el poderío de tus enemigos para alimentar tu propio poder.",
+      "features": [
+        {
+          "id": "courage",
+          "name": "Coraje",
+          "rulesText": "Cuando falles una tirada con Miedo, ganas una Esperanza.",
+          "labels": {
+            "action.gain-courage": "Coraje"
+          }
+        },
+        {
+          "id": "battle-ritual",
+          "name": "Ritual de batalla",
+          "rulesText": "Una vez por descanso largo, antes de intentar algo increíblemente peligroso o de enfrentarte a un enemigo que claramente te supera, describe qué ritual realizas o qué preparativos haces. Cuando lo hagas, limpia 2 Estrés y gana 2 Esperanzas.",
+          "labels": {
+            "state.battle-ritual": "Ritual de batalla",
+            "action.perform-battle-ritual": "Realizar Ritual de batalla"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-brave.specialization",
+      "name": "Llamada del valiente — Especialización",
+      "description": "Juega con la Llamada del valiente si quieres usar el poderío de tus enemigos para alimentar tu propio poder.",
+      "features": [
+        {
+          "id": "rise-to-the-challenge",
+          "name": "A la altura del desafío",
+          "rulesText": "Te mantienes alerta ante un peligro creciente. Mientras tengas 2 Puntos de Vida o menos sin marcar, puedes tirar un d20 como tu Dado de Esperanza."
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-brave.mastery",
+      "name": "Llamada del valiente — Maestría",
+      "description": "Juega con la Llamada del valiente si quieres usar el poderío de tus enemigos para alimentar tu propio poder.",
+      "features": [
+        {
+          "id": "camaraderie",
+          "name": "Camaradería",
+          "rulesText": "Tu valentía inquebrantable es el punto en torno al cual se reagrupan tus aliados. Puedes iniciar una tirada de equipo una vez adicional por sesión. Además, cuando un aliado inicie una tirada de equipo contigo, solo necesita gastar 2 Esperanzas para hacerlo."
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-slayer.foundation",
+      "name": "Llamada del verdugo — Fundación",
+      "description": "Juega con la Llamada del verdugo si quieres abatir a tus adversarios con una potencia inmensa.",
+      "features": [
+        {
+          "id": "slayer",
+          "name": "Verdugo",
+          "rulesText": "Obtienes una reserva de dados llamados Dados de Verdugo. Cuando tires con Esperanza, puedes colocar un d6 en esta carta en lugar de ganar una Esperanza, y así añades el dado a la reserva. Puedes almacenar una cantidad de Dados de Verdugo igual a tu Competencia. Cuando hagas una tirada de ataque o una tirada de daño, puedes gastar cualquier cantidad de estos Dados de Verdugo: tíralos y suma su resultado a la tirada. Al final de cada sesión, retira de esta carta los Dados de Verdugo que no hayas gastado y gana una Esperanza por cada dado retirado.",
+          "labels": {
+            "state.slayer-dice": "Dados de Verdugo",
+            "action.store-slayer-die": "Guardar Dado de Verdugo",
+            "action.spend-slayer-die-attack": "Gastar Dado de Verdugo en ataque",
+            "action.spend-slayer-die-damage": "Gastar Dado de Verdugo en daño",
+            "action.convert-slayer-dice-to-hope": "Convertir Dados de Verdugo en Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-slayer.specialization",
+      "name": "Llamada del verdugo — Especialización",
+      "description": "Juega con la Llamada del verdugo si quieres abatir a tus adversarios con una potencia inmensa.",
+      "features": [
+        {
+          "id": "weapon-specialist",
+          "name": "Especialista en armas",
+          "rulesText": "Puedes empuñar varias armas con una soltura peligrosa. Cuando tengas éxito en un ataque, puedes gastar una Esperanza para sumar a la tirada de daño uno de los dados de daño de tu arma secundaria. Además, una vez por descanso largo, cuando tires tus Dados de Verdugo, vuelve a tirar todos los 1.",
+          "labels": {
+            "state.weapon-specialist-reroll": "Especialista en armas",
+            "action.add-secondary-die": "Sumar dado de arma secundaria",
+            "action.reroll-slayer-ones": "Volver a tirar los unos de Verdugo",
+            "effect.add-secondary-weapon-damage-die": "Sumar dado de daño del arma secundaria"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.warrior.call-of-the-slayer.mastery",
+      "name": "Llamada del verdugo — Maestría",
+      "description": "Juega con la Llamada del verdugo si quieres abatir a tus adversarios con una potencia inmensa.",
+      "features": [
+        {
+          "id": "martial-preparation",
+          "name": "Preparación marcial",
+          "rulesText": "Eres un guerrero que inspira a todos los que viajan contigo. Tu grupo obtiene acceso al movimiento de descanso Preparación marcial. Para usar este movimiento durante un descanso, describe cómo instruyes a tu grupo y entrenas con él. Tú y cada aliado que elija este movimiento de descanso obtienen un Dado de Verdugo d6. Un PJ con un Dado de Verdugo puede gastarlo para tirar el dado y sumar el resultado a una tirada de ataque o de daño de su elección."
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-knowledge.foundation",
+      "name": "Escuela del conocimiento — Fundación",
+      "description": "Juega con la Escuela del conocimiento si quieres una aguda comprensión del mundo que te rodea.",
+      "features": [
+        {
+          "id": "prepared",
+          "name": "Preparado",
+          "rulesText": "Toma una carta de Dominio adicional de tu Nivel o inferior de un Dominio al que tengas acceso."
+        },
+        {
+          "id": "adept",
+          "name": "Adepto",
+          "rulesText": "Cuando uses una Experiencia, puedes marcar un Estrés en lugar de gastar una Esperanza. Si lo haces, duplica tu modificador de Experiencia para esa tirada.",
+          "labels": {
+            "state.experience-modifier": "Modificador de Experiencia",
+            "action.use-adept": "Usar Adepto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-knowledge.specialization",
+      "name": "Escuela del conocimiento — Especialización",
+      "description": "Juega con la Escuela del conocimiento si quieres una aguda comprensión del mundo que te rodea.",
+      "features": [
+        {
+          "id": "accomplished",
+          "name": "Consumado",
+          "rulesText": "Toma una carta de Dominio adicional de tu Nivel o inferior de un Dominio al que tengas acceso."
+        },
+        {
+          "id": "perfect-recall",
+          "name": "Recuperación perfecta",
+          "rulesText": "Una vez por descanso, cuando recuperes una carta de Dominio de tu Bóveda, puedes reducir su coste de recuperación en 1.",
+          "labels": {
+            "state.perfect-recall-use": "Recuperación perfecta"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-knowledge.mastery",
+      "name": "Escuela del conocimiento — Maestría",
+      "description": "Juega con la Escuela del conocimiento si quieres una aguda comprensión del mundo que te rodea.",
+      "features": [
+        {
+          "id": "brilliant",
+          "name": "Brillante",
+          "rulesText": "Toma una carta de Dominio adicional de tu Nivel o inferior de un Dominio al que tengas acceso."
+        },
+        {
+          "id": "honed-expertise",
+          "name": "Pericia afinada",
+          "rulesText": "Cuando uses una Experiencia, tira un d6. Con un resultado de 5 o más, puedes usarla sin gastar Esperanza.",
+          "labels": {
+            "action.roll-honed-expertise": "Tirar Pericia afinada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-war.foundation",
+      "name": "Escuela de guerra — Fundación",
+      "description": "Juega con la Escuela de guerra si quieres usar magia adiestrada para la violencia.",
+      "features": [
+        {
+          "id": "battlemage",
+          "name": "Mago de batalla",
+          "rulesText": "Has centrado tus estudios en convertirte en un poder invencible en el campo de batalla. Gana un espacio de Punto de Vida adicional."
+        },
+        {
+          "id": "face-your-fear",
+          "name": "Enfrenta tu Miedo",
+          "rulesText": "Cuando tengas éxito con Miedo en una tirada de ataque, infliges 1d10 de daño mágico adicional."
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-war.specialization",
+      "name": "Escuela de guerra — Especialización",
+      "description": "Juega con la Escuela de guerra si quieres usar magia adiestrada para la violencia.",
+      "features": [
+        {
+          "id": "conjure-shield",
+          "name": "Escudo conjurado",
+          "rulesText": "Puedes mantener una barrera mágica protectora. Mientras tengas al menos 2 Esperanzas, sumas tu Competencia a tu Evasión."
+        },
+        {
+          "id": "fueled-by-fear",
+          "name": "Impulsado por el Miedo",
+          "rulesText": "El daño mágico adicional de tu rasgo “Enfrenta tu Miedo” aumenta a 2d10."
+        }
+      ]
+    },
+    {
+      "id": "subclass.wizard.school-of-war.mastery",
+      "name": "Escuela de guerra — Maestría",
+      "description": "Juega con la Escuela de guerra si quieres usar magia adiestrada para la violencia.",
+      "features": [
+        {
+          "id": "thrive-in-chaos",
+          "name": "Prosperar en el caos",
+          "rulesText": "Cuando tengas éxito en un ataque, puedes marcar un Estrés después de tirar el daño para obligar al objetivo a marcar un Punto de Vida adicional.",
+          "labels": {
+            "action.thrive-in-chaos": "Prosperar en el caos",
+            "effect.target-marks-additional-hp": "El objetivo marca un Punto de Vida adicional"
+          }
+        },
+        {
+          "id": "have-no-fear",
+          "name": "Sin Miedo",
+          "rulesText": "El daño mágico adicional de tu rasgo “Enfrenta tu Miedo” aumenta a 3d10."
+        }
+      ]
+    }
+  ]
 }

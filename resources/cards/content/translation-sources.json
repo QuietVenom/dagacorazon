@@ -660,6 +660,517 @@
       "feature.lightfoot.name": "fef6374780eabf71",
       "feature.lightfoot.rulesText": "619b3a174e7a09e7"
     },
+    "subclass.bard.troubadour.foundation": {
+      "name": "f4778c834ee80155",
+      "description": "3c31c5fad2bb4f95",
+      "feature.gifted-performer.name": "1166cc232bb4940c",
+      "feature.gifted-performer.rulesText": "ccf112577339dfde",
+      "feature.gifted-performer.label.state.relaxing-song": "4ebfd33e3cffe60e",
+      "feature.gifted-performer.label.state.epic-song": "985144a93ff6cb2d",
+      "feature.gifted-performer.label.state.heartbreaking-song": "306940188f19e0a0",
+      "feature.gifted-performer.label.action.perform-relaxing-song": "17615fca5ae75876",
+      "feature.gifted-performer.label.action.perform-epic-song": "00af669080c3088e",
+      "feature.gifted-performer.label.action.perform-heartbreaking-song": "4d4f6a0a850f1744"
+    },
+    "subclass.bard.troubadour.specialization": {
+      "name": "7d4782fd3e1a240e",
+      "description": "3c31c5fad2bb4f95",
+      "feature.maestro.name": "ef2977bc573ad2d2",
+      "feature.maestro.rulesText": "c36e64b5e7bad507"
+    },
+    "subclass.bard.troubadour.mastery": {
+      "name": "09232ea5bd20aef4",
+      "description": "3c31c5fad2bb4f95",
+      "feature.virtuoso.name": "cf809eb034135f7e",
+      "feature.virtuoso.rulesText": "9af4388807958d50"
+    },
+    "subclass.bard.wordsmith.foundation": {
+      "name": "00e2a151f758291d",
+      "description": "6a2c1a21f5a3b2fc",
+      "feature.rousing-speech.name": "35f2cff1bee95ef2",
+      "feature.rousing-speech.rulesText": "576c1fe5e717ca2a",
+      "feature.rousing-speech.label.state.rousing-speech": "35f2cff1bee95ef2",
+      "feature.rousing-speech.label.action.give-rousing-speech": "61bf3c49b0ffcde3",
+      "feature.heart-of-a-poet.name": "558b9e33a08697a7",
+      "feature.heart-of-a-poet.rulesText": "7e924b19b41e490a",
+      "feature.heart-of-a-poet.label.action.inspire-attack": "299457d91272c626",
+      "feature.heart-of-a-poet.label.action.inspire-spellcast": "986916bcc227c84b",
+      "feature.heart-of-a-poet.label.action.inspire-trait": "b52b633b35467fbd"
+    },
+    "subclass.bard.wordsmith.specialization": {
+      "name": "ce9538c77f4292ee",
+      "description": "6a2c1a21f5a3b2fc",
+      "feature.eloquent.name": "daee829b1062302b",
+      "feature.eloquent.rulesText": "1ec499fb6a0e737e",
+      "feature.eloquent.label.state.eloquent-use": "daee829b1062302b",
+      "feature.eloquent.label.action.encourage-ally": "c7e261d519a04b31",
+      "feature.eloquent.label.effect.resolve-eloquent-benefit": "c1e344a50057218e"
+    },
+    "subclass.bard.wordsmith.mastery": {
+      "name": "34d0a349c1b0dc4f",
+      "description": "6a2c1a21f5a3b2fc",
+      "feature.epic-poetry.name": "5a8a8b8dda81ff0b",
+      "feature.epic-poetry.rulesText": "133a88a5625ec066"
+    },
+    "subclass.druid.warden-of-the-elements.foundation": {
+      "name": "beb441d0150c19cd",
+      "description": "e1defabf9d68ebc3",
+      "feature.elemental-incarnation.name": "19bf2250c61ba2ea",
+      "feature.elemental-incarnation.rulesText": "e6be94a1e6ef8276",
+      "feature.elemental-incarnation.label.state.channeling": "38ffcb0359f83bef",
+      "feature.elemental-incarnation.label.option.channeling.none": "dc937b59892604f5",
+      "feature.elemental-incarnation.label.option.channeling.fire": "c141faa80e43a119",
+      "feature.elemental-incarnation.label.option.channeling.earth": "b7c9b5ccd3e3ec74",
+      "feature.elemental-incarnation.label.option.channeling.water": "7ca7dea906800f87",
+      "feature.elemental-incarnation.label.option.channeling.air": "aa42ff595bdb92d6",
+      "feature.elemental-incarnation.label.action.channel-fire": "665afd4dfcf1f162",
+      "feature.elemental-incarnation.label.action.channel-earth": "660c2d3b0272e015",
+      "feature.elemental-incarnation.label.action.channel-water": "ea86f5a687c34ef9",
+      "feature.elemental-incarnation.label.action.channel-air": "44390b93233a0db6",
+      "feature.elemental-incarnation.label.action.fire-damage-roll": "9668f47da2ef8c51"
+    },
+    "subclass.druid.warden-of-the-elements.specialization": {
+      "name": "a7f27f1c9e2b1aaa",
+      "description": "e1defabf9d68ebc3",
+      "feature.elemental-aura.name": "ece7dff1587d94c2",
+      "feature.elemental-aura.rulesText": "05bcbf99768b8905",
+      "feature.elemental-aura.label.state.elemental-aura-use": "ece7dff1587d94c2",
+      "feature.elemental-aura.label.action.assume-aura": "ccf04c0edd00583f",
+      "feature.elemental-aura.label.effect.resolve-elemental-aura": "6bfea618bece84fa"
+    },
+    "subclass.druid.warden-of-the-elements.mastery": {
+      "name": "36cf696a0be06ffb",
+      "description": "e1defabf9d68ebc3",
+      "feature.elemental-dominion.name": "4a334d24648bb35e",
+      "feature.elemental-dominion.rulesText": "fbbf985a4d1284fd"
+    },
+    "subclass.druid.warden-of-renewal.foundation": {
+      "name": "a15e401363b6ba08",
+      "description": "d0b126cf189e106d",
+      "feature.clarity-of-nature.name": "12ab88f7af1e5aab",
+      "feature.clarity-of-nature.rulesText": "e04c08f30fa2502e",
+      "feature.clarity-of-nature.label.state.clarity-of-nature": "12ab88f7af1e5aab",
+      "feature.clarity-of-nature.label.state.self-clear": "3c18398caf78bebb",
+      "feature.clarity-of-nature.label.action.use-clarity-of-nature": "69a05df55e7b520d",
+      "feature.regeneration.name": "35de2da495048b4f",
+      "feature.regeneration.rulesText": "79e3cdc166a8ae3e",
+      "feature.regeneration.label.action.regenerate-ally": "2cc29d80464473e2"
+    },
+    "subclass.druid.warden-of-renewal.specialization": {
+      "name": "1e625efef360739d",
+      "description": "d0b126cf189e106d",
+      "feature.regenerative-reach.name": "c0667833ed529ff5",
+      "feature.regenerative-reach.rulesText": "41f4e147bda04a6f",
+      "feature.wardens-protection.name": "0e695742cbbe3dac",
+      "feature.wardens-protection.rulesText": "d4bfdf03b9a64717",
+      "feature.wardens-protection.label.state.wardens-protection-use": "0e695742cbbe3dac",
+      "feature.wardens-protection.label.action.wardens-protection": "5d918f204d2a3376",
+      "feature.wardens-protection.label.effect.clear-2-hp-on-rolled-allies": "e37cec3483e3feb2"
+    },
+    "subclass.druid.warden-of-renewal.mastery": {
+      "name": "3598e17ed820dc9a",
+      "description": "d0b126cf189e106d",
+      "feature.defender.name": "157ddc59b5e4e7ca",
+      "feature.defender.rulesText": "e9cef0df325e5ee7",
+      "feature.defender.label.action.defend-ally": "13daaa5e3751d9c9",
+      "feature.defender.label.effect.reduce-ally-hp-marked-by-1": "e6305a1ef41fed7a"
+    },
+    "subclass.guardian.stalwart.foundation": {
+      "name": "eeac8afa7f0bb8d0",
+      "description": "d7cfc156f71633a8",
+      "feature.unwavering.name": "2f9a874bd595039f",
+      "feature.unwavering.rulesText": "22b8255957f30e01",
+      "feature.iron-will.name": "6793fdbb1c078c43",
+      "feature.iron-will.rulesText": "d34886d7de399e50",
+      "feature.iron-will.label.action.use-iron-will": "4ab1b05110acade2"
+    },
+    "subclass.guardian.stalwart.specialization": {
+      "name": "ef40a0ded02efa54",
+      "description": "d7cfc156f71633a8",
+      "feature.unrelenting.name": "43da1d0a042ea192",
+      "feature.unrelenting.rulesText": "07de10981fe87846",
+      "feature.partners-in-arms.name": "7a86a32724140220",
+      "feature.partners-in-arms.rulesText": "a7c3ed4d807f3d6c",
+      "feature.partners-in-arms.label.action.protect-partner": "c221f684dc10384b",
+      "feature.partners-in-arms.label.effect.reduce-ally-damage-severity": "6bd426c0d78b33b2"
+    },
+    "subclass.guardian.stalwart.mastery": {
+      "name": "134d1a3eed3dbd27",
+      "description": "d7cfc156f71633a8",
+      "feature.undaunted.name": "05449b2ba3fbb8bf",
+      "feature.undaunted.rulesText": "965588ac257a455a",
+      "feature.loyal-protector.name": "d5287543142c54d1",
+      "feature.loyal-protector.rulesText": "70eb8708210ff11f",
+      "feature.loyal-protector.label.action.protect-ally": "db0dfc9168f97a76",
+      "feature.loyal-protector.label.effect.take-ally-damage-instead": "46f4aaf18c765350"
+    },
+    "subclass.guardian.vengeance.foundation": {
+      "name": "6cb684eadd5e3336",
+      "description": "1eebc6faa76bb525",
+      "feature.at-ease.name": "143ef37ec634698d",
+      "feature.at-ease.rulesText": "048461fae49a9295",
+      "feature.revenge.name": "631cb8a984d071a3",
+      "feature.revenge.rulesText": "a75f2a477c19f468",
+      "feature.revenge.label.action.take-revenge": "15e0c1f1fb70678a"
+    },
+    "subclass.guardian.vengeance.specialization": {
+      "name": "b67f86a90cdd8216",
+      "description": "1eebc6faa76bb525",
+      "feature.act-of-reprisal.name": "3cfeadd84cc76e76",
+      "feature.act-of-reprisal.rulesText": "10d8dd0f75c803d4"
+    },
+    "subclass.guardian.vengeance.mastery": {
+      "name": "ceb05a60fbb2064d",
+      "description": "1eebc6faa76bb525",
+      "feature.nemesis.name": "0e00169ad8095561",
+      "feature.nemesis.rulesText": "0f17b9075a406d6c",
+      "feature.nemesis.label.state.prioritized": "767046eb2cc397d0",
+      "feature.nemesis.label.option.prioritized.inactive": "ac7c949f1211b781",
+      "feature.nemesis.label.option.prioritized.active": "92340695899bd2d8",
+      "feature.nemesis.label.action.prioritize": "fa9bf0e14d2adc55",
+      "feature.nemesis.label.action.swap-against-prioritized": "0057471476d3681c",
+      "feature.nemesis.label.action.end-prioritized": "43cb5769e18c0683"
+    },
+    "subclass.ranger.beastbound.foundation": {
+      "name": "544d6e87954fcc22",
+      "description": "a01d4be806a6b1a0",
+      "feature.companion.name": "1dadb3284b8b3582",
+      "feature.companion.rulesText": "b1d7b98ab3ffa8aa"
+    },
+    "subclass.ranger.beastbound.specialization": {
+      "name": "6a64637d0757498e",
+      "description": "a01d4be806a6b1a0",
+      "feature.expert-training.name": "8f33eac7c9fd85a5",
+      "feature.expert-training.rulesText": "76d17d91ed5ebd5e",
+      "feature.battle-bonded.name": "01384924a1038adf",
+      "feature.battle-bonded.rulesText": "c04f89e9a65a03f5"
+    },
+    "subclass.ranger.beastbound.mastery": {
+      "name": "4d95fd2952eae135",
+      "description": "a01d4be806a6b1a0",
+      "feature.advanced-training.name": "c3fe9929e5a44d6b",
+      "feature.advanced-training.rulesText": "fa9954e3d9df3f22",
+      "feature.loyal-friend.name": "97be79db922e276d",
+      "feature.loyal-friend.rulesText": "72a3ef19c979a65d",
+      "feature.loyal-friend.label.state.use": "97be79db922e276d"
+    },
+    "subclass.ranger.wayfinder.foundation": {
+      "name": "71b79752e843f5bb",
+      "description": "81d8f71bbcdd3dfe",
+      "feature.ruthless-predator.name": "a9bc3e9122b457e9",
+      "feature.ruthless-predator.rulesText": "ca89b1386f5340e8",
+      "feature.ruthless-predator.label.action.use-ruthless-predator": "f020af579aa4d6d0",
+      "feature.path-forward.name": "d5bc95c8db85d99e",
+      "feature.path-forward.rulesText": "db07258c4580bf4c"
+    },
+    "subclass.ranger.wayfinder.specialization": {
+      "name": "10e12fc438b8a8c9",
+      "description": "81d8f71bbcdd3dfe",
+      "feature.elusive-predator.name": "496f0466f6220bb8",
+      "feature.elusive-predator.rulesText": "6a388686a8587481"
+    },
+    "subclass.ranger.wayfinder.mastery": {
+      "name": "f1fdef305d4c87d6",
+      "description": "81d8f71bbcdd3dfe",
+      "feature.apex-predator.name": "5146a4b6a69e77a9",
+      "feature.apex-predator.rulesText": "66ea72a2c8bd325c",
+      "feature.apex-predator.label.action.hunt-the-focus": "ed79b0861f27fbe0",
+      "feature.apex-predator.label.effect.remove-fear-on-successful-attack": "15158d0b74f32145"
+    },
+    "subclass.rogue.nightwalker.foundation": {
+      "name": "8c32e275d78e542a",
+      "description": "10b9eaf365c49f82",
+      "feature.shadow-stepper.name": "16c31a5948f2a3df",
+      "feature.shadow-stepper.rulesText": "a576964860f8de05",
+      "feature.shadow-stepper.label.state.cloaked": "bb3f24020ad7d391",
+      "feature.shadow-stepper.label.action.shadow-step": "b0adcc8ace6f9a0e"
+    },
+    "subclass.rogue.nightwalker.specialization": {
+      "name": "82626ddd70bc9638",
+      "description": "10b9eaf365c49f82",
+      "feature.dark-cloud.name": "7ac9278d906d3a24",
+      "feature.dark-cloud.rulesText": "8d588e52d88070f4",
+      "feature.dark-cloud.label.action.create-dark-cloud": "ea0930184c6e113d",
+      "feature.dark-cloud.label.effect.resolve-dark-cloud-area": "9a4744ab667dd5d0",
+      "feature.adrenaline.name": "2608729251008c96",
+      "feature.adrenaline.rulesText": "2cc3ceefbfbb0cc6"
+    },
+    "subclass.rogue.nightwalker.mastery": {
+      "name": "7de90ba2a36a44aa",
+      "description": "10b9eaf365c49f82",
+      "feature.fleeting-shadow.name": "406e80da40dd3718",
+      "feature.fleeting-shadow.rulesText": "8e84bc2176124362",
+      "feature.vanishing-act.name": "b816a8ed8936cfb8",
+      "feature.vanishing-act.rulesText": "9cffa18d617f7bcf",
+      "feature.vanishing-act.label.state.cloaked": "9fa181c869c13f35",
+      "feature.vanishing-act.label.option.cloaked.inactive": "ac7c949f1211b781",
+      "feature.vanishing-act.label.option.cloaked.active": "92340695899bd2d8",
+      "feature.vanishing-act.label.action.vanish": "cca4f8f0f3c732d2",
+      "feature.vanishing-act.label.action.end-vanish": "5f194f5531171c6f"
+    },
+    "subclass.rogue.syndicate.foundation": {
+      "name": "3feaf50498727303",
+      "description": "2bfcb80dbd537716",
+      "feature.well-connected.name": "ea34cfe83c1de5ef",
+      "feature.well-connected.rulesText": "3d0b34c3ec48437e"
+    },
+    "subclass.rogue.syndicate.specialization": {
+      "name": "9386df6b5749e766",
+      "description": "2bfcb80dbd537716",
+      "feature.contacts-everywhere.name": "4567074f0b3d6b9b",
+      "feature.contacts-everywhere.rulesText": "c8ecb8e236f86806",
+      "feature.contacts-everywhere.label.state.contacts-everywhere-use": "4567074f0b3d6b9b",
+      "feature.contacts-everywhere.label.action.call-contact": "070e95a8570585c1",
+      "feature.contacts-everywhere.label.effect.resolve-contact-benefit": "f118cc06185c56c5"
+    },
+    "subclass.rogue.syndicate.mastery": {
+      "name": "2f60c7864c31260c",
+      "description": "2bfcb80dbd537716",
+      "feature.reliable-backup.name": "dee3f89672fa3680",
+      "feature.reliable-backup.rulesText": "bc823439da9babd0"
+    },
+    "subclass.seraph.divine-wielder.foundation": {
+      "name": "149705162c5fcee6",
+      "description": "1680670aa41e1dee",
+      "feature.spirit-weapon.name": "595fbead6dd023a9",
+      "feature.spirit-weapon.rulesText": "7a8e4fa9e0234edf",
+      "feature.spirit-weapon.label.action.attack-additional-target": "a010d0be02b2f580",
+      "feature.sparing-touch.name": "3c8abdf5a0d86f1d",
+      "feature.sparing-touch.rulesText": "d0efe8b208441686",
+      "feature.sparing-touch.label.state.sparing-touch": "3c8abdf5a0d86f1d",
+      "feature.sparing-touch.label.action.use-sparing-touch": "68b4ebced2527472",
+      "feature.sparing-touch.label.alternative.use-sparing-touch.self-hp": "62a0d9aa8a201d57",
+      "feature.sparing-touch.label.alternative.use-sparing-touch.self-stress": "ff5cb2ef9b8beec9",
+      "feature.sparing-touch.label.alternative.use-sparing-touch.ally": "5e04c3aa0dc86182"
+    },
+    "subclass.seraph.divine-wielder.specialization": {
+      "name": "4b4cf4cea1943f01",
+      "description": "1680670aa41e1dee",
+      "feature.devout.name": "16115272de73e2c0",
+      "feature.devout.rulesText": "c078430e32ce77f8"
+    },
+    "subclass.seraph.divine-wielder.mastery": {
+      "name": "a799dee50410e6fa",
+      "description": "1680670aa41e1dee",
+      "feature.sacred-resonance.name": "2c97c8c9f9cb5be5",
+      "feature.sacred-resonance.rulesText": "1bf70019b010605c"
+    },
+    "subclass.seraph.winged-sentinel.foundation": {
+      "name": "8cba9310ae90785e",
+      "description": "9e23ac6889ad6621",
+      "feature.wings-of-light.name": "5245b74e76d984b7",
+      "feature.wings-of-light.rulesText": "11cbfd5578017aeb",
+      "feature.wings-of-light.label.state.flying": "75a4c2fe3b9e4d3c",
+      "feature.wings-of-light.label.action.take-flight": "c58a270abee25519",
+      "feature.wings-of-light.label.action.carry-ally": "1f10b83579acd097",
+      "feature.wings-of-light.label.action.wing-strike": "306edb342be03a98"
+    },
+    "subclass.seraph.winged-sentinel.specialization": {
+      "name": "9ccd60cf87dea2d7",
+      "description": "9e23ac6889ad6621",
+      "feature.ethereal-visage.name": "94b281e1bba880d0",
+      "feature.ethereal-visage.rulesText": "04e3bbcd52b7b7b2"
+    },
+    "subclass.seraph.winged-sentinel.mastery": {
+      "name": "d41672f5462f3bb3",
+      "description": "9e23ac6889ad6621",
+      "feature.ascendant.name": "89a6cfe9b782f530",
+      "feature.ascendant.rulesText": "3e910cf8618e1787",
+      "feature.power-of-the-gods.name": "64747cf4ceef8de0",
+      "feature.power-of-the-gods.rulesText": "18d3c7e6afe70ba7"
+    },
+    "subclass.sorcerer.elemental-origin.foundation": {
+      "name": "123bf6b52a412e5b",
+      "description": "569ff111e6f5ad38",
+      "feature.elementalist.name": "7324bbc611fd0a96",
+      "feature.elementalist.rulesText": "ee569364a4b129bd",
+      "feature.elementalist.label.state.element": "4e5b548d6d61f000",
+      "feature.elementalist.label.option.element.air": "aa42ff595bdb92d6",
+      "feature.elementalist.label.option.element.earth": "b7c9b5ccd3e3ec74",
+      "feature.elementalist.label.option.element.fire": "c141faa80e43a119",
+      "feature.elementalist.label.option.element.lightning": "41e68f2cdb3806bb",
+      "feature.elementalist.label.option.element.water": "7ca7dea906800f87",
+      "feature.elementalist.label.action.elemental-action": "5ef2cf0c0a25cd5b",
+      "feature.elementalist.label.action.elemental-damage": "997009dab2e9d33d"
+    },
+    "subclass.sorcerer.elemental-origin.specialization": {
+      "name": "1627c1d0b43a01a6",
+      "description": "569ff111e6f5ad38",
+      "feature.natural-evasion.name": "fc81fa6d95f4cfe6",
+      "feature.natural-evasion.rulesText": "84551bfc48525c9f",
+      "feature.natural-evasion.label.action.natural-evasion": "fc81fa6d95f4cfe6",
+      "feature.natural-evasion.label.effect.add-result-to-evasion-against-attack": "588e34a91f89890a"
+    },
+    "subclass.sorcerer.elemental-origin.mastery": {
+      "name": "db5da5fb3c6c0f01",
+      "description": "569ff111e6f5ad38",
+      "feature.transcendence.name": "cf8d842d51baf940",
+      "feature.transcendence.rulesText": "397a21f5ad35c2ac",
+      "feature.transcendence.label.state.transcendence-use": "cf8d842d51baf940",
+      "feature.transcendence.label.state.transcendence": "cf8d842d51baf940",
+      "feature.transcendence.label.option.transcendence.inactive": "ac7c949f1211b781",
+      "feature.transcendence.label.option.transcendence.active": "92340695899bd2d8",
+      "feature.transcendence.label.state.first-benefit": "a3adaf989e82451b",
+      "feature.transcendence.label.option.first-benefit.none": "dc937b59892604f5",
+      "feature.transcendence.label.option.first-benefit.severe-threshold": "1373ea5c1e304982",
+      "feature.transcendence.label.option.first-benefit.trait-agility": "82d2c4c7bf1f84d4",
+      "feature.transcendence.label.option.first-benefit.trait-strength": "a77f229ed3daba29",
+      "feature.transcendence.label.option.first-benefit.trait-finesse": "ab84e60420b0755e",
+      "feature.transcendence.label.option.first-benefit.trait-instinct": "72d005f9f97117ed",
+      "feature.transcendence.label.option.first-benefit.trait-presence": "2fffe67804d908b5",
+      "feature.transcendence.label.option.first-benefit.trait-knowledge": "9afdca3dfb0a4ead",
+      "feature.transcendence.label.option.first-benefit.proficiency": "fb907481c9eb524a",
+      "feature.transcendence.label.option.first-benefit.evasion": "3643dd816bb8e97a",
+      "feature.transcendence.label.state.second-benefit": "6f7fc72ab935064e",
+      "feature.transcendence.label.option.second-benefit.none": "dc937b59892604f5",
+      "feature.transcendence.label.option.second-benefit.severe-threshold": "1373ea5c1e304982",
+      "feature.transcendence.label.option.second-benefit.trait-agility": "82d2c4c7bf1f84d4",
+      "feature.transcendence.label.option.second-benefit.trait-strength": "a77f229ed3daba29",
+      "feature.transcendence.label.option.second-benefit.trait-finesse": "ab84e60420b0755e",
+      "feature.transcendence.label.option.second-benefit.trait-instinct": "72d005f9f97117ed",
+      "feature.transcendence.label.option.second-benefit.trait-presence": "2fffe67804d908b5",
+      "feature.transcendence.label.option.second-benefit.trait-knowledge": "9afdca3dfb0a4ead",
+      "feature.transcendence.label.option.second-benefit.proficiency": "fb907481c9eb524a",
+      "feature.transcendence.label.option.second-benefit.evasion": "3643dd816bb8e97a",
+      "feature.transcendence.label.action.become-transcendent": "0c38eef43ffb6c9e"
+    },
+    "subclass.sorcerer.primal-origin.foundation": {
+      "name": "f21f02b9fd04e377",
+      "description": "a000335c753eaac7",
+      "feature.manipulate-magic.name": "272a3a9b6f6b2e3b",
+      "feature.manipulate-magic.rulesText": "8d0bf11ee438b50f",
+      "feature.manipulate-magic.label.action.manipulate-magic": "272a3a9b6f6b2e3b",
+      "feature.manipulate-magic.label.alternative.manipulate-magic.action-bonus": "5788f9ca08b57b12",
+      "feature.manipulate-magic.label.alternative.manipulate-magic.other-option": "6bcfd87c9ce6f811",
+      "feature.manipulate-magic.label.action.double-magic-damage": "3f76112a49d78797"
+    },
+    "subclass.sorcerer.primal-origin.specialization": {
+      "name": "7555baffd735d21c",
+      "description": "a000335c753eaac7",
+      "feature.enchanted-aid.name": "eca3ea0de2831da7",
+      "feature.enchanted-aid.rulesText": "2259a16d2596e5c6",
+      "feature.enchanted-aid.label.state.enchanted-aid-swap": "1ef699eb556d6aa8",
+      "feature.enchanted-aid.label.action.swap-ally-duality": "294fd5b6273ddc99",
+      "feature.enchanted-aid.label.effect.swap-ally-duality-results": "634c2ffe196e1604"
+    },
+    "subclass.sorcerer.primal-origin.mastery": {
+      "name": "e642ba3310850791",
+      "description": "a000335c753eaac7",
+      "feature.arcane-charge.name": "bcb83d4f64c8a90f",
+      "feature.arcane-charge.rulesText": "0aa7ff71f427dd6f",
+      "feature.arcane-charge.label.state.charged": "4d640df4f7ceace2",
+      "feature.arcane-charge.label.option.charged.inactive": "ac7c949f1211b781",
+      "feature.arcane-charge.label.option.charged.active": "92340695899bd2d8",
+      "feature.arcane-charge.label.action.charge-from-magic-damage": "56260db2fce3d8eb",
+      "feature.arcane-charge.label.action.charge-with-hope": "40e233920348a62e",
+      "feature.arcane-charge.label.action.empower-damage": "7f9bcdceb501f3b3",
+      "feature.arcane-charge.label.action.raise-reaction-difficulty": "ff5e4c629f2c1395",
+      "feature.arcane-charge.label.effect.reaction-difficulty-plus-3": "50b693e60bf87fc1"
+    },
+    "subclass.warrior.call-of-the-brave.foundation": {
+      "name": "d70937c0301eecc2",
+      "description": "31af53eb8bfa6152",
+      "feature.courage.name": "c2bd645a5905bf7c",
+      "feature.courage.rulesText": "99b0823e9783f488",
+      "feature.courage.label.action.gain-courage": "51eaa4364a00c02e",
+      "feature.battle-ritual.name": "14ae50ccd39d5135",
+      "feature.battle-ritual.rulesText": "340b40f4870dc8fa",
+      "feature.battle-ritual.label.state.battle-ritual": "14ae50ccd39d5135",
+      "feature.battle-ritual.label.action.perform-battle-ritual": "e11ed7cea4ba2e84"
+    },
+    "subclass.warrior.call-of-the-brave.specialization": {
+      "name": "9fc7ec2652de3dfa",
+      "description": "31af53eb8bfa6152",
+      "feature.rise-to-the-challenge.name": "b9a6114271046c66",
+      "feature.rise-to-the-challenge.rulesText": "909c5aa1d3c41bfe"
+    },
+    "subclass.warrior.call-of-the-brave.mastery": {
+      "name": "e5fcefd547d688c9",
+      "description": "31af53eb8bfa6152",
+      "feature.camaraderie.name": "2ed7daffe52af77e",
+      "feature.camaraderie.rulesText": "e67d2b7031700510"
+    },
+    "subclass.warrior.call-of-the-slayer.foundation": {
+      "name": "cba99ebbfdb94b50",
+      "description": "e9787e10443fde52",
+      "feature.slayer.name": "df029ad32ddc2a0b",
+      "feature.slayer.rulesText": "ec79f713e8adb052",
+      "feature.slayer.label.state.slayer-dice": "090e7c30212d6378",
+      "feature.slayer.label.action.store-slayer-die": "1341a5b734862adf",
+      "feature.slayer.label.action.spend-slayer-die-attack": "3001185cc8f3d4ca",
+      "feature.slayer.label.action.spend-slayer-die-damage": "73f56a346246ad87",
+      "feature.slayer.label.action.convert-slayer-dice-to-hope": "a30e2cdebc987b4b"
+    },
+    "subclass.warrior.call-of-the-slayer.specialization": {
+      "name": "e3c0977886b7f660",
+      "description": "e9787e10443fde52",
+      "feature.weapon-specialist.name": "dd15704281e00448",
+      "feature.weapon-specialist.rulesText": "93d2cbe96037720d",
+      "feature.weapon-specialist.label.state.weapon-specialist-reroll": "c733560dc1f0c326",
+      "feature.weapon-specialist.label.action.add-secondary-die": "58837c194a2f20c5",
+      "feature.weapon-specialist.label.action.reroll-slayer-ones": "69b3c24a0d6f521f",
+      "feature.weapon-specialist.label.effect.add-secondary-weapon-damage-die": "046c96e9458a8034"
+    },
+    "subclass.warrior.call-of-the-slayer.mastery": {
+      "name": "5fbf5a132d460bfb",
+      "description": "e9787e10443fde52",
+      "feature.martial-preparation.name": "c013c15648a80088",
+      "feature.martial-preparation.rulesText": "e5fde611326b6ab2"
+    },
+    "subclass.wizard.school-of-knowledge.foundation": {
+      "name": "b4d91c8d73d49cb7",
+      "description": "cf6c09fa7e236ef0",
+      "feature.prepared.name": "37932e60421e3a9b",
+      "feature.prepared.rulesText": "e2cfe7dcf2abffb4",
+      "feature.adept.name": "8c75fe69e2c2b66e",
+      "feature.adept.rulesText": "3a6238655fd5d758",
+      "feature.adept.label.state.experience-modifier": "2658db292591bbfe",
+      "feature.adept.label.action.use-adept": "1c382c5f8593723b"
+    },
+    "subclass.wizard.school-of-knowledge.specialization": {
+      "name": "60f9769ac53fc8c4",
+      "description": "cf6c09fa7e236ef0",
+      "feature.accomplished.name": "751013badbb1cc52",
+      "feature.accomplished.rulesText": "e2cfe7dcf2abffb4",
+      "feature.perfect-recall.name": "2e8acbe372154ae5",
+      "feature.perfect-recall.rulesText": "4250d9b1dcdeaa95",
+      "feature.perfect-recall.label.state.perfect-recall-use": "2e8acbe372154ae5"
+    },
+    "subclass.wizard.school-of-knowledge.mastery": {
+      "name": "c156cb60154961f5",
+      "description": "cf6c09fa7e236ef0",
+      "feature.brilliant.name": "34dffe6fc7fb8d00",
+      "feature.brilliant.rulesText": "e2cfe7dcf2abffb4",
+      "feature.honed-expertise.name": "ca87cc339ea5989a",
+      "feature.honed-expertise.rulesText": "a6ee1046d11f85ca",
+      "feature.honed-expertise.label.action.roll-honed-expertise": "9a402bef78cc551e"
+    },
+    "subclass.wizard.school-of-war.foundation": {
+      "name": "f7bc513430701161",
+      "description": "bd2b537c39d45a39",
+      "feature.battlemage.name": "64cac947ace9f519",
+      "feature.battlemage.rulesText": "c96d2ee8aaead995",
+      "feature.face-your-fear.name": "cb3190934c713c40",
+      "feature.face-your-fear.rulesText": "8a7c4769494de2ac"
+    },
+    "subclass.wizard.school-of-war.specialization": {
+      "name": "4c3986599b20ca5b",
+      "description": "bd2b537c39d45a39",
+      "feature.conjure-shield.name": "559108b8d8ab9b0e",
+      "feature.conjure-shield.rulesText": "3e4127380fc55262",
+      "feature.fueled-by-fear.name": "20258bf339fbfb53",
+      "feature.fueled-by-fear.rulesText": "75e32bee3d9d7af8"
+    },
+    "subclass.wizard.school-of-war.mastery": {
+      "name": "5118905478b715a4",
+      "description": "bd2b537c39d45a39",
+      "feature.thrive-in-chaos.name": "5697bdf2f1ac33e1",
+      "feature.thrive-in-chaos.rulesText": "48463514b9e4591c",
+      "feature.thrive-in-chaos.label.action.thrive-in-chaos": "9cf04498f979dc19",
+      "feature.thrive-in-chaos.label.effect.target-marks-additional-hp": "ac488ace9adbecc6",
+      "feature.have-no-fear.name": "893c5ae5d856f155",
+      "feature.have-no-fear.rulesText": "803fd9386c942731"
+    },
     "transformation.demigod": {
       "name": "149318a2ded7932e",
       "description": "af07534f7067e7a7",
@@ -1380,6 +1891,517 @@
       "description": "ca173ad454b6cb8e",
       "feature.lightfoot.name": "fef6374780eabf71",
       "feature.lightfoot.rulesText": "619b3a174e7a09e7"
+    },
+    "subclass.bard.troubadour.foundation": {
+      "name": "f4778c834ee80155",
+      "description": "3c31c5fad2bb4f95",
+      "feature.gifted-performer.name": "1166cc232bb4940c",
+      "feature.gifted-performer.rulesText": "ccf112577339dfde",
+      "feature.gifted-performer.label.state.relaxing-song": "4ebfd33e3cffe60e",
+      "feature.gifted-performer.label.state.epic-song": "985144a93ff6cb2d",
+      "feature.gifted-performer.label.state.heartbreaking-song": "306940188f19e0a0",
+      "feature.gifted-performer.label.action.perform-relaxing-song": "17615fca5ae75876",
+      "feature.gifted-performer.label.action.perform-epic-song": "00af669080c3088e",
+      "feature.gifted-performer.label.action.perform-heartbreaking-song": "4d4f6a0a850f1744"
+    },
+    "subclass.bard.troubadour.specialization": {
+      "name": "7d4782fd3e1a240e",
+      "description": "3c31c5fad2bb4f95",
+      "feature.maestro.name": "ef2977bc573ad2d2",
+      "feature.maestro.rulesText": "c36e64b5e7bad507"
+    },
+    "subclass.bard.troubadour.mastery": {
+      "name": "09232ea5bd20aef4",
+      "description": "3c31c5fad2bb4f95",
+      "feature.virtuoso.name": "cf809eb034135f7e",
+      "feature.virtuoso.rulesText": "9af4388807958d50"
+    },
+    "subclass.bard.wordsmith.foundation": {
+      "name": "00e2a151f758291d",
+      "description": "6a2c1a21f5a3b2fc",
+      "feature.rousing-speech.name": "35f2cff1bee95ef2",
+      "feature.rousing-speech.rulesText": "576c1fe5e717ca2a",
+      "feature.rousing-speech.label.state.rousing-speech": "35f2cff1bee95ef2",
+      "feature.rousing-speech.label.action.give-rousing-speech": "61bf3c49b0ffcde3",
+      "feature.heart-of-a-poet.name": "558b9e33a08697a7",
+      "feature.heart-of-a-poet.rulesText": "7e924b19b41e490a",
+      "feature.heart-of-a-poet.label.action.inspire-attack": "299457d91272c626",
+      "feature.heart-of-a-poet.label.action.inspire-spellcast": "986916bcc227c84b",
+      "feature.heart-of-a-poet.label.action.inspire-trait": "b52b633b35467fbd"
+    },
+    "subclass.bard.wordsmith.specialization": {
+      "name": "ce9538c77f4292ee",
+      "description": "6a2c1a21f5a3b2fc",
+      "feature.eloquent.name": "daee829b1062302b",
+      "feature.eloquent.rulesText": "1ec499fb6a0e737e",
+      "feature.eloquent.label.state.eloquent-use": "daee829b1062302b",
+      "feature.eloquent.label.action.encourage-ally": "c7e261d519a04b31",
+      "feature.eloquent.label.effect.resolve-eloquent-benefit": "c1e344a50057218e"
+    },
+    "subclass.bard.wordsmith.mastery": {
+      "name": "34d0a349c1b0dc4f",
+      "description": "6a2c1a21f5a3b2fc",
+      "feature.epic-poetry.name": "5a8a8b8dda81ff0b",
+      "feature.epic-poetry.rulesText": "133a88a5625ec066"
+    },
+    "subclass.druid.warden-of-the-elements.foundation": {
+      "name": "beb441d0150c19cd",
+      "description": "e1defabf9d68ebc3",
+      "feature.elemental-incarnation.name": "19bf2250c61ba2ea",
+      "feature.elemental-incarnation.rulesText": "e6be94a1e6ef8276",
+      "feature.elemental-incarnation.label.state.channeling": "38ffcb0359f83bef",
+      "feature.elemental-incarnation.label.option.channeling.none": "dc937b59892604f5",
+      "feature.elemental-incarnation.label.option.channeling.fire": "c141faa80e43a119",
+      "feature.elemental-incarnation.label.option.channeling.earth": "b7c9b5ccd3e3ec74",
+      "feature.elemental-incarnation.label.option.channeling.water": "7ca7dea906800f87",
+      "feature.elemental-incarnation.label.option.channeling.air": "aa42ff595bdb92d6",
+      "feature.elemental-incarnation.label.action.channel-fire": "665afd4dfcf1f162",
+      "feature.elemental-incarnation.label.action.channel-earth": "660c2d3b0272e015",
+      "feature.elemental-incarnation.label.action.channel-water": "ea86f5a687c34ef9",
+      "feature.elemental-incarnation.label.action.channel-air": "44390b93233a0db6",
+      "feature.elemental-incarnation.label.action.fire-damage-roll": "9668f47da2ef8c51"
+    },
+    "subclass.druid.warden-of-the-elements.specialization": {
+      "name": "a7f27f1c9e2b1aaa",
+      "description": "e1defabf9d68ebc3",
+      "feature.elemental-aura.name": "ece7dff1587d94c2",
+      "feature.elemental-aura.rulesText": "05bcbf99768b8905",
+      "feature.elemental-aura.label.state.elemental-aura-use": "ece7dff1587d94c2",
+      "feature.elemental-aura.label.action.assume-aura": "ccf04c0edd00583f",
+      "feature.elemental-aura.label.effect.resolve-elemental-aura": "6bfea618bece84fa"
+    },
+    "subclass.druid.warden-of-the-elements.mastery": {
+      "name": "36cf696a0be06ffb",
+      "description": "e1defabf9d68ebc3",
+      "feature.elemental-dominion.name": "4a334d24648bb35e",
+      "feature.elemental-dominion.rulesText": "fbbf985a4d1284fd"
+    },
+    "subclass.druid.warden-of-renewal.foundation": {
+      "name": "a15e401363b6ba08",
+      "description": "d0b126cf189e106d",
+      "feature.clarity-of-nature.name": "12ab88f7af1e5aab",
+      "feature.clarity-of-nature.rulesText": "e04c08f30fa2502e",
+      "feature.clarity-of-nature.label.state.clarity-of-nature": "12ab88f7af1e5aab",
+      "feature.clarity-of-nature.label.state.self-clear": "3c18398caf78bebb",
+      "feature.clarity-of-nature.label.action.use-clarity-of-nature": "69a05df55e7b520d",
+      "feature.regeneration.name": "35de2da495048b4f",
+      "feature.regeneration.rulesText": "79e3cdc166a8ae3e",
+      "feature.regeneration.label.action.regenerate-ally": "2cc29d80464473e2"
+    },
+    "subclass.druid.warden-of-renewal.specialization": {
+      "name": "1e625efef360739d",
+      "description": "d0b126cf189e106d",
+      "feature.regenerative-reach.name": "c0667833ed529ff5",
+      "feature.regenerative-reach.rulesText": "41f4e147bda04a6f",
+      "feature.wardens-protection.name": "0e695742cbbe3dac",
+      "feature.wardens-protection.rulesText": "d4bfdf03b9a64717",
+      "feature.wardens-protection.label.state.wardens-protection-use": "0e695742cbbe3dac",
+      "feature.wardens-protection.label.action.wardens-protection": "5d918f204d2a3376",
+      "feature.wardens-protection.label.effect.clear-2-hp-on-rolled-allies": "e37cec3483e3feb2"
+    },
+    "subclass.druid.warden-of-renewal.mastery": {
+      "name": "3598e17ed820dc9a",
+      "description": "d0b126cf189e106d",
+      "feature.defender.name": "157ddc59b5e4e7ca",
+      "feature.defender.rulesText": "e9cef0df325e5ee7",
+      "feature.defender.label.action.defend-ally": "13daaa5e3751d9c9",
+      "feature.defender.label.effect.reduce-ally-hp-marked-by-1": "e6305a1ef41fed7a"
+    },
+    "subclass.guardian.stalwart.foundation": {
+      "name": "eeac8afa7f0bb8d0",
+      "description": "d7cfc156f71633a8",
+      "feature.unwavering.name": "2f9a874bd595039f",
+      "feature.unwavering.rulesText": "22b8255957f30e01",
+      "feature.iron-will.name": "6793fdbb1c078c43",
+      "feature.iron-will.rulesText": "d34886d7de399e50",
+      "feature.iron-will.label.action.use-iron-will": "4ab1b05110acade2"
+    },
+    "subclass.guardian.stalwart.specialization": {
+      "name": "ef40a0ded02efa54",
+      "description": "d7cfc156f71633a8",
+      "feature.unrelenting.name": "43da1d0a042ea192",
+      "feature.unrelenting.rulesText": "07de10981fe87846",
+      "feature.partners-in-arms.name": "7a86a32724140220",
+      "feature.partners-in-arms.rulesText": "a7c3ed4d807f3d6c",
+      "feature.partners-in-arms.label.action.protect-partner": "c221f684dc10384b",
+      "feature.partners-in-arms.label.effect.reduce-ally-damage-severity": "6bd426c0d78b33b2"
+    },
+    "subclass.guardian.stalwart.mastery": {
+      "name": "134d1a3eed3dbd27",
+      "description": "d7cfc156f71633a8",
+      "feature.undaunted.name": "05449b2ba3fbb8bf",
+      "feature.undaunted.rulesText": "965588ac257a455a",
+      "feature.loyal-protector.name": "d5287543142c54d1",
+      "feature.loyal-protector.rulesText": "70eb8708210ff11f",
+      "feature.loyal-protector.label.action.protect-ally": "db0dfc9168f97a76",
+      "feature.loyal-protector.label.effect.take-ally-damage-instead": "46f4aaf18c765350"
+    },
+    "subclass.guardian.vengeance.foundation": {
+      "name": "6cb684eadd5e3336",
+      "description": "1eebc6faa76bb525",
+      "feature.at-ease.name": "143ef37ec634698d",
+      "feature.at-ease.rulesText": "048461fae49a9295",
+      "feature.revenge.name": "631cb8a984d071a3",
+      "feature.revenge.rulesText": "a75f2a477c19f468",
+      "feature.revenge.label.action.take-revenge": "15e0c1f1fb70678a"
+    },
+    "subclass.guardian.vengeance.specialization": {
+      "name": "b67f86a90cdd8216",
+      "description": "1eebc6faa76bb525",
+      "feature.act-of-reprisal.name": "3cfeadd84cc76e76",
+      "feature.act-of-reprisal.rulesText": "10d8dd0f75c803d4"
+    },
+    "subclass.guardian.vengeance.mastery": {
+      "name": "ceb05a60fbb2064d",
+      "description": "1eebc6faa76bb525",
+      "feature.nemesis.name": "0e00169ad8095561",
+      "feature.nemesis.rulesText": "0f17b9075a406d6c",
+      "feature.nemesis.label.state.prioritized": "767046eb2cc397d0",
+      "feature.nemesis.label.option.prioritized.inactive": "ac7c949f1211b781",
+      "feature.nemesis.label.option.prioritized.active": "92340695899bd2d8",
+      "feature.nemesis.label.action.prioritize": "fa9bf0e14d2adc55",
+      "feature.nemesis.label.action.swap-against-prioritized": "0057471476d3681c",
+      "feature.nemesis.label.action.end-prioritized": "43cb5769e18c0683"
+    },
+    "subclass.ranger.beastbound.foundation": {
+      "name": "544d6e87954fcc22",
+      "description": "a01d4be806a6b1a0",
+      "feature.companion.name": "1dadb3284b8b3582",
+      "feature.companion.rulesText": "b1d7b98ab3ffa8aa"
+    },
+    "subclass.ranger.beastbound.specialization": {
+      "name": "6a64637d0757498e",
+      "description": "a01d4be806a6b1a0",
+      "feature.expert-training.name": "8f33eac7c9fd85a5",
+      "feature.expert-training.rulesText": "76d17d91ed5ebd5e",
+      "feature.battle-bonded.name": "01384924a1038adf",
+      "feature.battle-bonded.rulesText": "c04f89e9a65a03f5"
+    },
+    "subclass.ranger.beastbound.mastery": {
+      "name": "4d95fd2952eae135",
+      "description": "a01d4be806a6b1a0",
+      "feature.advanced-training.name": "c3fe9929e5a44d6b",
+      "feature.advanced-training.rulesText": "fa9954e3d9df3f22",
+      "feature.loyal-friend.name": "97be79db922e276d",
+      "feature.loyal-friend.rulesText": "72a3ef19c979a65d",
+      "feature.loyal-friend.label.state.use": "97be79db922e276d"
+    },
+    "subclass.ranger.wayfinder.foundation": {
+      "name": "71b79752e843f5bb",
+      "description": "81d8f71bbcdd3dfe",
+      "feature.ruthless-predator.name": "a9bc3e9122b457e9",
+      "feature.ruthless-predator.rulesText": "ca89b1386f5340e8",
+      "feature.ruthless-predator.label.action.use-ruthless-predator": "f020af579aa4d6d0",
+      "feature.path-forward.name": "d5bc95c8db85d99e",
+      "feature.path-forward.rulesText": "db07258c4580bf4c"
+    },
+    "subclass.ranger.wayfinder.specialization": {
+      "name": "10e12fc438b8a8c9",
+      "description": "81d8f71bbcdd3dfe",
+      "feature.elusive-predator.name": "496f0466f6220bb8",
+      "feature.elusive-predator.rulesText": "6a388686a8587481"
+    },
+    "subclass.ranger.wayfinder.mastery": {
+      "name": "f1fdef305d4c87d6",
+      "description": "81d8f71bbcdd3dfe",
+      "feature.apex-predator.name": "5146a4b6a69e77a9",
+      "feature.apex-predator.rulesText": "66ea72a2c8bd325c",
+      "feature.apex-predator.label.action.hunt-the-focus": "ed79b0861f27fbe0",
+      "feature.apex-predator.label.effect.remove-fear-on-successful-attack": "15158d0b74f32145"
+    },
+    "subclass.rogue.nightwalker.foundation": {
+      "name": "8c32e275d78e542a",
+      "description": "10b9eaf365c49f82",
+      "feature.shadow-stepper.name": "16c31a5948f2a3df",
+      "feature.shadow-stepper.rulesText": "a576964860f8de05",
+      "feature.shadow-stepper.label.state.cloaked": "bb3f24020ad7d391",
+      "feature.shadow-stepper.label.action.shadow-step": "b0adcc8ace6f9a0e"
+    },
+    "subclass.rogue.nightwalker.specialization": {
+      "name": "82626ddd70bc9638",
+      "description": "10b9eaf365c49f82",
+      "feature.dark-cloud.name": "7ac9278d906d3a24",
+      "feature.dark-cloud.rulesText": "8d588e52d88070f4",
+      "feature.dark-cloud.label.action.create-dark-cloud": "ea0930184c6e113d",
+      "feature.dark-cloud.label.effect.resolve-dark-cloud-area": "9a4744ab667dd5d0",
+      "feature.adrenaline.name": "2608729251008c96",
+      "feature.adrenaline.rulesText": "2cc3ceefbfbb0cc6"
+    },
+    "subclass.rogue.nightwalker.mastery": {
+      "name": "7de90ba2a36a44aa",
+      "description": "10b9eaf365c49f82",
+      "feature.fleeting-shadow.name": "406e80da40dd3718",
+      "feature.fleeting-shadow.rulesText": "8e84bc2176124362",
+      "feature.vanishing-act.name": "b816a8ed8936cfb8",
+      "feature.vanishing-act.rulesText": "9cffa18d617f7bcf",
+      "feature.vanishing-act.label.state.cloaked": "9fa181c869c13f35",
+      "feature.vanishing-act.label.option.cloaked.inactive": "ac7c949f1211b781",
+      "feature.vanishing-act.label.option.cloaked.active": "92340695899bd2d8",
+      "feature.vanishing-act.label.action.vanish": "cca4f8f0f3c732d2",
+      "feature.vanishing-act.label.action.end-vanish": "5f194f5531171c6f"
+    },
+    "subclass.rogue.syndicate.foundation": {
+      "name": "3feaf50498727303",
+      "description": "2bfcb80dbd537716",
+      "feature.well-connected.name": "ea34cfe83c1de5ef",
+      "feature.well-connected.rulesText": "3d0b34c3ec48437e"
+    },
+    "subclass.rogue.syndicate.specialization": {
+      "name": "9386df6b5749e766",
+      "description": "2bfcb80dbd537716",
+      "feature.contacts-everywhere.name": "4567074f0b3d6b9b",
+      "feature.contacts-everywhere.rulesText": "c8ecb8e236f86806",
+      "feature.contacts-everywhere.label.state.contacts-everywhere-use": "4567074f0b3d6b9b",
+      "feature.contacts-everywhere.label.action.call-contact": "070e95a8570585c1",
+      "feature.contacts-everywhere.label.effect.resolve-contact-benefit": "f118cc06185c56c5"
+    },
+    "subclass.rogue.syndicate.mastery": {
+      "name": "2f60c7864c31260c",
+      "description": "2bfcb80dbd537716",
+      "feature.reliable-backup.name": "dee3f89672fa3680",
+      "feature.reliable-backup.rulesText": "bc823439da9babd0"
+    },
+    "subclass.seraph.divine-wielder.foundation": {
+      "name": "149705162c5fcee6",
+      "description": "1680670aa41e1dee",
+      "feature.spirit-weapon.name": "595fbead6dd023a9",
+      "feature.spirit-weapon.rulesText": "7a8e4fa9e0234edf",
+      "feature.spirit-weapon.label.action.attack-additional-target": "a010d0be02b2f580",
+      "feature.sparing-touch.name": "3c8abdf5a0d86f1d",
+      "feature.sparing-touch.rulesText": "d0efe8b208441686",
+      "feature.sparing-touch.label.state.sparing-touch": "3c8abdf5a0d86f1d",
+      "feature.sparing-touch.label.action.use-sparing-touch": "68b4ebced2527472",
+      "feature.sparing-touch.label.alternative.use-sparing-touch.self-hp": "62a0d9aa8a201d57",
+      "feature.sparing-touch.label.alternative.use-sparing-touch.self-stress": "ff5cb2ef9b8beec9",
+      "feature.sparing-touch.label.alternative.use-sparing-touch.ally": "5e04c3aa0dc86182"
+    },
+    "subclass.seraph.divine-wielder.specialization": {
+      "name": "4b4cf4cea1943f01",
+      "description": "1680670aa41e1dee",
+      "feature.devout.name": "16115272de73e2c0",
+      "feature.devout.rulesText": "c078430e32ce77f8"
+    },
+    "subclass.seraph.divine-wielder.mastery": {
+      "name": "a799dee50410e6fa",
+      "description": "1680670aa41e1dee",
+      "feature.sacred-resonance.name": "2c97c8c9f9cb5be5",
+      "feature.sacred-resonance.rulesText": "1bf70019b010605c"
+    },
+    "subclass.seraph.winged-sentinel.foundation": {
+      "name": "8cba9310ae90785e",
+      "description": "9e23ac6889ad6621",
+      "feature.wings-of-light.name": "5245b74e76d984b7",
+      "feature.wings-of-light.rulesText": "11cbfd5578017aeb",
+      "feature.wings-of-light.label.state.flying": "75a4c2fe3b9e4d3c",
+      "feature.wings-of-light.label.action.take-flight": "c58a270abee25519",
+      "feature.wings-of-light.label.action.carry-ally": "1f10b83579acd097",
+      "feature.wings-of-light.label.action.wing-strike": "306edb342be03a98"
+    },
+    "subclass.seraph.winged-sentinel.specialization": {
+      "name": "9ccd60cf87dea2d7",
+      "description": "9e23ac6889ad6621",
+      "feature.ethereal-visage.name": "94b281e1bba880d0",
+      "feature.ethereal-visage.rulesText": "04e3bbcd52b7b7b2"
+    },
+    "subclass.seraph.winged-sentinel.mastery": {
+      "name": "d41672f5462f3bb3",
+      "description": "9e23ac6889ad6621",
+      "feature.ascendant.name": "89a6cfe9b782f530",
+      "feature.ascendant.rulesText": "3e910cf8618e1787",
+      "feature.power-of-the-gods.name": "64747cf4ceef8de0",
+      "feature.power-of-the-gods.rulesText": "18d3c7e6afe70ba7"
+    },
+    "subclass.sorcerer.elemental-origin.foundation": {
+      "name": "123bf6b52a412e5b",
+      "description": "569ff111e6f5ad38",
+      "feature.elementalist.name": "7324bbc611fd0a96",
+      "feature.elementalist.rulesText": "ee569364a4b129bd",
+      "feature.elementalist.label.state.element": "4e5b548d6d61f000",
+      "feature.elementalist.label.option.element.air": "aa42ff595bdb92d6",
+      "feature.elementalist.label.option.element.earth": "b7c9b5ccd3e3ec74",
+      "feature.elementalist.label.option.element.fire": "c141faa80e43a119",
+      "feature.elementalist.label.option.element.lightning": "41e68f2cdb3806bb",
+      "feature.elementalist.label.option.element.water": "7ca7dea906800f87",
+      "feature.elementalist.label.action.elemental-action": "5ef2cf0c0a25cd5b",
+      "feature.elementalist.label.action.elemental-damage": "997009dab2e9d33d"
+    },
+    "subclass.sorcerer.elemental-origin.specialization": {
+      "name": "1627c1d0b43a01a6",
+      "description": "569ff111e6f5ad38",
+      "feature.natural-evasion.name": "fc81fa6d95f4cfe6",
+      "feature.natural-evasion.rulesText": "84551bfc48525c9f",
+      "feature.natural-evasion.label.action.natural-evasion": "fc81fa6d95f4cfe6",
+      "feature.natural-evasion.label.effect.add-result-to-evasion-against-attack": "588e34a91f89890a"
+    },
+    "subclass.sorcerer.elemental-origin.mastery": {
+      "name": "db5da5fb3c6c0f01",
+      "description": "569ff111e6f5ad38",
+      "feature.transcendence.name": "cf8d842d51baf940",
+      "feature.transcendence.rulesText": "397a21f5ad35c2ac",
+      "feature.transcendence.label.state.transcendence-use": "cf8d842d51baf940",
+      "feature.transcendence.label.state.transcendence": "cf8d842d51baf940",
+      "feature.transcendence.label.option.transcendence.inactive": "ac7c949f1211b781",
+      "feature.transcendence.label.option.transcendence.active": "92340695899bd2d8",
+      "feature.transcendence.label.state.first-benefit": "a3adaf989e82451b",
+      "feature.transcendence.label.option.first-benefit.none": "dc937b59892604f5",
+      "feature.transcendence.label.option.first-benefit.severe-threshold": "1373ea5c1e304982",
+      "feature.transcendence.label.option.first-benefit.trait-agility": "82d2c4c7bf1f84d4",
+      "feature.transcendence.label.option.first-benefit.trait-strength": "a77f229ed3daba29",
+      "feature.transcendence.label.option.first-benefit.trait-finesse": "ab84e60420b0755e",
+      "feature.transcendence.label.option.first-benefit.trait-instinct": "72d005f9f97117ed",
+      "feature.transcendence.label.option.first-benefit.trait-presence": "2fffe67804d908b5",
+      "feature.transcendence.label.option.first-benefit.trait-knowledge": "9afdca3dfb0a4ead",
+      "feature.transcendence.label.option.first-benefit.proficiency": "fb907481c9eb524a",
+      "feature.transcendence.label.option.first-benefit.evasion": "3643dd816bb8e97a",
+      "feature.transcendence.label.state.second-benefit": "6f7fc72ab935064e",
+      "feature.transcendence.label.option.second-benefit.none": "dc937b59892604f5",
+      "feature.transcendence.label.option.second-benefit.severe-threshold": "1373ea5c1e304982",
+      "feature.transcendence.label.option.second-benefit.trait-agility": "82d2c4c7bf1f84d4",
+      "feature.transcendence.label.option.second-benefit.trait-strength": "a77f229ed3daba29",
+      "feature.transcendence.label.option.second-benefit.trait-finesse": "ab84e60420b0755e",
+      "feature.transcendence.label.option.second-benefit.trait-instinct": "72d005f9f97117ed",
+      "feature.transcendence.label.option.second-benefit.trait-presence": "2fffe67804d908b5",
+      "feature.transcendence.label.option.second-benefit.trait-knowledge": "9afdca3dfb0a4ead",
+      "feature.transcendence.label.option.second-benefit.proficiency": "fb907481c9eb524a",
+      "feature.transcendence.label.option.second-benefit.evasion": "3643dd816bb8e97a",
+      "feature.transcendence.label.action.become-transcendent": "0c38eef43ffb6c9e"
+    },
+    "subclass.sorcerer.primal-origin.foundation": {
+      "name": "f21f02b9fd04e377",
+      "description": "a000335c753eaac7",
+      "feature.manipulate-magic.name": "272a3a9b6f6b2e3b",
+      "feature.manipulate-magic.rulesText": "8d0bf11ee438b50f",
+      "feature.manipulate-magic.label.action.manipulate-magic": "272a3a9b6f6b2e3b",
+      "feature.manipulate-magic.label.alternative.manipulate-magic.action-bonus": "5788f9ca08b57b12",
+      "feature.manipulate-magic.label.alternative.manipulate-magic.other-option": "6bcfd87c9ce6f811",
+      "feature.manipulate-magic.label.action.double-magic-damage": "3f76112a49d78797"
+    },
+    "subclass.sorcerer.primal-origin.specialization": {
+      "name": "7555baffd735d21c",
+      "description": "a000335c753eaac7",
+      "feature.enchanted-aid.name": "eca3ea0de2831da7",
+      "feature.enchanted-aid.rulesText": "2259a16d2596e5c6",
+      "feature.enchanted-aid.label.state.enchanted-aid-swap": "1ef699eb556d6aa8",
+      "feature.enchanted-aid.label.action.swap-ally-duality": "294fd5b6273ddc99",
+      "feature.enchanted-aid.label.effect.swap-ally-duality-results": "634c2ffe196e1604"
+    },
+    "subclass.sorcerer.primal-origin.mastery": {
+      "name": "e642ba3310850791",
+      "description": "a000335c753eaac7",
+      "feature.arcane-charge.name": "bcb83d4f64c8a90f",
+      "feature.arcane-charge.rulesText": "0aa7ff71f427dd6f",
+      "feature.arcane-charge.label.state.charged": "4d640df4f7ceace2",
+      "feature.arcane-charge.label.option.charged.inactive": "ac7c949f1211b781",
+      "feature.arcane-charge.label.option.charged.active": "92340695899bd2d8",
+      "feature.arcane-charge.label.action.charge-from-magic-damage": "56260db2fce3d8eb",
+      "feature.arcane-charge.label.action.charge-with-hope": "40e233920348a62e",
+      "feature.arcane-charge.label.action.empower-damage": "7f9bcdceb501f3b3",
+      "feature.arcane-charge.label.action.raise-reaction-difficulty": "ff5e4c629f2c1395",
+      "feature.arcane-charge.label.effect.reaction-difficulty-plus-3": "50b693e60bf87fc1"
+    },
+    "subclass.warrior.call-of-the-brave.foundation": {
+      "name": "d70937c0301eecc2",
+      "description": "31af53eb8bfa6152",
+      "feature.courage.name": "c2bd645a5905bf7c",
+      "feature.courage.rulesText": "99b0823e9783f488",
+      "feature.courage.label.action.gain-courage": "51eaa4364a00c02e",
+      "feature.battle-ritual.name": "14ae50ccd39d5135",
+      "feature.battle-ritual.rulesText": "340b40f4870dc8fa",
+      "feature.battle-ritual.label.state.battle-ritual": "14ae50ccd39d5135",
+      "feature.battle-ritual.label.action.perform-battle-ritual": "e11ed7cea4ba2e84"
+    },
+    "subclass.warrior.call-of-the-brave.specialization": {
+      "name": "9fc7ec2652de3dfa",
+      "description": "31af53eb8bfa6152",
+      "feature.rise-to-the-challenge.name": "b9a6114271046c66",
+      "feature.rise-to-the-challenge.rulesText": "909c5aa1d3c41bfe"
+    },
+    "subclass.warrior.call-of-the-brave.mastery": {
+      "name": "e5fcefd547d688c9",
+      "description": "31af53eb8bfa6152",
+      "feature.camaraderie.name": "2ed7daffe52af77e",
+      "feature.camaraderie.rulesText": "e67d2b7031700510"
+    },
+    "subclass.warrior.call-of-the-slayer.foundation": {
+      "name": "cba99ebbfdb94b50",
+      "description": "e9787e10443fde52",
+      "feature.slayer.name": "df029ad32ddc2a0b",
+      "feature.slayer.rulesText": "ec79f713e8adb052",
+      "feature.slayer.label.state.slayer-dice": "090e7c30212d6378",
+      "feature.slayer.label.action.store-slayer-die": "1341a5b734862adf",
+      "feature.slayer.label.action.spend-slayer-die-attack": "3001185cc8f3d4ca",
+      "feature.slayer.label.action.spend-slayer-die-damage": "73f56a346246ad87",
+      "feature.slayer.label.action.convert-slayer-dice-to-hope": "a30e2cdebc987b4b"
+    },
+    "subclass.warrior.call-of-the-slayer.specialization": {
+      "name": "e3c0977886b7f660",
+      "description": "e9787e10443fde52",
+      "feature.weapon-specialist.name": "dd15704281e00448",
+      "feature.weapon-specialist.rulesText": "93d2cbe96037720d",
+      "feature.weapon-specialist.label.state.weapon-specialist-reroll": "c733560dc1f0c326",
+      "feature.weapon-specialist.label.action.add-secondary-die": "58837c194a2f20c5",
+      "feature.weapon-specialist.label.action.reroll-slayer-ones": "69b3c24a0d6f521f",
+      "feature.weapon-specialist.label.effect.add-secondary-weapon-damage-die": "046c96e9458a8034"
+    },
+    "subclass.warrior.call-of-the-slayer.mastery": {
+      "name": "5fbf5a132d460bfb",
+      "description": "e9787e10443fde52",
+      "feature.martial-preparation.name": "c013c15648a80088",
+      "feature.martial-preparation.rulesText": "e5fde611326b6ab2"
+    },
+    "subclass.wizard.school-of-knowledge.foundation": {
+      "name": "b4d91c8d73d49cb7",
+      "description": "cf6c09fa7e236ef0",
+      "feature.prepared.name": "37932e60421e3a9b",
+      "feature.prepared.rulesText": "e2cfe7dcf2abffb4",
+      "feature.adept.name": "8c75fe69e2c2b66e",
+      "feature.adept.rulesText": "3a6238655fd5d758",
+      "feature.adept.label.state.experience-modifier": "2658db292591bbfe",
+      "feature.adept.label.action.use-adept": "1c382c5f8593723b"
+    },
+    "subclass.wizard.school-of-knowledge.specialization": {
+      "name": "60f9769ac53fc8c4",
+      "description": "cf6c09fa7e236ef0",
+      "feature.accomplished.name": "751013badbb1cc52",
+      "feature.accomplished.rulesText": "e2cfe7dcf2abffb4",
+      "feature.perfect-recall.name": "2e8acbe372154ae5",
+      "feature.perfect-recall.rulesText": "4250d9b1dcdeaa95",
+      "feature.perfect-recall.label.state.perfect-recall-use": "2e8acbe372154ae5"
+    },
+    "subclass.wizard.school-of-knowledge.mastery": {
+      "name": "c156cb60154961f5",
+      "description": "cf6c09fa7e236ef0",
+      "feature.brilliant.name": "34dffe6fc7fb8d00",
+      "feature.brilliant.rulesText": "e2cfe7dcf2abffb4",
+      "feature.honed-expertise.name": "ca87cc339ea5989a",
+      "feature.honed-expertise.rulesText": "a6ee1046d11f85ca",
+      "feature.honed-expertise.label.action.roll-honed-expertise": "9a402bef78cc551e"
+    },
+    "subclass.wizard.school-of-war.foundation": {
+      "name": "f7bc513430701161",
+      "description": "bd2b537c39d45a39",
+      "feature.battlemage.name": "64cac947ace9f519",
+      "feature.battlemage.rulesText": "c96d2ee8aaead995",
+      "feature.face-your-fear.name": "cb3190934c713c40",
+      "feature.face-your-fear.rulesText": "8a7c4769494de2ac"
+    },
+    "subclass.wizard.school-of-war.specialization": {
+      "name": "4c3986599b20ca5b",
+      "description": "bd2b537c39d45a39",
+      "feature.conjure-shield.name": "559108b8d8ab9b0e",
+      "feature.conjure-shield.rulesText": "3e4127380fc55262",
+      "feature.fueled-by-fear.name": "20258bf339fbfb53",
+      "feature.fueled-by-fear.rulesText": "75e32bee3d9d7af8"
+    },
+    "subclass.wizard.school-of-war.mastery": {
+      "name": "5118905478b715a4",
+      "description": "bd2b537c39d45a39",
+      "feature.thrive-in-chaos.name": "5697bdf2f1ac33e1",
+      "feature.thrive-in-chaos.rulesText": "48463514b9e4591c",
+      "feature.thrive-in-chaos.label.action.thrive-in-chaos": "9cf04498f979dc19",
+      "feature.thrive-in-chaos.label.effect.target-marks-additional-hp": "ac488ace9adbecc6",
+      "feature.have-no-fear.name": "893c5ae5d856f155",
+      "feature.have-no-fear.rulesText": "803fd9386c942731"
     },
     "transformation.demigod": {
       "name": "149318a2ded7932e",

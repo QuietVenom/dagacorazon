@@ -1,5 +1,5 @@
 {
-  "complete": { "es": ["ancestries", "beastforms", "classes", "communities", "transformations"], "pt-br": ["ancestries", "beastforms", "classes", "communities", "transformations"] },
+  "complete": { "es": ["ancestries", "beastforms", "classes", "communities", "subclasses", "transformations"], "pt-br": ["ancestries", "beastforms", "classes", "communities", "subclasses", "transformations"] },
   "guidesComplete": { "es": ["transformations"], "pt-br": ["transformations"] },
   "allowedParityDifferences": []
 }

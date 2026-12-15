@@ -344,7 +344,7 @@ describe("Elemental Aura waits for a chosen Channeling", () => {
       cardActionErrorText("condition-not-met", "es", {
         condition: availability.available ? undefined : availability.condition,
       }),
-    ).toBe("Elige primero tu Channeling.");
+    ).toBe("Elige primero tu Canalización.");
   });
 
   it("applies the aura and marks its use once an element is channeled", () => {
