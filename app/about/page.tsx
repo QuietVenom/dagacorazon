@@ -130,7 +130,7 @@ export default async function AboutPage() {
             src="/marca/daggerheart-compatible.png"
             alt="Daggerheart Compatible"
             width={200}
-            height={200}
+            height={49}
             className="opacity-90"
           />
         </div>
@@ -178,7 +178,7 @@ export default async function AboutPage() {
             src="/marca/kiizama.png"
             alt="Kiizama"
             width={160}
-            height={60}
+            height={72}
             className="opacity-80"
           />
         </div>
