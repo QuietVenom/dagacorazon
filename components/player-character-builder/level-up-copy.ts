@@ -393,7 +393,7 @@ export const trainingCopy = {
     ),
   },
   resilient: {
-    name: text("Resilient", "Resistente", "Resiliente"),
+    name: text("Resilient", "Resiliente", "Resiliente"),
     description: text(
       "Your companion gains an additional Stress slot.",
       "Tu compañero gana un espacio de Estrés adicional.",

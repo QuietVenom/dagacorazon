@@ -74,7 +74,7 @@ export function BuilderIdentitySummary({
 
   return (
     <div aria-label={t(builderCopy.summary, language)} role="group">
-      <dl className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3 xl:grid-cols-[auto_repeat(4,minmax(0,1fr))]">
+      <dl className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3 lg:grid-cols-[auto_repeat(4,minmax(0,1fr))]">
         <TextFact
           label={t(builderCopy.level, language)}
           value={String(stats.level.value)}

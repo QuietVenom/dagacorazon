@@ -231,6 +231,66 @@ export function sharedTextErrors(families: readonly TranslationFamily[]): string
   return errors;
 }
 
+/** A line of card text without its list or quote marker, with single spaces. */
+const lineBody = (line: string) => line.replace(/^\s*(?:[-•]\s+|>\s?)/, "").replace(/\s+/g, " ").trim();
+const bodyLines = (text: string) => text.split("\n").map(lineBody).filter(Boolean);
+const headingLevels = (guide: string) =>
+  guide.split("\n").flatMap((line) => /^(#{1,6})\s/.exec(line.trim())?.[1].length ?? []);
+
+/**
+ * A guide repeats card text: a class guide prints the features of its class,
+ * of its subclasses, and of each Beastform. A guide line that ends with a
+ * card's English line ends, in translation, with that card's translated line,
+ * and a translated guide keeps the English guide's heading levels, so a
+ * section is found at the same place in every language.
+ */
+export function guideConsistencyErrors(families: readonly TranslationFamily[]): string[] {
+  const errors: string[] = [];
+  for (const language of TRANSLATED_LANGUAGES) {
+    // English card line → the translations cards give it.
+    const cardLines = new Map<string, Set<string>>();
+    for (const family of families) {
+      const translated = new Map(family.translated[language].map((item) => [item.id, item]));
+      for (const item of family.english) {
+        for (const entry of item.texts) {
+          const target = textOf(translated.get(item.id), entry.key);
+          if (entry.key === GUIDE || target === undefined) continue;
+          const source = bodyLines(entry.text);
+          const lines = bodyLines(target);
+          if (source.length !== lines.length) continue;
+          source.forEach((line, index) => {
+            // Short lines (a name, a number) repeat by chance.
+            if (line.split(" ").length < 6) return;
+            if (!cardLines.has(line)) cardLines.set(line, new Set());
+            cardLines.get(line)!.add(lines[index]);
+          });
+        }
+      }
+    }
+    for (const family of families) {
+      const translated = new Map(family.translated[language].map((item) => [item.id, item]));
+      for (const item of family.english) {
+        const english = textOf(item, GUIDE);
+        const guide = textOf(translated.get(item.id), GUIDE);
+        if (english === undefined || guide === undefined) continue;
+        if (headingLevels(english).join() !== headingLevels(guide).join()) {
+          errors.push(`${language}/${item.id} guide: heading levels differ from the English guide`);
+        }
+        const guideLines = bodyLines(guide);
+        for (const line of bodyLines(english)) {
+          const source = [...cardLines.keys()].find((card) => line.endsWith(card));
+          if (!source) continue;
+          const wanted = [...cardLines.get(source)!];
+          if (!guideLines.some((candidate) => wanted.some((text) => candidate.endsWith(text)))) {
+            errors.push(`${language}/${item.id} guide: no line carries the card's translation of "${source.slice(0, 60)}…"`);
+          }
+        }
+      }
+    }
+  }
+  return errors;
+}
+
 export interface ForbiddenRule {
   pattern: string;
   reason: string;

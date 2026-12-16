@@ -1053,6 +1053,69 @@ Accepted without a change: `Rastreador dotado` · `Rastreador talentoso` beside 
 
 Labels: `Armor Check` is `Comprobación de armadura` · `Verificação de armadura`; `Recover Armor` is `Recuperar armadura`; `Substitute Damage` is `Sustituir daño` · `Substituir dano`. Stunning Sunlight's two damage labels are `Tirada de daño (tres dados)` / `(cuatro dados)` · `Rolagem de dano (três dados)` / `(quatro dados)`: the English "Three/Four Target Damage Roll" names 3d20+3 and 4d20+5, not a number of targets.
 
+## Class Guides
+
+Stage 11 (2026-12-15). A class guide is the SRD's class page. About two thirds of it is text the cards already carry (class and subclass features, Beastform entries, creation questions): those lines are copied from the cards, never translated again, and `guideConsistencyErrors` fails when a guide line and its card differ. Only the lines below were translated.
+
+### Headings and labels
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `<Class>'s Hope Feature` | `Rasgo de Esperanza del <Clase>` | `Característica de Esperança do <Classe>` |
+| `Class Feature` / `Class Features` | `Rasgo de Clase` / `Rasgos de Clase` | `Característica de Classe` / `Características de Classe` |
+| `Foundation Feature` / `Specialization Feature` / `Mastery Feature` | `Rasgo de Fundación` / `de Especialización` / `de Maestría` | `Característica de Fundação` / `de Especialização` / `de Maestria` |
+| `Subclasses` | `Subclases` | `Subclasses` |
+| `Choose either the A or B subclass.` | `Elige la subclase A o B.` | `Escolha a subclasse A ou B.` |
+| `Background Questions` | `Preguntas de trasfondo` | `Perguntas de histórico` |
+| `Connections` | `Conexiones` | `Conexões` |
+| `Beastform Options` | `Opciones de Forma animal` | `Opções de Forma animal` |
+| `Creature Category` | `Categoría de criatura` | `Categoria de criatura` |
+| `Character Trait` (the Beastform's) | `Atributo del personaje` | `Traço do personagem` |
+| `Upgraded Tier 1 Options` | `Opciones mejoradas de Tier 1` | `Opções aprimoradas de Tier 1` |
+| `Gain advantage on:` (the interface's words) | `Ganas ventaja en:` | `Você ganha vantagem em:` |
+| `phy` at the end of a Beastform's attack line | `fís.` | `fís.` |
+| `Ranger Companion` | `Compañero del Explorador` | `Companheiro do Patrulheiro` |
+| `companion sheet` | `hoja de compañero` | `ficha de companheiro` |
+| `Working with Your Companion` | `Trabajar con tu compañero` | `Trabalhar com o seu companheiro` |
+| `Leveling Up Your Companion` | `Subir de nivel a tu compañero` | `Fazer o seu companheiro subir de nível` |
+| `"Attack & Damage"` (a section of the companion sheet) | `“Ataque y daño”` | `“Ataque e dano”` |
+| `drop out of the scene` (the companion; not the Beastform's `abandonar`) | `sale de la escena` | `sai da cena` |
+| `one step` (a die size or a range band) | `un paso` | `um passo` |
+| `Hope slot` / `Stress slot` | `espacio de Esperanza` / `de Estrés` | `espaço de Esperança` / `de Estresse` |
+
+A section or step title is an infinitive in both languages (`Usar tiradas de conjuro…`, `Atacar com o seu companheiro`): published Portuguese text has no gerund titles. Quotation marks are the curly ones the cards use. A Beastform's attack line reads range, trait, dice (`Cuerpo a cuerpo Fuerza d12+10 fís.`), also where the SRD prints the trait first (Mythic Hybrid).
+
+The Companion's level-up options are the rows of "Companion" above; `Resilient` is `Resiliente` in both languages (owner, 2026-12-15).
+
+### Example Companion Experiences
+
+Invented Experience names; the literal, short rendering first.
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Bold Distraction` | `Distracción audaz` | `Distração ousada` |
+| `Expert Climber` | `Trepador experto` | `Escalador experiente` |
+| `Fetch` | `Buscar y traer` | `Buscar e trazer` |
+| `Friendly` | `Amistoso` | `Amigável` |
+| `Guardian of the Forest` | `Guardián del bosque` | `Guardião da floresta` |
+| `Horrifying` | `Aterrador` | `Aterrorizante` |
+| `Intimidating` | `Intimidante` | `Intimidador` |
+| `Loyal Until the End` | `Leal hasta el final` | `Leal até o fim` |
+| `Navigation` | `Orientación` | `Navegação` |
+| `Nimble` | `Ágil` | `Ágil` |
+| `Nobody Left Behind` | `Nadie se queda atrás` | `Ninguém fica para trás` |
+| `On High Alert` | `En alerta máxima` | `Em alerta máximo` |
+| `Protective` | `Protector` | `Protetor` |
+| `Royal Companion` | `Compañero de la realeza` | `Companheiro da realeza` |
+| `Scout` | `Batidor` | `Batedor` |
+| `Service Animal` | `Animal de servicio` | `Animal de serviço` |
+| `Trusted Mount` | `Montura de confianza` | `Montaria de confiança` |
+| `Vigilant` | `Vigilante` | `Vigilante` |
+| `We Always Find Them` | `Siempre los encontramos` | `Sempre os encontramos` |
+| `You Can't Hit What You Can't Find` | `No puedes golpear lo que no encuentras` | `Você não acerta o que não encontra` |
+
+Left the literal: `Fetch` (one verb reads as a plain search); `Horrifying` → `Aterrador` (`horripilante` leans to "gross"); `Navigation` → `Orientación` in Spanish only (`navegación` is sailing; Portuguese keeps `Navegação`); `Royal Companion` (`real` also means genuine); `Scout` → `Batidor` · `Batedor` (`Explorador` is the Ranger in Spanish and a Beastform in both).
+
 ## Card Names: Classes
 
 Stage 6 (2026-12-14). Owner decisions, asked before translating: the class names are the Character Sheet terms above; the Ranger stays `Explorador` although two Beastforms are `Explorador ágil` and `Explorador acuático`. The owner weighed `Montaraz` on 2026-12-15 and kept `Explorador`: `Montaraz` is the Rangers of the Spanish Tolkien, and `Explorador` is the name tabletop players and the Spanish Daggerheart community use. A feature name is the literal, short rendering of the English, in sentence case; a state takes the generic masculine (`Encubierto`, `Imparable`). It is changed only for a real clash: `Arcane Sense` is `Percepción arcana` / `Percepção arcana` because `Sentido` heads the Goblin's and the Seaborne's features. `Rally` is `Arenga` in Spanish and `Incentivo` in Portuguese (`arenga` is a quarrel in regional Brazilian use); the text uses the name's verb (`arengas al grupo`, `incentiva o grupo`).
@@ -1108,7 +1171,7 @@ Forms this stage fixed: a weapon's `burden` is `Carga` / `Carga`; `sigil` `símb
 | `Creature Comfort` | `Consuelo animal` | `Conforto animal` |
 | `Armored` | `Blindado` | `Blindado` |
 | `Vicious` | `Feroz` | `Feroz` |
-| `Resilient` | `Resistente` | `Resiliente` |
+| `Resilient` (Companion option; owner, 2026-12-15: not `Resistente`, which reads as damage resistance) | `Resiliente` | `Resiliente` |
 | `Bonded` | `Vinculado` | `Vinculado` |
 | `Aware` | `Alerta` | `Alerta` |
 

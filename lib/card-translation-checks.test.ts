@@ -16,6 +16,7 @@ import {
   mechanicalTokens,
   parityErrors,
   requiredRenderingErrors,
+  guideConsistencyErrors,
   sharedTextErrors,
   requiredRenderingSource,
   staleSourceErrors,
@@ -106,6 +107,10 @@ describe("translated card content, as it stands", () => {
 
   it("translates a text several items share the same way in each", () => {
     expect(sharedTextErrors(families)).toEqual([]);
+  });
+
+  it("carries a card's translation wherever a guide repeats the card's text", () => {
+    expect(guideConsistencyErrors(families)).toEqual([]);
   });
 
   it("has no dead glossary rule: each one names a term some English card uses", () => {
@@ -289,6 +294,31 @@ it.runIf(process.env.CARDS_I18N_PACK)("writes the context pack of a batch", () =
       published,
     }),
   );
+});
+
+describe("guide consistency", () => {
+  const card = (id: string, texts: Array<[string, string]>): TextItem => ({ id, texts: texts.map(([key, text]) => ({ key, text })) });
+  const english = [
+    card("class.a", [["name", "A"], ["guide", "## One\n\n- **Rush:** You move up to Far range without rolling a die.\n\n### Two\n\nNew prose."]]),
+    card("sub.a", [["feature.rush.rulesText", "You move up to Far range without rolling a die."]]),
+  ];
+  const sub = card("sub.a", [["feature.rush.rulesText", "Te mueves hasta el alcance Lejos sin tirar un dado."]]);
+  const guides = (guide: string): TranslationFamily[] => [{
+    family: "sample",
+    english,
+    translated: { es: [card("class.a", [["name", "A"], ["guide", guide]]), sub], "pt-br": [] },
+  }];
+
+  it("accepts a guide that carries the card's line", () => {
+    expect(guideConsistencyErrors(guides("## Uno\n\n- **Carrera:** Te mueves hasta el alcance Lejos sin tirar un dado.\n\n### Dos\n\nProsa nueva."))).toEqual([]);
+  });
+
+  it("names a guide line that differs from the card, and headings that do not line up", () => {
+    expect(guideConsistencyErrors(guides("## Uno\n\n- **Carrera:** Avanzas hasta Lejos sin tirar.\n\n## Dos\n\nProsa nueva."))).toEqual([
+      "es/class.a guide: heading levels differ from the English guide",
+      expect.stringContaining("es/class.a guide: no line carries the card's translation of"),
+    ]);
+  });
 });
 
 describe("context pack", () => {

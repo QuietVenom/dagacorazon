@@ -99,7 +99,9 @@ export function BuilderShell({
   return (
     <main className="mx-auto w-full max-w-[96rem] px-3 py-5 sm:px-6 lg:py-8">
       <header className="rounded-card border border-gold-dim bg-ink p-4 shadow-xl sm:p-6">
-        <div className="grid items-center gap-4 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-8">
+        {/* The name and the actions share a row; the identity facts take the
+            full width under them, so no fact is squeezed at any window size. */}
+        <div className="grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-8">
           <div className="min-w-0">
             <p className="font-display text-xs uppercase tracking-[0.22em] text-gold">
               Daggerheart
@@ -108,7 +110,9 @@ export function BuilderShell({
               {record.identity.name || t(builderCopy.title, language)}
             </h1>
           </div>
-          {identity ?? <span aria-hidden="true" className="hidden lg:block" />}
+          {identity ? (
+            <div className="min-w-0 lg:col-span-2 lg:row-start-2">{identity}</div>
+          ) : null}
           <div className="flex flex-wrap gap-2">
             <button
               type="button"

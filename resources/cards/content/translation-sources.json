@@ -461,6 +461,7 @@
     "class.bard": {
       "name": "fbef39c347a54191",
       "description": "bb4519b47ffd28dc",
+      "guide": "093829a7230237f7",
       "details.classItems": "c868848a3fd1a947",
       "feature.hope-make-a-scene.name": "fdb66d9d8fb228cb",
       "feature.hope-make-a-scene.rulesText": "7e062199b36e9ac1",
@@ -473,6 +474,7 @@
     "class.druid": {
       "name": "274814f1a96fb52d",
       "description": "6ec9a86a43f0f5de",
+      "guide": "229d7a6a6f1a436c",
       "details.classItems": "7482b893b7eb501b",
       "feature.hope-evolution.name": "160a7e25daa36375",
       "feature.hope-evolution.rulesText": "5f405b3e5ac688e4",
@@ -493,6 +495,7 @@
     "class.guardian": {
       "name": "1d228f258f494c8a",
       "description": "e49c83e83ed9cb18",
+      "guide": "6e241a466d644f04",
       "details.classItems": "afe5f5f6d88f4436",
       "feature.hope-frontline-tank.name": "5c6dde18a1516a3c",
       "feature.hope-frontline-tank.rulesText": "2d22f4848f6d4bee",
@@ -510,6 +513,7 @@
     "class.ranger": {
       "name": "e6cd637f954b5af5",
       "description": "2902da42572f82c7",
+      "guide": "16803b5b41a0ba20",
       "details.classItems": "0cdbadcb88a65240",
       "feature.hope-hold-them-off.name": "5539a0bb6f8e3e0f",
       "feature.hope-hold-them-off.rulesText": "0712b2093ef27f7f",
@@ -525,6 +529,7 @@
     "class.rogue": {
       "name": "0b8cdd9ec4e4cbca",
       "description": "2b38d8a5942078ab",
+      "guide": "30664df6fdea2051",
       "details.classItems": "8fcb8d30a9fc15f9",
       "feature.hope-rogues-dodge.name": "17a6ada74454d9d0",
       "feature.hope-rogues-dodge.rulesText": "09fdcd83f0da332b",
@@ -544,6 +549,7 @@
     "class.seraph": {
       "name": "30c3dfe9bc803868",
       "description": "8887489c5f059fdc",
+      "guide": "588c6e6e21be8c57",
       "details.classItems": "54641e5cbb4e0c33",
       "feature.hope-life-support.name": "292f66b9051188a3",
       "feature.hope-life-support.rulesText": "166e6b7b6dac1851",
@@ -556,6 +562,7 @@
     "class.sorcerer": {
       "name": "e42fb6fe4ee7e23a",
       "description": "8bd691063dd47566",
+      "guide": "4cccb563f35e8a16",
       "details.classItems": "734a34f154988b17",
       "feature.hope-volatile-magic.name": "9413c734e0a67ec7",
       "feature.hope-volatile-magic.rulesText": "518761968b2e608a",
@@ -575,6 +582,7 @@
     "class.warrior": {
       "name": "eaf0fe0a362b5849",
       "description": "352510390ce7fd2a",
+      "guide": "0be6cfbe62ad3991",
       "details.classItems": "a79a46296af24f2e",
       "feature.hope-no-mercy.name": "7759ccbb122222ab",
       "feature.hope-no-mercy.rulesText": "0a757b1f59acfe14",
@@ -588,6 +596,7 @@
     "class.wizard": {
       "name": "8816c52bc5877a2b",
       "description": "dc515dd853b2d0c6",
+      "guide": "7ad5aac9438c4dc0",
       "details.classItems": "90ed5a9e18b69ad1",
       "feature.hope-not-this-time.name": "0d1af728472675ce",
       "feature.hope-not-this-time.rulesText": "1af3e216d1366728",
@@ -3102,6 +3111,7 @@
     "class.bard": {
       "name": "fbef39c347a54191",
       "description": "bb4519b47ffd28dc",
+      "guide": "093829a7230237f7",
       "details.classItems": "c868848a3fd1a947",
       "feature.hope-make-a-scene.name": "fdb66d9d8fb228cb",
       "feature.hope-make-a-scene.rulesText": "7e062199b36e9ac1",
@@ -3114,6 +3124,7 @@
     "class.druid": {
       "name": "274814f1a96fb52d",
       "description": "6ec9a86a43f0f5de",
+      "guide": "229d7a6a6f1a436c",
       "details.classItems": "7482b893b7eb501b",
       "feature.hope-evolution.name": "160a7e25daa36375",
       "feature.hope-evolution.rulesText": "5f405b3e5ac688e4",
@@ -3134,6 +3145,7 @@
     "class.guardian": {
       "name": "1d228f258f494c8a",
       "description": "e49c83e83ed9cb18",
+      "guide": "6e241a466d644f04",
       "details.classItems": "afe5f5f6d88f4436",
       "feature.hope-frontline-tank.name": "5c6dde18a1516a3c",
       "feature.hope-frontline-tank.rulesText": "2d22f4848f6d4bee",
@@ -3151,6 +3163,7 @@
     "class.ranger": {
       "name": "e6cd637f954b5af5",
       "description": "2902da42572f82c7",
+      "guide": "16803b5b41a0ba20",
       "details.classItems": "0cdbadcb88a65240",
       "feature.hope-hold-them-off.name": "5539a0bb6f8e3e0f",
       "feature.hope-hold-them-off.rulesText": "0712b2093ef27f7f",
@@ -3166,6 +3179,7 @@
     "class.rogue": {
       "name": "0b8cdd9ec4e4cbca",
       "description": "2b38d8a5942078ab",
+      "guide": "30664df6fdea2051",
       "details.classItems": "8fcb8d30a9fc15f9",
       "feature.hope-rogues-dodge.name": "17a6ada74454d9d0",
       "feature.hope-rogues-dodge.rulesText": "09fdcd83f0da332b",
@@ -3185,6 +3199,7 @@
     "class.seraph": {
       "name": "30c3dfe9bc803868",
       "description": "8887489c5f059fdc",
+      "guide": "588c6e6e21be8c57",
       "details.classItems": "54641e5cbb4e0c33",
       "feature.hope-life-support.name": "292f66b9051188a3",
       "feature.hope-life-support.rulesText": "166e6b7b6dac1851",
@@ -3197,6 +3212,7 @@
     "class.sorcerer": {
       "name": "e42fb6fe4ee7e23a",
       "description": "8bd691063dd47566",
+      "guide": "4cccb563f35e8a16",
       "details.classItems": "734a34f154988b17",
       "feature.hope-volatile-magic.name": "9413c734e0a67ec7",
       "feature.hope-volatile-magic.rulesText": "518761968b2e608a",
@@ -3216,6 +3232,7 @@
     "class.warrior": {
       "name": "eaf0fe0a362b5849",
       "description": "352510390ce7fd2a",
+      "guide": "0be6cfbe62ad3991",
       "details.classItems": "a79a46296af24f2e",
       "feature.hope-no-mercy.name": "7759ccbb122222ab",
       "feature.hope-no-mercy.rulesText": "0a757b1f59acfe14",
@@ -3229,6 +3246,7 @@
     "class.wizard": {
       "name": "8816c52bc5877a2b",
       "description": "dc515dd853b2d0c6",
+      "guide": "7ad5aac9438c4dc0",
       "details.classItems": "90ed5a9e18b69ad1",
       "feature.hope-not-this-time.name": "0d1af728472675ce",
       "feature.hope-not-this-time.rulesText": "1af3e216d1366728",

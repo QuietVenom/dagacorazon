@@ -33,7 +33,7 @@
 - [x] 4.10 Stage 8 — `localize-cards-domains-arcana-blade-bone` (archived 2026-12-15)
 - [x] 4.11 Stage 9 — `localize-cards-domains-codex-grace-midnight` (archived 2026-12-15)
 - [x] 4.12 Stage 10 — `localize-cards-domains-sage-splendor-valor` (archived 2026-12-16)
-- [ ] 4.13 Stage 11 — `localize-cards-class-guides`
+- [x] 4.13 Stage 11 — `localize-cards-class-guides` (archived 2026-12-16)
 
 ## 5. Stage 12 — closure
 

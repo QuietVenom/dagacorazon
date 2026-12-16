@@ -21,6 +21,8 @@ A batch is one family file or at most ~1,500 English source words, whichever is 
 
 ## Before a stage: source check
 
+A guide is composed before it is translated: every line whose English is a card's line (or a creation question) takes that text's published translation, and only the lines with no source form the batch. `guideConsistencyErrors` holds the two together afterwards. A scout's remark about mechanics or coverage is recorded as unverified in the open review change and never reported as a finding before it is checked.
+
 Before translating a family, the orchestrator confirms where its English text comes from. A family generated from `content/daggerheart-srd/v1.0/` is the SRD's text by construction. A family written by hand (the Transformations, from the SRD 2.0 PDF, which is not in the repository) is compared with its official source first: feature text, description, and guide. Text that is not the source's is corrected in English before anyone translates it, or reported to the owner as ours.
 
 ## Before a stage: conventions pass
