@@ -6,7 +6,7 @@ los JSON generados de este directorio y no analiza Markdown durante el runtime.
 
 ## Cobertura
 
-El catálogo contiene 279 definiciones:
+El catálogo contiene 285 definiciones:
 
 | Familia | Cantidad | Activación |
 | --- | ---: | --- |
@@ -15,6 +15,7 @@ El catálogo contiene 279 definiciones:
 | Class | 9 | `always` |
 | Subclass | 54 | `always` |
 | Domain | 189 | `loadout` |
+| Transformation | 6 | `always` |
 
 Las Domain Cards se dividen en 89 `ability`, 87 `spell` y 13 `grimoire`.
 Cada uno de los nueve dominios contiene 21 tarjetas.
@@ -26,14 +27,16 @@ la feature `top` de una Ancestry y la feature `bottom` de otra.
 
 ```text
 resources/cards/
-  definitions/   # tarjetas y catálogo auxiliar de 24 Beastforms
-  content/en/    # nombres, texto oficial y contenido visible de Beastforms
+  definitions/      # tarjetas y catálogo auxiliar de 24 Beastforms
+  content/en/       # nombres, texto oficial y contenido visible de Beastforms
+  content/es/       # el mismo texto en español
+  content/pt-br/    # el mismo texto en portugués de Brasil
   README.md
 ```
 
 Las definiciones y el contenido se relacionan por el ID de la tarjeta y los IDs
-de sus features. Las traducciones futuras deben añadir archivos bajo `content/`
-sin duplicar ni traducir las mecánicas.
+de sus features. Las versiones en otro idioma viven bajo `content/` y llevan
+solo texto: nunca duplican ni traducen las mecánicas.
 
 El catálogo usa el schema v2. Cada feature separa las primitivas declarativas en
 `mechanics` y las agrupa en `actions` cuando deben ejecutarse de forma atómica.
@@ -116,6 +119,22 @@ excepción es `guide`, que puede faltar en una carta traducida y entonces se
 sirve la guía en inglés. IDs, enums, traits, stats y demás claves mecánicas
 siempre permanecen en inglés.
 
+Todo el contenido está traducido a los tres idiomas:
+
+| Familia | Documento | Cartas | Guías | `en` | `es` | `pt-br` |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| Ancestry | `ancestries.json` | 18 | 0 | completo | completo | completo |
+| Community | `communities.json` | 9 | 0 | completo | completo | completo |
+| Class | `classes.json` | 9 | 9 | completo | completo | completo |
+| Subclass | `subclasses.json` | 54 | 0 | completo | completo | completo |
+| Domain | `domain-<dominio>.json`, nueve documentos | 189 | 0 | completo | completo | completo |
+| Transformation | `transformations.json` | 6 | 6 | completo | completo | completo |
+| Beastform | `beastforms.json` | 24 | 0 | completo | completo | completo |
+
+Los chequeos fallan si una familia o una guía deja de estar declarada completa
+en `es` o en `pt-br`: una carta nueva se traduce en el mismo cambio que la
+añade.
+
 - `content/en/`: lo escribe `pnpm cards:generate`. No se edita a mano.
 - `content/es/` y `content/pt-br/`: un documento por familia, igual que `en/`,
   escritos por el programa de traducción. Contienen solo texto, unido por ID de
@@ -148,7 +167,7 @@ Un documento traducido se valida al cargar el catálogo
 ninguna carta sin un rasgo, una descripción o un detalle que la inglesa tenga,
 ningún texto vacío y ningún campo que no sea texto del documento inglés. Los
 chequeos de `lib/card-translation-checks.test.ts` corren con `pnpm test`:
-cobertura de las familias declaradas completas, fuente obsoleta, paridad de
+cobertura de todas las familias y sus guías, fuente obsoleta, paridad de
 números, dados y marcadores, el registro de traducciones prohibidas y las
 traducciones obligatorias (`required-renderings.json`: si el inglés nombra un
 término del glosario, la traducción lleva su forma fijada).

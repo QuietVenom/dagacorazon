@@ -80,6 +80,19 @@ describe("translated card content, as it stands", () => {
     expect(coverageErrors(families, status)).toEqual([]);
   });
 
+  it("declares every family complete in every language, with its guides", () => {
+    // The translation program is closed: a new family or a new guide is
+    // translated in the change that adds it.
+    const coverage = familyCoverage(families);
+    for (const language of TRANSLATED_LANGUAGES) {
+      const rows = coverage.filter((row) => row.language === language);
+      expect([...(status.complete[language] ?? [])].sort()).toEqual(rows.map((row) => row.family).sort());
+      expect([...(status.guidesComplete[language] ?? [])].sort()).toEqual(
+        rows.filter((row) => row.guides > 0).map((row) => row.family).sort(),
+      );
+    }
+  });
+
   it("was made from the English text that stands today", () => {
     // `pnpm cards:i18n:stamp` rewrites the stamp after a translation is
     // written or reviewed against a changed English text.

@@ -17,7 +17,7 @@ La cobertura actual de `resources/` es esta:
 | Environments | `environment/environment-srd-{en,es,pt-br}.json` | `en`, `es`, `pt-br` | SRD |
 | Colossus | `colossus/colossus-community-{en,es,pt-br}.json` | `en`, `es`, `pt-br` | Comunidad Dagacorazón |
 | Equipment | `equipment/equipment-srd-*.json` | `en`, `es`, `pt-br` | SRD |
-| Cards | `cards/definitions/` y `cards/content/en/` | `en` con fallback | SRD |
+| Cards | `cards/definitions/` y `cards/content/{en,es,pt-br}/` | `en`, `es`, `pt-br` | SRD |
 
 ### Desglose actual de equipo
 

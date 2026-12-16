@@ -33,7 +33,7 @@ Translate game text in its setting: Daggerheart is a fantasy tabletop RPG, so re
 
 Card mechanics have one source, `resources/cards/definitions/`, shared by every language. Language versions under `resources/cards/content/<language>/` contain text only and are linked by card ID and feature ID; never add a mechanic to them.
 
-Card localization is delivered in stages by child changes of `localize-card-content-es-pt`; its `stages.md` is the manifest. Work on those stages uses the translation subagents by default.
+Every card family and every guide is translated to Spanish and Brazilian Portuguese, and the translation checks fail when one stops being declared complete. A change that adds or rewrites card text translates it in the same change, with the pipeline and the translation subagents by default.
 <!-- END:daggerheart-localization-rules -->
 
 <!-- BEGIN:daggerheart-srd-reference-rules -->

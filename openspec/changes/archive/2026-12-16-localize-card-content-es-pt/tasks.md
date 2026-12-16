@@ -37,9 +37,9 @@
 
 ## 5. Stage 12 — closure
 
-- [ ] 5.1 Coverage is 100% for every family in `es` and `pt-br`, with no stale sources
-- [ ] 5.2 Update the language tables in `resources/README.md` and `resources/cards/README.md`
-- [ ] 5.3 Archive this change
+- [x] 5.1 Coverage is 100% for every family in `es` and `pt-br`, with no stale sources
+- [x] 5.2 Update the language tables in `resources/README.md` and `resources/cards/README.md`
+- [x] 5.3 Archive this change
 
 ## 6. Temporal — personajes de prueba (borrar al terminar las revisiones)
 
