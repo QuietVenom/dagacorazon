@@ -1,5 +1,296 @@
 {
   "schemaVersion": 2,
   "language": "pt-br",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.valor.bare-bones",
+      "name": "Ossos nus",
+      "features": [
+        {
+          "id": "main",
+          "name": "Ossos nus",
+          "rulesText": "Quando você escolher não equipar uma armadura, você tem uma Pontuação de Armadura base de 3 + sua Força e usa os seguintes valores como seus limiares de dano base:\n\n- Tier 1: 9/19\n\n- Tier 2: 11/24\n\n- Tier 3: 13/31\n\n- Tier 4: 15/38"
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.forceful-push",
+      "name": "Empurrão vigoroso",
+      "features": [
+        {
+          "id": "main",
+          "name": "Empurrão vigoroso",
+          "rulesText": "Faça um ataque com sua arma principal contra um alvo dentro do alcance Corpo a corpo. Em caso de sucesso, você causa dano e o repele até o alcance Perto. Em caso de sucesso com Esperança, some um d6 à sua rolagem de dano.\n\nAlém disso, você pode gastar uma Esperança para deixá-lo Vulnerável temporariamente.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.i-am-your-shield",
+      "name": "Sou seu escudo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Sou seu escudo",
+          "rulesText": "Quando um aliado dentro do alcance Muito perto for sofrer dano, você pode marcar um Estresse para se colocar no caminho e se tornar o alvo do ataque no lugar dele. Quando você sofrer dano desse ataque, pode marcar qualquer número de Espaços de armadura.",
+          "labels": {
+            "action.mark-stress": "Marcar Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.body-basher",
+      "name": "Quebra-corpos",
+      "features": [
+        {
+          "id": "main",
+          "name": "Quebra-corpos",
+          "rulesText": "Você usa toda a força do seu corpo em uma luta. Com um ataque bem-sucedido usando uma arma de alcance Corpo a corpo, você recebe um bônus na sua rolagem de dano igual à sua Força."
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.bold-presence",
+      "name": "Presença audaz",
+      "features": [
+        {
+          "id": "main",
+          "name": "Presença audaz",
+          "rulesText": "Quando você fizer um teste de Presença, pode gastar uma Esperança para somar sua Força ao teste.\n\nAlém disso, uma vez por descanso, quando você for receber uma condição, pode descrever como sua presença audaz ajuda você na situação e evitar receber a condição.",
+          "labels": {
+            "state.avoid-condition-use": "Evitar condição",
+            "action.spend-hope": "Gastar Esperança",
+            "action.avoid-condition": "Evitar condição"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.critical-inspiration",
+      "name": "Inspiração crítica",
+      "features": [
+        {
+          "id": "main",
+          "name": "Inspiração crítica",
+          "rulesText": "Uma vez por descanso, quando você obtiver um sucesso crítico em um ataque, todos os aliados dentro do alcance Muito perto podem limpar um Estresse ou ganhar uma Esperança.",
+          "labels": {
+            "state.critical-inspiration-use": "Inspiração crítica",
+            "action.use-critical-inspiration": "Usar Inspiração crítica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.lean-on-me",
+      "name": "Apoie-se em mim",
+      "features": [
+        {
+          "id": "main",
+          "name": "Apoie-se em mim",
+          "rulesText": "Uma vez por descanso longo, quando você consolar ou inspirar um aliado que falhou em um teste de ação, você e esse aliado podem limpar 2 Estresses.",
+          "labels": {
+            "state.lean-on-me-use": "Apoie-se em mim",
+            "action.clear-stress": "Limpar Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.goad-them-on",
+      "name": "Provoque-os",
+      "features": [
+        {
+          "id": "main",
+          "name": "Provoque-os",
+          "rulesText": "Descreva como você provoca um alvo dentro do alcance Perto e, em seguida, faça um teste de Presença contra ele. Em caso de sucesso, o alvo deve marcar um Estresse e, na próxima vez que o MJ o colocar em foco, ele deve escolher você como alvo de um ataque, que ele faz com desvantagem."
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.support-tank",
+      "name": "Tanque de suporte",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tanque de suporte",
+          "rulesText": "Quando um aliado dentro do alcance Perto falhar em um teste, você pode gastar 2 Esperanças para permitir que ele role novamente o Dado de Esperança ou o Dado de Medo dele.",
+          "labels": {
+            "action.spend-two-hope": "Gastar duas Esperanças"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.armorer",
+      "name": "Armeiro",
+      "features": [
+        {
+          "id": "main",
+          "name": "Armeiro",
+          "rulesText": "Enquanto você estiver usando uma armadura, você recebe um bônus de +1 na sua Pontuação de Armadura.\n\nDurante um descanso, quando você escolher reparar sua armadura como movimento de descanso, seus aliados também limpam um Espaço de armadura."
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.rousing-strike",
+      "name": "Golpe empolgante",
+      "features": [
+        {
+          "id": "main",
+          "name": "Golpe empolgante",
+          "rulesText": "Uma vez por descanso, quando você obtiver um sucesso crítico em um ataque, você e todos os aliados que puderem ver ou ouvir você podem limpar um Ponto de Vida ou 1d4 de Estresse.",
+          "labels": {
+            "state.rousing-strike-use": "Golpe empolgante",
+            "action.rousing-strike": "Golpe empolgante",
+            "alternative.rousing-strike.clear-hit-point": "Limpar 1 Ponto de Vida",
+            "alternative.rousing-strike.feature-roll": "Rolar 1d4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.inevitable",
+      "name": "Inevitável",
+      "features": [
+        {
+          "id": "main",
+          "name": "Inevitável",
+          "rulesText": "Quando você falhar em um teste de ação, seu próximo teste de ação tem vantagem."
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.rise-up",
+      "name": "Erga-se",
+      "features": [
+        {
+          "id": "main",
+          "name": "Erga-se",
+          "rulesText": "Receba um bônus no seu limiar de dano severo igual à sua Proficiência.\n\nQuando você marcar 1 ou mais Pontos de Vida por causa de um ataque, limpe um Estresse.",
+          "labels": {
+            "action.clear-stress": "Limpar Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.shrug-it-off",
+      "name": "Dê de ombros",
+      "features": [
+        {
+          "id": "main",
+          "name": "Dê de ombros",
+          "rulesText": "Quando você for sofrer dano, pode marcar um Estresse para reduzir a gravidade do dano em um limiar. Quando fizer isso, role um d6. Com um resultado de 3 ou menos, coloque esta carta no seu Cofre.",
+          "labels": {
+            "action.mark-stress-and-roll": "Marcar Estresse e rolar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.valor-touched",
+      "name": "Tocado pelo Valor",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado pelo Valor",
+          "rulesText": "Quando 4 ou mais das cartas de Domínio do seu Loadout forem do Domínio Valor, você recebe os seguintes benefícios:\n\n- Bônus de +1 na sua Pontuação de Armadura\n- Quando você marcar 1 ou mais Pontos de Vida sem marcar um Espaço de armadura, limpe um Espaço de armadura.",
+          "labels": {
+            "action.recover-armor": "Recuperar armadura"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.full-surge",
+      "name": "Ímpeto total",
+      "features": [
+        {
+          "id": "main",
+          "name": "Ímpeto total",
+          "rulesText": "Uma vez por descanso longo, marque 3 Estresses para levar seu corpo aos limites. Receba um bônus de +2 em todos os seus Traços de personagem até seu próximo descanso.",
+          "labels": {
+            "state.full-surge-active": "Ímpeto total ativo",
+            "state.full-surge-use": "Ímpeto total",
+            "action.activate-full-surge": "Ativar Ímpeto total"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.ground-pound",
+      "name": "Golpe sísmico",
+      "features": [
+        {
+          "id": "main",
+          "name": "Golpe sísmico",
+          "rulesText": "Gaste 2 Esperanças para golpear o chão onde você está e fazer um teste de Força contra todos os alvos dentro do alcance Muito perto. Os alvos contra os quais você tiver sucesso são arremessados para trás até o alcance Longe e devem fazer um teste de reação (17). Os alvos que falharem sofrem 4d10+8 de dano. Os alvos que tiverem sucesso sofrem metade do dano.",
+          "labels": {
+            "action.spend-two-hope": "Gastar duas Esperanças",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.hold-the-line",
+      "name": "Sustente a linha",
+      "features": [
+        {
+          "id": "main",
+          "name": "Sustente a linha",
+          "rulesText": "Descreva a postura defensiva que você assume e gaste uma Esperança. Se um adversário se mover dentro do alcance Muito perto, ele é puxado até o alcance Corpo a corpo e fica Imobilizado.\n\nEssa condição dura até você se mover ou falhar em um teste com Medo, ou até o MJ gastar 2 Medos no turno dele para limpá-la.",
+          "labels": {
+            "state.holding-the-line": "Sustentando a linha",
+            "action.activate-hold-the-line": "Ativar Sustente a linha"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.lead-by-example",
+      "name": "Lidere pelo exemplo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Lidere pelo exemplo",
+          "rulesText": "Quando você causar dano a um adversário, pode marcar um Estresse e descrever como você encoraja seus aliados. O próximo PJ que fizer um ataque contra esse adversário pode limpar um Estresse ou ganhar uma Esperança.",
+          "labels": {
+            "action.mark-stress": "Marcar Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.unbreakable",
+      "name": "Inquebrável",
+      "features": [
+        {
+          "id": "main",
+          "name": "Inquebrável",
+          "rulesText": "Quando você marcar seu último Ponto de Vida, em vez de fazer um movimento de morte, você pode rolar um d6 e limpar um número de Pontos de Vida igual ao resultado. Depois, coloque esta carta no seu Cofre.",
+          "labels": {
+            "action.feature-roll": "Rolagem de característica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.valor.unyielding-armor",
+      "name": "Armadura tenaz",
+      "features": [
+        {
+          "id": "main",
+          "name": "Armadura tenaz",
+          "rulesText": "Quando você for marcar um Espaço de armadura, role tantos d6 quanto sua Proficiência. Se algum deles tirar 6, reduza a gravidade em um limiar sem marcar um Espaço de armadura.",
+          "labels": {
+            "action.armor-check": "Verificação de armadura"
+          }
+        }
+      ]
+    }
+  ]
 }

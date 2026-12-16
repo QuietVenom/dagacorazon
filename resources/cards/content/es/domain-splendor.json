@@ -1,5 +1,326 @@
 {
   "schemaVersion": 2,
   "language": "es",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.splendor.bolt-beacon",
+      "name": "Faro de rayo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Faro de rayo",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Lejos. Con un éxito, gasta una Esperanza para enviar hacia él un rayo de luz resplandeciente que le inflige d8+2 de daño mágico usando tu Competencia. El objetivo queda Vulnerable temporalmente y brilla intensamente hasta que esta condición se limpie.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.spend-hope": "Gastar Esperanza",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.mending-touch",
+      "name": "Toque reparador",
+      "features": [
+        {
+          "id": "main",
+          "name": "Toque reparador",
+          "rulesText": "Posas las manos sobre una criatura y canalizas magia curativa para cerrar sus heridas. Cuando puedas dedicar unos minutos a concentrarte en el objetivo al que estás ayudando, puedes gastar 2 Esperanzas para limpiarle un Punto de Vida o un Estrés.\n\nUna vez por descanso largo, cuando dediques este tiempo de curación a aprender algo nuevo sobre él o a revelar algo sobre ti, puedes limpiarle 2 Puntos de Vida o 2 Estrés en su lugar.",
+          "labels": {
+            "state.enhanced-use": "Toque reparador potenciado",
+            "action.spend-two-hope": "Gastar dos Esperanzas",
+            "action.use-enhanced-mending": "Usar reparación potenciada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.reassurance",
+      "name": "Certeza",
+      "features": [
+        {
+          "id": "main",
+          "name": "Certeza",
+          "rulesText": "Una vez por descanso, después de que un aliado haga una tirada de acción pero antes de que se produzcan las consecuencias, puedes ofrecerle ayuda o palabras de apoyo. Cuando lo hagas, tu aliado puede volver a tirar sus dados.",
+          "labels": {
+            "state.reassurance-use": "Certeza",
+            "action.use-reassurance": "Usar Certeza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.final-words",
+      "name": "Últimas palabras",
+      "features": [
+        {
+          "id": "main",
+          "name": "Últimas palabras",
+          "rulesText": "Puedes infundir a un cadáver un momento de vida para hablar con él. Haz una tirada de conjuro (13). Con un éxito con Esperanza, el cadáver responde hasta tres preguntas. Con un éxito con Miedo, el cadáver responde una pregunta. El cadáver responde con la verdad, pero no puede transmitir información que no conocía en vida. Con un fallo, o una vez que el cadáver haya terminado de responder tus preguntas, el cuerpo se convierte en polvo.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.healing-hands",
+      "name": "Manos sanadoras",
+      "features": [
+        {
+          "id": "main",
+          "name": "Manos sanadoras",
+          "rulesText": "Haz una tirada de conjuro (13) y elige como objetivo a una criatura que no seas tú dentro del alcance Cuerpo a cuerpo. Con un éxito, marca un Estrés para limpiarle 2 Puntos de Vida o 2 Estrés al objetivo. Con un fallo, marca un Estrés para limpiarle un Punto de Vida o un Estrés al objetivo. No puedes volver a curar al mismo objetivo hasta tu próximo descanso largo.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.mark-stress": "Marcar Estrés"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.second-wind",
+      "name": "Segundo aire",
+      "features": [
+        {
+          "id": "main",
+          "name": "Segundo aire",
+          "rulesText": "Una vez por descanso, cuando tengas éxito en un ataque contra un adversario, puedes limpiar 3 Estrés o un Punto de Vida. Con un éxito con Esperanza, también le limpias 3 Estrés o un Punto de Vida a un aliado dentro del alcance Cerca de ti.",
+          "labels": {
+            "state.second-wind-use": "Segundo aire",
+            "action.second-wind": "Segundo aire",
+            "alternative.second-wind.clear-stress": "Limpiar 3 Estrés",
+            "alternative.second-wind.clear-hit-point": "Limpiar 1 Punto de Vida"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.voice-of-reason",
+      "name": "Voz de la razón",
+      "features": [
+        {
+          "id": "main",
+          "name": "Voz de la razón",
+          "rulesText": "Hablas con un poder y una autoridad incomparables. Tienes ventaja en las tiradas de acción para apaciguar situaciones violentas o convencer a alguien de que te siga.\n\nAdemás, te envalentonas en los momentos de apuro. Cuando todos tus espacios de Estrés estén marcados, obtienes una bonificación de +1 a tu Competencia para las tiradas de daño."
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.divination",
+      "name": "Adivinación",
+      "features": [
+        {
+          "id": "main",
+          "name": "Adivinación",
+          "rulesText": "Una vez por descanso largo, gasta 3 Esperanzas para contactar con las fuerzas del más allá y hacer una pregunta de “sí o no” sobre un acontecimiento, una persona, un lugar o una situación del futuro cercano. Por un momento, el presente se desvanece y ves la respuesta ante ti.",
+          "labels": {
+            "state.divination-use": "Adivinación",
+            "action.use-divination": "Usar Adivinación"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.life-ward",
+      "name": "Salvaguarda vital",
+      "features": [
+        {
+          "id": "main",
+          "name": "Salvaguarda vital",
+          "rulesText": "Gasta 3 Esperanzas y elige a un aliado dentro del alcance Cerca. Queda señalado con un resplandeciente sello de protección. Cuando este aliado vaya a hacer un movimiento de muerte, en su lugar limpia un Punto de Vida.\n\nEste efecto termina cuando salva al objetivo de un movimiento de muerte, cuando lanzas Salvaguarda vital sobre otro objetivo o cuando tomas un descanso largo.",
+          "labels": {
+            "state.ward-active": "Salvaguarda activa",
+            "action.activate-life-ward": "Activar Salvaguarda vital"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.shape-material",
+      "name": "Moldear material",
+      "features": [
+        {
+          "id": "main",
+          "name": "Moldear material",
+          "rulesText": "Gasta una Esperanza para moldear una sección de material natural que estés tocando (como piedra, hielo o madera) según lo que necesites. El área del material no puede ser más grande que tú. Por ejemplo, puedes formar una herramienta rudimentaria o crear una puerta.\n\nSolo puedes afectar el material dentro del alcance Cerca del punto donde lo estás tocando.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.smite",
+      "name": "Castigo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Castigo",
+          "rulesText": "Una vez por descanso, gasta 3 Esperanzas para cargar tu poderoso castigo. La próxima vez que ataques con éxito con un arma, duplica el resultado de tu tirada de daño. Este ataque inflige daño mágico, sin importar el tipo de daño del arma.",
+          "labels": {
+            "state.charged": "Cargado",
+            "state.smite-use": "Castigo",
+            "action.charge-smite": "Cargar Castigo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.restoration",
+      "name": "Restauración",
+      "features": [
+        {
+          "id": "main",
+          "name": "Restauración",
+          "rulesText": "Después de un descanso largo, coloca en esta carta una cantidad de fichas igual a tu Atributo de Conjuro. Toca a una criatura y gasta cualquier cantidad de fichas para limpiar 2 Puntos de Vida o 2 Estrés por cada ficha gastada.\n\nTambién puedes gastar una ficha de esta carta al tocar a una criatura para limpiar la condición Vulnerable o curar una dolencia física o mágica (el MJ podría exigir fichas adicionales según la intensidad de la dolencia).\n\nCuando tomes un descanso largo, retira todas las fichas que no hayas gastado.",
+          "labels": {
+            "state.restoration-tokens": "Fichas de Restauración",
+            "action.spend-tokens": "Gastar fichas",
+            "input.spend-tokens.tokens": "Fichas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.zone-of-protection",
+      "name": "Zona de protección",
+      "features": [
+        {
+          "id": "main",
+          "name": "Zona de protección",
+          "rulesText": "Haz una tirada de conjuro (16). Una vez por descanso largo, con un éxito, elige un punto dentro del alcance Lejos y crea allí una zona de protección visible para todos los aliados dentro del alcance Muy cerca de ese punto. Cuando lo hagas, coloca un d6 en esta carta con el 1 hacia arriba. Cuando un aliado en esta zona reciba daño, lo reduce en el valor del dado. Después, aumentas el valor del dado en uno. Cuando el valor del dado vaya a superar 6, este efecto termina.",
+          "labels": {
+            "state.protection-die": "Dado de protección",
+            "state.zone-use": "Zona de protección",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.healing-strike",
+      "name": "Golpe sanador",
+      "features": [
+        {
+          "id": "main",
+          "name": "Golpe sanador",
+          "rulesText": "Cuando inflijas daño a un adversario, puedes gastar 2 Esperanzas para limpiarle un Punto de Vida a un aliado dentro del alcance Cerca.",
+          "labels": {
+            "action.spend-two-hope": "Gastar dos Esperanzas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.splendor-touched",
+      "name": "Tocado por el Esplendor",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado por el Esplendor",
+          "rulesText": "Cuando 4 o más de las cartas de Dominio de tu Equipamiento sean del Dominio Esplendor, obtienes los siguientes beneficios:\n\n- Bonificación de +3 a tu umbral de daño severo\n- Una vez por descanso largo, cuando el daño entrante te vaya a obligar a marcar una cantidad de Puntos de Vida, puedes elegir marcar esa misma cantidad de Estrés o gastar esa misma cantidad de Esperanza en su lugar.",
+          "labels": {
+            "state.damage-substitution-use": "Sustitución de daño",
+            "action.substitute-damage": "Sustituir daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.shield-aura",
+      "name": "Aura de escudo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Aura de escudo",
+          "rulesText": "Marca un Estrés para lanzar un aura protectora sobre un objetivo dentro del alcance Muy cerca. Cuando el objetivo marque un Espacio de armadura, reduce la severidad del ataque en un umbral adicional. Si este conjuro hace que una criatura que iba a recibir daño no marque ningún Punto de Vida, el efecto termina.\n\nSolo puedes mantener Aura de escudo sobre una criatura a la vez.",
+          "labels": {
+            "state.shield-aura-active": "Aura de escudo activa",
+            "action.activate-shield-aura": "Activar Aura de escudo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.stunning-sunlight",
+      "name": "Luz solar aturdidora",
+      "features": [
+        {
+          "id": "main",
+          "name": "Luz solar aturdidora",
+          "rulesText": "Haz una tirada de conjuro para desatar poderosos rayos de luz solar abrasadora contra todos los adversarios que estén frente a ti dentro del alcance Lejos. Con un éxito, gasta cualquier cantidad de Esperanzas y obliga a esa misma cantidad de objetivos contra los que hayas tenido éxito a hacer una tirada de reacción (14).\n\nLos objetivos que tengan éxito reciben 3d20+3 de daño mágico. Los objetivos que fallen reciben 4d20+5 de daño mágico y quedan Aturdidos temporalmente. Mientras están Aturdidos, no pueden usar reacciones ni hacer ninguna otra acción hasta que limpien esta condición.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.spend-hope": "Gastar Esperanza",
+            "input.spend-hope.hope": "Esperanza",
+            "action.three-target-damage-roll": "Tirada de daño (tres dados)",
+            "action.four-target-damage-roll": "Tirada de daño (cuatro dados)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.overwhelming-aura",
+      "name": "Aura abrumadora",
+      "features": [
+        {
+          "id": "main",
+          "name": "Aura abrumadora",
+          "rulesText": "Haz una tirada de conjuro (15) para potenciar mágicamente tu aura. Con un éxito, gasta 2 Esperanzas para que tu Presencia sea igual a tu Atributo de Conjuro hasta tu próximo descanso largo.\n\nMientras este conjuro esté activo, un adversario debe marcar un Estrés cuando te tome como objetivo de un ataque.",
+          "labels": {
+            "state.aura-active": "Aura activa",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.activate-aura": "Activar aura"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.salvation-beam",
+      "name": "Rayo de salvación",
+      "features": [
+        {
+          "id": "main",
+          "name": "Rayo de salvación",
+          "rulesText": "Haz una tirada de conjuro (16). Con un éxito, marca cualquier cantidad de Estrés para tomar como objetivo a una línea de aliados dentro del alcance Lejos. Puedes limpiarles a los objetivos una cantidad de Puntos de Vida igual a la cantidad de Estrés marcado, repartidos entre ellos como quieras.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.mark-stress": "Marcar Estrés",
+            "input.mark-stress.stress": "Estrés"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.invigoration",
+      "name": "Vigorización",
+      "features": [
+        {
+          "id": "main",
+          "name": "Vigorización",
+          "rulesText": "Cuando tú o un aliado dentro del alcance Cerca hayan usado un rasgo que tenga un límite de agotamiento (como una vez por descanso o una vez por sesión), puedes gastar cualquier cantidad de Esperanzas y tirar esa misma cantidad de d6. Si alguno saca un 6, el rasgo puede volver a usarse.",
+          "labels": {
+            "action.spend-hope-and-roll": "Gastar Esperanza y tirar",
+            "input.spend-hope-and-roll.hope": "Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.splendor.resurrection",
+      "name": "Resurrección",
+      "features": [
+        {
+          "id": "main",
+          "name": "Resurrección",
+          "rulesText": "Haz una tirada de conjuro (20). Con un éxito, devuelve a su pleno vigor a una criatura que no lleve muerta más de 100 años. Después, tira un d6. Con un resultado de 5 o menos, coloca esta carta en tu Bóveda de forma permanente.\n\nCon un fallo, no puedes volver a lanzar Resurrección durante una semana.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.feature-roll": "Tirada de rasgo"
+          }
+        }
+      ]
+    }
+  ]
 }

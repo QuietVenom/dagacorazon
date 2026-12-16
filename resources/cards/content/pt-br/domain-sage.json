@@ -1,5 +1,346 @@
 {
   "schemaVersion": 2,
   "language": "pt-br",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.sage.gifted-tracker",
+      "name": "Rastreador talentoso",
+      "features": [
+        {
+          "id": "main",
+          "name": "Rastreador talentoso",
+          "rulesText": "Quando você estiver rastreando uma criatura específica ou um grupo de criaturas com base nos sinais da passagem delas, você pode gastar qualquer número de Esperanças e fazer ao MJ esse mesmo número de perguntas da lista a seguir.\n\n- Em que direção eles foram?\n- Há quanto tempo eles passaram por aqui?\n- O que eles estavam fazendo neste local?\n- Quantos deles estavam aqui?\n\nQuando você topar com criaturas que você rastreou dessa forma, você recebe um bônus de +1 na sua Evasão contra elas.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança",
+            "input.spend-hope.hope": "Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.natures-tongue",
+      "name": "Língua da natureza",
+      "features": [
+        {
+          "id": "main",
+          "name": "Língua da natureza",
+          "rulesText": "Você pode falar a língua do mundo natural. Quando quiser falar com as plantas e os animais ao seu redor, faça um teste de Instinto (12). Em caso de sucesso, eles darão a você as informações que conhecem. Se você rolar com Medo, o conhecimento deles pode ser limitado ou ter um custo.\n\nAlém disso, antes de fazer um teste de conjuração enquanto estiver em um ambiente natural, você pode gastar uma Esperança para receber um bônus de +2 no teste.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.vicious-entangle",
+      "name": "Emaranhado feroz",
+      "features": [
+        {
+          "id": "main",
+          "name": "Emaranhado feroz",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Longe. Em caso de sucesso, raízes e trepadeiras se estendem do chão, causando 1d8+1 de dano físico e deixando o alvo Imobilizado temporariamente.\n\nAlém disso, em caso de sucesso, você pode gastar uma Esperança para deixar Imobilizado temporariamente outro adversário dentro do alcance Muito perto do seu alvo.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano",
+            "action.spend-hope": "Gastar Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.conjure-swarm",
+      "name": "Conjurar enxame",
+      "features": [
+        {
+          "id": "main",
+          "name": "Conjurar enxame",
+          "rulesText": "Besouros encouraçados de Tekaira: Marque um Estresse para conjurar besouros encouraçados que cercam você. Na próxima vez que você sofrer dano, reduza a gravidade em um limiar. Você pode gastar uma Esperança para manter os besouros conjurados depois de sofrer dano.\n\nMoscas de fogo: Faça um teste de conjuração contra todos os adversários dentro do alcance Perto. Gaste uma Esperança para causar 2d8+3 de dano mágico aos alvos contra os quais você tiver sucesso.",
+          "labels": {
+            "state.beetles-active": "Besouros encouraçados ativos",
+            "action.mark-stress": "Marcar Estresse",
+            "action.spend-hope": "Gastar Esperança",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.fire-flies-damage-roll": "Rolagem de dano das Moscas de fogo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.natural-familiar",
+      "name": "Familiar natural",
+      "features": [
+        {
+          "id": "main",
+          "name": "Familiar natural",
+          "rulesText": "Gaste uma Esperança para invocar ao seu lado um pequeno espírito da natureza ou uma criaturinha da floresta até o seu próximo descanso, até você lançar Familiar natural novamente ou até o familiar ser alvo de um ataque. Se você gastar uma Esperança adicional, pode invocar um familiar que voa. Você pode se comunicar com ele, fazer um teste de conjuração para ordenar que ele realize tarefas simples e marcar um Estresse para ver através dos olhos dele.\n\nQuando você causar dano a um adversário dentro do alcance Corpo a corpo do seu familiar, você adiciona um d6 à sua rolagem de dano.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança",
+            "action.mark-stress": "Marcar Estresse",
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.corrosive-projectile",
+      "name": "Projétil corrosivo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Projétil corrosivo",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Longe. Em caso de sucesso, cause d6+4 de dano mágico usando sua Proficiência. Além disso, marque 2 ou mais Estresses para deixá-lo Corroído permanentemente. Enquanto um alvo estiver Corroído, ele recebe uma penalidade de −1 na Dificuldade dele para cada 2 Estresses que você gastou. Essa condição pode se acumular.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano",
+            "action.mark-stress": "Marcar Estresse",
+            "input.mark-stress.stress": "Estresse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.towering-stalk",
+      "name": "Caule imponente",
+      "features": [
+        {
+          "id": "main",
+          "name": "Caule imponente",
+          "rulesText": "Uma vez por descanso, você pode conjurar dentro do alcance Perto um caule grosso e retorcido que pode ser escalado com facilidade. A altura dele pode crescer até o alcance Longe.\n\nMarque um Estresse para usar este feitiço como um ataque. Faça um teste de conjuração contra um adversário ou grupo de adversários dentro do alcance Perto. O caule, ao irromper, ergue no ar os alvos contra os quais você tiver sucesso e os deixa cair, causando d8 de dano físico usando sua Proficiência.",
+          "labels": {
+            "state.conjure-use": "Conjurar Caule imponente",
+            "action.conjure-stalk": "Conjurar caule",
+            "action.mark-stress": "Marcar Estresse",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.death-grip",
+      "name": "Agarrão mortal",
+      "features": [
+        {
+          "id": "main",
+          "name": "Agarrão mortal",
+          "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Perto e escolha uma das seguintes opções:\n\n- Você puxa o alvo para o alcance Corpo a corpo ou se puxa para o alcance Corpo a corpo dele.\n- Você constringe o alvo e o obriga a marcar 2 Estresses.\n- Todos os adversários entre você e o alvo devem ter sucesso em um teste de reação (13) ou ser atingidos por trepadeiras, sofrendo 3d6+2 de dano físico.\n\nEm caso de sucesso, trepadeiras se estendem das suas mãos, causando o efeito escolhido e deixando o alvo Imobilizado temporariamente.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.damage-roll": "Rolagem de dano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.healing-field",
+      "name": "Campo curativo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Campo curativo",
+          "rulesText": "Uma vez por descanso longo, você pode conjurar um campo de plantas curativas ao seu redor. Todo o espaço dentro do alcance Perto de você irrompe em vida com uma natureza vibrante, permitindo que você e todos os aliados na área limpem um Ponto de Vida.\n\nGaste 2 Esperanças para permitir que você e todos os aliados limpem 2 Pontos de Vida em vez disso.",
+          "labels": {
+            "state.healing-field-use": "Campo curativo",
+            "action.healing-field": "Campo curativo",
+            "alternative.healing-field.clear-one-hp": "Limpar 1 Ponto de Vida",
+            "alternative.healing-field.spend-hope-and-clear-two-hp": "Gastar 2 Esperanças e limpar 2 Pontos de Vida"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.thorn-skin",
+      "name": "Pele de espinhos",
+      "features": [
+        {
+          "id": "main",
+          "name": "Pele de espinhos",
+          "rulesText": "Uma vez por descanso, gaste uma Esperança para fazer brotar espinhos por todo o seu corpo. Quando fizer isso, coloque nesta carta um número de fichas igual ao seu Traço de Conjuração. Quando você sofrer dano, pode gastar qualquer número de fichas para rolar esse mesmo número de d6. Some os resultados e reduza nesse valor o dano que você for sofrer. Se você estiver dentro do alcance Corpo a corpo do atacante, cause de volta a ele essa mesma quantidade de dano.\n\nQuando você fizer um descanso, remova todas as fichas não gastas.",
+          "labels": {
+            "state.current-tokens": "Fichas atuais",
+            "state.thorn-skin-use": "Pele de espinhos",
+            "action.activate-thorn-skin": "Ativar Pele de espinhos",
+            "action.spend-tokens-and-roll": "Gastar fichas e rolar",
+            "input.spend-tokens-and-roll.tokens": "Fichas gastas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.wild-fortress",
+      "name": "Fortaleza selvagem",
+      "features": [
+        {
+          "id": "main",
+          "name": "Fortaleza selvagem",
+          "rulesText": "Faça um teste de conjuração (13). Em caso de sucesso, gaste 2 Esperanças para fazer crescer uma barricada natural em forma de cúpula dentro da qual você e um aliado podem se abrigar. Enquanto estiver dentro da cúpula, uma criatura não pode ser alvo de ataques e não pode fazer ataques. Ataques feitos contra a cúpula têm sucesso automaticamente. A cúpula tem os seguintes limiares de dano e dura até marcar 3 Pontos de Vida. Coloque fichas nesta carta para representar os Pontos de Vida marcados.\n\nLimiares: 15/30",
+          "labels": {
+            "state.dome-hit-points": "Pontos de Vida da cúpula",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.spend-two-hope": "Gastar duas Esperanças"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.conjured-steeds",
+      "name": "Corcéis conjurados",
+      "features": [
+        {
+          "id": "main",
+          "name": "Corcéis conjurados",
+          "rulesText": "Gaste qualquer número de Esperanças para conjurar o mesmo número de corcéis mágicos (como cavalos, camelos ou elefantes) que você e seus aliados podem montar até o seu próximo descanso longo ou até que os corcéis sofram qualquer dano. Com os corcéis, a sua velocidade em terra dobra durante viagens e, em situações de perigo, você pode se mover dentro do alcance Longe sem precisar rolar. Criaturas montadas em um corcel sofrem uma penalidade de −2 nos testes de ataque e recebem um bônus de +2 nas rolagens de dano.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperança",
+            "input.spend-hope.hope": "Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.forager",
+      "name": "Coletor",
+      "features": [
+        {
+          "id": "main",
+          "name": "Coletor",
+          "rulesText": "Como um movimento de descanso adicional que você pode escolher, role um d6 para ver o que você coleta. Descreva-o junto com o MJ e adicione-o ao seu inventário como um consumível. Seu grupo pode carregar até cinco consumíveis coletados ao mesmo tempo.\n1. Um alimento único (Limpe 2 Estresses)\n2. Uma bela relíquia (Ganhe 2 Esperanças)\n3. Uma runa arcana (+2 em um teste de conjuração)\n4. Um frasco curativo (Limpe 2 Pontos de Vida)\n5. Um amuleto da sorte (Role novamente qualquer dado)\n6. Escolha uma das opções acima.",
+          "labels": {
+            "action.feature-roll": "Rolagem de característica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.sage-touched",
+      "name": "Tocado pelo Sábio",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado pelo Sábio",
+          "rulesText": "Quando 4 ou mais das cartas de Domínio do seu Loadout forem do Domínio Sábio, você recebe os seguintes benefícios:\n\n- Enquanto estiver em um ambiente natural, você recebe um bônus de +2 nos seus testes de conjuração.\n- Uma vez por descanso, você pode duplicar sua Agilidade ou seu Instinto ao fazer um teste que use esse Traço. Você deve escolher fazer isso antes de rolar.",
+          "labels": {
+            "state.natural-environment": "Ambiente natural",
+            "state.double-trait-use": "Duplicar Agilidade ou Instinto",
+            "action.double-trait": "Duplicar Traço",
+            "alternative.double-trait.agility": "Agilidade",
+            "alternative.double-trait.instinct": "Instinto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.wild-surge",
+      "name": "Onda selvagem",
+      "features": [
+        {
+          "id": "main",
+          "name": "Onda selvagem",
+          "rulesText": "Uma vez por descanso longo, marque um Estresse para canalizar o mundo natural ao seu redor e se fortalecer. Descreva como sua aparência muda e, em seguida, coloque um d6 nesta carta com o valor 1 voltado para cima.\n\nEnquanto o Dado de Onda selvagem estiver ativo, você soma o valor dele a todo teste de ação que fizer. Depois de somar o valor dele a um teste, aumente em um o valor do Dado de Onda selvagem. Quando o valor do dado for exceder 6 ou você fizer um descanso, esta forma termina e você deve marcar um Estresse adicional.",
+          "labels": {
+            "state.wild-surge": "Onda selvagem",
+            "state.wild-surge-use": "Onda selvagem",
+            "action.activate-wild-surge": "Ativar Onda selvagem"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.forest-sprites",
+      "name": "Duendes da floresta",
+      "features": [
+        {
+          "id": "main",
+          "name": "Duendes da floresta",
+          "rulesText": "Faça um teste de conjuração (13). Em caso de sucesso, gaste qualquer número de Esperanças para criar o mesmo número de pequenos duendes da floresta, que aparecem em pontos que você escolher dentro do alcance Longe e concedem os seguintes benefícios:\n\n- Seus aliados recebem um bônus de +3 nos testes de ataque contra adversários dentro do alcance Corpo a corpo de um duende.\n- Um aliado que marcar um Espaço de armadura enquanto estiver dentro do alcance Corpo a corpo de um duende pode marcar um Espaço de armadura adicional.\n\nUm duende desaparece depois de conceder um benefício ou sofrer qualquer dano.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.spend-hope": "Gastar Esperança",
+            "input.spend-hope.hope": "Esperança"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.rejuvenation-barrier",
+      "name": "Barreira de rejuvenescimento",
+      "features": [
+        {
+          "id": "main",
+          "name": "Barreira de rejuvenescimento",
+          "rulesText": "Faça um teste de conjuração (15). Uma vez por descanso, em caso de sucesso, crie uma barreira temporária de energia protetora ao seu redor, a alcance Muito perto. Você e todos os aliados que estiverem dentro da barreira quando este feitiço for lançado limpam 1d4 Pontos de Vida. Enquanto a barreira estiver erguida, você e todos os aliados dentro dela têm resistência a dano físico vindo de fora da barreira.\n\nQuando você se move, a barreira acompanha você.",
+          "labels": {
+            "state.barrier-use": "Barreira de rejuvenescimento",
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.feature-roll": "Rolagem de característica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.fane-of-the-wilds",
+      "name": "Santuário dos ermos",
+      "features": [
+        {
+          "id": "main",
+          "name": "Santuário dos ermos",
+          "rulesText": "Depois de um descanso longo, coloque nesta carta um número de fichas igual ao número de cartas de Domínio do Sábio no seu Loadout e no seu Cofre.\n\nQuando você for fazer um teste de conjuração, pode gastar qualquer número de fichas depois do teste para receber um bônus de +1 por ficha gasta.\n\nQuando você obtiver um sucesso crítico em um teste de conjuração de um feitiço do Domínio Sábio, ganhe uma ficha.\n\nQuando você fizer um descanso longo, remova todas as fichas não gastas.",
+          "labels": {
+            "state.current-tokens": "Fichas atuais",
+            "action.spend-tokens": "Gastar fichas",
+            "input.spend-tokens.tokens": "Fichas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.plant-dominion",
+      "name": "Domínio vegetal",
+      "features": [
+        {
+          "id": "main",
+          "name": "Domínio vegetal",
+          "rulesText": "Faça um teste de conjuração (18). Uma vez por descanso longo, em caso de sucesso, você remodela o mundo natural, mudando a vegetação ao redor em qualquer lugar dentro do alcance Longe de você. Por exemplo, você pode fazer árvores crescerem instantaneamente, abrir um caminho entre trepadeiras densas ou criar um muro de raízes.",
+          "labels": {
+            "state.plant-dominion-use": "Domínio vegetal",
+            "action.spellcast-roll": "Teste de conjuração"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.force-of-nature",
+      "name": "Força da natureza",
+      "features": [
+        {
+          "id": "main",
+          "name": "Força da natureza",
+          "rulesText": "Marque um Estresse para se transformar em um enorme espírito da natureza, recebendo os seguintes benefícios:\n\n- Quando você tiver sucesso em um teste de ataque ou um teste de conjuração, receba um bônus de +10 na rolagem de dano.\n- Quando você causar dano suficiente para derrotar uma criatura dentro do alcance Perto, você a absorve e limpa um Espaço de armadura.\n\n- Você não pode ficar Imobilizado.\n\nAntes de fazer um teste de ação, você deve gastar uma Esperança. Se não puder, você volta à sua forma normal.",
+          "labels": {
+            "state.transformed": "Transformado",
+            "action.mark-stress": "Marcar Estresse",
+            "action.spend-hope": "Gastar Esperança",
+            "action.clear-armor-slot": "Limpar Espaço de armadura"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.tempest",
+      "name": "Tempestade",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tempestade",
+          "rulesText": "Escolha uma das tempestades a seguir e faça um teste de conjuração contra todos os alvos dentro do alcance Longe. Os alvos contra os quais você tiver sucesso sofrem os efeitos dela até que o MJ gaste um Medo no turno para encerrar este feitiço.\n\n- Nevasca: Cause 2d20+8 de dano mágico, e os alvos ficam Vulneráveis temporariamente.\n\n- Furacão: Cause 3d10+10 de dano mágico e escolha a direção em que o vento sopra. Os alvos não podem se mover contra o vento.\n\n- Tempestade de areia: Cause 5d6+9 de dano mágico. Ataques feitos de além do alcance Corpo a corpo têm desvantagem.",
+          "labels": {
+            "action.spellcast-roll": "Teste de conjuração",
+            "action.blizzard-damage-roll": "Rolagem de dano de Nevasca",
+            "action.hurricane-damage-roll": "Rolagem de dano de Furacão",
+            "action.sandstorm-damage-roll": "Rolagem de dano de Tempestade de areia"
+          }
+        }
+      ]
+    }
+  ]
 }

@@ -909,6 +909,150 @@ The Portuguese `Metamorfose` question (beside the Transformation `Metamorfo`) is
 
 Labels: a combined label keeps the roll name the glossary gives, as the English label does (`Gastar fichas y tirada de daño` | `Gastar fichas e rolagem de dano`); the machine check requires it. A card name inside a label keeps its capital (`Fichas de Invisibilidad`).
 
+## Card Names: Domains — Sage, Splendor, Valor
+
+Stage 10 (2026-12-15). The literal, short rendering first, also for a figurative English name; `X-Touched` is `Tocado por …` with the Domain name the interface shows (`Sabio` / `Sábio`, `Esplendor`, `Valor`). Sage: Druid and Ranger. Splendor: Seraph and Wizard. Valor: Guardian and Seraph.
+
+### Sage
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Gifted Tracker` | `Rastreador dotado` | `Rastreador talentoso` |
+| `Nature’s Tongue` | `Lengua de la naturaleza` | `Língua da natureza` |
+| `Vicious Entangle` | `Enredo feroz` | `Emaranhado feroz` |
+| `Conjure Swarm` | `Conjurar enjambre` | `Conjurar enxame` |
+| `Natural Familiar` | `Familiar natural` | `Familiar natural` |
+| `Corrosive Projectile` | `Proyectil corrosivo` | `Projétil corrosivo` |
+| `Towering Stalk` | `Tallo imponente` | `Caule imponente` |
+| `Death Grip` | `Apretón mortal` | `Agarrão mortal` |
+| `Healing Field` | `Campo curativo` | `Campo curativo` |
+| `Thorn Skin` | `Piel de espinas` | `Pele de espinhos` |
+| `Wild Fortress` | `Fortaleza salvaje` | `Fortaleza selvagem` |
+| `Conjured Steeds` | `Corceles conjurados` | `Corcéis conjurados` |
+| `Forager` | `Recolector` | `Coletor` |
+| `Sage-Touched` | `Tocado por el Sabio` | `Tocado pelo Sábio` |
+| `Wild Surge` | `Oleada salvaje` | `Onda selvagem` |
+| `Forest Sprites` | `Duendes del bosque` | `Duendes da floresta` |
+| `Rejuvenation Barrier` | `Barrera de rejuvenecimiento` | `Barreira de rejuvenescimento` |
+| `Fane of The Wilds` | `Santuario de lo salvaje` | `Santuário dos ermos` |
+| `Plant Dominion` | `Dominio vegetal` | `Domínio vegetal` |
+| `Force of Nature` | `Fuerza de la naturaleza` | `Força da natureza` |
+| `Tempest` | `Tempestad` | `Tempestade` |
+
+### Splendor
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Bolt Beacon` | `Faro de rayo` | `Farol de raio` |
+| `Mending Touch` | `Toque reparador` | `Toque reparador` |
+| `Reassurance` | `Certeza` | `Certeza` |
+| `Final Words` | `Últimas palabras` | `Últimas palavras` |
+| `Healing Hands` | `Manos sanadoras` | `Mãos curativas` |
+| `Second Wind` | `Segundo aire` | `Segundo alento` |
+| `Voice of Reason` | `Voz de la razón` | `Voz da razão` |
+| `Divination` | `Adivinación` | `Adivinhação` |
+| `Life Ward` | `Salvaguarda vital` | `Salvaguarda vital` |
+| `Shape Material` | `Moldear material` | `Moldar material` |
+| `Smite` | `Castigo` | `Castigo` |
+| `Restoration` | `Restauración` | `Restauração` |
+| `Zone of Protection` | `Zona de protección` | `Zona de proteção` |
+| `Healing Strike` | `Golpe sanador` | `Golpe curativo` |
+| `Splendor-Touched` | `Tocado por el Esplendor` | `Tocado pelo Esplendor` |
+| `Shield Aura` | `Aura de escudo` | `Aura de escudo` |
+| `Stunning Sunlight` | `Luz solar aturdidora` | `Luz solar atordoante` |
+| `Overwhelming Aura` | `Aura abrumadora` | `Aura avassaladora` |
+| `Salvation Beam` | `Rayo de salvación` | `Feixe de salvação` |
+| `Invigoration` | `Vigorización` | `Revigoramento` |
+| `Resurrection` | `Resurrección` | `Ressurreição` |
+
+### Valor
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Bare Bones` | `Huesos desnudos` | `Ossos nus` |
+| `Forceful Push` | `Empujón contundente` | `Empurrão vigoroso` |
+| `I Am Your Shield` | `Soy tu escudo` | `Sou seu escudo` |
+| `Body Basher` | `Quebrantacuerpos` | `Quebra-corpos` |
+| `Bold Presence` | `Presencia audaz` | `Presença audaz` |
+| `Critical Inspiration` | `Inspiración crítica` | `Inspiração crítica` |
+| `Lean On Me` | `Apóyate en mí` | `Apoie-se em mim` |
+| `Goad Them On` | `Provócalos` | `Provoque-os` |
+| `Support Tank` | `Tanque de apoyo` | `Tanque de suporte` |
+| `Armorer` | `Armero` | `Armeiro` |
+| `Rousing Strike` | `Golpe enardecedor` | `Golpe empolgante` |
+| `Inevitable` | `Inevitable` | `Inevitável` |
+| `Rise Up` | `Álzate` | `Erga-se` |
+| `Shrug It Off` | `Quítatelo de encima` | `Dê de ombros` |
+| `Valor-Touched` | `Tocado por el Valor` | `Tocado pelo Valor` |
+| `Full Surge` | `Oleada total` | `Ímpeto total` |
+| `Ground Pound` | `Golpe sísmico` | `Golpe sísmico` |
+| `Hold The Line` | `Sostén la línea` | `Sustente a linha` |
+| `Lead By Example` | `Lidera con el ejemplo` | `Lidere pelo exemplo` |
+| `Unbreakable` | `Irrompible` | `Inquebrável` |
+| `Unyielding Armor` | `Armadura tenaz` | `Armadura tenaz` |
+
+### Owner decisions, 2026-12-15
+
+The owner reviewed the names that had left the literal and the literals that read oddly, and chose:
+
+| English | Spanish | Portuguese | Note |
+| --- | --- | --- | --- |
+| `Wild Fortress` | `Fortaleza salvaje` | `Fortaleza selvagem` | The literal, although the Dwarf's Increased Fortitude is `Fortaleza aumentada` in Spanish |
+| `Plant Dominion` | `Dominio vegetal` | `Domínio vegetal` | The literal, although `Dominio` is the Domain term; Elemental Dominion stays `Señorío elemental` · `Soberania elemental` |
+| `Death Grip` | `Apretón mortal` | `Agarrão mortal` | Accepted: the Druid's Arcana card Cinder Grasp is `Agarre de brasas` · `Aperto de brasas` |
+| `Ground Pound` | `Golpe sísmico` | `Golpe sísmico` | Owner's name; shares `Golpe` with Blade's cards by choice |
+| `Second Wind` | `Segundo aire` | `Segundo alento` | Spanish: away from the Drakona's `Aliento elemental`. Portuguese: `Fôlego de sobra` is the Human's High Stamina |
+| `Reassurance` | `Certeza` | `Certeza` | Owner's name |
+| `Body Basher` | `Quebrantacuerpos` | `Quebra-corpos` | Owner's name, a coined compound |
+| `Bare Bones` | `Huesos desnudos` | `Ossos nus` | The literal of the idiom, kept |
+| `Rise Up` | `Álzate` | `Erga-se` | Accepted: `Levántate` · `Levante-se` is Blade's Get Back Up |
+| `Hold The Line` | `Sostén la línea` | `Sustente a linha` | Accepted: `mantener la línea` / `manter a linha` is keeping one's figure |
+| `Unbreakable` | `Irrompible` | `Inquebrável` | Accepted: `Inquebrantable` is the Stalwart's Unwavering; Portuguese has `Inabalável` there |
+
+The Portuguese of `Plant Dominion`, `Ground Pound`, `Reassurance`, and `Body Basher` follows the owner's Spanish choice. What this tells the next stage: the owner takes the literal over a one-word clash with another card (`Fortaleza`, `Dominio`), and may give a card a name of their own.
+
+Left the literal for a language reason, not asked: `Vicious Entangle` is `Emaranhado feroz` in Portuguese (`enredo` is a story plot; Spanish keeps `Enredo feroz`); `Salvation Beam` is `Feixe de salvação` in Portuguese, which has a word for beam (Spanish `Rayo de salvación`).
+
+Accepted without a change: `Rastreador dotado` · `Rastreador talentoso` beside the Wayfinder subclass `Rastreador` (our own earlier non-literal); `Golpe enardecedor` / `Golpe sanador` beside Blade's `Golpe` names (the English shares "Strike"); `Fuerza de la naturaleza` · `Força da natureza` (an idiom; it only contains the trait word). Bare-verb English names are imperatives in both languages (`Apóyate en mí`, `Provócalos`, `Álzate`, `Quítatelo de encima` · `Dê de ombros`, `Sostén la línea`, `Lidera con el ejemplo`).
+
+### States, swarms, and storms
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `Corroded` (condition, Corrosive Projectile) | `Corroído` | `Corroído` |
+| `Charged` (Smite) | `Cargado` | `Carregado` |
+| `Transformed` (Force of Nature) | `Transformado` | `Transformado` |
+| `Tekaira Armored Beetles` | `Escarabajos acorazados de Tekaira` | `Besouros encouraçados de Tekaira` |
+| `Fire Flies` (two words in the source) | `Moscas de fuego` | `Moscas de fogo` |
+| `Blizzard` / `Hurricane` / `Sandstorm` | `Ventisca` / `Huracán` / `Tormenta de arena` | `Nevasca` / `Furacão` / `Tempestade de areia` |
+| `Wild Surge Die` | `Dado de Oleada salvaje` | `Dado de Onda selvagem` |
+| `Protection Die` | `Dado de protección` | `Dado de proteção` |
+
+### Rules phrasing fixed in this stage
+
+| English | Spanish | Portuguese |
+| --- | --- | --- |
+| `armored` (a hard shell, not the game term `Blindado`) | `acorazado` | `encouraçado` |
+| `gifted` (talented, not the Demigod's `Bendecido`) | `dotado` | `talentoso` |
+| `steed` | `corcel` | `corcel` |
+| `sprite` (a small nature spirit) | `duende` | `duende` |
+| `natural environment` (also the Sage-Touched switch) | `entorno natural` | `ambiente natural` |
+| `critical success` / `critically succeed` | `éxito crítico` / `obtener un éxito crítico` | `sucesso crítico` / `obter um sucesso crítico` |
+| a bonus / a penalty | `una bonificación de +X a` / `una penalización de −X a` | `um bônus de +X em` / `uma penalidade de −X em` |
+| `gain a condition` | `sufrir una condición` | `receber uma condição` |
+| `thrown back to Far range` (not the knockback form) | `arrojados hacia atrás hasta el alcance Lejos` | `arremessados para trás até o alcance Longe` |
+| `pulled into Melee range` | `arrastrado hasta el alcance Cuerpo a cuerpo` | `puxado até o alcance Corpo a corpo` |
+| a die of Stress (a count keeps `2 Estrés`) | `1d4 de Estrés` | `1d4 de Estresse` |
+| `ailment` | `dolencia` | `enfermidade` |
+| `exhaustion limit` | `límite de agotamiento` | `limite de esgotamento` |
+| `any number of Hope` | `cualquier cantidad de Esperanzas` | `qualquer número de Esperanças` |
+| `Sage domain cards` (the term Domain Card stays whole) | `cartas de Dominio del Sabio` | `cartas de Domínio do Sábio` |
+| `an attack or Spellcast Roll` (each roll named whole) | `una tirada de ataque o una tirada de conjuro` | `um teste de ataque ou um teste de conjuração` |
+| `on their turn` after a plural subject | `en su turno` | `no turno` (no possessive; `dele` would settle whose) |
+| `Tier` | `Tier` | `Tier` |
+
+Labels: `Armor Check` is `Comprobación de armadura` · `Verificação de armadura`; `Recover Armor` is `Recuperar armadura`; `Substitute Damage` is `Sustituir daño` · `Substituir dano`. Stunning Sunlight's two damage labels are `Tirada de daño (tres dados)` / `(cuatro dados)` · `Rolagem de dano (três dados)` / `(quatro dados)`: the English "Three/Four Target Damage Roll" names 3d20+3 and 4d20+5, not a number of targets.
+
 ## Card Names: Classes
 
 Stage 6 (2026-12-14). Owner decisions, asked before translating: the class names are the Character Sheet terms above; the Ranger stays `Explorador` although two Beastforms are `Explorador ágil` and `Explorador acuático`. The owner weighed `Montaraz` on 2026-12-15 and kept `Explorador`: `Montaraz` is the Rangers of the Spanish Tolkien, and `Explorador` is the name tabletop players and the Spanish Daggerheart community use. A feature name is the literal, short rendering of the English, in sentence case; a state takes the generic masculine (`Encubierto`, `Imparable`). It is changed only for a real clash: `Arcane Sense` is `Percepción arcana` / `Percepção arcana` because `Sentido` heads the Goblin's and the Seaborne's features. `Rally` is `Arenga` in Spanish and `Incentivo` in Portuguese (`arenga` is a quarrel in regional Brazilian use); the text uses the name's verb (`arengas al grupo`, `incentiva o grupo`).

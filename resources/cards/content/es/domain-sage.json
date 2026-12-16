@@ -1,5 +1,346 @@
 {
   "schemaVersion": 2,
   "language": "es",
-  "cards": []
+  "cards": [
+    {
+      "id": "domain.sage.gifted-tracker",
+      "name": "Rastreador dotado",
+      "features": [
+        {
+          "id": "main",
+          "name": "Rastreador dotado",
+          "rulesText": "Cuando estés rastreando a una criatura específica o a un grupo de criaturas a partir de las señales de su paso, puedes gastar cualquier cantidad de Esperanzas y hacerle al MJ ese mismo número de preguntas de la siguiente lista.\n\n- ¿En qué dirección se fueron?\n- ¿Hace cuánto tiempo pasaron por aquí?\n- ¿Qué estaban haciendo en este lugar?\n- ¿Cuántos de ellos estuvieron aquí?\n\nCuando te topes con criaturas que hayas rastreado de esta manera, obtienes una bonificación de +1 a tu Evasión contra ellas.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza",
+            "input.spend-hope.hope": "Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.natures-tongue",
+      "name": "Lengua de la naturaleza",
+      "features": [
+        {
+          "id": "main",
+          "name": "Lengua de la naturaleza",
+          "rulesText": "Puedes hablar el idioma del mundo natural. Cuando quieras hablar con las plantas y los animales que te rodean, haz una tirada de Instinto (12). Con un éxito, te darán la información que conozcan. Si tiras con Miedo, su conocimiento podría ser limitado o tener un coste.\n\nAdemás, antes de hacer una tirada de conjuro mientras estés en un entorno natural, puedes gastar una Esperanza para obtener una bonificación de +2 a la tirada.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.vicious-entangle",
+      "name": "Enredo feroz",
+      "features": [
+        {
+          "id": "main",
+          "name": "Enredo feroz",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Lejos. Con un éxito, raíces y enredaderas surgen del suelo, le infligen 1d8+1 de daño físico al objetivo y lo dejan Inmovilizado temporalmente.\n\nAdemás, con un éxito, puedes gastar una Esperanza para dejar Inmovilizado temporalmente a otro adversario dentro del alcance Muy cerca de tu objetivo.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño",
+            "action.spend-hope": "Gastar Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.conjure-swarm",
+      "name": "Conjurar enjambre",
+      "features": [
+        {
+          "id": "main",
+          "name": "Conjurar enjambre",
+          "rulesText": "Escarabajos acorazados de Tekaira: Marca un Estrés para conjurar escarabajos acorazados que te rodean. La próxima vez que recibas daño, reduce la severidad en un umbral. Puedes gastar una Esperanza para mantener conjurados a los escarabajos después de recibir daño.\n\nMoscas de fuego: Haz una tirada de conjuro contra todos los adversarios dentro del alcance Cerca. Gasta una Esperanza para infligir 2d8+3 de daño mágico a los objetivos contra los que tengas éxito.",
+          "labels": {
+            "state.beetles-active": "Escarabajos acorazados activos",
+            "action.mark-stress": "Marcar Estrés",
+            "action.spend-hope": "Gastar Esperanza",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.fire-flies-damage-roll": "Tirada de daño de Moscas de fuego"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.natural-familiar",
+      "name": "Familiar natural",
+      "features": [
+        {
+          "id": "main",
+          "name": "Familiar natural",
+          "rulesText": "Gasta una Esperanza para invocar a tu lado a un pequeño espíritu de la naturaleza o a una criaturita del bosque hasta tu próximo descanso, hasta que vuelvas a lanzar Familiar natural o hasta que el familiar sea objetivo de un ataque. Si gastas una Esperanza adicional, puedes invocar a un familiar que vuela. Puedes comunicarte con él, hacer una tirada de conjuro para ordenarle que realice tareas sencillas y marcar un Estrés para ver a través de sus ojos.\n\nCuando inflijas daño a un adversario dentro del alcance Cuerpo a cuerpo de tu familiar, sumas un d6 a tu tirada de daño.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza",
+            "action.mark-stress": "Marcar Estrés",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.corrosive-projectile",
+      "name": "Proyectil corrosivo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Proyectil corrosivo",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Lejos. Con un éxito, inflige d6+4 de daño mágico usando tu Competencia. Además, marca 2 o más Estrés para dejarlo Corroído de forma permanente. Mientras un objetivo esté Corroído, sufre una penalización de −1 a su Dificultad por cada 2 Estrés que hayas gastado. Esta condición se puede acumular.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño",
+            "action.mark-stress": "Marcar Estrés",
+            "input.mark-stress.stress": "Estrés"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.towering-stalk",
+      "name": "Tallo imponente",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tallo imponente",
+          "rulesText": "Una vez por descanso, puedes conjurar dentro del alcance Cerca un tallo grueso y retorcido al que se puede trepar con facilidad. Su altura puede crecer hasta el alcance Lejos.\n\nMarca un Estrés para usar este conjuro como un ataque. Haz una tirada de conjuro contra un adversario o un grupo de adversarios dentro del alcance Cerca. El tallo, al brotar de golpe, eleva por los aires a los objetivos contra los que tengas éxito y los deja caer, lo que les inflige d8 de daño físico usando tu Competencia.",
+          "labels": {
+            "state.conjure-use": "Conjurar Tallo imponente",
+            "action.conjure-stalk": "Conjurar tallo",
+            "action.mark-stress": "Marcar Estrés",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.death-grip",
+      "name": "Apretón mortal",
+      "features": [
+        {
+          "id": "main",
+          "name": "Apretón mortal",
+          "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Cerca y elige una de las siguientes opciones:\n\n- Atraes al objetivo hasta el alcance Cuerpo a cuerpo o te atraes a ti mismo hasta el alcance Cuerpo a cuerpo del objetivo.\n- Constriñes al objetivo y lo obligas a marcar 2 Estrés.\n- Todos los adversarios entre tú y el objetivo deben tener éxito en una tirada de reacción (13) o ser golpeados por enredaderas y recibir 3d6+2 de daño físico.\n\nCon un éxito, brotan enredaderas de tus manos que provocan el efecto elegido y dejan al objetivo Inmovilizado temporalmente.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.damage-roll": "Tirada de daño"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.healing-field",
+      "name": "Campo curativo",
+      "features": [
+        {
+          "id": "main",
+          "name": "Campo curativo",
+          "rulesText": "Una vez por descanso largo, puedes conjurar a tu alrededor un campo de plantas curativas. Todo lo que hay dentro del alcance Cerca de ti estalla de vida con una naturaleza vibrante, lo que te permite a ti y a todos los aliados en el área limpiar un Punto de Vida.\n\nGasta 2 Esperanzas para que tú y todos los aliados limpien 2 Puntos de Vida en su lugar.",
+          "labels": {
+            "state.healing-field-use": "Campo curativo",
+            "action.healing-field": "Campo curativo",
+            "alternative.healing-field.clear-one-hp": "Limpiar 1 Punto de Vida",
+            "alternative.healing-field.spend-hope-and-clear-two-hp": "Gastar 2 Esperanzas y limpiar 2 Puntos de Vida"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.thorn-skin",
+      "name": "Piel de espinas",
+      "features": [
+        {
+          "id": "main",
+          "name": "Piel de espinas",
+          "rulesText": "Una vez por descanso, gasta una Esperanza para que te broten espinas por todo el cuerpo. Cuando lo hagas, coloca en esta carta un número de fichas igual a tu Atributo de Conjuro. Cuando recibas daño, puedes gastar cualquier número de fichas para tirar ese mismo número de d6. Suma los resultados y reduce el daño entrante en esa cantidad. Si estás dentro del alcance Cuerpo a cuerpo del atacante, inflígele de vuelta esa misma cantidad de daño.\n\nCuando tomes un descanso, retira todas las fichas que no hayas gastado.",
+          "labels": {
+            "state.current-tokens": "Fichas actuales",
+            "state.thorn-skin-use": "Piel de espinas",
+            "action.activate-thorn-skin": "Activar Piel de espinas",
+            "action.spend-tokens-and-roll": "Gastar fichas y tirar",
+            "input.spend-tokens-and-roll.tokens": "Fichas gastadas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.wild-fortress",
+      "name": "Fortaleza salvaje",
+      "features": [
+        {
+          "id": "main",
+          "name": "Fortaleza salvaje",
+          "rulesText": "Haz una tirada de conjuro (13). Con un éxito, gasta 2 Esperanzas para hacer crecer una barricada natural con forma de cúpula en la que tú y un aliado pueden ponerse a cubierto. Mientras está dentro de la cúpula, una criatura no puede ser objetivo de ataques ni puede realizar ataques. Los ataques realizados contra la cúpula tienen éxito automáticamente. La cúpula tiene los siguientes umbrales de daño y dura hasta que marque 3 Puntos de Vida. Coloca fichas en esta carta para representar los Puntos de Vida que marque.\n\nUmbrales: 15/30",
+          "labels": {
+            "state.dome-hit-points": "Puntos de Vida de la cúpula",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.spend-two-hope": "Gastar dos Esperanzas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.conjured-steeds",
+      "name": "Corceles conjurados",
+      "features": [
+        {
+          "id": "main",
+          "name": "Corceles conjurados",
+          "rulesText": "Gasta cualquier cantidad de Esperanzas para conjurar esa misma cantidad de corceles mágicos (como caballos, camellos o elefantes) que tú y tus aliados pueden montar hasta tu próximo descanso largo o hasta que los corceles reciban cualquier daño. Los corceles duplican tu velocidad por tierra mientras viajas y, en situaciones de peligro, te permiten moverte dentro del alcance Lejos sin tener que tirar. Las criaturas que montan un corcel sufren una penalización de −2 a las tiradas de ataque y obtienen una bonificación de +2 a las tiradas de daño.",
+          "labels": {
+            "action.spend-hope": "Gastar Esperanza",
+            "input.spend-hope.hope": "Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.forager",
+      "name": "Recolector",
+      "features": [
+        {
+          "id": "main",
+          "name": "Recolector",
+          "rulesText": "Como movimiento de descanso adicional que puedes elegir, tira un d6 para ver qué recolectas. Descríbelo junto con el MJ y añádelo a tu inventario como consumible. Tu grupo puede llevar hasta cinco consumibles recolectados a la vez.\n1. Un alimento único (Limpia 2 Estrés)\n2. Una reliquia hermosa (Gana 2 Esperanzas)\n3. Una runa arcana (+2 a una tirada de conjuro)\n4. Un vial curativo (Limpia 2 Puntos de Vida)\n5. Un amuleto de la suerte (Vuelve a tirar cualquier dado)\n6. Elige una de las opciones anteriores.",
+          "labels": {
+            "action.feature-roll": "Tirada de rasgo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.sage-touched",
+      "name": "Tocado por el Sabio",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tocado por el Sabio",
+          "rulesText": "Cuando 4 o más de las cartas de Dominio de tu Equipamiento sean del Dominio Sabio, obtienes los siguientes beneficios:\n\n- Mientras estés en un entorno natural, obtienes una bonificación de +2 a tus tiradas de conjuro.\n- Una vez por descanso, puedes duplicar tu Agilidad o tu Instinto al hacer una tirada que use ese Atributo. Debes elegir hacerlo antes de tirar.",
+          "labels": {
+            "state.natural-environment": "Entorno natural",
+            "state.double-trait-use": "Duplicar Agilidad o Instinto",
+            "action.double-trait": "Duplicar Atributo",
+            "alternative.double-trait.agility": "Agilidad",
+            "alternative.double-trait.instinct": "Instinto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.wild-surge",
+      "name": "Oleada salvaje",
+      "features": [
+        {
+          "id": "main",
+          "name": "Oleada salvaje",
+          "rulesText": "Una vez por descanso largo, marca un Estrés para canalizar el mundo natural que te rodea y potenciarte. Describe cómo cambia tu apariencia y luego coloca un d6 en esta carta con el valor 1 hacia arriba.\n\nMientras el Dado de Oleada salvaje esté activo, sumas su valor a cada tirada de acción que hagas. Después de sumar su valor a una tirada, aumenta en uno el valor del Dado de Oleada salvaje. Cuando el valor del dado vaya a superar 6 o tomes un descanso, esta forma termina y debes marcar un Estrés adicional.",
+          "labels": {
+            "state.wild-surge": "Oleada salvaje",
+            "state.wild-surge-use": "Oleada salvaje",
+            "action.activate-wild-surge": "Activar Oleada salvaje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.forest-sprites",
+      "name": "Duendes del bosque",
+      "features": [
+        {
+          "id": "main",
+          "name": "Duendes del bosque",
+          "rulesText": "Haz una tirada de conjuro (13). Con un éxito, gasta cualquier cantidad de Esperanzas para crear el mismo número de pequeños duendes del bosque, que aparecen en los puntos que elijas dentro del alcance Lejos y proporcionan los siguientes beneficios:\n\n- Tus aliados obtienen una bonificación de +3 a las tiradas de ataque contra adversarios que estén dentro del alcance Cuerpo a cuerpo de un duende.\n- Un aliado que marque un Espacio de armadura mientras está dentro del alcance Cuerpo a cuerpo de un duende puede marcar un Espacio de armadura adicional.\n\nUn duende desaparece después de otorgar un beneficio o de recibir cualquier daño.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.spend-hope": "Gastar Esperanza",
+            "input.spend-hope.hope": "Esperanza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.rejuvenation-barrier",
+      "name": "Barrera de rejuvenecimiento",
+      "features": [
+        {
+          "id": "main",
+          "name": "Barrera de rejuvenecimiento",
+          "rulesText": "Haz una tirada de conjuro (15). Una vez por descanso, con un éxito, crea una barrera temporal de energía protectora a tu alrededor, a alcance Muy cerca. Tú y todos los aliados que estén dentro de la barrera cuando se lanza este conjuro limpian 1d4 Puntos de Vida. Mientras la barrera esté activa, tú y todos los aliados que estén dentro tienen resistencia al daño físico procedente del exterior de la barrera.\n\nCuando te mueves, la barrera te sigue.",
+          "labels": {
+            "state.barrier-use": "Barrera de rejuvenecimiento",
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.feature-roll": "Tirada de rasgo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.fane-of-the-wilds",
+      "name": "Santuario de lo salvaje",
+      "features": [
+        {
+          "id": "main",
+          "name": "Santuario de lo salvaje",
+          "rulesText": "Después de un descanso largo, coloca en esta carta una cantidad de fichas igual a la cantidad de cartas de Dominio del Sabio que tengas en tu Equipamiento y tu Bóveda.\n\nCuando vayas a hacer una tirada de conjuro, puedes gastar cualquier cantidad de fichas después de la tirada para obtener una bonificación de +1 por cada ficha gastada.\n\nCuando obtengas un éxito crítico en la tirada de conjuro de un conjuro del Dominio Sabio, gana una ficha.\n\nCuando tomes un descanso largo, retira todas las fichas que no hayas gastado.",
+          "labels": {
+            "state.current-tokens": "Fichas actuales",
+            "action.spend-tokens": "Gastar fichas",
+            "input.spend-tokens.tokens": "Fichas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.plant-dominion",
+      "name": "Dominio vegetal",
+      "features": [
+        {
+          "id": "main",
+          "name": "Dominio vegetal",
+          "rulesText": "Haz una tirada de conjuro (18). Una vez por descanso largo, con un éxito, remodelas el mundo natural y cambias la vegetación circundante en cualquier lugar dentro del alcance Lejos de ti. Por ejemplo, puedes hacer crecer árboles al instante, abrir un camino entre enredaderas densas o crear un muro de raíces.",
+          "labels": {
+            "state.plant-dominion-use": "Dominio vegetal",
+            "action.spellcast-roll": "Tirada de conjuro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.force-of-nature",
+      "name": "Fuerza de la naturaleza",
+      "features": [
+        {
+          "id": "main",
+          "name": "Fuerza de la naturaleza",
+          "rulesText": "Marca un Estrés para transformarte en un descomunal espíritu de la naturaleza y obtener los siguientes beneficios:\n\n- Cuando tengas éxito en una tirada de ataque o una tirada de conjuro, obtienes una bonificación de +10 a la tirada de daño.\n- Cuando inflijas suficiente daño para derrotar a una criatura dentro del alcance Cerca, la absorbes y limpias un Espacio de armadura.\n\n- No puedes estar Inmovilizado.\n\nAntes de hacer una tirada de acción, debes gastar una Esperanza. Si no puedes, vuelves a tu forma normal.",
+          "labels": {
+            "state.transformed": "Transformado",
+            "action.mark-stress": "Marcar Estrés",
+            "action.spend-hope": "Gastar Esperanza",
+            "action.clear-armor-slot": "Limpiar Espacio de armadura"
+          }
+        }
+      ]
+    },
+    {
+      "id": "domain.sage.tempest",
+      "name": "Tempestad",
+      "features": [
+        {
+          "id": "main",
+          "name": "Tempestad",
+          "rulesText": "Elige una de las siguientes tempestades y haz una tirada de conjuro contra todos los objetivos dentro del alcance Lejos. Los objetivos contra los que tengas éxito sufren sus efectos hasta que el MJ gaste un Miedo en su turno para terminar este conjuro.\n\n- Ventisca: Inflige 2d20+8 de daño mágico y los objetivos quedan Vulnerables temporalmente.\n\n- Huracán: Inflige 3d10+10 de daño mágico y elige la dirección en la que sopla el viento. Los objetivos no pueden moverse contra el viento.\n\n- Tormenta de arena: Inflige 5d6+9 de daño mágico. Los ataques realizados desde más allá del alcance Cuerpo a cuerpo tienen desventaja.",
+          "labels": {
+            "action.spellcast-roll": "Tirada de conjuro",
+            "action.blizzard-damage-roll": "Tirada de daño de Ventisca",
+            "action.hurricane-damage-roll": "Tirada de daño de Huracán",
+            "action.sandstorm-damage-roll": "Tirada de daño de Tormenta de arena"
+          }
+        }
+      ]
+    }
+  ]
 }
