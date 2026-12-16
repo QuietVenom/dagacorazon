@@ -406,7 +406,7 @@ export function CharacterCardsWorkspace({
     ...(extraFilter ? [t(copy.extraCards, language)] : []),
   ];
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-2.5 max-[900px]:flex-none">
+    <div className="flex min-h-0 flex-1 flex-col gap-2.5 max-desk:flex-none">
       <CardWorkspaceFeedback
         language={language}
         notice={notice}
@@ -465,14 +465,14 @@ export function CharacterCardsWorkspace({
             vault.length === 0 ? undefined : (
               // On a phone the filters fold into one row, so the cards keep
               // the height: the row names what is applied while it is shut.
-              // From 901 px they are always in view and the row is hidden.
+              // In the desktop layout they are always in view and the row is hidden.
               <>
                 <button
                   type="button"
                   aria-expanded={vaultFiltersOpen}
                   aria-controls={vaultFiltersId}
                   onClick={() => setVaultFiltersOpen((open) => !open)}
-                  className="flex min-h-11 items-center gap-2 rounded-[10px] border border-gold-dim px-3 text-sm text-gold hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright min-[901px]:hidden"
+                  className="flex min-h-11 items-center gap-2 rounded-[10px] border border-gold-dim px-3 text-sm text-gold hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright desk:hidden"
                 >
                   <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em]">
                     {t(copy.vaultFilters, language)}
@@ -493,8 +493,8 @@ export function CharacterCardsWorkspace({
                 </button>
                 <div
                   id={vaultFiltersId}
-                  className={`min-[901px]:contents max-[900px]:basis-full max-[900px]:flex-col max-[900px]:gap-2 ${
-                    vaultFiltersOpen ? "max-[900px]:flex" : "max-[900px]:hidden"
+                  className={`desk:contents max-desk:basis-full max-desk:flex-col max-desk:gap-2 ${
+                    vaultFiltersOpen ? "max-desk:flex" : "max-desk:hidden"
                   }`}
                 >
                   {vaultFilters}
@@ -514,10 +514,10 @@ export function CharacterCardsWorkspace({
                   className="mr-1.5 min-h-11 whitespace-nowrap text-sm text-gold underline underline-offset-2 hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright"
                 >
                   {/* The phone row is narrow: a short label, same name. */}
-                  <span className="max-[900px]:hidden">
+                  <span className="max-desk:hidden">
                     {t(copy.extraAdd, language)}
                   </span>
-                  <span className="min-[901px]:hidden">
+                  <span className="desk:hidden">
                     {t(copy.extraAddShort, language)}
                   </span>
                 </button>

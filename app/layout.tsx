@@ -74,7 +74,7 @@ export default async function RootLayout({
       lang={htmlLang(language)}
       className={`${cinzel.variable} ${crimson.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-dvh flex-col">
         <LanguageProvider initialLanguage={language}>
           <SiteNav />
           <div className="flex-1">{children}</div>

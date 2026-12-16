@@ -289,7 +289,7 @@ function AdvancementTotals({
           String(characterTier(level)),
         )}
       </p>
-      <dl className="mt-3 grid gap-x-8 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
+      <dl className="mt-3 grid gap-x-8 gap-y-1 text-sm sm:grid-cols-2 desk:grid-cols-3">
         {totals.map(({ option, used, limit }) => (
           <div key={option} className="flex justify-between gap-3">
             <dt className="min-w-0 text-bone">
@@ -683,7 +683,7 @@ function AdvancementEditor({
           slot={slot}
         />
       </div>
-      <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="mt-4 grid items-start gap-4 desk:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-3">
           {(
             Object.keys(characterCreationCatalog.advancements) as AdvancementKind[]
@@ -775,7 +775,7 @@ function AdvancementEditor({
           ) : null}
         </div>
         <div
-          className="min-w-0 space-y-3 rounded-lg border border-edge p-3 lg:sticky lg:top-20"
+          className="min-w-0 space-y-3 rounded-lg border border-edge p-3 desk:sticky desk:top-20"
           aria-live="polite"
         >
           <h5 className="font-semibold text-gold">
@@ -1315,7 +1315,7 @@ export function LevelUpSection({
         <p className="mt-3 text-sm leading-relaxed text-mist">
           {t(levelUpCopy.domainHelp, language)}
         </p>
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field label={t(builderCopy.domainCard, language)}>
             <BuilderSelect
               value={domainDefinitionId}

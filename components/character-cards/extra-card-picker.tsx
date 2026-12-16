@@ -146,7 +146,7 @@ export function ExtraCardPicker({
         </div>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+      <div className="mt-4 grid gap-4 desk:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <section
           aria-label={t(copy.extraResults, language)}
           className="min-w-0 rounded-[14px] border border-gold-dim bg-field p-3"
@@ -205,7 +205,7 @@ export function ExtraCardPicker({
         {/* First on a phone, so the chosen card is not under a long list. */}
         <section
           aria-label={selected?.content.name ?? t(copy.extraPick, language)}
-          className="order-first min-w-0 lg:sticky lg:top-0 lg:order-none lg:self-start"
+          className="order-first min-w-0 desk:sticky desk:top-0 desk:order-none desk:self-start"
         >
           {selected ? (
             <>

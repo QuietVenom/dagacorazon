@@ -297,7 +297,7 @@ export function DomainLoadoutManager({
         {entries.length === 0 ? (
           <p className="text-mist">{t(copy.none, language)}</p>
         ) : (
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)]">
+          <div className="grid gap-4 desk:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)]">
             {(["loadout", "vault"] as const).map((zone) => {
               const inZone = entries.filter((entry) => entry.zone === zone);
               // The Vault always reads by Domain, then Level, then name.
@@ -341,7 +341,7 @@ export function DomainLoadoutManager({
                   // so the card's text and its move control sit between the
                   // two lists instead of under a long Vault.
                   className={`min-w-0 rounded-[14px] border p-3 transition-colors ${
-                    zone === "vault" ? "max-lg:order-3" : "max-lg:order-1"
+                    zone === "vault" ? "max-desk:order-3" : "max-desk:order-1"
                   } ${
                     drag.over === zone
                       ? "border-gold bg-gold/10"
@@ -478,7 +478,7 @@ export function DomainLoadoutManager({
             <section
               ref={detailRef}
               aria-label={selected?.card.content.name ?? t(copy.pick, language)}
-              className="min-w-0 scroll-mt-3 max-lg:order-2"
+              className="min-w-0 scroll-mt-3 max-desk:order-2"
             >
               {selected && target ? (
                 <>

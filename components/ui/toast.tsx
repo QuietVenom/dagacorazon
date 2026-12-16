@@ -16,7 +16,7 @@ export function ToastRegion({ children }: { children?: ReactNode }) {
     <div
       id={TOAST_REGION_ID}
       data-toast-region
-      className="pointer-events-none fixed inset-x-4 top-[calc(var(--spacing-site-nav)+0.75rem)] z-[80] mx-auto flex max-w-sm flex-col gap-2 min-[901px]:left-auto min-[901px]:right-5 min-[901px]:mx-0 min-[901px]:w-[22rem]"
+      className="pointer-events-none fixed inset-x-4 top-[calc(var(--spacing-site-nav)+0.75rem)] z-[80] mx-auto flex max-w-sm flex-col gap-2 desk:left-auto desk:right-5 desk:mx-0 desk:w-[22rem]"
     >
       {children}
     </div>

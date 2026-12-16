@@ -80,9 +80,16 @@ These came out of the owner's reviews. Treat them as requirements.
 7. **Read and edit are separate places.** The Sheet records play and links to
    the Builder to edit the build. Keep that split when refreshing other
    screens: one obvious route to edit, no duplicated editors.
-8. **Phone is designed, not derived.** Below 901 px the layout changes shape
-   (fixed header block, one view at a time, a view bar at the bottom); it is
-   not the desktop layout squeezed. Every desktop control must exist on phone.
+8. **Phone is designed, not derived, and a tablet is a phone.** There are two
+   layouts and one frontier, `--breakpoint-desk` (1366 px): `desk:` and
+   `max-desk:` are the only width variants that change structure, and scripts
+   read `lib/layout-frontier.ts`. Below it the layout changes shape (fixed
+   header block, one view at a time, a view bar at the bottom); it is not the
+   desktop layout squeezed. `sm:` only refines the phone layout (a carousel
+   shows two or three cards on a tablet). Never write a width in pixels: it
+   is sorted before Tailwind's rem breakpoints and loses to them. Height
+   never chooses the layout: under 800 px (620 px in an upright window) the
+   Sheet scrolls and a card keeps its height; its footer is never shown. Every desktop control must exist on phone.
 9. **Floating things share one look**: `FloatingModule` for dialogs, the gold
    bordered `ink/95` bubble for popovers and toasts.
 
@@ -197,6 +204,13 @@ These came out of the owner's reviews. Treat them as requirements.
   (`document.documentElement.scrollWidth === innerWidth`), every control
   reachable by keyboard, focus visible, nothing covered by the floating dice
   button.
+- Also at a tablet's sizes, where the phone layout must show: **800 × 1100**
+  and **1280 × 620** (the owner's tablet, portrait and landscape). At
+  1280 × 620 and 1440 × 700 the Sheet scrolls and no card is squeezed.
+- Around the frontier, at **1365** and **1366** px wide: the layout changes
+  there and nowhere else. `lib/layout-frontier.test.ts` fails when a file
+  uses another width (`md:`, `lg:`, `xl:`, a px or rem width variant, a
+  width media query); it has no exception list.
 - When a restyle replaces existing components, prove nothing changed in
   behavior: serve the previous commit from a git worktree beside the new
   code, run the same steps on the same stored record in both, and compare the

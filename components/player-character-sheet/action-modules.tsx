@@ -165,7 +165,7 @@ export function TraitsModule({
           className={`absolute -top-4 right-2 z-10 pointer-coarse:-top-[22px] pointer-coarse:right-0.5 ${breakdownOpenClass}`}
         />
       ) : null}
-      <ul className="grid grid-cols-2 gap-2 min-[560px]:grid-cols-3 min-[1181px]:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 desk:grid-cols-6">
         {traitKeys.map((key) => {
           const stat = stats[key];
           return (
@@ -173,13 +173,15 @@ export function TraitsModule({
               <button
                 {...rollProps(key)}
                 title={modifierTitle(stat, language)}
-                className={`flex min-h-[62px] gap-2 rounded-xl px-2.5 py-2 ${traitButtonClass}`}
+                className={`flex min-h-[62px] gap-2 rounded-xl px-2.5 py-2 desk:gap-1.5 desk:px-2 ${traitButtonClass}`}
               >
                 <span className="flex-none font-mono text-2xl font-bold leading-none text-bone">
                   {stat.available ? signed(stat.value) : "—"}
                 </span>
                 <span className="flex min-w-0 flex-col gap-0.5">
-                  <span className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-gold">
+                  {/* Six in a row leave the longest name ("Conhecimento") no room at
+                      the frontier, so the desktop row is set tighter. */}
+                  <span className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-gold desk:tracking-[0.04em]">
                     {t(traitCopy[key].label, language)}
                   </span>
                   <span className="text-xs leading-[1.2] text-mist">

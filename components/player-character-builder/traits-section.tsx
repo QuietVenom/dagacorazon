@@ -78,7 +78,7 @@ function CurrentTraitsSummary({
           {t(builderCopy.currentTraitsHelp, language)}
         </p>
       </div>
-      <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
+      <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 desk:grid-cols-6">
         {summary.map(({ trait, label, value, spokenValue }) => (
           <div
             key={trait}
@@ -184,7 +184,7 @@ export function TraitsSection({
               }}
             />
           </label>
-          <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 desk:grid-cols-6">
             {INITIAL_TRAIT_KEYS.map((trait) => (
               <div key={trait} className="rounded-lg border border-edge bg-card p-2 text-center">
                 <dt className="truncate text-xs text-mist">
@@ -272,7 +272,7 @@ export function TraitsSection({
         <h3 className="font-display text-xl font-bold text-bone">
           {t(builderCopy.traitReference, language)}
         </h3>
-        <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 desk:grid-cols-3">
           {INITIAL_TRAIT_KEYS.map((trait) => {
             const guidance = getTraitGuidance(trait, locale);
             return guidance ? (

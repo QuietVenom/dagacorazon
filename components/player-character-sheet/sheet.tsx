@@ -301,7 +301,7 @@ export function PlayerCharacterSheet({
   // On a phone the panel is the one vertical scroller: its cards keep a
   // minimum height instead of shrinking to what is left of the screen.
   const carouselPanel =
-    "flex min-h-0 min-w-0 flex-1 flex-col max-[900px]:overflow-y-auto";
+    "flex min-h-0 min-w-0 flex-1 flex-col max-desk:overflow-y-auto";
   const scrollPanel = "min-h-0 min-w-0 flex-1 sheet-fixed:overflow-y-auto";
 
   const rest = restControl ?? (
@@ -378,7 +378,7 @@ export function PlayerCharacterSheet({
       </section>
       <section {...panelProps("vault")} className={panelClass("vault", carouselPanel)}>
         {/* The card workspace portals the Vault carousel in here. */}
-        <div id={SHEET_VAULT_SLOT_ID} className="flex min-h-0 flex-1 flex-col max-[900px]:flex-none" />
+        <div id={SHEET_VAULT_SLOT_ID} className="flex min-h-0 flex-1 flex-col max-desk:flex-none" />
       </section>
       {hasCompanion ? (
         <section

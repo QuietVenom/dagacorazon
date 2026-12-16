@@ -30,13 +30,15 @@ export function SiteNav() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-edge bg-abyss/85 backdrop-blur-xl">
-      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
+      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1 px-3 sm:gap-4 sm:px-5">
         <Link
           href="/"
+          aria-label="Dagacorazón"
           className="flex shrink-0 items-center gap-2.5 font-display text-sm font-bold tracking-[0.15em] text-gold"
         >
           <LogoIcon size={24} />
-          <span className="max-sm:hidden">DAGACORAZÓN</span>
+          {/* The wordmark and the section names belong to the desktop layout. */}
+          <span className="max-desk:hidden">DAGACORAZÓN</span>
         </Link>
 
         <div className="flex items-center gap-0.5 rounded-lg bg-white/3 p-1 sm:gap-1">
@@ -55,7 +57,7 @@ export function SiteNav() {
                 }`}
               >
                 <Icon size={16} />
-                <span className="max-sm:hidden">{t(label, language)}</span>
+                <span className="max-desk:hidden">{t(label, language)}</span>
               </Link>
             );
           })}

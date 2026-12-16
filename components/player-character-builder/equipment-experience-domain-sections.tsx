@@ -146,7 +146,7 @@ export function EquipmentSection({ language, record, commit, report, assessment 
       <summary className="min-h-11 cursor-pointer font-display text-lg font-bold text-gold marker:text-gold">{t(builderCopy.suggestedLoadout, language)}</summary>
       <div className="pt-2">
       <p className="mt-1 text-sm text-mist">{t(builderCopy.suggestedLoadoutHelp, language)}</p>
-      <div className="mt-4 grid gap-3 lg:grid-cols-2">
+      <div className="mt-4 grid gap-3 desk:grid-cols-2">
         {options.map((option) => option.recommendedId ? <div key={option.key}>
           <p className="text-sm font-semibold text-bone">{option.label}</p>
           {getEquipment(option.recommendedId, locale) ? <EquipmentDetails item={getEquipment(option.recommendedId, locale)!} record={record} language={language} selected={false} proficiency={proficiency} /> : null}
@@ -161,7 +161,7 @@ export function EquipmentSection({ language, record, commit, report, assessment 
     {pending.length > 0 ? <aside className="mb-5 rounded-lg border border-edge bg-field p-4 text-sm text-mist">
       {pending.map((node) => <p key={node.id}>{node.id.endsWith("primaryWeaponId") ? t(builderCopy.equipmentNeedsPrimary, language) : node.id.endsWith("secondaryWeaponId") ? t(builderCopy.equipmentNeedsSecondary, language) : t(builderCopy.equipmentNeedsArmor, language)}</p>)}
     </aside> : null}
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid gap-5 desk:grid-cols-2">
       {options.map((option) => {
         const currentId = selectedEquipmentDefinitionId(record, record.creation.equipment[option.key]);
         const previewId = previewIds[option.key] ?? (currentId || option.recommendedId || "");
@@ -199,7 +199,7 @@ export function EquipmentSection({ language, record, commit, report, assessment 
       <p className="mt-1 text-sm text-mist">{t(builderCopy.guaranteedHelp, language)}</p>
       <p className="mt-3 text-sm font-semibold text-bone">{t(builderCopy.guaranteedItems, language)}</p>
       <ul className="mt-2 flex flex-wrap gap-2">{record.startingSupplyIds.map((id) => <li key={id} className="rounded-full border border-edge px-3 py-2 text-sm text-bone">{getStartingSupplyLabel(id, locale) ?? id}</li>)}<li className="rounded-full border border-edge px-3 py-2 text-sm text-bone">{t(builderCopy.gold, language)}: {record.gold.handfuls} {t(record.gold.handfuls === 1 ? builderCopy.goldHandful : builderCopy.goldHandfuls, language)}</li></ul>
-      <div className="mt-5 grid gap-5 md:grid-cols-2">
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <Field label={t(builderCopy.potion, language)}><BuilderSelect value={record.creation.equipment.potionDefinitionId ?? ""} onChange={(event) => attempt(() => selectStartingPotion(record, event.target.value || null))}>
           <option value="">{t(builderCopy.none, language)}</option>
           {characterCreationCatalog.startingPotionDefinitionIds.map((id) => <option key={id} value={id}>{getEquipment(id, locale)?.name ?? id}</option>)}
@@ -255,7 +255,7 @@ export function ExperiencesSection({
           />
         }
       />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         {([0, 1] as const).map((slot) => {
           const id = record.creation.experienceIds[slot];
           const experience = record.experiences.find((entry) => entry.id === id);
@@ -308,7 +308,7 @@ export function ExperiencesSection({
         <h3 className="font-display text-sm font-bold tracking-wider text-gold uppercase">
           {t(builderCopy.experienceExamples, language)}
         </h3>
-        <dl className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
+        <dl className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2 desk:grid-cols-3">
           {experienceExampleGroups.map((group) => (
             <div key={group.label.en} className="min-w-0">
               <dt className="text-sm font-semibold text-bone">
@@ -417,7 +417,7 @@ export function DomainsSection({
         <h3 className="text-base font-semibold text-bone">
           {t(builderCopy.savedDomainCards, language)}
         </h3>
-        <div className="mt-3 grid gap-4 md:grid-cols-2">
+        <div className="mt-3 grid gap-4 sm:grid-cols-2">
           {slots.map(({ slot, definitionId, card, invalid }) => (
             <div
               key={slot}
@@ -513,7 +513,7 @@ export function DomainsSection({
             </div>
           </div>
 
-          <div className="mt-4 grid items-start gap-5 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+          <div className="mt-4 grid items-start gap-5 desk:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
             <ul className="grid gap-2">
               {visible.map((card) => {
                 const savedSlot = slots.find(

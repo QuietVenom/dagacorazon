@@ -54,7 +54,7 @@ export function CompanionSection({
         </div>
       </div>
 
-      <div className="grid min-w-0 gap-5 md:grid-cols-2">
+      <div className="grid min-w-0 gap-5 sm:grid-cols-2">
         <label className="min-w-0 space-y-2 text-sm font-semibold text-bone">
           <span>{t(builderCopy.companionName, language)}</span>
           <input
@@ -82,7 +82,7 @@ export function CompanionSection({
             {t(builderCopy.companionExperiencesHelp, language)}
           </p>
         </div>
-        <div className="grid min-w-0 gap-5 md:grid-cols-2">
+        <div className="grid min-w-0 gap-5 sm:grid-cols-2">
           {[0, 1].map((index) => (
             <label key={index} className="min-w-0 space-y-2 text-sm font-semibold text-bone">
               <span>{t(index === 0 ? builderCopy.companionExperienceOne : builderCopy.companionExperienceTwo, language)}</span>
@@ -105,7 +105,7 @@ export function CompanionSection({
             {t(builderCopy.companionAttackHelp, language)}
           </p>
         </div>
-        <div className="grid min-w-0 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(12rem,0.45fr)]">
+        <div className="grid min-w-0 gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.45fr)]">
           <label className="min-w-0 space-y-2 text-sm font-semibold text-bone">
             <span>{t(builderCopy.companionAttackName, language)}</span>
             <input

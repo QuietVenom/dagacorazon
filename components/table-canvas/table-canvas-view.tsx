@@ -32,6 +32,7 @@ import { CanvasToolsPanel } from "@/components/table-canvas/canvas-tools-panel";
 import { CanvasToolsShell } from "@/components/table-canvas/canvas-tools-shell";
 import { useCanvasImageUpload } from "@/components/table-canvas/use-canvas-image-upload";
 import { useCanvasElementCommands } from "@/components/table-canvas/use-canvas-element-commands";
+import { DESKTOP_LAYOUT_QUERY } from "@/lib/layout-frontier";
 
 export function TableCanvasView() {
   const { language } = useLanguage();
@@ -112,10 +113,11 @@ export function TableCanvasView() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [rulerActive, selection, setElements]);
 
-  // Track the desktop breakpoint so the tools render as a side panel (md+) or
-  // as a bottom sheet (mobile). SSR defaults to desktop; corrected on mount.
+  // Track the app's frontier so the tools render as a side panel (desktop
+  // layout) or as a bottom sheet (phone layout, a tablet included). SSR
+  // defaults to desktop; corrected on mount.
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia(DESKTOP_LAYOUT_QUERY);
     const update = () => setIsDesktop(mq.matches);
     update();
     mq.addEventListener("change", update);

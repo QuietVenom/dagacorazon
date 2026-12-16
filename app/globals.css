@@ -54,6 +54,15 @@
 
   --radius-card: 14px;
 
+  /* The frontier between the app's two layouts: the phone layout below it
+     (a tablet included), the desktop layout from it. 85.375rem is 1366 px.
+     It is in rem, like Tailwind's own breakpoints: a breakpoint in another
+     unit is sorted before them and loses to them. `desk:` and `max-desk:`
+     are the only width variants that change a screen's structure; `sm:`
+     refines the phone layout. Scripts read `lib/layout-frontier.ts`, which
+     a test keeps equal to this value. */
+  --breakpoint-desk: 85.375rem;
+
   /* Height of the sticky site navigation: 3.5rem plus its 1px border. */
   --spacing-site-nav: calc(3.5rem + 1px);
   /* Phone: the least a card in a carousel measures. A card fills the
@@ -76,14 +85,30 @@
 }
 
 body {
-  background:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 168, 67, 0.05) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(123, 104, 200, 0.06) 0%, transparent 55%),
-    var(--color-abyss);
+  background: var(--color-abyss);
   color: var(--color-bone);
   font-family: var(--font-body);
   /* Guard against stray horizontal overflow on small screens. */
   overflow-x: hidden;
+}
+
+/*
+  The two glows are one layer the size of the window, behind the page. As the
+  body's own background they were drawn once per window height and repeated
+  down a long page, with a straight edge where each copy began.
+*/
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 100lvh;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 168, 67, 0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(123, 104, 200, 0.06) 0%, transparent 55%);
 }
 
 /* Safe-area helpers for fixed bottom UI (FABs, sheets) on notched phones. */
@@ -229,20 +254,25 @@ body {
 }
 
 /*
-  Character Sheet shell. In a window at least 620px tall the Sheet fills the
-  space under the site navigation and the page does not scroll; the footer
-  would force a scroll, so it is not shown there. `sheet-fixed` is that state
-  at any width; `sheet-wide` is the two-column desktop layout (from 901px).
-  At 900px and below the Sheet uses its phone layout, with a view bar at the
-  bottom that the floating dice button must clear.
+  Character Sheet shell. In a window at least 800px tall the Sheet fills the
+  space under the site navigation and the page does not scroll. The footer is
+  never shown on the Sheet, fixed or scrolling. In a shorter window the
+  page scrolls and a card keeps its height, instead of being squeezed into
+  what the other modules leave. `sheet-fixed` is the fixed state at any
+  width; `sheet-wide` is the fixed state in the desktop layout, from the
+  frontier (`--breakpoint-desk`). Below the frontier the Sheet uses its phone
+  layout, with a view bar at the bottom that the floating dice button must
+  clear. The height never chooses the layout.
+  An upright window (a phone held upright) shows one view at a time with room
+  for a card, so there the Sheet is fixed from 620px tall.
 */
 @custom-variant sheet-fixed {
-  @media (min-height: 620px) {
+  @media (min-height: 800px), (orientation: portrait) and (min-height: 620px) {
     @slot;
   }
 }
 @custom-variant sheet-wide {
-  @media (min-width: 901px) and (min-height: 620px) {
+  @media (min-width: 85.375rem) and (min-height: 800px) {
     @slot;
   }
 }
@@ -262,12 +292,10 @@ html[data-canvas-shell] body {
   overscroll-behavior: none;
 }
 
-@media (min-height: 620px) {
-  html[data-sheet-shell] [data-site-footer] {
-    display: none;
-  }
+html[data-sheet-shell] [data-site-footer] {
+  display: none;
 }
-@media (max-width: 900px) {
+@media (width < 85.375rem) {
   html[data-sheet-shell] [data-dice-roller] {
     bottom: calc(4.75rem + env(safe-area-inset-bottom));
   }

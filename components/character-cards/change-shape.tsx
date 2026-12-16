@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { getCards } from "@/lib/card-catalog";
 import type { MixedAncestryFeatureSource } from "@/lib/card-runtime";
 import { resourceLanguage, t, type Language } from "@/lib/i18n-core";
+import { PHONE_LAYOUT_QUERY } from "@/lib/layout-frontier";
 import { FloatingDialog } from "@/components/ui/floating-dialog";
 
 const copy = {
@@ -113,12 +114,12 @@ export function ChangeShapeDialog({
         </button>
       </header>
 
-      <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto px-4 py-4 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden">
-        <section aria-label={t(copy.ancestries, language)} className="min-w-0 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
+      <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto px-4 py-4 sm:px-6 desk:grid-cols-[16rem_minmax(0,1fr)] desk:grid-rows-[minmax(0,1fr)] desk:overflow-hidden">
+        <section aria-label={t(copy.ancestries, language)} className="min-w-0 desk:min-h-0 desk:overflow-y-auto desk:pr-1">
           <h3 className="font-display text-[10px] font-bold uppercase tracking-widest text-gold">
             {t(copy.ancestries, language)}
           </h3>
-          <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
+          <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 desk:grid-cols-1">
             {ancestries.map((card) => {
               const selected = card.id === ancestryId;
               return (
@@ -132,7 +133,7 @@ export function ChangeShapeDialog({
                         card.id === current?.definitionId ? current.featureId : "",
                       );
                       // Stacked (narrow) layout: bring the features into view.
-                      if (!window.matchMedia?.("(min-width: 1024px)").matches) {
+                      if (window.matchMedia?.(PHONE_LAYOUT_QUERY).matches ?? true) {
                         requestAnimationFrame(() =>
                           detailRef.current?.scrollIntoView?.({ block: "start", behavior: "smooth" }),
                         );
@@ -152,7 +153,7 @@ export function ChangeShapeDialog({
           </ul>
         </section>
 
-        <section ref={detailRef} aria-live="polite" className="min-w-0 rounded-lg border border-edge p-3 sm:p-4 lg:min-h-0 lg:overflow-y-auto">
+        <section ref={detailRef} aria-live="polite" className="min-w-0 rounded-lg border border-edge p-3 sm:p-4 desk:min-h-0 desk:overflow-y-auto">
           {ancestry ? (
             <fieldset className="min-w-0">
               <legend className="font-display text-lg font-bold text-bone">

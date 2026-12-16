@@ -52,7 +52,7 @@ export function SheetCard({
     <article
       aria-labelledby={tag ? `${titleId} ${tagId}` : titleId}
       data-card-tag={tag ? "true" : undefined}
-      className={`relative flex min-h-0 flex-[0_0_clamp(264px,30%,340px)] snap-start flex-col overflow-hidden max-[900px]:min-h-card-min-phone max-[900px]:flex-[0_0_100%] rounded-[18px] border bg-card-face ${
+      className={`relative flex min-h-0 flex-[0_0_clamp(264px,30%,340px)] snap-start flex-col overflow-hidden max-desk:min-h-card-min-phone max-sm:flex-[0_0_100%] sm:max-desk:flex-[0_0_clamp(300px,46%,420px)] rounded-[18px] border bg-card-face ${
         tag
           ? "border-gold shadow-[inset_0_0_0_1px_rgb(212_168_67/0.3)]"
           : "border-gold-dim"

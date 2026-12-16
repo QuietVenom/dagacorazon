@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { t, type Language } from "@/lib/i18n-core";
 import { copy } from "@/components/player-character-sheet/copy";
+import { PHONE_LAYOUT_QUERY } from "@/lib/layout-frontier";
 
 /** Stable English keys used in the URL (`?tab=`); labels are localized. */
 export const SHEET_TABS = [
@@ -36,9 +37,9 @@ export function resolveSheetTab(
   return available.find((tab) => tab === value) ?? available[0] ?? "cards";
 }
 
-const NARROW_QUERY = "(max-width: 900px)";
+const NARROW_QUERY = PHONE_LAYOUT_QUERY;
 
-/** True at 900 px and below, where the Sheet uses its phone layout. */
+/** True below the app's frontier, where the Sheet uses its phone layout. */
 export function useNarrowSheet(): boolean {
   return useSyncExternalStore(
     (notify) => {
@@ -89,7 +90,9 @@ export function SheetViewBar({
     <div
       role="tablist"
       aria-label={t(copy.tabs, language)}
-      className="grid flex-none auto-cols-fr grid-flow-col border-t border-gold-dim bg-ink pb-[env(safe-area-inset-bottom)]"
+      // Sticky: in a window too short for the fixed shell the page scrolls
+      // and the bar stays at the bottom of the window.
+      className="sticky bottom-0 z-20 grid flex-none auto-cols-fr grid-flow-col border-t border-gold-dim bg-ink pb-[env(safe-area-inset-bottom)]"
     >
       {views.map(({ view, tab }, index) => {
         const selected = view === active;

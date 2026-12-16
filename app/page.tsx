@@ -82,7 +82,7 @@ export default async function HomePage() {
         {t(texts.subtitle, language)}
       </p>
 
-      <div className="mt-14 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-14 grid gap-5 text-left sm:grid-cols-2 desk:grid-cols-4">
         {doors.map(({ path, title, desc, Icon }) => (
           <Link
             key={path}

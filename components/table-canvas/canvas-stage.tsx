@@ -227,11 +227,11 @@ export function CanvasStage({
           </button>
         ))}
 
-      <p className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full bg-abyss/70 px-4 py-1 text-center text-xs text-mist max-sm:hidden">
+      <p className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full bg-abyss/70 px-4 py-1 text-center text-xs text-mist max-desk:hidden">
         {t(canvasTexts.help, language)}
       </p>
       {!selected && !rulerActive && (
-        <p className="pointer-events-none absolute bottom-[calc(6rem+env(safe-area-inset-bottom))] left-1/2 max-w-[88vw] -translate-x-1/2 rounded-full bg-abyss/70 px-3 py-1 text-center text-[11px] text-mist sm:hidden">
+        <p className="pointer-events-none absolute bottom-[calc(6rem+env(safe-area-inset-bottom))] left-1/2 max-w-[88vw] -translate-x-1/2 rounded-full bg-abyss/70 px-3 py-1 text-center text-[11px] text-mist desk:hidden">
           {t(canvasTexts.helpMobile, language)}
         </p>
       )}

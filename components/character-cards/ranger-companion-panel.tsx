@@ -231,17 +231,17 @@ export function RangerCompanionPanel({
   );
   // On a phone the frames dissolve into one column, and Experiences and
   // Training share one place behind a selector.
-  const phoneOnly = (shown: boolean) => (shown ? "" : "max-[900px]:hidden");
+  const phoneOnly = (shown: boolean) => (shown ? "" : "max-desk:hidden");
 
   return (
     <section
       id="ranger-companion"
       aria-label={t(copy.rangerCompanion, language)}
-      className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col gap-2 min-[901px]:grid min-[901px]:grid-cols-[268px_minmax(0,1fr)] min-[901px]:gap-5 min-[901px]:p-1.5"
+      className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col gap-2 desk:grid desk:grid-cols-[268px_minmax(0,1fr)] desk:gap-5 desk:p-1.5"
     >
       {/* State: who the companion is, whether it is here, its Stress, and
           its Experiences. The small counterpart of the Sheet's State module. */}
-      <MiniFrame className="min-[901px]:flex min-[901px]:min-h-0 min-[901px]:flex-col min-[901px]:gap-2.5 min-[901px]:overflow-y-auto min-[901px]:p-3">
+      <MiniFrame className="desk:flex desk:min-h-0 desk:flex-col desk:gap-2.5 desk:overflow-y-auto desk:p-3">
         <section
           aria-label={t(copy.companionProfile, language)}
           className="order-1 flex flex-col gap-2"
@@ -412,14 +412,14 @@ export function RangerCompanionPanel({
         </section>
       </MiniFrame>
 
-      <div className="order-3 flex min-h-0 min-w-0 flex-col gap-2 max-[900px]:contents min-[901px]:gap-5">
+      <div className="order-3 flex min-h-0 min-w-0 flex-col gap-2 max-desk:contents desk:gap-5">
         {/* Action: the Command and the attack with its two rolls. */}
         <MiniFrame
           as="section"
           aria-label={t(copy.companionAction, language)}
-          className="order-3 flex flex-none flex-wrap items-stretch gap-2 max-[900px]:!flex min-[901px]:p-2.5"
+          className="order-3 flex flex-none flex-wrap items-stretch gap-2 max-desk:!flex desk:p-2.5"
         >
-          <div className="flex flex-none flex-col items-start justify-center gap-1 max-[900px]:basis-full">
+          <div className="flex flex-none flex-col items-start justify-center gap-1 max-desk:basis-full">
             <button
               type="button"
               disabled={Boolean(unavailableReason)}
@@ -485,7 +485,7 @@ export function RangerCompanionPanel({
         </MiniFrame>
 
         {/* Phone only: Experiences and Training share the space below. */}
-        <div className="order-4 flex-none min-[901px]:hidden">
+        <div className="order-4 flex-none desk:hidden">
           <PillGroup
             label={t(copy.companionSection, language)}
             value={view}
@@ -509,10 +509,10 @@ export function RangerCompanionPanel({
         <MiniFrame
           as="section"
           aria-label={`${t(copy.companionTraining, language)} ${companion.training.length}/${companion.trainingBudget}`}
-          className={`order-5 flex min-h-0 flex-1 flex-col min-[901px]:p-2.5 ${
+          className={`order-5 flex min-h-0 flex-1 flex-col desk:p-2.5 ${
             view === "training"
-              ? "max-[900px]:!flex max-[900px]:h-[400px] max-[900px]:flex-none"
-              : "max-[900px]:!hidden"
+              ? "max-desk:!flex max-desk:h-[400px] max-desk:flex-none"
+              : "max-desk:!hidden"
           }`}
         >
           <CardCarousel
@@ -521,7 +521,7 @@ export function RangerCompanionPanel({
             resetKey="training"
             emptyMessage={t(copy.companionNoTraining, language)}
             leading={
-              <span className="flex min-h-10 items-center gap-2 rounded-full bg-gold px-[18px] font-display text-[11px] font-bold uppercase tracking-[0.12em] text-ink max-[900px]:hidden">
+              <span className="flex min-h-10 items-center gap-2 rounded-full bg-gold px-[18px] font-display text-[11px] font-bold uppercase tracking-[0.12em] text-ink max-desk:hidden">
                 {t(copy.companionTraining, language)}
                 <span className="font-mono tracking-normal">
                   {companion.training.length}/{companion.trainingBudget}
@@ -654,10 +654,10 @@ function MiniFrame({
   return (
     <Tag
       // The gold frame of `goldFrameClass`, spelled out for desktop widths only.
-      className={`max-[900px]:contents min-[901px]:relative min-[901px]:rounded-[4px] min-[901px]:border min-[901px]:border-gold-dim min-[901px]:bg-ink min-[901px]:shadow-[inset_0_0_0_4px_var(--color-ink),inset_0_0_0_5px_rgb(212_168_67/0.3)] ${className}`}
+      className={`max-desk:contents desk:relative desk:rounded-[4px] desk:border desk:border-gold-dim desk:bg-ink desk:shadow-[inset_0_0_0_4px_var(--color-ink),inset_0_0_0_5px_rgb(212_168_67/0.3)] ${className}`}
       {...rest}
     >
-      <FrameCorners className="max-[900px]:hidden" />
+      <FrameCorners className="max-desk:hidden" />
       {children}
     </Tag>
   );

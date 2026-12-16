@@ -290,11 +290,11 @@ describe("CharacterCardsPanel Ranger Companion interactions", () => {
     // On a phone Experiences and Training share one place.
     const experiences = within(panel).getByRole("region", { name: "Companion Experiences" });
     const selector = within(panel).getByRole("group", { name: "Companion section" });
-    expect(experiences.className).not.toContain("max-[900px]:hidden");
-    expect(training.className).toContain("max-[900px]:!hidden");
+    expect(experiences.className).not.toContain("max-desk:hidden");
+    expect(training.className).toContain("max-desk:!hidden");
     await userEvent.setup().click(within(selector).getByRole("button", { name: /^Training/ }));
-    expect(experiences.className).toContain("max-[900px]:hidden");
-    expect(training.className).not.toContain("max-[900px]:!hidden");
+    expect(experiences.className).toContain("max-desk:hidden");
+    expect(training.className).not.toContain("max-desk:!hidden");
   });
 
   it("shows a control only under the training that performs it", () => {

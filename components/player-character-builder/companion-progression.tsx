@@ -144,7 +144,7 @@ export function CompanionTrainingEditor({
           String(Math.max(0, through - companion.training.length)),
         )}
       </p>
-      <div className="grid min-w-0 gap-3 md:grid-cols-2">
+      <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         {Object.values(RANGER_COMPANION_TRAINING).map((option) => {
           const used = companion.training.filter(
             (item) => item.optionId === option.id,

@@ -2,6 +2,7 @@
 
 import { act, cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { PHONE_LAYOUT_QUERY } from "@/lib/layout-frontier";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CharacterCardsPanel } from "@/components/test/character-sheet-fixtures";
 import { CardWorkspaceFeedback } from "@/components/character-cards/workspace-chrome";
@@ -405,7 +406,7 @@ describe("Character Sheet phone layout", () => {
   const original = window.matchMedia;
   const useNarrow = () => {
     window.matchMedia = ((query: string) => ({
-      matches: query === "(max-width: 900px)",
+      matches: query === PHONE_LAYOUT_QUERY,
       media: query,
       addEventListener: () => {},
       removeEventListener: () => {},

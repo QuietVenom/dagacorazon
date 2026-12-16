@@ -75,7 +75,7 @@ export function CardCarousel({
   const empty = Children.toArray(children).length === 0;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-2.5 max-[900px]:flex-none">
+    <div className="flex min-h-0 flex-1 flex-col gap-2.5 max-desk:flex-none">
       <div className="flex flex-none flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2">
           {leading}
@@ -100,14 +100,14 @@ export function CardCarousel({
           </button>
         </div>
       </div>
-      <div className="flex min-h-0 flex-1 gap-3 max-[900px]:flex-none">
+      <div className="flex min-h-0 flex-1 gap-3 max-desk:flex-none">
         <div
           ref={trackRef}
           role="group"
           aria-label={label}
           tabIndex={0}
           data-carousel-track
-          className="flex h-[460px] min-h-0 min-w-0 flex-1 snap-x snap-mandatory gap-3.5 max-[900px]:items-start sheet-fixed:h-auto overflow-x-auto overflow-y-hidden scroll-smooth px-0.5 pb-2 pt-0.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright motion-reduce:scroll-auto"
+          className="flex h-[460px] min-h-0 min-w-0 flex-1 snap-x snap-mandatory gap-3.5 max-desk:items-start sheet-fixed:h-auto overflow-x-auto overflow-y-hidden scroll-smooth px-0.5 pb-2 pt-0.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold-bright motion-reduce:scroll-auto"
         >
           {empty && emptyMessage ? (
             <p className="m-auto text-base text-mist">{emptyMessage}</p>

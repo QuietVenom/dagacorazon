@@ -118,7 +118,7 @@ export function CharacterDetails({
   return (
     <div
       data-sheet-section="details"
-      className="flex min-h-0 flex-1 flex-col gap-2.5 max-[900px]:sheet-fixed:overflow-y-auto"
+      className="flex min-h-0 flex-1 flex-col gap-2.5 max-desk:sheet-fixed:overflow-y-auto"
     >
       <div className="flex flex-none justify-end">
         <Link

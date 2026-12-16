@@ -202,7 +202,7 @@ export function BrewCreator({ schema }: { schema: CreatorSchema }) {
   });
 
   return (
-    <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-8 lg:grid-cols-[1fr_340px]">
+    <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-8 max-desk:max-w-[52rem] desk:grid-cols-[1fr_340px]">
       <main className="animate-fade-in">
         <div className="flex items-center gap-3">
           <h1 className="font-display text-2xl font-semibold">{t(schema.title, language)}</h1>

@@ -157,7 +157,7 @@ export function EquipmentEffectsEditor({
                 rowErrors.length > 0 ? "border-blood/70" : "border-edge"
               }`}
             >
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-3 sm:grid-cols-2 desk:grid-cols-4">
                 <label className="block">
                   <span className={fieldLabel}>
                     {t(copy.effectType, language)}

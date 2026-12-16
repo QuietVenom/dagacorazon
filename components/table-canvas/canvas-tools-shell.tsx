@@ -50,16 +50,19 @@ export function CanvasToolsShell({
 
   if (!mobileToolsOpen) return null;
   return (
-    <div ref={overlayRef} className="fixed inset-0 z-60">
+    // On a phone the tools are a sheet over the canvas. From `sm:` (a tablet)
+    // they stand at the left side instead: no backdrop, and the canvas beside
+    // them stays in view and in use.
+    <div ref={overlayRef} className="fixed inset-0 z-60 sm:pointer-events-none">
       <button
         type="button"
         aria-label={t(canvasTexts.closePanel, language)}
-        className="absolute inset-0 cursor-default bg-black/50"
+        className="absolute inset-0 cursor-default bg-black/50 sm:hidden"
         onClick={() => onMobileToolsOpenChange(false)}
       />
       {/* One size whatever is open inside: it starts under the navigation, so
           the catalog sections sit mid-screen and open into room of their own. */}
-      <aside className="@container absolute inset-x-0 top-[calc(var(--spacing-site-nav)+0.75rem)] bottom-0 flex flex-col rounded-t-2xl border-t border-edge bg-ink/95 shadow-2xl shadow-black/70 backdrop-blur">
+      <aside className="@container absolute inset-x-0 top-[calc(var(--spacing-site-nav)+0.75rem)] bottom-0 flex flex-col rounded-t-2xl border-t border-edge bg-ink/95 shadow-2xl shadow-black/70 backdrop-blur sm:pointer-events-auto sm:top-(--spacing-site-nav) sm:right-auto sm:w-72 sm:rounded-none sm:border-t-0 sm:border-r">
         <div className="flex shrink-0 items-center justify-between gap-2 border-b border-edge/60 px-4 py-2">
           <h1 className="font-display text-sm font-bold tracking-wider text-gold uppercase">
             {t(canvasTexts.title, language)}

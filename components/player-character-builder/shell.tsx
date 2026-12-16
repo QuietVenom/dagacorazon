@@ -96,12 +96,14 @@ export function BuilderShell({
   summary?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  // Below the frontier the Builder is one column; on a tablet it keeps a
+  // readable measure instead of stretching across the window.
   return (
-    <main className="mx-auto w-full max-w-[96rem] px-3 py-5 sm:px-6 lg:py-8">
+    <main className="mx-auto w-full max-w-[96rem] px-3 py-5 max-desk:max-w-[52rem] sm:px-6 desk:py-8">
       <header className="rounded-card border border-gold-dim bg-ink p-4 shadow-xl sm:p-6">
         {/* The name and the actions share a row; the identity facts take the
             full width under them, so no fact is squeezed at any window size. */}
-        <div className="grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-8">
+        <div className="grid items-center gap-4 desk:grid-cols-[minmax(0,1fr)_auto] desk:gap-x-8">
           <div className="min-w-0">
             <p className="font-display text-xs uppercase tracking-[0.22em] text-gold">
               Daggerheart
@@ -111,7 +113,7 @@ export function BuilderShell({
             </h1>
           </div>
           {identity ? (
-            <div className="min-w-0 lg:col-span-2 lg:row-start-2">{identity}</div>
+            <div className="min-w-0 desk:col-span-2 desk:row-start-2">{identity}</div>
           ) : null}
           <div className="flex flex-wrap gap-2">
             <button
@@ -150,12 +152,12 @@ export function BuilderShell({
         {summary ?? null}
       </header>
 
-      <div className="mt-5 grid min-w-0 gap-5 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <div className="mt-5 grid min-w-0 gap-5 desk:grid-cols-[17rem_minmax(0,1fr)]">
         <nav
           aria-label={t(builderCopy.title, language)}
-          className="rounded-card border border-edge bg-card p-2 lg:sticky lg:top-4 lg:self-start"
+          className="rounded-card border border-edge bg-card p-2 desk:sticky desk:top-4 desk:self-start"
         >
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 desk:grid-cols-1">
             {sections.filter((section) => section.id !== "companion" || hasBeastboundCompanion(record)).map((section) => {
               const counts = sectionCounts(assessment, section.prefixes);
               const selected = section.id === activeSection;

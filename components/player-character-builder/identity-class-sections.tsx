@@ -48,7 +48,7 @@ export function GettingStartedSection({
   return (
     <>
       <BuilderSectionHeading title={t(builderCopy.start, language)} />
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <Field label={t(builderCopy.name, language)}>
           <input
             className={fieldClass}
@@ -79,14 +79,14 @@ export function GettingStartedSection({
           commit={commit}
           report={report}
         />
-        <fieldset className="min-w-0 rounded-lg border border-edge bg-ink p-4 md:col-span-2 sm:p-5">
+        <fieldset className="min-w-0 rounded-lg border border-edge bg-ink p-4 sm:col-span-2 sm:p-5">
           <legend className="px-2 font-display text-lg font-bold text-bone">
             {t(builderCopy.descriptionTitle, language)}
           </legend>
           <p className="mb-5 max-w-3xl leading-relaxed text-mist">
             {t(builderCopy.descriptionIntro, language)}
           </p>
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2">
             {DESCRIPTION_DETAIL_KEYS.map((key) => (
               <WritingField
                 key={key}
@@ -103,7 +103,7 @@ export function GettingStartedSection({
             ))}
           </div>
         </fieldset>
-        <div className="md:col-span-2">
+        <div className="sm:col-span-2">
           <WritingField
             language={language}
             label={t(builderCopy.descriptionMore, language)}
@@ -173,7 +173,7 @@ export function ClassSection({
   return (
     <>
       <BuilderSectionHeading title={t(builderCopy.class, language)} />
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-8">
+      <div className="grid gap-6 desk:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] desk:gap-8">
         <div className="grid content-start gap-5">
           <Field label={t(builderCopy.chooseClass, language)}>
             <BuilderSelect

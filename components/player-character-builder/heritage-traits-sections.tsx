@@ -163,7 +163,7 @@ export function HeritageSection({
       </fieldset>
       <div className="space-y-7">
         {mode === "single" ? (
-          <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+          <div className="grid min-w-0 gap-4 desk:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
             <div className="space-y-3">
               <Field label={t(builderCopy.singleAncestry, language)}>
                 <BuilderSelect value={previewAncestryId} onChange={(event) => setPreviewAncestryId(event.target.value)}>
@@ -178,7 +178,7 @@ export function HeritageSection({
           </div>
         ) : (
           <form
-            className="grid min-w-0 gap-4 rounded-lg border border-edge bg-ink p-4 lg:grid-cols-2"
+            className="grid min-w-0 gap-4 rounded-lg border border-edge bg-ink p-4 desk:grid-cols-2"
             onSubmit={(event) => {
               event.preventDefault();
               if (
@@ -269,7 +269,7 @@ export function HeritageSection({
             topDefinitionId === bottomDefinitionId ? (
               <p
                 role="alert"
-                className="text-sm text-blood md:col-span-2"
+                className="text-sm text-blood sm:col-span-2"
               >
                 {t(builderCopy.distinctSources, language)}
               </p>
@@ -278,7 +278,7 @@ export function HeritageSection({
         )}
         <section className="space-y-3 border-t border-edge pt-6" aria-label={t(builderCopy.community, language)}>
           <h3 className="font-display text-2xl text-gold">{t(builderCopy.community, language)}</h3>
-          <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+          <div className="grid min-w-0 gap-4 desk:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
             <div className="space-y-3">
               <Field label={t(builderCopy.community, language)}>
                 <BuilderSelect value={previewCommunityId} onChange={(event) => setPreviewCommunityId(event.target.value)}>
@@ -295,7 +295,7 @@ export function HeritageSection({
         <section className="space-y-3 border-t border-edge pt-6" aria-label={t(builderCopy.heritageTransformation, language)}>
           <h3 className="font-display text-2xl text-gold">{t(builderCopy.heritageTransformation, language)} <span className="text-sm font-normal text-mist">{t(builderCopy.heritageOptional, language)}</span></h3>
           <p className="text-sm leading-relaxed text-mist">{t(builderCopy.heritageTransformationHelp, language)}</p>
-          <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+          <div className="grid min-w-0 gap-4 desk:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
             <div className="space-y-3">
               <Field label={t(builderCopy.heritageTransformation, language)}>
                 <BuilderSelect value={previewTransformationId} onChange={(event) => setPreviewTransformationId(event.target.value)}>

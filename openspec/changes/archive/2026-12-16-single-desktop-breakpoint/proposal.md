@@ -6,10 +6,11 @@ The owner's rule (2026-12-15): mobile first, and a tablet is mobile. There are t
 
 ## What Changes
 
-- One frontier for the whole app at **1280 px** (owner decision, 2026-12-15, after checking public guidance: breakpoints follow content, 1280 px is the conventional start of a full desktop layout, and Material Design's desktop-style class starts at 1200). Below it every screen uses its phone layout; from it, its desktop layout.
+- One frontier for the whole app at **1366 px** of window width (owner decision, 2026-12-15). Public guidance says breakpoints follow content and width chooses the layout; 1280 px was chosen first and dropped when the owner's tablet turned out to be 1280 px wide in landscape. Below the frontier every screen uses its phone layout; from it, its desktop layout.
+- Height never chooses the layout. The Sheet stays fixed to the window only from **800 px** of height (620 px today); in a shorter window the page scrolls and a card keeps its minimum height instead of being squeezed.
 - The frontier is declared once, as a named variant, and read from that one place by CSS and by scripts. `md:`, `lg:`, `xl:`, `2xl:` and widths written in pixels (`min-[901px]:`, `max-[900px]:`, `min-[1181px]:`) stop being used for layout.
 - `sm:` stays, as a refinement inside the phone layout (a larger phone or a tablet gets more columns or padding); it never brings a desktop structure.
-- **BREAKING** for the Sheet's spec: its desktop layout starts at 1280 px instead of 901 px, and its phone layout reaches 1279 px.
+- **BREAKING** for the Sheet's spec: its desktop layout starts at 1366 px instead of 901 px, its phone layout reaches 1365 px, and the page scrolls under 800 px of height instead of under 620 px.
 - The site navigation shows icons only below the frontier and never overflows.
 - A phone layout on a wide window keeps a readable measure: its content is centred under a maximum width instead of stretching.
 - A check fails when a component uses another width variant for layout.

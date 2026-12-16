@@ -205,7 +205,7 @@ export function CharacterLobby({
                 role="search"
                 aria-label={t(copy.myCharacters, language)}
                 data-lobby-controls
-                className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)]"
+                className="mt-6 grid gap-3 sm:grid-cols-2 desk:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)]"
               >
                 <label className="text-xs text-mist">
                   {t(copy.search, language)}
@@ -262,7 +262,7 @@ export function CharacterLobby({
                     ))}
                   </select>
                 </label>
-                <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-mist sm:col-span-2 lg:col-span-4">
+                <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-mist sm:col-span-2 desk:col-span-4">
                   <input
                     type="checkbox"
                     checked={activeView.favoritesOnly}
@@ -275,7 +275,7 @@ export function CharacterLobby({
                 </label>
                 <p
                   aria-live="polite"
-                  className="flex flex-wrap items-center gap-3 text-xs text-mist sm:col-span-2 lg:col-span-4"
+                  className="flex flex-wrap items-center gap-3 text-xs text-mist sm:col-span-2 desk:col-span-4"
                 >
                   {t(copy.shownCount, language)
                     .replace("{shown}", String(matching.length))

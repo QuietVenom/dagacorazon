@@ -140,7 +140,7 @@ function DomainGrantChoice({
           {t(levelUpCopy.grantInvalidHelp, language)}
         </p>
       ) : null}
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <Field label={`${featureName}: ${t(builderCopy.domainCard, language)}`}>
           <BuilderSelect
             value={definitionId}
