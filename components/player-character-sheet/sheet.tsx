@@ -55,6 +55,10 @@ import {
   GoldFrame,
   PillGroup,
 } from "@/components/ui/primitives";
+import {
+  DamageCalculatorControl,
+  appliedDamageText,
+} from "@/components/player-character-sheet/damage-calculator";
 import type { PlayerCharacterSheetProps } from "@/components/player-character-sheet/types";
 import {
   resolveSheetTab,
@@ -92,6 +96,7 @@ export function PlayerCharacterSheet({
   const [localConditions, setLocalConditions] = useState(character.conditions ?? []);
   const [localScars, setLocalScars] = useState(character.scars ?? 0);
   const [equipmentError, setEquipmentError] = useState<string | null>(null);
+  const [damageNotice, setDamageNotice] = useState<string | null>(null);
   const controlled = onCharacterChange !== undefined;
   const equipment = controlled ? character.equipment : localEquipment;
   const marked = controlled ? character.marked : localMarked;
@@ -245,6 +250,20 @@ export function PlayerCharacterSheet({
       ),
     });
   };
+  /** Marks what the damage calculator worked out, as a press on `−/+` does. */
+  const damageControl = (cellClass: string) => (
+    <DamageCalculatorControl
+      language={language}
+      character={currentCharacter}
+      stats={stats}
+      className={cellClass}
+      onApply={(applied) => {
+        if (onCharacterChange) onCharacterChange(applied.character);
+        else setLocalMarked(applied.character.marked);
+        setDamageNotice(appliedDamageText(applied, language));
+      }}
+    />
+  );
   const changeVital = (
     resource: PlayerResource,
     operation: PlayerResourceOperation,
@@ -416,6 +435,15 @@ export function PlayerCharacterSheet({
           <p>{equipmentError}</p>
         </Toast>
       ) : null}
+      {damageNotice ? (
+        <Toast
+          key={damageNotice}
+          dismissLabel={t(cardsCopy.noticeDismiss, language)}
+          onDismiss={() => setDamageNotice(null)}
+        >
+          <p>{damageNotice}</p>
+        </Toast>
+      ) : null}
     </ToastRegion>
   );
   /** Every number of the Sheet opens the same breakdown module. */
@@ -461,6 +489,9 @@ export function PlayerCharacterSheet({
             assessment={assessment}
             onVitalChange={changeVital}
             restControl={rest}
+            damageControl={damageControl(
+              "w-11 rounded-md pointer-coarse:relative pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2 pointer-coarse:after:inset-x-0 pointer-coarse:after:content-['']",
+            )}
           />
         </div>
         <main className="flex min-h-0 min-w-0 flex-1 flex-col px-2.5 pb-2.5 pt-5">
@@ -531,6 +562,7 @@ export function PlayerCharacterSheet({
             onUseExperience={applyExperience}
             restControl={rest}
             breakdownControl={breakdown}
+            damageControl={damageControl("w-7 rounded-[4px_8px_8px_4px]")}
           />
         </aside>
 

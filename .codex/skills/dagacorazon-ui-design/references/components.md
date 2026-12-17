@@ -165,3 +165,19 @@ in `globals.css`.
   only file that names the browser's install events. `InstallPage` shows the
   button only while the browser has offered its prompt, and always the steps
   of `INSTALL_GUIDES`, which are data: a platform is an entry, not a branch.
+
+## Damage calculator — `player-character-sheet/damage-calculator.tsx`
+
+- `DamageCalculatorControl` is the last cell of the thresholds bar in both
+  layouts (28 px wide on the desktop bar, 44 px on the phone bar). The bands
+  give up the width: the desktop plates are 40 px and the bar's gaps 2 px, so
+  "Marque 2 PV" still fits on one line. Measure the three languages when the
+  bar changes.
+- It opens a `FloatingModule` with the damage field focused
+  (`initialFocusRef`), two switch rows with a note under the label, an
+  outcome block that follows the field (`aria-live`), and Apply and Clear.
+  An unavailable switch or Apply is `aria-disabled`, stays pressable, and
+  shows its reason as text.
+- The rule and the marks come from `lib/damage-calculator.ts`; the component
+  holds only the number and the two switches while it is open. The result is
+  a toast.

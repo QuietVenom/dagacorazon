@@ -14,8 +14,11 @@ export function FloatingModule({
   closeLabel,
   onClose,
   size = "md",
+  initialFocusRef,
   children,
 }: {
+  /** The control focused on open; the panel itself when omitted. */
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
   title: string;
   /** Small label over the title: the card or section the module belongs to. */
   eyebrow?: string;
@@ -37,7 +40,12 @@ export function FloatingModule({
     [opener],
   );
   return (
-    <FloatingDialog labelledBy={titleId} onClose={onClose} size={size}>
+    <FloatingDialog
+      labelledBy={titleId}
+      onClose={onClose}
+      size={size}
+      initialFocusRef={initialFocusRef}
+    >
       <header className="flex flex-none items-center justify-between gap-3 border-b border-edge-soft px-4 py-3">
         <div className="flex min-w-0 flex-col gap-0.5">
           {eyebrow ? (

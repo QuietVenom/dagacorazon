@@ -232,3 +232,10 @@ export const CheckCircleIcon = ({ size = 18, className }: Props) => (
     <path d="m8 12.5 3 3 5-6" />
   </svg>
 );
+
+export const CalculatorIcon = ({ size = 18, className }: Props) => (
+  <svg {...base(size)} className={className} strokeWidth={1.8}>
+    <rect x="5" y="2.5" width="14" height="19" rx="2" />
+    <path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" />
+  </svg>
+);

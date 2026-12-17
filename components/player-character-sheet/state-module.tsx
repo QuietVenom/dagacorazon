@@ -93,7 +93,7 @@ function ThresholdBand({
   return (
     <div
       data-threshold-band={id}
-      className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-px bg-band px-1 text-center ${shape}`}
+      className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-px bg-band px-0.5 text-center ${shape}`}
     >
       <span className="font-display text-[10px] font-bold uppercase tracking-[0.14em] text-bone">
         {label}
@@ -117,7 +117,7 @@ function ThresholdPlate({
       language={language}
       data-stat-key={stat.key}
       title={modifierTitle(stat, language)}
-      className="flex w-[46px] flex-none items-center justify-center rounded-lg border-2 border-gold bg-bone font-mono text-[19px] font-bold text-ink"
+      className="flex w-10 flex-none items-center justify-center rounded-lg border-2 border-gold bg-bone font-mono text-[17px] font-bold text-ink"
     >
       {stat.available ? stat.value : "—"}
     </BreakdownButton>
@@ -358,9 +358,12 @@ export function StateModule({
   onVitalChange,
   onUseExperience,
   breakdownControl,
+  damageControl,
 }: {
   /** Opens the breakdown of every derived number. */
   breakdownControl?: ReactNode;
+  /** The last cell of the thresholds bar: opens the damage calculator. */
+  damageControl?: ReactNode;
   onUseExperience?: (
     experience: PlayerCharacterSheet["experiences"][number],
   ) => void;
@@ -486,7 +489,7 @@ export function StateModule({
 
         <section
           aria-label={t(copy.damageThresholds, language)}
-          className="flex min-h-12 items-stretch gap-1"
+          className="flex min-h-12 items-stretch gap-0.5"
         >
           <ThresholdBand
             id="minor"
@@ -506,8 +509,9 @@ export function StateModule({
             id="severe"
             label={t(copy.severe, language)}
             note={t(copy.markHpCount, language).replace("{count}", "3")}
-            shape="rounded-[4px_8px_8px_4px]"
+            shape={damageControl ? "rounded-[4px]" : "rounded-[4px_8px_8px_4px]"}
           />
+          {damageControl}
         </section>
 
         <section
@@ -548,6 +552,7 @@ export function CompactStateModule({
   editHref,
   assessment,
   restControl,
+  damageControl,
   onVitalChange,
 }: {
   language: Language;
@@ -557,6 +562,8 @@ export function CompactStateModule({
   editHref?: string;
   assessment?: PlayerCharacterAssessment;
   restControl?: ReactNode;
+  /** The last cell of the thresholds bar: opens the damage calculator. */
+  damageControl?: ReactNode;
   onVitalChange: VitalChange;
 }) {
   const tier = characterTier(stats.level.value);
@@ -649,6 +656,7 @@ export function CompactStateModule({
         {band("major", copy.major)}
         {plate(stats.severeThreshold)}
         {band("severe", copy.severe)}
+        {damageControl}
       </section>
     </GoldFrame>
   );
