@@ -5,7 +5,9 @@ import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n";
 import { getCurrentLanguage } from "@/lib/i18n-server";
 import { htmlLang, t, type LocalizedText } from "@/lib/i18n-core";
+import { BRAND_COLORS } from "@/lib/brand-mark";
 import { siteUrl } from "@/lib/site";
+import { AppInstallProvider } from "@/components/app-install/app-install-provider";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { DiceRoller } from "@/components/dice-roller";
@@ -52,6 +54,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     openGraph: { title, description, locale: htmlLang(language), type: "website" },
     twitter: { card: "summary_large_image", title, description },
+    appleWebApp: {
+      capable: true,
+      title: "Dagacorazón",
+      statusBarStyle: "black-translucent",
+    },
   };
 }
 
@@ -59,7 +66,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0a0a13",
+  themeColor: BRAND_COLORS.abyss,
 };
 
 export default async function RootLayout({
@@ -76,10 +83,12 @@ export default async function RootLayout({
     >
       <body className="flex min-h-dvh flex-col">
         <LanguageProvider initialLanguage={language}>
-          <SiteNav />
-          <div className="flex-1">{children}</div>
-          <SiteFooter />
-          <DiceRoller />
+          <AppInstallProvider>
+            <SiteNav />
+            <div className="flex-1">{children}</div>
+            <SiteFooter />
+            <DiceRoller />
+          </AppInstallProvider>
         </LanguageProvider>
         <Analytics />
       </body>

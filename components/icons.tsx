@@ -3,6 +3,8 @@
  * (aria-hidden); adjacent text provides the accessible name.
  */
 
+import { BrandMark, MARK_VIEW_BOX } from "@/components/brand-mark";
+
 type Props = { size?: number; className?: string };
 
 const base = (size: number) => ({
@@ -85,6 +87,12 @@ export const CommunityIcon = ({ size = 18, className }: Props) => (
   </svg>
 );
 
+export const HeartIcon = ({ size = 16, className }: Props) => (
+  <svg {...base(size)} className={className}>
+    <path d="M12 20.5 4.2 12.9a4.9 4.9 0 0 1 0-7 5 5 0 0 1 7 0l.8.8.8-.8a5 5 0 0 1 7 0 4.9 4.9 0 0 1 0 7Z" />
+  </svg>
+);
+
 export const PlusIcon = ({ size = 16, className }: Props) => (
   <svg {...base(size)} className={className} strokeWidth={2.5}>
     <line x1="12" y1="5" x2="12" y2="19" />
@@ -148,96 +156,18 @@ export const DiceIcon = ({ size = 20, className }: Props) => (
   </svg>
 );
 
-/**
- * Brand mark for Dagacorazón, constructed on a 100x100 canvas from one unit
- * (the stroke weight, 4) and one axis of symmetry:
- *
- * - Height 88 (y 6 to 94). The heart ring sits at the golden section of that
- *   height, so hilt : blade = 1 : 1.618.
- * - Circles in a 1 : 2 ratio: pommel radius 1 unit, heart ring radius 2 units.
- * - Blade: the two tangents to the heart ring, meeting in a mitred point that
- *   ends exactly at y 94. Ring plus tangents also read as a map pin.
- * - Guard: each wing leaves the ring radially and is the single circular arc
- *   that reaches its tip, 7 units from the axis.
- *
- * No stroke crosses another: every line starts or ends on the ring.
- */
-const MARK = {
-  axis: 50,
-  pommel: { y: 10, r: 4 },
-  heart: { y: 40, r: 8 },
-  tipY: 94,
-  wing: { attachDegrees: 22, reach: 28, y: 42 },
-} as const;
-
-const round = (value: number) => Number(value.toFixed(2));
-
-function markGeometry(weight: number) {
-  const { axis, heart, tipY, wing } = MARK;
-  // The mitred point extends (weight / 2) / sin(a) past the path's vertex,
-  // with sin(a) = r / (vertexY - heart.y). Solving for a point ending at tipY:
-  const k = weight / 2 / heart.r;
-  const vertexY = (tipY + heart.y * k) / (1 + k);
-  const a = Math.asin(heart.r / (vertexY - heart.y));
-  const tangentX = heart.r * Math.cos(a);
-  const tangentY = heart.y + heart.r * Math.sin(a);
-
-  // Wing: arc from P on the ring, leaving along the radius, to the tip T.
-  const theta = (wing.attachDegrees * Math.PI) / 180;
-  const cos = Math.cos(theta);
-  const sin = Math.sin(theta);
-  const px = heart.r * cos;
-  const py = heart.y - heart.r * sin;
-  const vx = wing.reach - px;
-  const vy = wing.y - py;
-  const radius = round((vx * vx + vy * vy) / (2 * (vx * sin + vy * cos)));
-  const wingPath = (side: 1 | -1) =>
-    `M${round(axis + side * px)} ${round(py)} A${radius} ${radius} 0 0 ${
-      side === 1 ? 1 : 0
-    } ${axis + side * wing.reach} ${wing.y}`;
-
-  return {
-    blade: `M${round(axis - tangentX)} ${round(tangentY)} L${axis} ${round(
-      vertexY,
-    )} L${round(axis + tangentX)} ${round(tangentY)}`,
-    leftWing: wingPath(-1),
-    rightWing: wingPath(1),
-  };
-}
-
-export const LogoIcon = ({ size = 26, className }: Props) => {
-  // Optical size: a heavier stroke keeps the mark legible in the navigation.
-  const weight = size <= 32 ? 5 : 4;
-  const { axis, pommel, heart } = MARK;
-  const geometry = markGeometry(weight);
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={weight}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      className={className}
-    >
-      <circle
-        cx={axis}
-        cy={pommel.y}
-        r={pommel.r}
-        fill="currentColor"
-        stroke="none"
-      />
-      <line x1={axis} y1={pommel.y} x2={axis} y2={heart.y - heart.r} />
-      <circle cx={axis} cy={heart.y} r={heart.r} />
-      <path d={geometry.leftWing} />
-      <path d={geometry.rightWing} />
-      <path d={geometry.blade} strokeLinejoin="miter" strokeMiterlimit={12} />
-    </svg>
-  );
-};
+export const LogoIcon = ({ size = 26, className }: Props) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox={MARK_VIEW_BOX}
+    aria-hidden
+    className={className}
+  >
+    {/* Optical size: a heavier stroke keeps the mark legible in the navigation. */}
+    <BrandMark weight={size <= 32 ? 5 : 4} />
+  </svg>
+);
 
 export const ImageIcon = ({ size = 16, className }: Props) => (
   <svg {...base(size)} className={className}>
@@ -253,5 +183,52 @@ export const GoogleIcon = ({ size = 18, className }: Props) => (
       fill="currentColor"
       d="M21.35 11.1H12v2.96h5.35c-.5 2.5-2.62 3.94-5.35 3.94a5.99 5.99 0 1 1 0-12 5.7 5.7 0 0 1 4.05 1.58l2.2-2.2A8.94 8.94 0 0 0 12 3a9 9 0 1 0 0 18c4.64 0 8.64-3.27 8.64-9 0-.3-.13-.6-.29-.9z"
     />
+  </svg>
+);
+
+export const MenuIcon = ({ size = 18, className }: Props) => (
+  <svg {...base(size)} className={className} strokeWidth={2}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </svg>
+);
+
+export const InstallIcon = ({ size = 16, className }: Props) => (
+  <svg {...base(size)} className={className} strokeWidth={1.8}>
+    <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+  </svg>
+);
+
+export const PhoneIcon = ({ size = 18, className }: Props) => (
+  <svg {...base(size)} className={className} strokeWidth={1.8}>
+    <rect x="7" y="2.5" width="10" height="19" rx="2" />
+    <path d="M11 18h2" />
+  </svg>
+);
+
+export const ShareIcon = ({ size = 18, className }: Props) => (
+  <svg {...base(size)} className={className} strokeWidth={1.8}>
+    <path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" />
+  </svg>
+);
+
+export const MoreIcon = ({ size = 18, className }: Props) => (
+  <svg {...base(size)} className={className}>
+    <circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+export const AddSquareIcon = ({ size = 18, className }: Props) => (
+  <svg {...base(size)} className={className} strokeWidth={1.8}>
+    <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+    <path d="M12 8v8M8 12h8" />
+  </svg>
+);
+
+export const CheckCircleIcon = ({ size = 18, className }: Props) => (
+  <svg {...base(size)} className={className} strokeWidth={1.8}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="m8 12.5 3 3 5-6" />
   </svg>
 );

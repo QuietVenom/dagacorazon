@@ -18,6 +18,24 @@ A child change of the program SHALL NOT change what the player sees or what a st
 - **WHEN** code to be refactored has a behaviour that no test covers
 - **THEN** a test of that behaviour is added and passes before the code is changed
 
+### Requirement: Stored identifiers and fields are a public contract
+A child change SHALL NOT rename or remove an identifier that a stored document holds (a card ID, a feature ID, a state ID, an option ID) and SHALL NOT change a field of a stored record. A change of one of them SHALL be a migration of its own, with a new schema version, an upgrade step that reads the earlier document, and the owner's approval. The rule is strict, not absolute: in an extraordinary case the change MAY be discussed with the owner, stating what breaks, who is affected, and how their files are carried over, and it SHALL go ahead only as an approved migration.
+
+#### Scenario: A state is renamed for clarity
+- **WHEN** a refactor would rename a state ID that characters already store
+- **THEN** the name is kept, or the rename is proposed as a separate migration and the refactor does not include it
+
+#### Scenario: A mechanic is declared in a new shape
+- **WHEN** a refactor changes how a card declares a mechanic that no stored document holds
+- **THEN** every stored character loads as before, with no migration
+
+### Requirement: Sample documents prove that stored characters still load
+The project SHALL keep stored character documents as fixed samples and a test that fails when one of them stops loading to the same character. The samples SHALL exist before the first refactor changes code, and every child change SHALL pass that test before its first edit and after its last.
+
+#### Scenario: A child change breaks a stored character
+- **WHEN** a refactor makes one sample document load differently or fail to load
+- **THEN** the sample test fails and the child change is not finished
+
 ### Requirement: A refactor names and resolves its tests
 Each child change SHALL list, in its tasks, the test files that belong to the area it refactors, and SHALL resolve them in the same change: grouped by the module they test, renamed where a name changed, and merged where two files test the same thing. No test SHALL be deleted or weakened to make the refactor pass.
 

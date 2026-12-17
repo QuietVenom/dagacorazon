@@ -176,3 +176,11 @@ instead of adding height above the cards.
   buttons, pills, steppers, and toasts so it matches the Sheet.
 - Site chrome (navigation, footer) keeps `--spacing-site-nav` as the contract
   with fixed shells.
+- **The site navigation** has the two layouts of every screen. Below the
+  frontier: the logo, the four section icons, and one menu button, each a
+  44 px target, which fits from 320 px. From the frontier: the wordmark, the
+  section names, and every entry in the bar, with no menu button. A new entry
+  is added to `NAV_ENTRIES` and appears in both; the phone bar gains no icon.
+- **The installed app** is the same site in a standalone window. The header
+  pads itself with `env(safe-area-inset-top)`; nothing else knows it is
+  installed. `/instalar` is a document screen.

@@ -145,3 +145,23 @@ in `globals.css`.
 - A card control that rolls a Spellcast Roll (Attack) carries the suffix from `attackSuffix`; the dice interface names the kind under the roll's label (`data-roll-kind`).
 - A roll whose trait the rule leaves to the player (the unarmed attack, a feature with a free trait) offers the traits in the dice interface (`data-trait-choice`), two per row, with the recommended one chosen; a tie stays unchosen and the roll button waits. No Sheet control stores the choice.
 - The card's roll preview shows the total the dice interface will receive, from `resolveCardRollModifier`.
+
+## Site navigation and install — `site-nav.tsx`, `site-nav-entries.tsx`, `site-menu.tsx`, `app-install/`
+
+- `NAV_ENTRIES` (`site-nav-entries.tsx`) declares what the navigation offers
+  besides its sections: the language selector, the install page, Donate, and
+  Sign in. `NavEntryControl` draws one entry for a `place`: `bar` (desktop) or
+  `menu` (a 44 px row). Never write an entry in `site-nav.tsx`.
+- `SiteMenu` is the menu button below the frontier. It opens a
+  `FloatingModule` with every entry; a press on a link closes it, and focus
+  returns to the button. It exposes `aria-haspopup="dialog"` and
+  `aria-expanded`.
+- `BrandMark` (`components/brand-mark.tsx`) draws the dagger from
+  `lib/brand-mark.ts`, the one geometry. `LogoIcon` and the generated icons
+  (`app/icon.tsx`, `app/apple-icon.tsx`) use it; `AppIconArtwork` calls it as
+  a function because `next/og` does not run a component inside an SVG.
+- `useAppInstall` (`app-install/app-install-provider.tsx`) gives the install
+  state of `lib/app-install.ts` and `requestInstall`. The provider is the
+  only file that names the browser's install events. `InstallPage` shows the
+  button only while the browser has offered its prompt, and always the steps
+  of `INSTALL_GUIDES`, which are data: a platform is an entry, not a branch.

@@ -63,8 +63,9 @@
      a test keeps equal to this value. */
   --breakpoint-desk: 85.375rem;
 
-  /* Height of the sticky site navigation: 3.5rem plus its 1px border. */
-  --spacing-site-nav: calc(3.5rem + 1px);
+  /* Height of the sticky site navigation: 3.5rem plus its 1px border, plus
+     the status bar an installed app draws over the page. */
+  --spacing-site-nav: calc(3.5rem + 1px + env(safe-area-inset-top, 0px));
   /* Phone: the least a card in a carousel measures. A card fills the
      width of the view, about 345 px on a 390 px screen; 420 px shows a full
      feature and keeps the card taller than wide, close to a playing card. */

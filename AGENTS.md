@@ -18,7 +18,7 @@ Follow the skills this file names as well as you can; they are the rule, not a s
 # Code Architecture
 
 Before writing, changing, or designing code, use the local skill at `.codex/skills/dagacorazon-code-architecture/` (linked from `.claude/skills/`).
-It defines how the code of this project is shaped: one declaration for one kind of rule, types that say exactly what can happen, data that varies while code does not, one reader for each rule, discriminated unions, pure rules with effects at the edge, names from the game, the approved design as the contract, and the size of a file and a function. It ends with the check to run before finishing and the register of approved exceptions.
+It defines how the code of this project is shaped: one declaration for one kind of rule, types that say exactly what can happen, data that varies while code does not, one reader for each rule, discriminated unions, pure rules with effects at the edge, names from the game, the approved design as the contract, the size of a file and a function, and stored data as a public contract (the identifiers and fields a player's JSON holds never change without a migration). It ends with the check to run before finishing and the register of approved exceptions.
 <!-- END:code-architecture-rules -->
 
 <!-- BEGIN:code-review-rules -->

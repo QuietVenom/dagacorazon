@@ -47,8 +47,15 @@ Each child change states how it proves nothing changed: the test suite green bef
 **7. Each child change names its tests.**
 A refactor moves code, and the tests of that code move with it. Each child change lists the test files that belong to its area and resolves them in the same change: grouped by the module they test, renamed where a name changed, merged where two files test one thing, and with no test deleted or weakened to make the refactor pass. For the pilot the known files are `components/dice-roller.test.tsx`, `components/damage-roll-button.test.tsx`, `lib/dice-roller/planning.test.ts`, `lib/dice-physics/visual-die.test.ts`, `lib/card-roll-bridge.test.ts`, `lib/sheet-rolls.test.ts`, `lib/roll-bonuses.test.ts`, `lib/roll-bonuses-matrix.test.ts`, `lib/roll-bonuses-stats.test.ts`, `lib/roll-edges.test.ts`, and the roll rows of `lib/card-mechanics-regression.test.ts`.
 
+**8. What a player's JSON holds is a public contract.**
+The app can be released and played while the program runs. A stored character holds data and identifiers, never code: marks, card IDs, state keys such as `feed.feed-tokens`, option IDs, and a `schemaVersion`. A refactor may move and reshape code and may change how a mechanic is declared, because no document stores a mechanic; it may not rename what a document stores. A needed rename is a migration with its own version, added to the existing chain of upgrade steps, approved by the owner, and done apart from any refactor. The rule is strict, not absolute: an extraordinary case can be discussed with the owner and, if approved, goes ahead as such a migration.
+
+**9. Sample documents are the proof.**
+Stored characters of today are kept as fixed samples, covering the classes, a multiclass, a Beastform, a Companion, a Transformation, and extra cards, and one test loads each and compares the character it gives. The samples are written before the pilot changes any code. They must hold no personal data: they come from the project's own test characters.
+
 ## Risks / Trade-offs
 
+- [A released player's file stops loading after a refactor] → Decisions 8 and 9: stored names never change in a refactor, and the sample test fails before the change can close.
 - [A refactor changes behaviour without anyone noticing] → Tests green before the first edit, a test added first for any behaviour that has none, and an in-app validation list per child.
 - [The pilot grows beyond the dice] → It takes all of our code that belongs to the dice, and nothing else: a defect found in code that only calls the dice (the rest of the Sheet, the Builder) is written down for the analysis of task 3.
 - [The rules turn out wrong for a real case] → The exception procedure of the architecture skill, and the skill review of task 2.

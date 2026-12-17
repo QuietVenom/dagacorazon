@@ -20,7 +20,7 @@ wrong design is still wrong.
    deltas, or the owner's request when there is no change. List every place
    where the code departs from them. A departure the owner did not approve is
    a blocker, whatever its quality.
-2. **Architecture.** Check the diff against each of the nine rules of
+2. **Architecture.** Check the diff against each of the ten rules of
    `dagacorazon-code-architecture` and against its exceptions table.
 3. **Game boundaries.** Check `AGENTS.md`: the Character Card Automation
    Boundary and Player Mark Ownership. A roll result decides nothing; no
@@ -55,6 +55,7 @@ wrong design is still wrong.
 | A helper that fabricates another shape to fit an existing reader | 1, 2 | The reader learns the real declaration |
 | A file past about 400 lines that gains more | 9 | Split by responsibility first |
 | An optional parameter that switches behaviour | 9 | Two functions |
+| A stored ID or record field renamed with no migration | 10 | Restore the name, or write the migration and ask |
 | A test changed or deleted to make a change pass | — | Blocker: explain why the old expectation was wrong |
 
 ## Reporting a finding
@@ -96,8 +97,11 @@ A refactor changes the shape of the code and nothing the player can see. It cove
    `pnpm build`, and, for anything on screen, the verification steps of
    `dagacorazon-ui-design`.
 
-Stored data is part of behaviour: a refactor that changes a record's shape or
-a card definition's schema is a migration and needs the owner's approval.
+Stored data is part of behaviour (rule 10 of the architecture skill): a
+refactor renames no card, feature, state, or option ID and changes no field
+of a stored record. One that must is a migration with its `schemaVersion`
+and the owner's approval, done apart. The sample documents load to the same
+character before the first edit and after the last.
 
 ## Exceptions
 

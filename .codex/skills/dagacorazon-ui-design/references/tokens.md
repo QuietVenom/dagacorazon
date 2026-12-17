@@ -118,7 +118,9 @@ Borders are 1 px. Pips use 1.5 px.
 
 ## Layout constants
 
-- `--spacing-site-nav`: height of the sticky navigation (3.5 rem + 1 px).
+- `--spacing-site-nav`: height of the sticky navigation (3.5 rem + 1 px, plus
+  `env(safe-area-inset-top)`: the status bar an installed app draws over the
+  page). Read the token; never write the height.
 - Variants: `sheet-fixed:` (window at least 620 px tall) and `sheet-wide:`
   (at least 901 px wide and 620 px tall). See `layout-patterns.md`.
 - Safe-area utilities: `pb-safe`, `mb-safe`.

@@ -1,6 +1,6 @@
 ---
 name: dagacorazon-code-architecture
-description: Use before writing, changing, or designing any DagaCorazón code in `lib/`, `components/`, `app/`, or `scripts/`, and before writing a `design.md`. Defines the code architecture of the project (functional TypeScript, one declaration per kind of rule, types that say exactly what can happen, data that varies while code does not, one reader per rule, discriminated unions, pure rules, names from the game, the approved design as the contract, file size and shape), the check to run before finishing, and how an exception is approved and recorded.
+description: Use before writing, changing, or designing any DagaCorazón code in `lib/`, `components/`, `app/`, or `scripts/`, and before writing a `design.md`. Defines the code architecture of the project (functional TypeScript, one declaration per kind of rule, types that say exactly what can happen, data that varies while code does not, one reader per rule, discriminated unions, pure rules, names from the game, the approved design as the contract, file size and shape, stored data as a public contract), the check to run before finishing, and how an exception is approved and recorded.
 ---
 
 # Code Architecture
@@ -58,11 +58,30 @@ review or a refactor, use `dagacorazon-code-review` as well.
 - A function does one thing; optional parameters that switch its behaviour
   are two functions.
 
+## 10. Stored data is a public contract
+- Players keep their characters as JSON files. From the first release, every
+  identifier a stored document holds is public: a card ID, a feature ID, a
+  state ID, an option ID, and the fields of the record. Code may change
+  shape freely; these names may not.
+- An identifier or a field that must change is a migration: a new
+  `schemaVersion`, an upgrade step that reads the old document, and the
+  owner's approval. It never travels inside a refactor.
+- Sample documents prove it. Real stored documents are kept as fixed samples,
+  and a test fails when one of them stops loading to the same character. A
+  change that touches card definitions, the record, or its loading runs
+  that test; a new kind of stored document adds its sample.
+- This rule is strict, not absolute. In an extraordinary case where keeping
+  a stored name or field costs more than changing it, the change can be
+  discussed with the owner: say what breaks, who is affected, and how
+  their files are carried over. It goes ahead only as an approved migration.
+
 ## Check before finishing
 - [ ] No new stat, branch, or function exists for one card.
 - [ ] The rule has one declaration shape and one reader.
 - [ ] Every union is handled exhaustively.
 - [ ] Names are the SRD's.
+- [ ] No stored identifier or record field changed, or a migration with its
+      version exists and the owner approved it; the sample documents load.
 - [ ] The code matches the approved design, or the owner approved the change.
 
 ## Exceptions
