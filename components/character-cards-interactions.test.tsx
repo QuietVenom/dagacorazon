@@ -299,9 +299,9 @@ describe("Character card interactions", () => {
       onExecute,
     });
 
-    await user.click(screen.getByRole("button", { name: /^Spend Tokens And Roll/ }));
+    await user.click(screen.getByRole("button", { name: /^Spend Tokens and Roll/ }));
     const action = screen.getByRole("group", {
-      name: "Spend Tokens And Roll",
+      name: "Spend Tokens and Roll",
     });
     const amount = within(action).getByRole("spinbutton", {
       name: /Tokens Spent/,
@@ -316,7 +316,7 @@ describe("Character card interactions", () => {
     expect(onExecute).toHaveBeenCalledOnce();
     // The module closes; opened again, it starts from its default amount.
     expect(screen.queryByRole("dialog")).toBeNull();
-    await user.click(screen.getByRole("button", { name: /^Spend Tokens And Roll/ }));
+    await user.click(screen.getByRole("button", { name: /^Spend Tokens and Roll/ }));
     const reopened = screen.getByRole("spinbutton", {
       name: /Tokens Spent/,
     }) as HTMLInputElement;
@@ -338,9 +338,9 @@ describe("Character card interactions", () => {
       resolvedCards: [resolved],
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /^Spend Tokens And Roll/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Spend Tokens and Roll/ }));
     const action = screen.getByRole("group", {
-      name: "Spend Tokens And Roll",
+      name: "Spend Tokens and Roll",
     });
     const execute = within(action).getByRole("button", {
       name: "Execute",

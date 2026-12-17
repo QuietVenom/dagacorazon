@@ -121,7 +121,7 @@ describe("CharacterCardsPanel actions and rolls", () => {
     // A Trait Roll is the Sheet's own control, never a card action.
     expect(markup).not.toMatch(/<button[^>]*>Strength Roll/);
     // An action that collects an amount and rolls opens its module.
-    const tokens = mountedMarkup(panel, "Spend Tokens And Roll");
+    const tokens = mountedMarkup(panel, "Spend Tokens and Roll");
     expect(tokens).toContain("Feature Roll");
     expect(tokens).toContain("Tokens Spent");
   });
@@ -223,7 +223,8 @@ describe("CharacterCardsPanel actions and rolls", () => {
     expect(inactive).toContain(
       "Damage Roll Proficiency +1 is active.",
     );
-    expect(inactive).toContain("Mark Stress");
+    // The switch charges the Stress: no separate button for it.
+    expect(inactive).not.toContain("Mark Stress");
     expect(inactive).not.toContain("Spend Hope · 1 Hope");
     expect(inactive).not.toContain("Clear Armor Slot");
 

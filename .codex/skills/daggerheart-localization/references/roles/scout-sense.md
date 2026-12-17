@@ -13,4 +13,9 @@ Read-only. Fast. You do not translate and you do not edit files.
 
 6. List every card or feature name whose literal sense differs from what the feature does (Ephemeral: a body that stops being solid, not something short-lived), with the sense it has. Do not propose a translation.
 
-**Output:** the "Sense notes" section of the pack (`translation-pipeline.md`). Do not propose translations. Keep it shorter than the source: one line per feature, and a word only when its sense here is not the obvious one. Do not explain a term the pack's glossary rows already carry (mark, clear, Hope, Stress), and do not list a name whose literal sense is not misleading.
+**A mechanic or a gap is not your task, and you may be wrong about it.** You read a card's declaration to understand the text, not to audit it. If the declaration seems to differ from the SRD, or something seems untranslated or uncovered:
+- First read what the project already decided: search `AGENTS.md` and `openspec/specs/` for the card's name and for the rule. A difference the project states on purpose (a boundary of the Sheet, an owner ruling, a reviewed example) is by design: do not report it.
+- If nothing explains it, write it under "Unverified remarks", after the sense notes, one line each: the card, what the declaration or the app says, what the SRD says, and where you looked. Begin the line with `Unverified:`. Never call it a defect, a bug, or an error, and never propose a fix.
+- Never let a remark change a sense note or the meaning you report for the text: the translation follows the English text, not the declaration.
+
+**Output:** the "Sense notes" section of the pack (`translation-pipeline.md`). Do not propose translations. Keep it shorter than the source: one line per feature, and a word only when its sense here is not the obvious one. Do not explain a term the pack's glossary rows already carry (mark, clear, Hope, Stress), and do not list a name whose literal sense is not misleading. "Unverified remarks" follows only when there is one; most batches have none.

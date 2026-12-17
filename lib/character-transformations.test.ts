@@ -4,7 +4,6 @@ import {
   applyCardLifecycleEvent,
   countDomainCardsTowardLoadoutLimit,
   createCharacterCardInstance,
-  deriveCardAttackProfiles,
   executeCardAction,
   mutateCardState,
   resolveEffectiveCardFeatures,
@@ -147,9 +146,6 @@ describe("Heritage Transformations", () => {
     expect(stats.spellcastRolls.value).toBe(0);
     expect(stats.damageRolls.value).toBe(1);
     expect(resolvePlayerCharacterStatsWithCards(character(), []).damageRolls.value).toBe(0);
-    const fangs = deriveCardAttackProfiles(character(), [alwaysCard("transformation.vampire")]);
-    expect(fangs).toHaveLength(6);
-    expect(fangs.every((profile) => profile.damage === "d6" && profile.damageType === "Physical")).toBe(true);
   });
 
   it("bounds Vampire Feed tokens and decrements exactly one on Long Rest", () => {

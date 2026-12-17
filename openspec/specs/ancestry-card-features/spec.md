@@ -3,9 +3,7 @@
 ## Purpose
 
 Define the SRD-backed curation, player-owned automation, derived statistics and attacks, lifecycle behavior, and intentional manual boundaries for Ancestry Card features on the Character Sheet.
-
 ## Requirements
-
 ### Requirement: Every Ancestry feature is explicitly curated from the SRD
 The catalog SHALL include exactly the 36 features from the 18 generated Ancestry Cards, preserve each feature's canonical source reference and `top` or `bottom` position, and explicitly classify every feature as `structured`, `partial`, or intentional `manual`. Generation SHALL reject an unaudited feature, a coverage mismatch, an intentional `manual` without a rationale, or an executable mechanic that owns ally, adversary, target, position, condition, or GM state.
 
@@ -43,21 +41,6 @@ Scales SHALL offer a player-confirmed control that marks 1 Stress, Thick Skin SH
 - **WHEN** the player confirms Minor damage and chooses Thick Skin with capacity to mark 2 Stress
 - **THEN** exactly 2 Stress is marked and the sheet leaves the replaced Hit Point to the player's ordinary damage marks
 
-### Requirement: Ancestry attack profiles expose only authoritative player values
-Elemental Breath SHALL expose an Instinct attack at Very Close range that deals d8 magic damage using Proficiency. Long Tongue SHALL expose a Finesse attack at Close range that deals d12 physical damage using Proficiency and SHALL atomically mark 1 Stress when the player confirms its use. Giant Reach SHALL treat resolved player attack profiles whose known range is Melee as Very Close. These profiles SHALL include source provenance and SHALL NOT store targets, apply external damage, force movement, or require a feature-specific dice roller.
-
-#### Scenario: Drakona reviews Elemental Breath
-- **WHEN** an active Drakona Ancestry Card is resolved
-- **THEN** the Character Sheet exposes the canonical breath attack profile while element choice and target consequences remain in the official text
-
-#### Scenario: Ribbet uses Long Tongue
-- **WHEN** the player confirms Long Tongue and can mark 1 Stress
-- **THEN** exactly 1 Stress is marked and the attack profile remains available without storing what the tongue grabs
-
-#### Scenario: Giant equips a Melee weapon
-- **WHEN** a Giant resolves an equipped Melee attack profile
-- **THEN** its displayed range is Very Close with Reach provenance while the Equipment definition remains unchanged
-
 ### Requirement: Ancestry costs, uses, and modes remain player-controlled
 Quick Reactions, Wings, Kick, Charge, Death Connection, Adaptability, Fearless, Feline Instincts, and Tusks SHALL expose only their confirmed player-owned Hope or Stress operation while their contextual dice, movement, external effects, and narrative outcomes remain visible guidance. Luckbender SHALL additionally expose a correctable once-per-session use, Danger Sense SHALL expose a correctable once-per-rest use, and Retract SHALL expose a correctable owned mode with its entry Stress while physical resistance remains official guidance. An action and its usage consumption SHALL remain atomic, and every declared use or mode SHALL have a bounded correction path.
 
@@ -94,3 +77,19 @@ Purposeful Design, Efficient, Celestial Trance, Caprine Leap, Unshakable, Fungri
 #### Scenario: Katari scratches an external target
 - **WHEN** the player uses Retracting Claws
 - **THEN** the official Agility Roll and Vulnerable rule remain visible without creating a target or condition record
+
+### Requirement: Ancestry attacks are the rolls of their card
+Elemental Breath SHALL offer an Attack Roll with Instinct and a Damage Roll of d8 magic damage using Proficiency. Long Tongue SHALL offer an Attack Roll with Finesse, a Damage Roll of d12 physical damage using Proficiency, and a separate control that atomically marks 1 Stress. Neither SHALL declare an attack profile: the range, the element, and what the attack does to its target SHALL remain official text. Giant's Reach SHALL show an equipped weapon whose own range is Melee as Very Close through a declared attack-range rule, with Reach as its provenance. None of these SHALL store targets, apply external damage, force movement, or change an Equipment definition.
+
+#### Scenario: Drakona reviews Elemental Breath
+- **WHEN** an active Drakona Ancestry Card is shown
+- **THEN** the card offers the breath's Attack Roll with Instinct and its Damage Roll, while element choice, range, and target consequences remain in the official text
+
+#### Scenario: Ribbet uses Long Tongue
+- **WHEN** the player confirms Long Tongue's Stress control and can mark 1 Stress
+- **THEN** exactly 1 Stress is marked, the Attack Roll and Damage Roll stay available, and nothing the tongue grabs is stored
+
+#### Scenario: Giant equips a Melee weapon
+- **WHEN** a Giant has a Melee weapon equipped
+- **THEN** its displayed range is Very Close with Reach provenance while the Equipment definition remains unchanged
+

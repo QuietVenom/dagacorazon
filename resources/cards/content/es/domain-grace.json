@@ -171,10 +171,7 @@
           "labels": {
             "state.current-tokens": "Fichas actuales",
             "action.mark-stress-and-add-tokens": "Marcar Estrés y añadir fichas",
-            "input.mark-stress-and-add-tokens.hit-points": "Puntos de Vida marcados",
-            "action.spend-tokens": "Gastar fichas",
-            "input.spend-tokens.tokens": "Fichas (+5 cada una)",
-            "effect.damage-roll-bonus": "Bonificación a la tirada de daño"
+            "input.mark-stress-and-add-tokens.hit-points": "Puntos de Vida marcados"
           }
         }
       ]

@@ -163,11 +163,14 @@ export const manifest = {
     }) },
     { cardId: "domain.midnight.vanishing-dodge", featureId: "main", build: ({ constant, manualAction }) => spendHope(constant, manualAction) },
     // Whether the character is in low light is a table judgment, so the switch
-    // is the player's alone; the advantage on attack rolls stays in the text.
+    // is the player's alone. While it is on, attack rolls arrive with advantage.
     { cardId: "domain.midnight.shadowhunter", featureId: "main", build: ({ constant, toggleCondition }) => ({
       mechanicalCoverage: "partial",
       states: [{ id: "in-shadow", kind: "toggle", label: "Low Light or Darkness", default: false }],
-      mechanics: [{ id: "evasion-bonus", kind: "statModifier", stat: "evasion", operation: "add", value: constant(1), condition: toggleCondition("in-shadow") }],
+      mechanics: [
+        { id: "evasion-bonus", kind: "statModifier", stat: "evasion", operation: "add", value: constant(1), condition: toggleCondition("in-shadow") },
+        { id: "attack-advantage", kind: "statModifier", stat: "attackRollEdge", operation: "add", value: constant(1), condition: toggleCondition("in-shadow") },
+      ],
       actions: [],
     }) },
     {

@@ -12,10 +12,9 @@ const cost = (constant, manualAction, resource, amount, id) => ({
   actions: [manualAction(id, [{ mechanicId: id, role: "cost" }])],
 });
 
-const rollAndDamage = (constant, manualAction, { difficulty, count, die, modifier, damageType = "magic", attackProfile, weaponRoll = false }) => ({
+const rollAndDamage = (constant, manualAction, { difficulty, count, die, modifier, damageType = "magic", weaponRoll = false }) => ({
   mechanicalCoverage: "partial",
   states: [],
-  ...(attackProfile ? { attackProfiles: [attackProfile] } : {}),
   mechanics: [
     { id: "spellcast-roll", kind: "roll", rollType: "spellcast", trait: "spellcast", ...(difficulty === undefined ? {} : { difficulty }) },
     // A second Spellcast Roll the text makes: using what was summoned as a weapon.
@@ -37,7 +36,6 @@ export const manifest = {
       cardId: "domain.codex.book-of-ava", featureId: "power-push",
       build: ({ constant, reference, manualAction }) => rollAndDamage(constant, manualAction, {
         count: reference("proficiency"), die: 10, modifier: constant(2),
-        attackProfile: { id: "power-push", label: "Power Push", range: "Melee", trait: "spellcast", damage: { kind: "fixed", expression: "d10+2", damageType: "Magical" } },
       }),
     },
     { cardId: "domain.codex.book-of-ava", featureId: "tavas-armor", build: ({ constant, manualAction }) => cost(constant, manualAction, "hope", 1, "spend-hope") },
@@ -45,7 +43,6 @@ export const manifest = {
       cardId: "domain.codex.book-of-ava", featureId: "ice-spike",
       build: ({ constant, reference, manualAction }) => rollAndDamage(constant, manualAction, {
         difficulty: 12, count: reference("proficiency"), die: 6, damageType: "physical", weaponRoll: true,
-        attackProfile: { id: "ice-spike", label: "Ice Spike", range: "Far", trait: "spellcast", damage: { kind: "fixed", expression: "d6", damageType: "Physical" } },
       }),
     },
     { cardId: "domain.codex.book-of-illiat", featureId: "slumber", build: ({ manualAction }) => spell(manualAction) },

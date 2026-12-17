@@ -16,7 +16,8 @@ import {
   getPlayerResourceError,
 } from "@/lib/player-resource";
 import { requestCardRoll, requestCardRollBonus } from "@/lib/card-roll-bridge";
-import { sheetExperienceRoll } from "@/lib/sheet-rolls";
+import type { CardRollRequest } from "@/lib/card-runtime";
+import { sheetExperienceRoll, withRollEdges } from "@/lib/sheet-rolls";
 import {
   BreakdownControl,
   BreakdownProvider,
@@ -38,7 +39,10 @@ import {
   StateModule,
   stateControlClass,
 } from "@/components/player-character-sheet/state-module";
-import { equipmentSlot } from "@/components/player-character-sheet/presentation";
+import {
+  equipmentSlot,
+  sourceShortName,
+} from "@/components/player-character-sheet/presentation";
 import { copy } from "@/components/player-character-sheet/copy";
 import { copy as cardsCopy } from "@/components/character-cards/copy";
 import { BEASTBOUND_FOUNDATION_DEFINITION_ID } from "@/lib/ranger-companion";
@@ -212,6 +216,11 @@ export function PlayerCharacterSheet({
   const hopeAvailable =
     getPlayerResourceError(currentCharacter, "hope", "spend", 1, stats) === undefined;
   /** Spends the Hope an Experience costs and adds it to the prepared roll. */
+  // Every Duality Roll leaves with the advantage or disadvantage the Sheet's
+  // state gives it; the player changes it in the dice interface.
+  const prepared = (request: CardRollRequest) =>
+    withRollEdges(request, stats, (source) => sourceShortName(source, language));
+  const roll = (request: CardRollRequest) => requestCardRoll(prepared(request));
   const applyExperience = (
     experience: (typeof currentCharacter)["experiences"][number],
   ) => {
@@ -231,7 +240,9 @@ export function PlayerCharacterSheet({
     };
     requestCardRollBonus({
       bonus,
-      fallback: sheetExperienceRoll({ characterId: currentCharacter.id, bonus }),
+      fallback: prepared(
+        sheetExperienceRoll({ characterId: currentCharacter.id, bonus }),
+      ),
     });
   };
   const changeVital = (
@@ -322,7 +333,7 @@ export function PlayerCharacterSheet({
       language={language}
       characterId={currentCharacter.id}
       stats={stats}
-      onRoll={requestCardRoll}
+      onRoll={roll}
       compact={narrow}
     />
   );
@@ -336,7 +347,7 @@ export function PlayerCharacterSheet({
       activeBeastform={activeBeastform}
       onActivateResource={activateResource}
       onUnavailable={setEquipmentError}
-      onRoll={requestCardRoll}
+      onRoll={roll}
       onConditionsChange={changeConditions}
       compact={narrow}
     />

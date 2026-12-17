@@ -185,7 +185,10 @@
         {
           "id": "main",
           "name": "Spellcharge",
-          "rulesText": "When you take magic damage, place tokens equal to the number of Hit Points you marked on this card. You can store a number of tokens equal to your Spellcast trait.\n\nWhen you make a successful attack against a target, you can spend any number of tokens to add a d6 for each token spent to your damage roll."
+          "rulesText": "When you take magic damage, place tokens equal to the number of Hit Points you marked on this card. You can store a number of tokens equal to your Spellcast trait.\n\nWhen you make a successful attack against a target, you can spend any number of tokens to add a d6 for each token spent to your damage roll.",
+          "labels": {
+            "action.spend-tokens-and-roll": "Spend Tokens and Roll"
+          }
         }
       ]
     },
@@ -207,7 +210,10 @@
         {
           "id": "main",
           "name": "Twilight Toll",
-          "rulesText": "Choose a target within Far range. When you succeed on an action roll against them that doesn’t result in making a damage roll, place a token on this card. When you deal damage to this target, spend any number of tokens to add a d12 for each token spent to your damage roll. You can only hold Twilight Toll on one creature at a time.\n\nWhen you choose a new target or take a rest, clear all unspent tokens."
+          "rulesText": "Choose a target within Far range. When you succeed on an action roll against them that doesn’t result in making a damage roll, place a token on this card. When you deal damage to this target, spend any number of tokens to add a d12 for each token spent to your damage roll. You can only hold Twilight Toll on one creature at a time.\n\nWhen you choose a new target or take a rest, clear all unspent tokens.",
+          "labels": {
+            "action.spend-tokens-and-roll": "Spend Tokens and Roll"
+          }
         }
       ]
     },

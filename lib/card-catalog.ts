@@ -133,7 +133,17 @@ function withEnglishLabels(content: CardContent): CardContent {
     ...content,
     features: content.features.map((feature) => {
       const declared = definition?.features.find((item) => item.id === feature.id);
-      const labels = declared ? englishFeatureLabels(declared) : {};
+      const built = declared ? englishFeatureLabels(declared) : {};
+      // The English file writes a label only where the identifier in words
+      // reads wrong (an apostrophe, "HP"); a key no control declares is an error.
+      const written = feature.labels ?? {};
+      const unknown = Object.keys(written).filter((key) => !(key in built));
+      if (unknown.length > 0) {
+        throw new Error(
+          `English card content ${content.id}#${feature.id}: label ${unknown.map((key) => `"${key}"`).join(", ")} names no declared control`,
+        );
+      }
+      const labels = { ...built, ...written };
       return Object.keys(labels).length > 0 ? { ...feature, labels } : feature;
     }),
   };

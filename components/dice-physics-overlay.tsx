@@ -45,6 +45,9 @@ const toneColors: Record<
   hope: { body: 0xd4a843, edge: 0xf0d060, text: "#11111f", label: "#f0d060" },
   fear: { body: 0x6655bd, edge: 0xbcb0ff, text: "#ffffff", label: "#c7bcff" },
   damage: { body: 0x91313d, edge: 0xf0d060, text: "#fff2d0", label: "#e05060" },
+  // The d6 of a Duality Roll: emerald adds, iron with a blood edge subtracts.
+  advantage: { body: 0x2f9e6e, edge: 0xe8e4dc, text: "#0a0a13", label: "#2f9e6e" },
+  disadvantage: { body: 0x3a3a45, edge: 0xe05060, text: "#e8e4dc", label: "#e05060" },
 };
 
 function diePalette(tone: DiceTone): DiePalette {

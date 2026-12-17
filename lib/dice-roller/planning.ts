@@ -12,6 +12,7 @@ import type {
   DiceSpec,
   DiceTone,
   RollAttempt,
+  RollEdgeDie,
   VisualDie,
 } from "@/lib/dice-roller/contracts";
 
@@ -25,6 +26,17 @@ type RandomSource = () => number;
 interface PlanOptions {
   id: string;
   random?: RandomSource;
+  /** Advantage or disadvantage; counts only on a Duality Roll. */
+  edge?: RollEdgeDie;
+}
+
+/** The d6 of advantage or disadvantage, rolled with the Duality Dice. */
+function edgeDie(edge: RollEdgeDie): DiceSpec {
+  return { sides: 6, tone: edge };
+}
+
+function edgeExpression(expression: string, edge?: RollEdgeDie): string {
+  return edge ? `${expression} ${edge === "advantage" ? "+" : "−"} 1d6` : expression;
 }
 
 interface DualityPlanOptions extends PlanOptions {
@@ -55,6 +67,7 @@ function cloneRequest(request: CardRollRequest): CardRollRequest {
       ? { ...request.selectedSpellcastSource }
       : undefined,
     bonuses: request.bonuses?.map((bonus) => ({ ...bonus })),
+    edges: request.edges?.map((edge) => ({ ...edge })),
   };
 }
 
@@ -143,6 +156,15 @@ export function poolExpression(pool: DicePool, modifier: number): string {
   return diceExpression(poolToDice(pool), clampRollModifier(modifier));
 }
 
+/**
+ * The two Duality Dice and nothing else: a pool the player builds by hand
+ * with exactly these is a Duality Roll, like the one the Duality button makes.
+ */
+export function isDualityPool(pool: DicePool): boolean {
+  const sides = activeDiceSides(pool);
+  return sides.length === 1 && sides[0] === 12 && pool[12] === 2;
+}
+
 export function planManualPool(
   pool: DicePool,
   modifier: number,
@@ -170,9 +192,10 @@ export function planDuality({
   hopeLabel,
   fearLabel,
   modifier = 0,
+  edge,
 }: DualityPlanOptions): RollAttempt {
   const nextModifier = clampRollModifier(modifier);
-  const dice: DiceSpec[] = [
+  const duality: DiceSpec[] = [
     { sides: 12, tone: "hope", label: hopeLabel },
     { sides: 12, tone: "fear", label: fearLabel },
   ];
@@ -181,9 +204,10 @@ export function planDuality({
       id,
       origin: "duality",
       presentation: "duality",
-      expression: diceExpression(dice, nextModifier),
+      expression: edgeExpression(diceExpression(duality, nextModifier), edge),
       modifier: nextModifier,
-      dice,
+      dice: edge ? [...duality, edgeDie(edge)] : duality,
+      edge,
     },
     random,
   );
@@ -214,18 +238,22 @@ export function planDamage(
 
 export function planCardRequest(
   request: CardRollRequest,
-  { id, random = Math.random }: PlanOptions,
+  { id, random = Math.random, edge }: PlanOptions,
 ): RollAttempt | null {
   if (request.dice.length === 0) return null;
   const snapshot = cloneRequest(request);
-  const dice: DiceSpec[] = snapshot.dice.map((die) => ({
+  const requested: DiceSpec[] = snapshot.dice.map((die) => ({
     sides: die.sides,
     tone: die.tone ?? "neutral",
   }));
   const duality =
-    dice.length === 2 &&
-    dice[0].tone === "hope" &&
-    dice[1].tone === "fear";
+    snapshot.rollType !== "damage" &&
+    requested.length === 2 &&
+    requested[0].tone === "hope" &&
+    requested[1].tone === "fear";
+  // The d6 belongs to a Duality Roll only; the request keeps its own dice.
+  const rolledEdge = duality ? edge : undefined;
+  const dice = rolledEdge ? [...requested, edgeDie(rolledEdge)] : requested;
   return buildAttempt(
     {
       id,
@@ -236,9 +264,13 @@ export function planCardRequest(
           : duality
             ? "duality"
             : "pool",
-      expression: diceExpression(dice, snapshot.modifier),
+      expression: edgeExpression(
+        diceExpression(requested, snapshot.modifier),
+        rolledEdge,
+      ),
       modifier: snapshot.modifier,
       dice,
+      edge: rolledEdge,
       request: snapshot,
     },
     random,
@@ -280,12 +312,21 @@ export function completeRollAttempt(
   if (attempt.presentation === "duality") {
     // The modifier counts for a Duality Roll like for any other roll, whoever
     // asked for it: a card, the Companion, or the player's own Mod.
+    // Hope, Fear, and a critical are read from the two Duality Dice alone.
+    const edge = attempt.edge
+      ? { kind: attempt.edge, value: values[2] }
+      : undefined;
     result = {
       kind: "duality",
       hope: values[0],
       fear: values[1],
       modifier: attempt.modifier,
-      total: values[0] + values[1] + attempt.modifier,
+      edge,
+      total:
+        values[0] +
+        values[1] +
+        attempt.modifier +
+        (edge ? (edge.kind === "advantage" ? edge.value : -edge.value) : 0),
     };
   } else {
     const rolls = [...values];
@@ -302,7 +343,14 @@ export function completeRollAttempt(
   return {
     result,
     cardResult: attempt.request
-      ? completeCardRollRequest(attempt.request, values, resultId)
+      ? completeCardRollRequest(
+          attempt.request,
+          attempt.edge ? values.slice(0, -1) : values,
+          resultId,
+          attempt.edge
+            ? { kind: attempt.edge, value: values[values.length - 1] }
+            : undefined,
+        )
       : undefined,
   };
 }

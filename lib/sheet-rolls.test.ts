@@ -64,7 +64,7 @@ describe("Sheet rolls", () => {
 
   it("adds an Experience to the Duality Roll being prepared", () => {
     const trait = sheetTraitRoll({ characterId, trait: "agility", modifier: 3, label: "Agility" });
-    const next = applyRollBonus(trait, bonus, sheetExperienceRoll({ characterId, bonus }));
+    const next = applyRollBonus(trait, { bonus }, sheetExperienceRoll({ characterId, bonus }));
     expect(next.modifier).toBe(5);
     expect(next.trait).toBe("agility");
     expect(next.bonuses).toEqual([bonus]);
@@ -81,8 +81,8 @@ describe("Sheet rolls", () => {
       damageType: "Physical",
       label: "Damage",
     });
-    expect(applyRollBonus(null, bonus, fallback)).toBe(fallback);
-    expect(applyRollBonus(damage, bonus, fallback)).toBe(fallback);
+    expect(applyRollBonus(null, { bonus }, fallback)).toBe(fallback);
+    expect(applyRollBonus(damage, { bonus }, fallback)).toBe(fallback);
     expect(fallback).toMatchObject({ modifier: 2, bonusOnly: true });
   });
 

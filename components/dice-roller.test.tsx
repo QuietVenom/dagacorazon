@@ -157,6 +157,12 @@ afterEach(() => {
   localStorage.clear();
 });
 
+/** The radios of a roll's own choice, without the advantage control's. */
+const choiceRadios = () =>
+  (screen.getAllByRole("radio") as HTMLInputElement[]).filter(
+    (radio) => radio.name !== "dice-roll-edge",
+  );
+
 describe("DiceRoller global client boundary", () => {
   it("keeps opening and reduced-motion manual, modifier, clear, and Duality paths lightweight", async () => {
     setReducedMotion(true);
@@ -296,6 +302,128 @@ describe("DiceRoller global client boundary", () => {
     window.removeEventListener(CARD_ROLL_RESULT_EVENT, published);
   });
 
+  it("offers advantage and disadvantage on a Duality Roll, set by hand or by the roll's sources", async () => {
+    setReducedMotion(true);
+    const user = userEvent.setup();
+    renderRoller();
+    const published = vi.fn();
+    window.addEventListener(CARD_ROLL_RESULT_EVENT, published);
+    const edge = (name: string) => screen.getByRole("radio", { name }) as HTMLInputElement;
+
+    // A prepared roll arrives on the sum of its sources, each named.
+    requestCardRoll({
+      ...cardRequest("with-disadvantage"),
+      rollType: "trait",
+      trait: "agility",
+      edges: [{ id: "feed", label: "Feed", edge: "disadvantage" }],
+    });
+    await screen.findByText("Feed");
+    expect(edge("Disadvantage").checked).toBe(true);
+    // The player may always change what arrived; the source stays named.
+    await user.click(edge("Advantage"));
+    expect(edge("Advantage").checked).toBe(true);
+    expect(screen.getByText("Feed")).not.toBeNull();
+    await user.click(screen.getByRole("button", { name: "Roll" }));
+
+    await waitFor(() => expect(published).toHaveBeenCalledOnce());
+    const result = (published.mock.calls[0][0] as CustomEvent).detail;
+    expect(result.edge.kind).toBe("advantage");
+    expect(result.dice).toHaveLength(2);
+    expect(result.total).toBe(
+      result.dice[0].value + result.dice[1].value + result.modifier + result.edge.value,
+    );
+    // The d6 belonged to that roll: the control is back on none.
+    expect(edge("None").checked).toBe(true);
+    window.removeEventListener(CARD_ROLL_RESULT_EVENT, published);
+  });
+
+  it("shows a critical success when the d6 of disadvantage makes the total negative", async () => {
+    setReducedMotion(true);
+    const user = userEvent.setup();
+    renderRoller();
+    const published = vi.fn();
+    window.addEventListener(CARD_ROLL_RESULT_EVENT, published);
+    // Both Duality Dice land on 1 and the d6 on 5.
+    const random = vi.spyOn(Math, "random");
+    random.mockReturnValueOnce(0).mockReturnValueOnce(0).mockReturnValueOnce(0.7);
+
+    requestCardRoll({
+      ...cardRequest("negative-critical"),
+      rollType: "trait",
+      trait: "agility",
+      modifier: 0,
+      difficulty: undefined,
+    });
+    await user.click(await screen.findByRole("radio", { name: "Disadvantage" }));
+    await user.click(screen.getByRole("button", { name: "Roll" }));
+
+    await waitFor(() => expect(published).toHaveBeenCalledOnce());
+    random.mockRestore();
+    expect((published.mock.calls[0][0] as CustomEvent).detail).toMatchObject({
+      outcome: "critical",
+      total: -3,
+      edge: { kind: "disadvantage", value: 5 },
+    });
+    // The player reads the negative total and the critical together.
+    const total = document.querySelector("[data-duality-total]")!;
+    expect(total.getAttribute("data-duality-total")).toBe("-3");
+    expect(total.textContent).toMatch(/^-3 · Critical/);
+    window.removeEventListener(CARD_ROLL_RESULT_EVENT, published);
+  });
+
+  it("keeps the advantage control working after a prepared roll is made", async () => {
+    setReducedMotion(true);
+    const user = userEvent.setup();
+    renderRoller();
+    const edge = (name: string) => screen.getByRole("radio", { name }) as HTMLInputElement;
+    const total = () => document.querySelector("[data-duality-total]");
+
+    requestCardRoll({ ...cardRequest("first"), rollType: "trait", trait: "strength", modifier: -1 });
+    await user.click(await screen.findByRole("radio", { name: "Advantage" }));
+    await user.click(screen.getByRole("button", { name: "Roll" }));
+    await waitFor(() => expect(document.querySelector("[data-duality-edge]")).not.toBeNull());
+
+    // The two d12 left on screen are still a Duality Roll: the control applies.
+    await user.click(edge("Disadvantage"));
+    expect(document.querySelector("[data-roll-edge-die]")?.textContent).toMatch(/−\s*1d6/);
+    const random = vi.spyOn(Math, "random");
+    random.mockReturnValueOnce(0.5).mockReturnValueOnce(0.25).mockReturnValueOnce(0.5);
+    await user.click(screen.getByRole("button", { name: "Roll" }));
+    await waitFor(() =>
+      expect(document.querySelector("[data-duality-edge]")?.getAttribute("data-duality-edge")).toBe("disadvantage"),
+    );
+    random.mockRestore();
+    // 7 with Hope, 4 with Fear, the Mod of −1, and the d6 of 4 subtracted.
+    expect(total()?.getAttribute("data-duality-total")).toBe("6");
+
+    // Cleared and built again by hand, two d12 take the control too.
+    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "d12" }));
+    await user.click(screen.getByRole("button", { name: /^d12/ }));
+    await user.click(edge("Advantage"));
+    expect(document.querySelector("[data-roll-edge-die]")?.textContent).toMatch(/\+\s*1d6/);
+    await user.click(screen.getByRole("button", { name: "Roll" }));
+    await waitFor(() =>
+      expect(document.querySelector("[data-duality-edge]")?.getAttribute("data-duality-edge")).toBe("advantage"),
+    );
+
+    // Any other dice are not a Duality Roll: the control is not offered.
+    await user.click(screen.getByRole("button", { name: "d8" }));
+    expect(screen.queryByRole("radio", { name: "Advantage" })).toBeNull();
+  });
+
+  it("offers no advantage on a damage roll", async () => {
+    setReducedMotion(true);
+    renderRoller();
+    requestCardRoll({
+      ...cardRequest("damage"),
+      rollType: "damage",
+      dice: [{ sides: 8, tone: "damage" }],
+    });
+    await screen.findByRole("button", { name: "Roll" });
+    await waitFor(() => expect(screen.queryByRole("radio", { name: "Advantage" })).toBeNull());
+  });
+
   it("offers the traits of an attack whose trait the player picks, with the recommended one chosen", async () => {
     setReducedMotion(true);
     const user = userEvent.setup();
@@ -348,7 +476,7 @@ describe("DiceRoller global client boundary", () => {
 
     const roll = () => screen.getByRole("button", { name: "Roll" }) as HTMLButtonElement;
     await screen.findByRole("radio", { name: /Strength/ });
-    expect(screen.getAllByRole("radio").some((radio) => (radio as HTMLInputElement).checked)).toBe(false);
+    expect(choiceRadios().some((radio) => radio.checked)).toBe(false);
     expect(roll().disabled).toBe(true);
     await user.click(screen.getByRole("radio", { name: /Finesse/ }));
     expect(roll().disabled).toBe(false);
@@ -427,7 +555,7 @@ describe("DiceRoller global client boundary", () => {
     requestCardRoll(spellcastRequest("tie", [2, 2]));
     expect(await screen.findByText("Choose a Foundation for this roll")).not.toBeNull();
     expect(screen.queryByText("Recommended")).toBeNull();
-    expect(screen.getAllByRole("radio").every((radio) => !(radio as HTMLInputElement).checked)).toBe(true);
+    expect(choiceRadios().every((radio) => !radio.checked)).toBe(true);
     expect(
       (screen.getByRole("button", { name: "Roll" }) as HTMLButtonElement).disabled,
     ).toBe(true);

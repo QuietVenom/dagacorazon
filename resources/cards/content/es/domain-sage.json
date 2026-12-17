@@ -57,7 +57,7 @@
           "rulesText": "Escarabajos acorazados de Tekaira: Marca un Estrés para conjurar escarabajos acorazados que te rodean. La próxima vez que recibas daño, reduce la severidad en un umbral. Puedes gastar una Esperanza para mantener conjurados a los escarabajos después de recibir daño.\n\nMoscas de fuego: Haz una tirada de conjuro contra todos los adversarios dentro del alcance Cerca. Gasta una Esperanza para infligir 2d8+3 de daño mágico a los objetivos contra los que tengas éxito.",
           "labels": {
             "state.beetles-active": "Escarabajos acorazados activos",
-            "action.mark-stress": "Marcar Estrés",
+            "action.conjure-beetles": "Conjurar escarabajos",
             "action.spend-hope": "Gastar Esperanza",
             "action.spellcast-roll": "Tirada de conjuro",
             "action.fire-flies-damage-roll": "Tirada de daño de Moscas de fuego"
@@ -321,7 +321,7 @@
           "rulesText": "Marca un Estrés para transformarte en un descomunal espíritu de la naturaleza y obtener los siguientes beneficios:\n\n- Cuando tengas éxito en una tirada de ataque o una tirada de conjuro, obtienes una bonificación de +10 a la tirada de daño.\n- Cuando inflijas suficiente daño para derrotar a una criatura dentro del alcance Cerca, la absorbes y limpias un Espacio de armadura.\n\n- No puedes estar Inmovilizado.\n\nAntes de hacer una tirada de acción, debes gastar una Esperanza. Si no puedes, vuelves a tu forma normal.",
           "labels": {
             "state.transformed": "Transformado",
-            "action.mark-stress": "Marcar Estrés",
+            "action.transform": "Transformarse",
             "action.spend-hope": "Gastar Esperanza",
             "action.clear-armor-slot": "Limpiar Espacio de armadura"
           }

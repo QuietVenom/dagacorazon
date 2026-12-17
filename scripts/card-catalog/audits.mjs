@@ -23,7 +23,7 @@ export const ANCESTRY_FEATURE_AUDIT = {
   "ancestry.fungril": { "fungril-network": "manual", "death-connection": "partial" },
   "ancestry.galapa": { shell: "structured", retract: "partial" },
   "ancestry.giant": { endurance: "structured", reach: "partial" },
-  "ancestry.goblin": { surefooted: "manual", "danger-sense": "partial" },
+  "ancestry.goblin": { surefooted: "structured", "danger-sense": "partial" },
   "ancestry.halfling": { luckbringer: "partial", "internal-compass": "manual" },
   "ancestry.human": { "high-stamina": "structured", adaptability: "partial" },
   "ancestry.infernis": { fearless: "partial", "dread-visage": "manual" },

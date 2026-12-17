@@ -12,8 +12,10 @@ export const manifest = {
       mechanics: [
         { id: "charge", kind: "state", stateId: "charged", operation: "set", value: true },
         { id: "ward-roll", kind: "roll", rollType: "feature", dice: { count: constant(1), die: 8 } },
+        // The ward's holder pays; the player presses it when they hold it.
+        { id: "spend-hope", kind: "resource", resource: "hope", operation: "spend", amount: constant(1) },
       ],
-      actions: [manualAction("charge", steps(["charge"])), manualAction("ward-roll", steps(["ward-roll"]))],
+      actions: [manualAction("charge", steps(["charge"])), manualAction("spend-hope", steps(["spend-hope", "cost"])), manualAction("ward-roll", steps(["ward-roll"]))],
     })),
     entry("unleash-chaos", ({ constant, reference, manualAction, input }) => ({
       mechanicalCoverage: "partial",
@@ -58,7 +60,7 @@ export const manifest = {
     })),
     entry("preservation-blast", ({ constant, reference, manualAction }) => ({ mechanicalCoverage: "partial", states: [], mechanics: [
       { id: "spellcast-roll", kind: "roll", rollType: "spellcast", trait: "spellcast" },
-      { id: "damage-roll", kind: "roll", rollType: "damage", damageType: "magic", dice: { count: reference("spellcastTrait"), die: 8, modifier: constant(3) } },
+      { id: "damage-roll", kind: "roll", rollType: "damage", damageType: "magic", dice: { count: reference("spellcastTrait", { min: 1 }), die: 8, modifier: constant(3) } },
     ], actions: [manualAction("spellcast-roll", steps(["spellcast-roll"])), manualAction("damage-roll", steps(["damage-roll"]))] })),
     entry("chain-lightning", ({ constant, manualAction }) => ({ mechanicalCoverage: "partial", states: [], mechanics: [
       { id: "mark-stress", kind: "resource", resource: "stress", operation: "mark", amount: constant(2) },
@@ -72,7 +74,7 @@ export const manifest = {
       { id: "open-rift", kind: "state", stateId: "rift", operation: "set", value: "rift-open" },
       { id: "close-rift", kind: "state", stateId: "rift", operation: "set", value: "none" },
     ], actions: [manualAction("spellcast-roll", steps(["spellcast-roll"])), manualAction("mark-location", steps(["mark-location"])), manualAction("open-rift", steps(["open-rift"])), manualAction("close-rift", steps(["close-rift"]))] })),
-    entry("telekinesis", ({ manualAction }) => ({ mechanicalCoverage: "partial", states: [], attackProfiles: [{ id: "telekinetic-throw", label: "Telekinetic Throw", range: "Far", trait: "spellcast", damage: { kind: "fixed", expression: "d12+4", damageType: "Physical" } }], mechanics: [{ id: "movement-spellcast-roll", kind: "roll", rollType: "spellcast", trait: "spellcast" }, { id: "throw-spellcast-roll", kind: "roll", rollType: "spellcast", trait: "spellcast" }, { id: "damage-roll", kind: "roll", rollType: "damage", damageType: "physical", dice: { count: { kind: "reference", source: "proficiency" }, die: 12, modifier: { kind: "constant", value: 4 } } }], actions: [manualAction("move-object", steps(["movement-spellcast-roll"])), manualAction("throw-object", steps(["throw-spellcast-roll"])), manualAction("damage-roll", steps(["damage-roll"]))] })),
+    entry("telekinesis", ({ manualAction }) => ({ mechanicalCoverage: "partial", states: [], mechanics: [{ id: "movement-spellcast-roll", kind: "roll", rollType: "spellcast", trait: "spellcast" }, { id: "throw-spellcast-roll", kind: "roll", rollType: "spellcast", trait: "spellcast" }, { id: "damage-roll", kind: "roll", rollType: "damage", damageType: "physical", dice: { count: { kind: "reference", source: "proficiency" }, die: 12, modifier: { kind: "constant", value: 4 } } }], actions: [manualAction("move-object", steps(["movement-spellcast-roll"])), manualAction("throw-object", steps(["throw-spellcast-roll"])), manualAction("damage-roll", steps(["damage-roll"]))] })),
     entry("cloaking-blast", ({ constant, manualAction }) => ({ mechanicalCoverage: "partial", states: [{ id: "cloaked", kind: "toggle", label: "Cloaked", default: false }], mechanics: [
       { id: "hope-cost", kind: "resource", resource: "hope", operation: "spend", amount: constant(1) },
       { id: "cloak", kind: "state", stateId: "cloaked", operation: "set", value: true },
@@ -99,8 +101,9 @@ export const manifest = {
     ], actions: [manualAction("spellcast-roll", steps(["spellcast-roll"])), manualAction("confirm-earthquake", [], { usageStateId: "earthquake-use" }), manualAction("damage-roll", steps(["damage-roll"]))] })),
     entry("sensory-projection", ({ usage, manualAction }) => ({ mechanicalCoverage: "partial", states: [usage("projection-use", "Sensory Projection", "rest", "onActivation"), { id: "projecting", kind: "toggle", label: "Projecting", default: false, transitions: [{ event: "rest", operation: "clear" }] }], mechanics: [
       { id: "spellcast-roll", kind: "roll", rollType: "spellcast", trait: "spellcast", difficulty: 15 },
-      { id: "activate", kind: "state", stateId: "projecting", operation: "set", value: true },
-    ], actions: [manualAction("spellcast-roll", steps(["spellcast-roll"])), manualAction("start-projection", steps(["activate"]), { usageStateId: "projection-use" })] })),
+    // "Once per rest, make a Spellcast Roll": the roll spends the use. The
+    // Projecting switch is a plain mark the player sets on a success.
+    ], actions: [manualAction("spellcast-roll", steps(["spellcast-roll"]), { usageStateId: "projection-use" })] })),
     entry("adjust-reality", ({ constant, manualAction }) => ({ mechanicalCoverage: "partial", states: [], mechanics: [{ id: "hope-cost", kind: "resource", resource: "hope", operation: "spend", amount: constant(5) }], actions: [manualAction("adjust-reality", steps(["hope-cost", "cost"]))] })),
     entry("falling-sky", ({ constant, reference, manualAction, input }) => ({ mechanicalCoverage: "partial", states: [], mechanics: [
       { id: "spellcast-roll", kind: "roll", rollType: "spellcast", trait: "spellcast" },

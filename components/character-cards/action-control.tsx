@@ -62,6 +62,11 @@ export function CardActionControl({
   const [alternativeId, setAlternativeId] = useState(
     action.alternatives?.[0]?.id,
   );
+  // An action that takes several alternatives: the ones picked, none twice.
+  const takesSeveral = action.alternativeChoice === "several";
+  const [alternativeIds, setAlternativeIds] = useState<string[]>(() =>
+    action.alternatives?.[0] ? [action.alternatives[0].id] : [],
+  );
   const availableSpellcastTraits = resolveAvailableSpellcastTraits(character, cards);
   const [selections, setSelections] = useState<Record<string, string>>({});
   const [selectedDice, setSelectedDice] = useState<number[]>([]);
@@ -118,9 +123,13 @@ export function CardActionControl({
   const chosenMechanicIds = new Set(
     [
       ...action.steps,
-      ...((action.alternatives ?? []).find(
-        (alternative) => alternative.id === alternativeId,
-      )?.steps ?? []),
+      ...(action.alternatives ?? [])
+        .filter((alternative) =>
+          takesSeveral
+            ? alternativeIds.includes(alternative.id)
+            : alternative.id === alternativeId,
+        )
+        .flatMap((alternative) => alternative.steps),
     ].map((step) => step.mechanicId),
   );
   const actionRolls = feature.mechanics.filter(
@@ -190,11 +199,30 @@ export function CardActionControl({
     trigger,
     completedRoll: matchingRoll,
     selectedDice,
-    alternativeId,
+    alternativeId: takesSeveral ? undefined : alternativeId,
+    alternativeIds: takesSeveral ? alternativeIds : undefined,
     selections,
     inputs,
   };
   const availability = getCardActionAvailability(input);
+  // What is missing is named: an Experience, not a card.
+  const missingExperience =
+    !availability.available &&
+    availability.reason === "invalid-selection" &&
+    action.selections.some(
+      (selection) => selection.kind === "experience" && !selections[selection.id],
+    );
+  const unavailableText = availability.available
+    ? undefined
+    : missingExperience
+      ? t(copy.chooseExperience, language)
+      : takesSeveral && alternativeIds.length === 0
+        ? t(copy.chooseOption, language)
+        : cardActionErrorText(availability.reason, language, {
+          condition: availability.condition,
+          feature,
+          card: instance,
+        });
   const context = { character, cards, source: instance, feature, inputs };
   // Labels follow the language the card is served in.
   const labels = cardLabeler(instance, language);
@@ -339,13 +367,28 @@ export function CardActionControl({
                   key={alternative.id}
                   className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-edge px-3 py-2 text-sm text-bone has-checked:border-gold"
                 >
-                  <input
-                    type="radio"
-                    name={`${instance.id}-${action.id}-alternative`}
-                    value={alternative.id}
-                    checked={alternativeId === alternative.id}
-                    onChange={() => setAlternativeId(alternative.id)}
-                  />
+                  {takesSeveral ? (
+                    <input
+                      type="checkbox"
+                      value={alternative.id}
+                      checked={alternativeIds.includes(alternative.id)}
+                      onChange={() =>
+                        setAlternativeIds((current) =>
+                          current.includes(alternative.id)
+                            ? current.filter((id) => id !== alternative.id)
+                            : [...current, alternative.id],
+                        )
+                      }
+                    />
+                  ) : (
+                    <input
+                      type="radio"
+                      name={`${instance.id}-${action.id}-alternative`}
+                      value={alternative.id}
+                      checked={alternativeId === alternative.id}
+                      onChange={() => setAlternativeId(alternative.id)}
+                    />
+                  )}
                   {labels.alternative(feature.id, action.id, alternative)}
                 </label>
               ))}
@@ -357,7 +400,7 @@ export function CardActionControl({
           return (
           <div key={selection.id} className="sm:col-span-2">
           <label className="block text-xs text-mist">
-            {t(copy.selectCard, language)}
+            {t(selection.kind === "experience" ? copy.selectExperience : copy.selectCard, language)}
             <select
               className="mt-1 min-h-11 w-full rounded-lg border border-edge bg-ink px-3 text-bone"
               value={selections[selection.id] ?? ""}
@@ -369,7 +412,13 @@ export function CardActionControl({
               }
             >
               <option value="">—</option>
-              {cards
+              {selection.kind === "experience"
+                ? character.experiences.map((experience) => (
+                    <option key={experience.id} value={experience.id}>
+                      {`${experience.name} ${experience.modifier >= 0 ? "+" : "−"}${Math.abs(experience.modifier)}`}
+                    </option>
+                  ))
+                : cards
                 .filter(
                   (card) =>
                     card.location.kind === "domain" &&
@@ -443,15 +492,7 @@ export function CardActionControl({
         aria-describedby={
           availability.available ? undefined : availabilityId
         }
-        title={
-          availability.available
-            ? undefined
-            : cardActionErrorText(availability.reason, language, {
-                condition: availability.condition,
-                feature,
-                card: instance,
-              })
-        }
+        title={unavailableText}
         onClick={() => {
           onExecute(input);
           if (selectedDieTransform) setSelectedDice([]);
@@ -478,11 +519,7 @@ export function CardActionControl({
           className="mt-2 text-xs text-fear-bright"
           role="status"
         >
-          {cardActionErrorText(availability.reason, language, {
-                condition: availability.condition,
-                feature,
-                card: instance,
-              })}
+          {unavailableText}
         </p>
       ) : null}
     </fieldset>

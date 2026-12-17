@@ -23,6 +23,7 @@ import {
   planCardRequest,
   planDamage,
   planDuality,
+  isDualityPool,
   planManualPool,
   poolDiceCount,
   randomVisualValues,
@@ -34,7 +35,8 @@ import {
   subscribeToDamageRolls,
   subscribeToRulerActivity,
 } from "@/lib/dice-roller/events";
-import { applyRollBonus, mergePreparedRoll } from "@/lib/sheet-rolls";
+import { netRollEdge, type RollEdgePosition } from "@/lib/roll-bonuses";
+import { applyRollBonus, isDualityRequest, mergePreparedRoll } from "@/lib/sheet-rolls";
 import { loadVisualThrow } from "@/components/dice-roller/load-visual-throw";
 
 type DraftPurpose =
@@ -46,6 +48,28 @@ interface DiceDraft {
   pool: DicePool;
   modifier: number;
   purpose: DraftPurpose;
+  /**
+   * Advantage or disadvantage of the next Duality Roll. A prepared roll sets
+   * it from its sources; the player may always change it.
+   */
+  edge: RollEdgePosition;
+}
+
+const EMPTY_DRAFT: DiceDraft = {
+  pool: {},
+  modifier: 0,
+  purpose: { kind: "manual" },
+  edge: "none",
+};
+
+/** The d6 a draft rolls with its Duality Dice, if any. */
+function draftEdgeDie(draft: DiceDraft): "advantage" | "disadvantage" | undefined {
+  return draft.edge === "none" ? undefined : draft.edge;
+}
+
+/** What the control arrives on for a prepared roll. */
+function requestEdge(request: CardRollRequest): RollEdgePosition {
+  return isDualityRequest(request) ? netRollEdge(request.edges, request.trait) : "none";
 }
 
 interface ActiveVisualThrow {
@@ -68,11 +92,13 @@ export interface DiceRollerController {
   removeDie: (sides: number) => void;
   clearPool: () => void;
   setModifier: (modifier: number) => void;
+  /** Sets advantage, disadvantage, or neither for the next Duality Roll. */
+  setEdge: (edge: RollEdgePosition) => void;
   selectSpellcastSource: (instanceId: string) => void;
   /** Picks the trait of a roll whose rule leaves it to the player. */
   selectTraitChoice: (trait: string) => void;
   cancelCardRequest: () => void;
-  rollDraft: () => void;
+  rollDraft: (hopeLabel: string, fearLabel: string) => void;
   rollDuality: (hopeLabel: string, fearLabel: string) => void;
   handleVisualResult: (
     attemptId: string,
@@ -155,6 +181,7 @@ function draftFromRequest(incoming: CardRollRequest): DiceDraft {
     pool: poolFromRequest(request),
     modifier,
     purpose: { kind: "card", request: { ...request, modifier } },
+    edge: requestEdge(request),
   };
 }
 
@@ -166,11 +193,7 @@ function poolFromDamage(expression: string): DicePool {
 export function useDiceRollerController(): DiceRollerController {
   const [isOpen, setOpen] = useState(false);
   const [rulerLifted, setRulerLifted] = useState(false);
-  const [draft, setDraft] = useState<DiceDraft>({
-    pool: {},
-    modifier: 0,
-    purpose: { kind: "manual" },
-  });
+  const [draft, setDraft] = useState<DiceDraft>(EMPTY_DRAFT);
   const [result, setResult] = useState<DiceRollResult | null>(null);
   const [sourceDetached, setSourceDetached] = useState(false);
   const [fallbackNotice, setFallbackNotice] = useState(false);
@@ -298,7 +321,16 @@ export function useDiceRollerController(): DiceRollerController {
       setDraft((current) => {
         const updated = update(current);
         if (current.purpose.kind === "card") setSourceDetached(true);
-        return { ...updated, purpose: { kind: "manual" } };
+        // An edited roll is manual: what its source prepared goes with it.
+        // The control stays only while the dice left are a Duality Roll.
+        const keepsEdge =
+          current.purpose.kind !== "card" &&
+          (poolDiceCount(updated.pool) === 0 || isDualityPool(updated.pool));
+        return {
+          ...updated,
+          purpose: { kind: "manual" },
+          edge: keepsEdge ? updated.edge : "none",
+        };
       });
     },
     [],
@@ -338,8 +370,14 @@ export function useDiceRollerController(): DiceRollerController {
       ...current,
       pool: {},
       modifier: 0,
+      edge: "none",
     }));
   }, [detachSource]);
+
+  const setEdge = useCallback((edge: RollEdgePosition) => {
+    // The control is not part of the pool: a prepared roll keeps its source.
+    setDraft((current) => ({ ...current, edge }));
+  }, []);
 
   const setModifier = useCallback(
     (modifier: number) => {
@@ -364,6 +402,8 @@ export function useDiceRollerController(): DiceRollerController {
         ...current,
         modifier: nextRequest.modifier,
         purpose: { kind: "card", request: nextRequest },
+        // A source that counts for one trait follows the trait picked.
+        edge: requestEdge(nextRequest),
       };
     });
   }, []);
@@ -379,22 +419,20 @@ export function useDiceRollerController(): DiceRollerController {
         ...current,
         modifier: nextRequest.modifier,
         purpose: { kind: "card", request: nextRequest },
+        // A source that counts for one trait follows the trait picked.
+        edge: requestEdge(nextRequest),
       };
     });
   }, []);
 
   const cancelCardRequest = useCallback(() => {
-    setDraft({
-      pool: {},
-      modifier: 0,
-      purpose: { kind: "manual" },
-    });
+    setDraft(EMPTY_DRAFT);
     setResult(null);
     setSourceDetached(false);
     setOpen(false);
   }, []);
 
-  const rollDraft = useCallback(() => {
+  const rollDraft = useCallback((hopeLabel: string, fearLabel: string) => {
     if (isBusy || poolDiceCount(draft.pool) === 0) return;
     if (draft.purpose.kind === "card" && rollNeedsChoice(draft.purpose.request)) {
       return;
@@ -402,11 +440,23 @@ export function useDiceRollerController(): DiceRollerController {
     const id = newAttemptId(draft.purpose.kind);
     const attempt =
       draft.purpose.kind === "card"
-        ? planCardRequest(draft.purpose.request, { id })
+        ? planCardRequest(draft.purpose.request, { id, edge: draftEdgeDie(draft) })
         : draft.purpose.kind === "damage"
           ? planDamage(draft.purpose.expression, { id })
-          : planManualPool(draft.pool, draft.modifier, { id });
-    if (attempt) startAttempt(attempt);
+          : isDualityPool(draft.pool)
+            ? // Two d12 by hand are the Duality Dice: Hope, Fear, and the d6.
+              planDuality({
+                id,
+                hopeLabel,
+                fearLabel,
+                modifier: draft.modifier,
+                edge: draftEdgeDie(draft),
+              })
+            : planManualPool(draft.pool, draft.modifier, { id });
+    if (!attempt) return;
+    startAttempt(attempt);
+    // The d6 belongs to the roll just made, not to the next one.
+    setDraft((current) => ({ ...current, edge: "none" }));
   }, [draft, isBusy, startAttempt]);
 
   const rollDuality = useCallback(
@@ -416,6 +466,7 @@ export function useDiceRollerController(): DiceRollerController {
       setDraft((current) => ({
         ...current,
         purpose: { kind: "manual" },
+        edge: "none",
       }));
       startAttempt(
         planDuality({
@@ -424,10 +475,11 @@ export function useDiceRollerController(): DiceRollerController {
           fearLabel,
           // The Mod on screen applies to this roll like to any other.
           modifier: draft.modifier,
+          edge: draftEdgeDie(draft),
         }),
       );
     },
-    [draft.modifier, draft.purpose.kind, isBusy, startAttempt],
+    [draft, isBusy, startAttempt],
   );
 
   const handleVisualResult = useCallback(
@@ -473,6 +525,7 @@ export function useDiceRollerController(): DiceRollerController {
           pool: poolFromDamage(expression),
           modifier: parsed.modifier,
           purpose: { kind: "damage", expression },
+          edge: "none",
         };
         setDraft(nextDraft);
         setResult(null);
@@ -505,11 +558,11 @@ export function useDiceRollerController(): DiceRollerController {
 
   useEffect(
     () =>
-      subscribeToCardRollBonuses(({ bonus, fallback }) => {
+      subscribeToCardRollBonuses(({ bonus, edge, fallback }) => {
         setDraft((current) => draftFromRequest(
           applyRollBonus(
             current.purpose.kind === "card" ? current.purpose.request : null,
-            bonus,
+            { bonus, edge },
             fallback,
           ),
         ));
@@ -540,6 +593,7 @@ export function useDiceRollerController(): DiceRollerController {
     removeDie,
     clearPool,
     setModifier,
+    setEdge,
     selectSpellcastSource,
     selectTraitChoice,
     cancelCardRequest,

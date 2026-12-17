@@ -133,20 +133,6 @@ export type CardStateDefinition =
       tiers: { count: number; bonus: number }[];
     });
 
-export interface CardFeatureAttackProfile {
-  id: string;
-  label: string;
-  range: "Melee" | "Very Close" | "Close" | "Far" | "Very Far";
-  trait: PlayerTraitKey | "spellcast" | "choice";
-  damage:
-    | {
-        kind: "fixed";
-        expression: string;
-        damageType: "Physical" | "Magical";
-      }
-    | { kind: "equippedMeleeWeapon"; damageType: "Magical" };
-}
-
 export type CardMechanic =
   | {
       id: string;
@@ -171,6 +157,30 @@ export type CardMechanic =
       summaryStateId?: string;
       /** A flat modifier added to the requested roll. */
       modifier?: NumericExpression;
+      condition?: CardCondition;
+    }
+  | {
+      /**
+       * Prepares a Duality Roll with the Experience the player picked, at its
+       * modifier times `multiplier`. It joins the roll being prepared, as an
+       * Experience pressed on the Sheet does, and charges no Hope of its own.
+       */
+      id: string;
+      kind: "experienceRoll";
+      selectionId: string;
+      multiplier: number;
+      condition?: CardCondition;
+    }
+  | {
+      /**
+       * Gives advantage or disadvantage to a Duality Roll. It joins the roll
+       * being prepared; with none, the dice interface opens holding it and
+       * the roll prepared next takes it. Never a gate: the action applies
+       * its cost with or without a roll.
+       */
+      id: string;
+      kind: "rollEdge";
+      edge: "advantage" | "disadvantage";
       condition?: CardCondition;
     }
   | {
@@ -238,6 +248,12 @@ export type CardMechanic =
       id: string;
       kind: "state";
       stateId: string;
+      /**
+       * The state lives on another card the character holds: the mechanic
+       * changes that card's state and keeps no copy of its own (a subclass
+       * card that turns on its class's Cloaked).
+       */
+      on?: { definitionId: string; featureId: string };
       operation:
         | "set"
         | "clear"
@@ -371,13 +387,16 @@ export type CardActionTrigger =
       target: "self";
     };
 
-export interface CardActionSelection {
-  id: string;
-  kind: "card";
-  family: "domain";
-  zone: "loadout" | "vault";
-  count: 1;
-}
+export type CardActionSelection =
+  | {
+      id: string;
+      kind: "card";
+      family: "domain";
+      zone: "loadout" | "vault";
+      count: 1;
+    }
+  /** One of the character's Experiences, picked at each use. */
+  | { id: string; kind: "experience" };
 
 export interface CardActionInput {
   id: string;
@@ -409,6 +428,12 @@ export interface CardActionDefinition {
   inputs?: CardActionInput[];
   steps: CardActionStep[];
   alternatives?: CardActionAlternative[];
+  /**
+   * `several`: the player picks one or more distinct alternatives, and the
+   * action's own steps run once for each one picked (Champion's Edge: 1 Hope
+   * per option, no option twice). Absent: exactly one alternative.
+   */
+  alternativeChoice?: "several";
   usageStateId?: string;
   condition?: CardCondition;
   completedRollSourceActionId?: string;
@@ -436,7 +461,6 @@ export interface CardFeatureDefinition {
   manualReason?: string;
   position?: "top" | "bottom";
   activation?: CardCondition;
-  attackProfiles?: CardFeatureAttackProfile[];
   /**
    * Independent Domain Card choices this feature grants when its card is
    * acquired. Each is a Builder acquisition owned by this feature; it spends no

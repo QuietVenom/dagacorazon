@@ -13,6 +13,7 @@
           "labels": {
             "state.charged": "Carregada",
             "action.charge": "Carregar",
+            "action.spend-hope": "Gastar Esperança",
             "action.ward-roll": "Rolagem de salvaguarda"
           }
         }
@@ -301,8 +302,7 @@
           "labels": {
             "state.projection-use": "Projeção sensorial",
             "state.projecting": "Em projeção",
-            "action.spellcast-roll": "Teste de conjuração",
-            "action.start-projection": "Iniciar projeção"
+            "action.spellcast-roll": "Teste de conjuração"
           }
         }
       ]

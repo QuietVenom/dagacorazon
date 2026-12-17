@@ -1,6 +1,7 @@
 import type { CardRollRequest } from "@/lib/card-runtime";
 import { parseDamageExpression } from "@/lib/dice";
-import type { PlayerTraitKey } from "@/lib/player-character";
+import type { PlayerTraitKey, ResolvedPlayerStats } from "@/lib/player-character";
+import { dualityRollEdges, type RollEdge } from "@/lib/roll-bonuses";
 
 /**
  * Rolls the Character Sheet prepares for the shared dice interface from its
@@ -146,13 +147,24 @@ export function sheetExperienceRoll(input: {
   };
 }
 
-/** True for a roll of two Duality Dice, which a bonus can join. */
-function isDualityRequest(request: CardRollRequest): boolean {
+/** True for a roll of two Duality Dice, which a bonus or an edge can join. */
+export function isDualityRequest(request: CardRollRequest): boolean {
   return (
+    request.rollType !== "damage" &&
     request.dice.length === 2 &&
     request.dice[0].tone === "hope" &&
     request.dice[1].tone === "fear"
   );
+}
+
+/** Adds a source of advantage or disadvantage to a prepared roll. */
+function withRollEdge(request: CardRollRequest, edge: RollEdge): CardRollRequest {
+  // A source the Sheet's state prepares counts once, however the roll was
+  // put together; a button pressed twice counts twice.
+  if (edge.source && request.edges?.some((item) => item.id === edge.id)) {
+    return request;
+  }
+  return { ...request, edges: [...(request.edges ?? []), { ...edge }] };
 }
 
 /** Adds a bonus to a prepared roll. */
@@ -183,16 +195,20 @@ export function mergePreparedRoll(
   ) {
     return incoming;
   }
-  return (current.bonuses ?? []).reduce(withRollBonus, incoming);
+  return (current.edges ?? []).reduce(
+    withRollEdge,
+    (current.bonuses ?? []).reduce(withRollBonus, incoming),
+  );
 }
 
 /**
- * Adds a bonus to the roll being prepared, or prepares `fallback` (the bonus
- * alone) when no Duality Roll of this character is waiting.
+ * Adds a bonus, or a source of advantage or disadvantage, to the roll being
+ * prepared, or prepares `fallback` (the addition alone) when no Duality Roll
+ * of this character is waiting.
  */
 export function applyRollBonus(
   current: CardRollRequest | null,
-  bonus: SheetRollBonus,
+  addition: { bonus?: SheetRollBonus; edge?: RollEdge },
   fallback: CardRollRequest,
 ): CardRollRequest {
   if (
@@ -202,7 +218,8 @@ export function applyRollBonus(
   ) {
     return fallback;
   }
-  return withRollBonus(current, bonus);
+  const withBonus = addition.bonus ? withRollBonus(current, addition.bonus) : current;
+  return addition.edge ? withRollEdge(withBonus, addition.edge) : withBonus;
 }
 
 /**
@@ -217,3 +234,26 @@ export const UNARMED_ATTACK = {
   damage: "d4",
   damageType: "Physical",
 } as const;
+
+/**
+ * The roll with the advantage and disadvantage it arrives with, from state
+ * the Sheet holds. Every sender of a Duality Roll passes through here; any
+ * other roll is returned as it is. `name` writes a source as the player
+ * reads it.
+ */
+export function withRollEdges(
+  request: CardRollRequest,
+  stats: ResolvedPlayerStats,
+  name: (source: NonNullable<RollEdge["source"]>) => string,
+): CardRollRequest {
+  if (!isDualityRequest(request)) return request;
+  const prepared = dualityRollEdges(stats, {
+    attack: request.rollType === "attack" || request.attack === true,
+    spellcast: request.rollType === "spellcast",
+  }).map((edge) => ({
+    ...edge,
+    label: edge.source ? name(edge.source) : edge.label,
+  }));
+  if (prepared.length === 0) return request;
+  return { ...request, edges: [...prepared, ...(request.edges ?? [])] };
+}

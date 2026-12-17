@@ -20,7 +20,16 @@ export const manifest = {
     { cardId: "domain.grace.notorious", loadoutPolicy: { countsTowardLimit: false, vaultable: false, presentation: "features" } },
   ],
   entries: [
-    { cardId: "domain.grace.deft-deceiver", featureId: "main", build: ({ constant, manualAction }) => resource(constant, manualAction, "hope", "spend", 1, "spend-hope") },
+    // "Spend a Hope to gain advantage on a roll to deceive": the press sets it.
+    { cardId: "domain.grace.deft-deceiver", featureId: "main", build: ({ constant, manualAction }) => ({
+      mechanicalCoverage: "partial",
+      states: [],
+      mechanics: [
+        { id: "spend-hope", kind: "resource", resource: "hope", operation: "spend", amount: constant(1) },
+        { id: "advantage", kind: "rollEdge", edge: "advantage" },
+      ],
+      actions: [manualAction("spend-hope", [{ mechanicId: "spend-hope", role: "cost" }, { mechanicId: "advantage", role: "effect" }])],
+    }) },
     {
       cardId: "domain.grace.enrapture", featureId: "main",
       build: ({ constant, usage, manualAction }) => ({
@@ -102,22 +111,20 @@ export const manifest = {
       cardId: "domain.grace.never-upstaged", featureId: "main",
       build: ({ constant, reference, manualAction, input }) => ({
         mechanicalCoverage: "partial",
-        states: [{ id: "current-tokens", kind: "tokens", label: "Current Tokens", minimum: 0, maximum: constant(25) }],
+        // No cap: the SRD states none.
+        states: [{ id: "current-tokens", kind: "tokens", label: "Current Tokens", minimum: 0 }],
         mechanics: [
           { id: "mark-stress", kind: "resource", resource: "stress", operation: "mark", amount: constant(1) },
           { id: "add-tokens", kind: "state", stateId: "current-tokens", operation: "increment", amount: reference("actionInput", { inputId: "hit-points" }) },
-          { id: "spend-tokens", kind: "state", stateId: "current-tokens", operation: "spend", amount: reference("actionInput", { inputId: "tokens" }) },
-          { id: "damage-bonus", kind: "external", target: "table", effect: "damage-roll-bonus", amount: reference("actionInput", { inputId: "tokens", multiplier: 5 }) },
+          // +5 per token on every Damage Roll while there are tokens. The
+          // player clears them after the attack: the Sheet does not know it hit.
+          { id: "damage-bonus", kind: "statModifier", stat: "damageRolls", operation: "add", value: reference("tracker", { trackerId: "current-tokens", multiplier: 5 }) },
         ],
         actions: [
           manualAction("mark-stress-and-add-tokens", [
             { mechanicId: "mark-stress", role: "cost" },
             { mechanicId: "add-tokens", role: "effect" },
-          ], { inputs: [input("hit-points", "Hit Points Marked", constant(1), reference("tracker", { trackerId: "current-tokens", multiplier: -1, offset: 25 }), 1)] }),
-          manualAction("spend-tokens", [
-            { mechanicId: "spend-tokens", role: "cost" },
-            { mechanicId: "damage-bonus", role: "effect" },
-          ], { inputs: [input("tokens", "Spend Tokens (+5 each)", constant(1), reference("tracker", { trackerId: "current-tokens" }), 1)] }),
+          ], { inputs: [input("hit-points", "Hit Points Marked", constant(1), constant(12), 1)] }),
         ],
       }),
     },

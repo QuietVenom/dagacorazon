@@ -13,7 +13,6 @@ const manualAncestryFeatures = {
   "ancestry.faun#caprine-leap": "Movement permission, obstacles, gaps, and barriers are narrative table facts.",
   "ancestry.firbolg#unshakable": "The player can roll the d6 generically and omit the Stress mark on a 6; no persistent card state changes.",
   "ancestry.fungril#fungril-network": "The generic roller covers the Instinct Roll and communication is narrative.",
-  "ancestry.goblin#surefooted": "Contextual Agility disadvantage is assembled by the player in the generic dice pool.",
   "ancestry.halfling#internal-compass": "The Hope Die reroll is handled by the player's generic dice controls and changes no persistent state.",
   "ancestry.infernis#dread-visage": "Hostility, intimidation, and advantage are contextual table judgments.",
   "ancestry.katari#retracting-claws": "The generic Agility Roll is sufficient and Vulnerable belongs to an external target.",
@@ -49,7 +48,6 @@ const weaponDamage = (die, damageType) => ({
 const elementalBreath = weaponDamage(8, "magic");
 override("ancestry.drakona", "elemental-breath", {
   mechanicalCoverage: "structured",
-  attackProfiles: [{ id: "elemental-breath", label: "Elemental Breath", range: "Very Close", trait: "instinct", damage: { kind: "fixed", expression: "d8", damageType: "Magical" } }],
   states: [], mechanics: [{ id: "attack-roll", kind: "roll", rollType: "attack", trait: "instinct" }, elementalBreath.mechanic], actions: [manualAction("attack-roll", [{ mechanicId: "attack-roll", role: "effect" }]), elementalBreath.action],
 });
 override("ancestry.galapa", "shell", {
@@ -74,7 +72,6 @@ for (const [cardId, featureId, resource, amount, actionId] of [
   ["ancestry.drakona", "scales", "stress", 1, "use-scales"],
   ["ancestry.dwarf", "thick-skin", "stress", 2, "use-thick-skin"],
   ["ancestry.dwarf", "increased-fortitude", "hope", 3, "use-increased-fortitude"],
-  ["ancestry.elf", "quick-reactions", "stress", 1, "use-quick-reactions"],
   ["ancestry.faerie", "wings", "stress", 1, "use-wings"],
   ["ancestry.faun", "kick", "stress", 1, "use-kick"],
   ["ancestry.fungril", "death-connection", "stress", 1, "use-death-connection"],
@@ -100,7 +97,6 @@ override("ancestry.ribbet", "long-tongue", {
   ...longTongueCost,
   mechanics: [...longTongueCost.mechanics, { id: "attack-roll", kind: "roll", rollType: "attack", trait: "finesse" }, longTongue.mechanic],
   actions: [...longTongueCost.actions, manualAction("attack-roll", [{ mechanicId: "attack-roll", role: "effect" }]), longTongue.action],
-  attackProfiles: [{ id: "long-tongue", label: "Long Tongue", range: "Close", trait: "finesse", damage: { kind: "fixed", expression: "d12", damageType: "Physical" } }],
 });
 
 override("ancestry.faerie", "luckbender", {
@@ -108,11 +104,28 @@ override("ancestry.faerie", "luckbender", {
   mechanics: [{ id: "hope-cost", kind: "resource", resource: "hope", operation: "spend", amount: constant(3) }],
   actions: [manualAction("use-luckbender", [{ mechanicId: "hope-cost", role: "cost" }], { usageStateId: "luckbender-use" })],
 });
+// "You ignore disadvantage on Agility Rolls": none arrives on a roll made with
+// Agility.
+override("ancestry.goblin", "surefooted", {
+  mechanicalCoverage: "structured", states: [],
+  mechanics: [{ id: "ignore-disadvantage", kind: "statModifier", stat: "agilityRollIgnoresDisadvantage", operation: "add", value: constant(1) }],
+  actions: [],
+});
+// "Mark a Stress to gain advantage on a reaction roll": the press sets it.
+const quickReactions = resourceCostFeature("stress", 1, "use-quick-reactions");
+override("ancestry.elf", "quick-reactions", {
+  ...quickReactions,
+  mechanics: [...quickReactions.mechanics, { id: "advantage", kind: "rollEdge", edge: "advantage" }],
+  actions: [manualAction("use-quick-reactions", [{ mechanicId: "stress-cost", role: "cost" }, { mechanicId: "advantage", role: "effect" }])],
+});
 override("ancestry.galapa", "retract", {
   mechanicalCoverage: "partial", states: [{ id: "retracted", kind: "toggle", label: "Retracted", default: false }],
   mechanics: [
     { id: "stress-cost", kind: "resource", resource: "stress", operation: "mark", amount: constant(1) },
     { id: "set-retracted", kind: "state", stateId: "retracted", operation: "set", value: true },
+    // "Disadvantage on action rolls" while in the shell. The Sheet cannot tell
+    // a reaction roll apart, so the player removes it for one.
+    { id: "roll-disadvantage", kind: "statModifier", stat: "rollEdge", operation: "add", value: constant(-1), condition: { kind: "toggle", stateId: "retracted", value: true } },
   ],
   actions: [manualAction("retract", [{ mechanicId: "stress-cost", role: "cost" }, { mechanicId: "set-retracted", role: "effect" }])],
 });

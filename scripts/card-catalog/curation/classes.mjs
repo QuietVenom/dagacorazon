@@ -34,9 +34,11 @@ override("class.bard", "rally", {
       cardUpgrades: [{ definitionId: "subclass.bard.wordsmith.mastery", die: 10 }],
     },
   }],
+  // Rolling a Rally Die is free: the once-per-session use is giving the dice,
+  // which the player marks with the use's own box.
   actions: [manualAction("rally-die", [
     { mechanicId: "rally-die", role: "effect" },
-  ], { usageStateId: "rally-use" })],
+  ])],
 });
 
 override("class.druid", "hope-evolution", {
@@ -151,7 +153,8 @@ override("class.rogue", "hope-rogues-dodge", {
 });
 override("class.rogue", "cloaked", {
   mechanicalCoverage: "partial",
-  states: [{ id: "cloaked", kind: "mode", label: "Cloaked", options: ["inactive", "active"], default: "inactive" }],
+  // The one Cloaked of the character: the Nightwalker cards turn it on too.
+  states: [{ id: "cloaked", kind: "mode", label: "Cloaked", options: ["inactive", "active"], default: "inactive", transitions: [{ event: "rest", operation: "clear" }] }],
   mechanics: [
     { id: "cloak", kind: "state", stateId: "cloaked", operation: "set", value: "active" },
     { id: "reveal", kind: "state", stateId: "cloaked", operation: "set", value: "inactive" },
@@ -346,6 +349,15 @@ override(
         operation: "add",
         value: reference("proficiency"),
         condition: modeCondition("channeling", "earth"),
+      },
+      // Air: "you can hover, gaining advantage on Agility Rolls".
+      {
+        id: "air-agility-advantage",
+        kind: "statModifier",
+        stat: "agilityRollEdge",
+        operation: "add",
+        value: constant(1),
+        condition: modeCondition("channeling", "air"),
       },
       // Fire: "they take 1d10 magic damage". The card rolls it while Fire is
       // channeled; who takes it is the table's call.

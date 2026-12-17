@@ -97,7 +97,8 @@
           "name": "Alimentar-se",
           "rulesText": "Com um ataque de “Presas” bem-sucedido contra uma criatura que possa sangrar, você pode marcar um Estresse para se alimentar. Coloque nesta carta um número de fichas igual ao número de Pontos de Vida que o alvo marcar. Você pode manter até 6 fichas por vez. Antes de fazer um teste de ação, você pode gastar uma ficha para que seu Dado de Medo seja um d20. Quando você fizer um descanso longo, remova uma ficha. Enquanto não houver fichas nesta carta, você faz testes de ação e de reação com desvantagem.",
           "labels": {
-            "state.feed-tokens": "Fichas de alimentação"
+            "state.feed-tokens": "Fichas de alimentação",
+            "action.feed": "Alimentar-se"
           }
         }
       ]

@@ -82,26 +82,6 @@ export function executeCardAction(
     throw new CardActionError("invalid-roll-context");
   }
 
-  // NOTE (possible generalization, not applied; owner decision 2026-12-13):
-  // see the same note on Transcendence in `state.ts` (tasks 23.14l).
-  if (
-    definition.id === "subclass.sorcerer.elemental-origin.mastery" &&
-    feature.id === "transcendence" &&
-    action.id === "become-transcendent"
-  ) {
-    const first = source.states[cardStateKey(feature.id, "first-benefit")];
-    const second = source.states[cardStateKey(feature.id, "second-benefit")];
-    if (
-      first?.kind !== "mode" ||
-      second?.kind !== "mode" ||
-      first.value === "none" ||
-      second.value === "none" ||
-      first.value === second.value
-    ) {
-      throw new CardActionError("invalid-selection");
-    }
-  }
-
   const usage = usageState(source, feature, action);
   if (
     usage &&
@@ -112,9 +92,16 @@ export function executeCardAction(
   }
 
   for (const selection of action.selections) {
+    if (selection.kind === "experience") {
+      const picked = input.selections?.[selection.id];
+      if (!input.character.experiences.some((experience) => experience.id === picked)) {
+        throw new CardActionError("invalid-selection");
+      }
+      continue;
+    }
     selectedCard(input, selection.id, selection.zone);
   }
-  const steps = actionSteps(action, input.alternativeId, context);
+  const steps = actionSteps(action, input.alternativeId, context, input.alternativeIds);
 
   let character: PlayerCharacterSheet = {
     ...input.character,

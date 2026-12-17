@@ -10,12 +10,15 @@ import { feature, state } from "@/lib/card-catalog-test-helpers";
 
 describe("reviewed Domain mappings", () => {
   it("models reviewed spell profiles and minimal entity-free controls", () => {
-    expect(feature("domain.codex.book-of-ava", "power-push").attackProfiles).toEqual([
-      expect.objectContaining({ label: "Power Push", trait: "spellcast", range: "Melee" }),
-    ]);
+    // The rolls of the card are the one source of an attack.
+    expect(feature("domain.codex.book-of-ava", "power-push").mechanics).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ kind: "roll", rollType: "spellcast", attack: true }),
+        expect.objectContaining({ kind: "roll", rollType: "damage" }),
+      ]),
+    );
     const createConstruct = feature("domain.codex.book-of-exota", "create-construct");
     expect(createConstruct.states).toEqual([]);
-    expect(createConstruct.attackProfiles).toBeUndefined();
     expect(feature("domain.grace.copycat").states).toContainEqual(expect.objectContaining({ kind: "textNote", maximumLength: 120 }));
     expect(feature("domain.codex.sigil-of-retribution").mechanics).toEqual([]);
     expect(feature("domain.valor.ground-pound").mechanics.some((mechanic) => mechanic.kind === "roll" && mechanic.rollType === "trait")).toBe(false);
@@ -58,13 +61,17 @@ describe("reviewed Domain mappings", () => {
       maximum: { kind: "reference", source: "trait", trait: "presence" },
       transitions: [expect.objectContaining({ event: "longRest", operation: "set" })],
     });
-    expect(state("domain.grace.never-upstaged", "current-tokens")).toMatchObject({
-      kind: "tokens",
-      maximum: { kind: "constant", value: 25 },
-    });
-    expect(feature("domain.grace.never-upstaged").actions[1]).toMatchObject({
-      id: "spend-tokens",
-      inputs: [expect.objectContaining({ label: "Spend Tokens (+5 each)" })],
+    // No cap, and no spend button: +5 for each token on every Damage Roll,
+    // and the player clears the tokens with their own control.
+    const upstagedTokens = state("domain.grace.never-upstaged", "current-tokens");
+    expect(upstagedTokens).toMatchObject({ kind: "tokens" });
+    expect(upstagedTokens).not.toHaveProperty("maximum");
+    expect(feature("domain.grace.never-upstaged").actions.map((action) => action.id)).toEqual([
+      "mark-stress-and-add-tokens",
+    ]);
+    expect(feature("domain.grace.never-upstaged").mechanics).toContainEqual({
+      id: "damage-bonus", kind: "statModifier", stat: "damageRolls", operation: "add",
+      value: { kind: "reference", source: "tracker", trackerId: "current-tokens", multiplier: 5 },
     });
     expect(feature("domain.grace.share-the-burden").mechanics.map((mechanic) => mechanic.kind)).toEqual([
       "resource",
@@ -246,6 +253,8 @@ describe("reviewed Domain mappings", () => {
         rollType: "feature",
         dice: { count: { kind: "constant", value: 1 }, die: 6 },
       }),
+      // "then place this card in your vault": the card moves itself.
+      { id: "vault-card", kind: "cardMove", destination: "vault" },
     ]);
     expect(feature("domain.valor.unbreakable").states).toEqual([]);
   });

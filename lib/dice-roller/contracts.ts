@@ -3,7 +3,16 @@ import type {
   CardRollRequest,
 } from "@/lib/card-runtime";
 
-export type DiceTone = "neutral" | "hope" | "fear" | "damage";
+export type DiceTone =
+  | "neutral"
+  | "hope"
+  | "fear"
+  | "damage"
+  | "advantage"
+  | "disadvantage";
+
+/** The d6 a Duality Roll adds (advantage) or subtracts (disadvantage). */
+export type RollEdgeDie = "advantage" | "disadvantage";
 
 export interface DiceSpec {
   readonly sides: number;
@@ -31,7 +40,12 @@ export type DiceRollResult =
       readonly fear: number;
       /** Trait, Experience, and other bonuses the roll carries. */
       readonly modifier: number;
-      /** Both dice plus the modifier: the number compared with a Difficulty. */
+      /** The d6 of advantage or disadvantage, when the roll had one. */
+      readonly edge?: { readonly kind: RollEdgeDie; readonly value: number };
+      /**
+       * Both dice plus the modifier, plus or minus the d6: the number compared
+       * with a Difficulty.
+       */
       readonly total: number;
     }
   | {
@@ -51,6 +65,8 @@ export interface RollAttempt {
   readonly expression: string;
   readonly modifier: number;
   readonly dice: readonly DiceSpec[];
+  /** Set on a Duality Roll with a d6: that die is the last of `dice`. */
+  readonly edge?: RollEdgeDie;
   readonly visualDice: readonly VisualDie[];
   readonly extraValues: readonly number[];
   readonly request?: CardRollRequest;

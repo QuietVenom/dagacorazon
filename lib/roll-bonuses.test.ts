@@ -2,7 +2,12 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { resolvePlayerCharacterStats, type PlayerStatModifier } from "@/lib/player-character";
-import { ROLL_BONUS_STATS, damageRollBonus, dualityRollBonus } from "@/lib/roll-bonuses";
+import {
+  ROLL_BONUS_STATS,
+  ROLL_EDGE_STATS,
+  damageRollBonus,
+  dualityRollBonus,
+} from "@/lib/roll-bonuses";
 import { character } from "@/lib/card-runtime-test-helpers";
 
 const bonus = (stat: PlayerStatModifier["stat"], value: number): PlayerStatModifier => ({
@@ -49,7 +54,10 @@ describe("what a roll receives, by its kind", () => {
 describe("one place reads the roll bonus stats", () => {
   // The projection declares them; this module reads them. Nothing else does.
   const allowed = new Set(["lib/roll-bonuses.ts", "lib/player-character-projection.ts"]);
-  const access = new RegExp(`\\.(${ROLL_BONUS_STATS.join("|")})\\b`);
+  // The stats of advantage and disadvantage are read here too.
+  const access = new RegExp(
+    `\\.(${[...ROLL_BONUS_STATS, ...ROLL_EDGE_STATS].join("|")})\\b`,
+  );
   const files = (directory: string): string[] =>
     readdirSync(directory).flatMap((entry) => {
       const full = path.join(directory, entry);

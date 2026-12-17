@@ -145,7 +145,11 @@
         {
           "id": "wardens-protection",
           "name": "Warden's Protection",
-          "rulesText": "Once per long rest, spend 2 Hope to clear 2 Hit Points on 1d4 allies within Close range."
+          "rulesText": "Once per long rest, spend 2 Hope to clear 2 Hit Points on 1d4 allies within Close range.",
+          "labels": {
+            "action.wardens-protection": "Warden's Protection",
+            "effect.clear-2-hp-on-rolled-allies": "Clear 2 HP on Rolled Allies"
+          }
         }
       ]
     },
@@ -157,7 +161,10 @@
         {
           "id": "defender",
           "name": "Defender",
-          "rulesText": "Your animal transformation embodies a healing guardian spirit. When you're in Beastform and an ally within Close range marks 2 or more Hit Points, you can mark a Stress to reduce the number of Hit Points they mark by 1."
+          "rulesText": "Your animal transformation embodies a healing guardian spirit. When you're in Beastform and an ally within Close range marks 2 or more Hit Points, you can mark a Stress to reduce the number of Hit Points they mark by 1.",
+          "labels": {
+            "effect.reduce-ally-hp-marked-by-1": "Reduce Ally HP Marked by 1"
+          }
         }
       ]
     },
@@ -746,7 +753,11 @@
         {
           "id": "thrive-in-chaos",
           "name": "Thrive in Chaos",
-          "rulesText": "When you succeed on an attack, you can mark a Stress after rolling damage to force the target to mark an additional Hit Point."
+          "rulesText": "When you succeed on an attack, you can mark a Stress after rolling damage to force the target to mark an additional Hit Point.",
+          "labels": {
+            "action.thrive-in-chaos": "Thrive in Chaos",
+            "effect.target-marks-additional-hp": "Target Marks Additional HP"
+          }
         },
         {
           "id": "have-no-fear",

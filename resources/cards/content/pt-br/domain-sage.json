@@ -57,7 +57,7 @@
           "rulesText": "Besouros encouraçados de Tekaira: Marque um Estresse para conjurar besouros encouraçados que cercam você. Na próxima vez que você sofrer dano, reduza a gravidade em um limiar. Você pode gastar uma Esperança para manter os besouros conjurados depois de sofrer dano.\n\nMoscas de fogo: Faça um teste de conjuração contra todos os adversários dentro do alcance Perto. Gaste uma Esperança para causar 2d8+3 de dano mágico aos alvos contra os quais você tiver sucesso.",
           "labels": {
             "state.beetles-active": "Besouros encouraçados ativos",
-            "action.mark-stress": "Marcar Estresse",
+            "action.conjure-beetles": "Conjurar besouros",
             "action.spend-hope": "Gastar Esperança",
             "action.spellcast-roll": "Teste de conjuração",
             "action.fire-flies-damage-roll": "Rolagem de dano das Moscas de fogo"
@@ -321,7 +321,7 @@
           "rulesText": "Marque um Estresse para se transformar em um enorme espírito da natureza, recebendo os seguintes benefícios:\n\n- Quando você tiver sucesso em um teste de ataque ou um teste de conjuração, receba um bônus de +10 na rolagem de dano.\n- Quando você causar dano suficiente para derrotar uma criatura dentro do alcance Perto, você a absorve e limpa um Espaço de armadura.\n\n- Você não pode ficar Imobilizado.\n\nAntes de fazer um teste de ação, você deve gastar uma Esperança. Se não puder, você volta à sua forma normal.",
           "labels": {
             "state.transformed": "Transformado",
-            "action.mark-stress": "Marcar Estresse",
+            "action.transform": "Transformar-se",
             "action.spend-hope": "Gastar Esperança",
             "action.clear-armor-slot": "Limpar Espaço de armadura"
           }

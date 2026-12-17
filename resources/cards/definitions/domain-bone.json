@@ -283,6 +283,23 @@
                 "kind": "constant",
                 "value": 1
               }
+            },
+            {
+              "id": "advantage",
+              "kind": "rollEdge",
+              "edge": "advantage"
+            },
+            {
+              "id": "ally-guidance",
+              "kind": "external",
+              "target": "ally",
+              "effect": "ally-clears-stress"
+            },
+            {
+              "id": "damage-guidance",
+              "kind": "external",
+              "target": "table",
+              "effect": "add-d8-to-damage"
             }
           ],
           "actions": [
@@ -296,6 +313,38 @@
                 {
                   "mechanicId": "spend-token",
                   "role": "cost"
+                }
+              ],
+              "alternatives": [
+                {
+                  "id": "advantage",
+                  "label": "Attack with Advantage",
+                  "steps": [
+                    {
+                      "mechanicId": "advantage",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "clear-stress",
+                  "label": "Clear a Stress on an Ally",
+                  "steps": [
+                    {
+                      "mechanicId": "ally-guidance",
+                      "role": "effect"
+                    }
+                  ]
+                },
+                {
+                  "id": "damage",
+                  "label": "Add a d8 to the Damage",
+                  "steps": [
+                    {
+                      "mechanicId": "damage-guidance",
+                      "role": "effect"
+                    }
+                  ]
                 }
               ]
             }
@@ -426,6 +475,11 @@
                 "kind": "constant",
                 "value": 1
               }
+            },
+            {
+              "id": "advantage",
+              "kind": "rollEdge",
+              "edge": "advantage"
             }
           ],
           "actions": [
@@ -439,6 +493,10 @@
                 {
                   "mechanicId": "stress-mark",
                   "role": "cost"
+                },
+                {
+                  "mechanicId": "advantage",
+                  "role": "effect"
                 }
               ]
             }
@@ -629,7 +687,18 @@
               "refresh": "rest"
             }
           ],
-          "mechanics": [],
+          "mechanics": [
+            {
+              "id": "clear-stress",
+              "kind": "resource",
+              "resource": "stress",
+              "operation": "clear",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
           "actions": [
             {
               "id": "signature-move",
@@ -639,6 +708,19 @@
               "selections": [],
               "steps": [],
               "usageStateId": "signature-use"
+            },
+            {
+              "id": "clear-stress",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "clear-stress",
+                  "role": "effect"
+                }
+              ]
             }
           ]
         }
@@ -1065,8 +1147,7 @@
                   "mechanicId": "hope-cost",
                   "role": "cost"
                 }
-              ],
-              "usageStateId": "splintering-use"
+              ]
             }
           ]
         }

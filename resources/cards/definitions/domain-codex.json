@@ -76,19 +76,6 @@
                 }
               ]
             }
-          ],
-          "attackProfiles": [
-            {
-              "id": "power-push",
-              "label": "Power Push",
-              "range": "Melee",
-              "trait": "spellcast",
-              "damage": {
-                "kind": "fixed",
-                "expression": "d10+2",
-                "damageType": "Magical"
-              }
-            }
           ]
         },
         {
@@ -196,19 +183,6 @@
                   "role": "effect"
                 }
               ]
-            }
-          ],
-          "attackProfiles": [
-            {
-              "id": "ice-spike",
-              "label": "Ice Spike",
-              "range": "Far",
-              "trait": "spellcast",
-              "damage": {
-                "kind": "fixed",
-                "expression": "d6",
-                "damageType": "Physical"
-              }
             }
           ]
         }

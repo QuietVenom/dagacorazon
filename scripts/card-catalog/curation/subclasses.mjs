@@ -106,18 +106,20 @@ override("subclass.ranger.wayfinder.foundation", "ruthless-predator", {
   actions: [{ id: "use-ruthless-predator", trigger: { kind: "roll", rollType: "damage", timing: "resolved" }, selections: [], steps: [{ mechanicId: "mark-stress", role: "cost" }, { mechanicId: "extra-proficiency-die", role: "effect" }] }],
 });
 override("subclass.ranger.wayfinder.foundation", "path-forward", manualFeature("Narrative guidance and GM-provided information cannot be verified by the character sheet."));
+/** The Rogue's Cloaked: the one state the Nightwalker cards turn on. */
+const ROGUE_CLOAKED = { definitionId: "class.rogue", featureId: "cloaked" };
 override("subclass.rogue.nightwalker.foundation", "shadow-stepper", {
   mechanicalCoverage: "partial",
-  states: [{ id: "cloaked", kind: "toggle", label: "Cloaked", default: false, transitions: [{ event: "rest", operation: "clear" }] }],
+  // One Cloaked, the class's: this card turns it on and keeps no copy.
+  states: [],
   mechanics: [
     { id: "mark-stress", kind: "resource", resource: "stress", operation: "mark", amount: constant(1) },
-    { id: "cloak", kind: "state", stateId: "cloaked", operation: "set", value: true },
+    { id: "cloak", kind: "state", on: ROGUE_CLOAKED, stateId: "cloaked", operation: "set", value: "active" },
   ], actions: [manualAction("shadow-step", [{ mechanicId: "mark-stress", role: "cost" }, { mechanicId: "cloak", role: "effect" }])],
 });
 override("subclass.rogue.syndicate.foundation", "well-connected", manualFeature("Narrative contact creation and availability are decided by the table."));
 override("subclass.seraph.divine-wielder.foundation", "spirit-weapon", {
   mechanicalCoverage: "partial", states: [],
-  attackProfiles: [{ id: "spirit-weapon", label: "Spirit", range: "Close", trait: "spellcast", damage: { kind: "equippedMeleeWeapon", damageType: "Magical" } }],
   mechanics: [
     { id: "mark-stress", kind: "resource", resource: "stress", operation: "mark", amount: constant(1) },
   ], actions: [manualAction("attack-additional-target", [{ mechanicId: "mark-stress", role: "cost" }])],
@@ -212,11 +214,13 @@ override("subclass.wizard.school-of-knowledge.foundation", "prepared", {
   mechanics: [], actions: [],
 });
 override("subclass.wizard.school-of-knowledge.foundation", "adept", {
-  mechanicalCoverage: "structured", states: [{ id: "experience-modifier", kind: "selectedValue", label: "Experience modifier", minimum: 1, maximum: 10, default: 2 }],
+  // The Stress replaces the Hope and doubles the Experience: the player picks
+  // one of the character's Experiences and the roll is prepared at twice it.
+  mechanicalCoverage: "structured", states: [],
   mechanics: [
     { id: "mark-stress", kind: "resource", resource: "stress", operation: "mark", amount: constant(1) },
-    { id: "experience-bonus", kind: "rollModifier", rollType: "trait", operation: "add", value: reference("tracker", { trackerId: "experience-modifier" }), appliesTo: "triggeringRoll" },
-  ], actions: [{ id: "use-adept", trigger: { kind: "traitRoll", timing: "before" }, selections: [], steps: [{ mechanicId: "mark-stress", role: "cost" }, { mechanicId: "experience-bonus", role: "effect" }] }],
+    { id: "double-experience", kind: "experienceRoll", selectionId: "experience", multiplier: 2 },
+  ], actions: [{ id: "use-adept", trigger: { kind: "manual" }, selections: [{ id: "experience", kind: "experience" }], steps: [{ mechanicId: "mark-stress", role: "cost" }, { mechanicId: "double-experience", role: "effect" }] }],
 });
 override("subclass.wizard.school-of-war.foundation", "battlemage", {
   mechanicalCoverage: "structured", states: [],
@@ -541,18 +545,18 @@ override("subclass.rogue.nightwalker.mastery", "fleeting-shadow", {
 });
 override("subclass.rogue.nightwalker.mastery", "vanishing-act", {
   mechanicalCoverage: "partial",
-  states: [{ id: "cloaked", kind: "mode", label: "Cloaked (Vanishing Act)", options: ["inactive", "active"], default: "inactive", transitions: [{ event: "rest", operation: "clear" }] }],
+  // One Cloaked, the class's: this card turns it on and keeps no copy. The
+  // player ends it with the class's switch.
+  states: [],
   mechanics: [
     { id: "mark-stress", kind: "resource", resource: "stress", operation: "mark", amount: constant(1) },
-    { id: "set-cloaked", kind: "state", stateId: "cloaked", operation: "set", value: "active" },
-    { id: "end-cloaked", kind: "state", stateId: "cloaked", operation: "set", value: "inactive" },
+    { id: "set-cloaked", kind: "state", on: ROGUE_CLOAKED, stateId: "cloaked", operation: "set", value: "active" },
   ],
   actions: [
     manualAction("vanish", [
       { mechanicId: "mark-stress", role: "cost" },
       { mechanicId: "set-cloaked", role: "effect" },
     ]),
-    manualAction("end-vanish", [{ mechanicId: "end-cloaked", role: "effect" }]),
   ],
 });
 override("subclass.rogue.syndicate.mastery", "reliable-backup", {
@@ -602,8 +606,16 @@ override("subclass.seraph.winged-sentinel.mastery", "power-of-the-gods", manualF
         })),
       ),
     ],
+    // Two benefits are chosen before transforming; the same one may be taken
+    // twice and adds up (owner, 2026-12-16, checked against Demiplane).
     actions: [manualAction("become-transcendent", [{ mechanicId: "activate", role: "effect" }], {
       usageStateId: "transcendence-use",
+      condition: {
+        kind: "all",
+        conditions: ["first-benefit", "second-benefit"].map((slot) =>
+          cardModeChosenCondition("subclass.sorcerer.elemental-origin.mastery", "transcendence", slot, "none"),
+        ),
+      },
     })],
   });
 }

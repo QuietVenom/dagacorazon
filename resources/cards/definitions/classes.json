@@ -103,8 +103,7 @@
                   "mechanicId": "rally-die",
                   "role": "effect"
                 }
-              ],
-              "usageStateId": "rally-use"
+              ]
             }
           ]
         }
@@ -714,7 +713,13 @@
                 "inactive",
                 "active"
               ],
-              "default": "inactive"
+              "default": "inactive",
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
             }
           ],
           "mechanics": [

@@ -83,17 +83,43 @@ describe("card rules read from declarations", () => {
 });
 
 describe("a card feature that works as a weapon", () => {
+  // Read from the card's own text: the rolls are the one source of an attack.
+  const dealsWithProficiency = /\bd\d+(?:\+\d+)?\b[^.]*\bdamage using your Proficiency/i;
+  const featuresThatAttack = () =>
+    CARD_DEFINITIONS.flatMap((card) => {
+      const content = getCardContent(card.id, "en")?.content;
+      return card.features
+        .filter((feature) =>
+          dealsWithProficiency.test(
+            content?.features.find((candidate) => candidate.id === feature.id)?.rulesText ?? "",
+          ),
+        )
+        .map((feature) => ({ key: `${card.id}#${feature.id}`, feature }));
+    });
+
   it("declares its damage as a Damage Roll of the card", () => {
-    const missing: string[] = [];
-    for (const card of CARD_DEFINITIONS) {
-      for (const feature of card.features) {
-        const fixed = (feature.attackProfiles ?? []).some((profile) => profile.damage.kind === "fixed");
-        const rolls = feature.mechanics.some(
+    const found = featuresThatAttack();
+    expect(found.length).toBeGreaterThan(5);
+    const missing = found
+      .filter(({ feature }) =>
+        !feature.mechanics.some(
           (mechanic) => mechanic.kind === "roll" && mechanic.rollType === "damage",
-        );
-        if (fixed && !rolls) missing.push(`${card.id}#${feature.id}`);
-      }
-    }
+        ),
+      )
+      .map(({ key }) => key);
+    expect(missing).toEqual([]);
+  });
+
+  it("offers the roll that attacks beside the damage", () => {
+    const missing = featuresThatAttack()
+      .filter(({ feature }) =>
+        !feature.mechanics.some(
+          (mechanic) =>
+            mechanic.kind === "roll" &&
+            (mechanic.rollType === "attack" || mechanic.rollType === "spellcast"),
+        ),
+      )
+      .map(({ key }) => key);
     expect(missing).toEqual([]);
   });
 });
@@ -159,5 +185,76 @@ describe("card text", () => {
       .filter((file) => file.endsWith(".json"))
       .filter((file) => /\]\(#/.test(readFileSync(path.join(dir, file), "utf8")));
     expect(offenders).toEqual([]);
+  });
+});
+
+describe("a card whose text gives advantage or disadvantage", () => {
+  // The reviewed list (`dice-advantage-disadvantage`): a state the Sheet holds
+  // prepares the roll, or the card's own button sets it. Every other text is
+  // the player's choice in the dice interface, or a roll someone else makes.
+  const prepared = [
+    "ancestry.galapa#retract",
+    "ancestry.goblin#surefooted",
+    "domain.midnight.shadowhunter#main",
+    "subclass.druid.warden-of-the-elements.foundation#elemental-incarnation",
+    "transformation.vampire#feed",
+  ];
+  const pressed = [
+    "ancestry.elf#quick-reactions",
+    "domain.blade.reckless#main",
+    "domain.bone.boost#main",
+    "domain.bone.strategic-approach#main",
+    "domain.grace.deft-deceiver#main",
+  ];
+  const EDGE_STATS = ["rollEdge", "attackRollEdge", "agilityRollEdge", "agilityRollIgnoresDisadvantage"];
+  const feature = (key: string) => {
+    const [cardId, featureId] = key.split("#");
+    const card = CARD_DEFINITIONS.find((candidate) => candidate.id === cardId)!;
+    const text = getCardContent(cardId, "en")?.content.features.find((item) => item.id === featureId)?.rulesText ?? "";
+    return { text, feature: card.features.find((item) => item.id === featureId)! };
+  };
+
+  it.each([...prepared, ...pressed])("%s still names it in its text", (key) => {
+    expect(feature(key).text).toMatch(/advantage/i);
+  });
+
+  it.each(prepared)("%s declares what the roll arrives with", (key) => {
+    const { feature: found } = feature(key);
+    const declared =
+      found.mechanics.some(
+        (mechanic) => mechanic.kind === "statModifier" && EDGE_STATS.includes(mechanic.stat),
+      ) ||
+      found.states.some(
+        (state) => "whenEmpty" in state && state.whenEmpty === "rollDisadvantage",
+      );
+    expect(declared).toBe(true);
+  });
+
+  it.each(pressed)("%s sets it from an action", (key) => {
+    const { feature: found } = feature(key);
+    const step = found.mechanics.find((mechanic) => mechanic.kind === "rollEdge");
+    expect(step).toBeDefined();
+    const steps = found.actions.flatMap((action) => [
+      ...action.steps,
+      ...(action.alternatives ?? []).flatMap((alternative) => alternative.steps),
+    ]);
+    expect(steps.some((item) => item.mechanicId === step!.id)).toBe(true);
+  });
+
+  it("is declared by no other card", () => {
+    const declared = CARD_DEFINITIONS.flatMap((card) =>
+      card.features
+        .filter((item) =>
+          item.mechanics.some(
+            (mechanic) =>
+              mechanic.kind === "rollEdge" ||
+              (mechanic.kind === "statModifier" && EDGE_STATS.includes(mechanic.stat)),
+          ),
+        )
+        .map((item) => `${card.id}#${item.id}`),
+    );
+    expect(declared.sort()).toEqual(
+      [...prepared, ...pressed].filter((key) => key !== "transformation.vampire#feed").sort(),
+    );
   });
 });

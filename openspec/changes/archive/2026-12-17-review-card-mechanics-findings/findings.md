@@ -74,6 +74,8 @@ Each is a real difference whose answer is a choice. The questions and options ar
 | O24 | Vampire's Feed | "Mark a Stress to feed" has no button | No |
 | O25 | Mass Disguise | Countdown (8) is text; the GM ticks it. By design today; listed because it was reported | Yes |
 
+Closed by the owner's rulings of 2026-12-16 (change `unified-roll-bonuses`, implemented): O1 (Wild Surge rebuilt as a switch with a d6 starting at 1), O2 (the extra Stress stays in the text), O4 (Force of Nature +10 to every Damage Roll while transformed), O5 (Ground Pound stays physical and offers its Attack Roll with Strength), O7 (Body Basher adds Strength to Melee weapons), O13 (Chokehold's dice are a Feature Roll). `decisiones-29.md` was re-read against those rulings the same day: O14 and O15 changed, because the six features now offer their Attack Roll and Damage Roll and no screen reads a profile; O11's recommendation changed to the literal reading, after the ruling that a trait of 0 or less adds nothing.
+
 Noticed by a verifier, outside the scouts' notes; O26 and O27 re-read in the definitions:
 
 | ID | Card | Difference |
@@ -82,6 +84,41 @@ Noticed by a verifier, outside the scouts' notes; O26 and O27 re-read in the def
 | O27 | Signature Move | "On a success, clear a Stress" has no control; Swift Step and Gore and Glory have one |
 | O28 | Rune Ward | No "Spend 1 Hope" control for the ward's holder (who may be an ally) |
 | O29 | Sensory Projection | The use is tied to starting the projection, not to the roll |
+
+### Owner answers (2026-12-16 and 2026-12-17)
+
+Every decision is answered. "Done" was implemented by `unified-roll-bonuses`; "Change" is to implement in this change; "Stays" changes no behaviour and is brought to the specs and `AGENTS.md`.
+
+| ID | Answer | Status |
+| --- | --- | --- |
+| O1 | Rebuilt like Unstoppable: a switch, a d6 that starts at 1, its value on every Duality Roll | Done |
+| O2 | The extra Stress when the form drops stays in the text | Stays |
+| O3 | Turning the switch on marks the Stress, on both cards | Change |
+| O4 | +10 to every Damage Roll while transformed | Done |
+| O5 | Physical, with an Attack Roll with Strength | Done |
+| O6 | Pressing the action moves the card to the Vault and opens the 1d6; the player clears the Hit Points | Change |
+| O7 | Strength added to every equipped Melee weapon | Done |
+| O8 | One module with three boxes, one to three distinct options, one Hope each | Change |
+| O9, O10 | Like Unstoppable: +5 per token on every Damage Roll while there are tokens; the player clears them; no cap and no spend button | Change |
+| O11 | The minimum of 1 stays and the five cards join the approved list in `AGENTS.md`: with 0 tokens the card would do nothing, unlike a bonus | Stays |
+| O12 | Minimum of 1 die, as O11 | Change |
+| O13 | Feature Roll | Done |
+| O14, O15 | The seven attack profiles are removed; the rolls of the card are the one source. Spirit Weapon's range stays in the text: it is optional, and moving the weapon's range would break the rules that read it | Change |
+| O16 | An English label is written only where the generated one is wrong | Change |
+| O17 | The descriptive names stay | Stays |
+| O18 | The same benefit may be chosen twice and adds up (checked against Demiplane); replaces the ruling of 2026-12-13; the check that names the card is deleted | Change |
+| O19 | The die counts against the pool's capacity (checked against Demiplane) | Stays |
+| O20 | The Adept control lists the character's Experiences, marks 1 Stress, and prepares the roll with twice the modifier, spending no Hope; the 1 to 10 number is removed | Change |
+| O21 | One Cloaked, the class's; Shadow Stepper and Vanishing Act turn it on | Change |
+| O22 | The rest clear stays: turning it back on is free | Stays |
+| O23 | Rolling the Rally Die is free and does not touch the use; the player marks the existing per-session box when giving the dice | Change |
+| O24 | A "Feed · 1 Stress" button | Change |
+| O25 | Stays as text; the countdown is the GM's | Stays |
+| O26 | The button always spends the Hope; the use is its own box | Change |
+| O27 | A "Clear 1 Stress" button | Change |
+| O28 | A "Spend 1 Hope" button, pressed when the holder is the character | Change |
+| O29 | The use moves to the Spellcast Roll; the Projecting switch is a plain change | Change |
+| New | Advantage and disadvantage in the dice interface; with no Feed tokens the Vampire's Duality Rolls arrive with disadvantage. A change of its own, after task 3.6 | Change |
 
 ## Transformations
 
@@ -170,3 +207,63 @@ Recorded, outside that change:
 | D19 | Midnight Spirit | Declares a minimum of one die; SRD: "If your Spellcast trait is +0 or lower, you don't roll anything". AGENTS.md reviews a minimum for Thorn Skin and Banish only | Read |
 | D20 | Night Terror, Thorn Skin | No damage type declared; both are Spells | Read |
 | D21 | Seraph Spirit Weapon | Attack profile declares the Spellcast trait and magic damage; the text states neither. No component reads attack profiles | Read |
+
+## Advantage and disadvantage: every text that grants or imposes it (2026-12-17, task 3.6)
+
+Read from the generated English content (`resources/cards/content/en/`), the Beastform content, the equipment resources, and the SRD's conditions. 34 card features, the advantages every Beastform lists, 3 Beastform features, 4 pieces of equipment, and 2 conditions name advantage or disadvantage. Nothing in the app applies it today: the dice interface has no control for it, and the only trace is the notice under the Vampire's empty Feed tokens.
+
+The rule the control follows (SRD, "Advantage & Disadvantage"): one d6 added to, or subtracted from, the total of an action or reaction roll; advantage and disadvantage in the same pool cancel one for one, so both are never rolled together; a die an ally rolls with Help an Ally is theirs and stacks.
+
+The review asks one question of each text: is the roll one this character makes, and does the Sheet hold what decides it?
+
+### A. A state the Sheet holds decides it: the roll can arrive prepared
+
+| Card | Text | State the Sheet holds | Rolls it reaches |
+| --- | --- | --- | --- |
+| Vampire, Feed | Action and reaction rolls with disadvantage while the card has no tokens | Feed tokens at 0 | Every Duality Roll (owner, 2026-12-16) |
+| Galapa, Retract | Disadvantage on action rolls while in the shell | The Retracted switch | Every Duality Roll; the Sheet cannot tell a reaction roll apart, as with Wild Surge |
+| Shadowhunter | Attack rolls with advantage while in low light or darkness | Its "Low Light or Darkness" switch, which already adds +1 Evasion | Attack Rolls and Spellcast Rolls (Attack) |
+| Elemental Incarnation, Air | Advantage on Agility Rolls while hovering | The Channeling mode on Air | Rolls made with Agility |
+| Goblin, Surefooted | Ignores disadvantage on Agility Rolls | Owning the card | Rolls made with Agility: a disadvantage from this group does not arrive |
+
+Open in this group: whether "Agility Rolls" is only the Agility button or also an attack made with Agility.
+
+### B. The card's own button is pressed for one roll: the press can set it on the roll being prepared
+
+Each has a button today that applies the cost and leaves the advantage as text. Like an Experience pressed on the Sheet, the press could join the roll being prepared; with no roll open it stays guidance.
+
+| Card | Text | Button today |
+| --- | --- | --- |
+| Reckless | Mark a Stress to gain advantage on an attack | 1 Stress |
+| Boost | Mark a Stress; advantage on the attack, d10 added to the damage | 1 Stress |
+| Elf, Quick Reactions | Mark a Stress to gain advantage on a reaction roll | 1 Stress |
+| Deft Deceiver | Spend a Hope to gain advantage on a roll to deceive | 1 Hope |
+| Strategic Approach | Spend a token to choose one of three options; one is the attack with advantage | Spends a token; the option is not recorded |
+
+### C. The reason is a fact of the scene or of the story: the player sets it at the roll
+
+No state of the Sheet says the roll is "to intimidate" or "to climb". The dice interface's own control is the only place.
+
+- Ancestries: Infernis (Dread Visage), Simiah (Natural Climber).
+- Communities: Highborne, Loreborne, Ridgeborne, Slyborne, Underborne, Wildborne.
+- Domain Cards: Pick and Pull, Voice of Reason, Veil of Night (attacks through the darkness), Uncanny Disguise and Mass Disguise (Presence Rolls to avoid scrutiny; the disguise tokens do not say what the roll is for), Inevitable (after a failed action roll; a roll's outcome never sets anything).
+- Subclass: Ethereal Visage (while flying; the Sheet holds no flight).
+- Beastforms: the advantages each form lists (Agile Scout: deceive, locate, sneak). The Sheet holds the form and already shows them, so the dice interface can name them as a reminder; it cannot know the roll is one of them.
+- Equipment: Skeleton Key (opening a locked door), Meridian Cutlass's Dueling (no other creature within Close range of the target), Corrector Sprite (once per Short Rest on an attack roll; loot holds no use mark).
+
+### D. The roll belongs to someone else: nothing to prepare
+
+- Rolls against the character: Orc (Sturdy), Invisibility, Eclipse, Tempest, Goad Them On, Runetan Floating Armor's Shifting, and the conditions Hidden (rolls against a Hidden creature have disadvantage) and Vulnerable (rolls targeting them have advantage). They are the GM's rolls.
+- Rolls of allies: Battle Cry, Bird's-Eye View (Winged Beast, Great Winged Beast).
+
+### E. A die the character rolls for an ally, of another size
+
+Help an Ally is the helper's own die, added to the ally's total. Household Friend's Companion (d8), Wordsmith's Epic Poetry (d10), and Primal Origin's Enchanted Aid (d8, helping a Spellcast Roll) change its size; Tactician lets the ally add one of the helper's Experiences. It is a single die the generic dice controls already roll; it is not the advantage of a roll the Sheet prepares.
+
+### What the list decides
+
+- The control belongs to the dice interface and starts neutral: none, advantage, or disadvantage, one d6. Every case in C needs it, and it is the only thing most cases need.
+- Five declarations can set it before the roll opens (A). They are conditions on state the Sheet holds, so they are declared like a roll bonus is: by the kind of roll, never by the card.
+- Five buttons can set it on the roll being prepared (B).
+- A prepared advantage and a prepared disadvantage cancel; the player can always change what arrived.
+- D and E need nothing.

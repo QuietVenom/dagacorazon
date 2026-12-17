@@ -76,13 +76,7 @@ export {
   deriveCardExperienceBonuses,
   type CardExperienceBonus,
 } from "@/lib/card-runtime/experience-bonuses";
-export {
-  deriveCardAttackProfiles,
-  resolveWeaponAttackWithCards,
-} from "@/lib/card-runtime/attack-profiles";
-export type {
-  DerivedCardAttackProfile,
-} from "@/lib/card-runtime/attack-profiles";
+export { resolveWeaponAttackWithCards } from "@/lib/card-runtime/attack-profiles";
 export {
   deriveActiveCardDamageImmunities,
   deriveRecallCostReductions,

@@ -152,7 +152,7 @@ describe("CharacterCardsPanel state and lifecycle", () => {
         externalInstructions={[]} restPlanning={false} onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()}
         onRestMove={vi.fn()}
       />,
-      "Spend Tokens And Roll",
+      "Spend Tokens and Roll",
     );
     const control = markup.split("<legend")[1]?.split("</fieldset>")[0] ?? "";
     expect(control).toContain("Tokens Spent · 0 available");

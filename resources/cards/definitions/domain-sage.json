@@ -264,6 +264,13 @@
               }
             },
             {
+              "id": "conjure-beetles",
+              "kind": "state",
+              "stateId": "beetles-active",
+              "operation": "set",
+              "value": true
+            },
+            {
               "id": "spend-hope",
               "kind": "resource",
               "resource": "hope",
@@ -300,7 +307,7 @@
           ],
           "actions": [
             {
-              "id": "mark-stress",
+              "id": "conjure-beetles",
               "trigger": {
                 "kind": "manual"
               },
@@ -309,6 +316,10 @@
                 {
                   "mechanicId": "mark-stress",
                   "role": "cost"
+                },
+                {
+                  "mechanicId": "conjure-beetles",
+                  "role": "effect"
                 }
               ]
             },
@@ -1883,6 +1894,13 @@
               }
             },
             {
+              "id": "transform",
+              "kind": "state",
+              "stateId": "transformed",
+              "operation": "set",
+              "value": true
+            },
+            {
               "id": "spend-hope",
               "kind": "resource",
               "resource": "hope",
@@ -1920,7 +1938,7 @@
           ],
           "actions": [
             {
-              "id": "mark-stress",
+              "id": "transform",
               "trigger": {
                 "kind": "manual"
               },
@@ -1929,6 +1947,10 @@
                 {
                   "mechanicId": "mark-stress",
                   "role": "cost"
+                },
+                {
+                  "mechanicId": "transform",
+                  "role": "effect"
                 }
               ]
             },

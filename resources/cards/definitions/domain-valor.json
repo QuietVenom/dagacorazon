@@ -1317,6 +1317,11 @@
                 },
                 "die": 6
               }
+            },
+            {
+              "id": "vault-card",
+              "kind": "cardMove",
+              "destination": "vault"
             }
           ],
           "actions": [
@@ -1329,6 +1334,10 @@
               "steps": [
                 {
                   "mechanicId": "feature-roll",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "vault-card",
                   "role": "effect"
                 }
               ]

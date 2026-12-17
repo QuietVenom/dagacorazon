@@ -141,20 +141,7 @@
               ]
             }
           ],
-          "position": "bottom",
-          "attackProfiles": [
-            {
-              "id": "elemental-breath",
-              "label": "Elemental Breath",
-              "range": "Very Close",
-              "trait": "instinct",
-              "damage": {
-                "kind": "fixed",
-                "expression": "d8",
-                "damageType": "Magical"
-              }
-            }
-          ]
+          "position": "bottom"
         }
       ]
     },
@@ -258,6 +245,11 @@
                 "kind": "constant",
                 "value": 1
               }
+            },
+            {
+              "id": "advantage",
+              "kind": "rollEdge",
+              "edge": "advantage"
             }
           ],
           "actions": [
@@ -271,6 +263,10 @@
                 {
                   "mechanicId": "stress-cost",
                   "role": "cost"
+                },
+                {
+                  "mechanicId": "advantage",
+                  "role": "effect"
                 }
               ]
             }
@@ -646,6 +642,21 @@
               "stateId": "retracted",
               "operation": "set",
               "value": true
+            },
+            {
+              "id": "roll-disadvantage",
+              "kind": "statModifier",
+              "stat": "rollEdge",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": -1
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "retracted",
+                "value": true
+              }
             }
           ],
           "actions": [
@@ -727,12 +738,22 @@
       "features": [
         {
           "id": "surefooted",
-          "mechanicalCoverage": "manual",
+          "mechanicalCoverage": "structured",
           "states": [],
-          "mechanics": [],
+          "mechanics": [
+            {
+              "id": "ignore-disadvantage",
+              "kind": "statModifier",
+              "stat": "agilityRollIgnoresDisadvantage",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
           "actions": [],
-          "position": "top",
-          "manualReason": "Contextual Agility disadvantage is assembled by the player in the generic dice pool."
+          "position": "top"
         },
         {
           "id": "danger-sense",
@@ -1165,20 +1186,7 @@
               ]
             }
           ],
-          "position": "bottom",
-          "attackProfiles": [
-            {
-              "id": "long-tongue",
-              "label": "Long Tongue",
-              "range": "Close",
-              "trait": "finesse",
-              "damage": {
-                "kind": "fixed",
-                "expression": "d12",
-                "damageType": "Physical"
-              }
-            }
-          ]
+          "position": "bottom"
         }
       ]
     },

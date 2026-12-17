@@ -21,7 +21,7 @@ A batch is one family file or at most ~1,500 English source words, whichever is 
 
 ## Before a stage: source check
 
-A guide is composed before it is translated: every line whose English is a card's line (or a creation question) takes that text's published translation, and only the lines with no source form the batch. `guideConsistencyErrors` holds the two together afterwards. A scout's remark about mechanics or coverage is recorded as unverified in the open review change and never reported as a finding before it is checked.
+A guide is composed before it is translated: every line whose English is a card's line (or a creation question) takes that text's published translation, and only the lines with no source form the batch. `guideConsistencyErrors` holds the two together afterwards.
 
 Before translating a family, the orchestrator confirms where its English text comes from. A family generated from `content/daggerheart-srd/v1.0/` is the SRD's text by construction. A family written by hand (the Transformations, from the SRD 2.0 PDF, which is not in the repository) is compared with its official source first: feature text, description, and guide. Text that is not the source's is corrected in English before anyone translates it, or reported to the owner as ours.
 
@@ -37,6 +37,7 @@ Before the translator starts, the orchestrator lists in "Fixed for this batch" t
 
 1. **Pack**: `CARDS_I18N_BATCH=<family>[:<card id>,…] CARDS_I18N_PACK=<child change>/work/pack-<n>.md pnpm cards:i18n:pack`. The script writes the glossary rows the batch uses and the phrasing conventions, the sentences already translated in other cards, the names already published in other resources, and the English source with its control labels. `CARDS_I18N_GUIDES=without` leaves the guides out and `only` packs them alone (the Class guides are their own stage).
 2. **Sense scout** → the pack's "Sense notes". Names the orchestrator fixes are written in sentence case, as they will be stored. The orchestrator then fills "Fixed for this batch": one form per recurring phrase with no glossary row, per name the scout flagged as misleading in its literal sense, and per wording a rule depends on ("that much", "that many" after a dice count).
+   A scout's "Unverified remarks" (a declaration that seems to differ from the SRD, something that seems untranslated) are not part of the batch. The scout reads `AGENTS.md` and the specs in force before writing one. The orchestrator copies each to the open review change's register as unverified, with its source, and removes the section from the pack; it is never told to the owner as a finding, and a translation stage never changes a mechanic. It becomes a case or a question only after a verifier told to refute it has checked the definition, the SRD, the runtime, `AGENTS.md`, and the specs.
 3. **Spanish translator** → translation, D2 proposals, doubts, names.
 4. **Spanish validator** (fresh context, no translator notes) → findings.
 5. Orchestrator applies clear fixes; for a real disagreement, **one arbitration round**: the item goes back to translator and validator with each other's argument. Still unresolved → D3.
@@ -66,7 +67,7 @@ Each lesson is one row in [lessons.md](lessons.md): stage, what happened, what c
 
 ## Context pack
 
-One file per batch, in the child change's `work/` folder, deleted when the stage closes. Sections: "Glossary rows this batch uses", "Sentences already translated (use them verbatim)", "Names already published in other resources", "English source", "Fixed for this batch" (orchestrator), "Sense notes" (scout: per card, what each feature does in one plain line, and each word to resolve with the sense it has here).
+One file per batch, in the child change's `work/` folder, deleted when the stage closes. Sections: "Glossary rows this batch uses", "Sentences already translated (use them verbatim)", "Names already published in other resources", "English source", "Fixed for this batch" (orchestrator), "Sense notes" (scout: per card, what each feature does in one plain line, and each word to resolve with the sense it has here), and, only until the orchestrator moves them out, "Unverified remarks" (scout).
 
 ## Translator output
 

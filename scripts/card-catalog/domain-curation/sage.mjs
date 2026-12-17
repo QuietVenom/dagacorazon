@@ -111,6 +111,7 @@ export const manifest = {
         }],
         mechanics: [
           markStress(constant),
+          { id: "conjure-beetles", kind: "state", stateId: "beetles-active", operation: "set", value: true },
           spendHope(constant),
           roll(manualAction, {}),
           roll(manualAction, {
@@ -121,7 +122,11 @@ export const manifest = {
           }),
         ],
         actions: [
-          manualAction("mark-stress", [{ mechanicId: "mark-stress", role: "cost" }]),
+          // The switch's activation: turning it on marks the Stress.
+          manualAction("conjure-beetles", [
+            { mechanicId: "mark-stress", role: "cost" },
+            { mechanicId: "conjure-beetles", role: "effect" },
+          ]),
           manualAction("spend-hope", [{ mechanicId: "spend-hope", role: "cost" }]),
           rollAction(manualAction, "spellcast-roll"),
           rollAction(manualAction, "fire-flies-damage-roll"),
@@ -549,6 +554,7 @@ export const manifest = {
         }],
         mechanics: [
           markStress(constant),
+          { id: "transform", kind: "state", stateId: "transformed", operation: "set", value: true },
           spendHope(constant),
           {
             id: "damage-bonus",
@@ -567,7 +573,11 @@ export const manifest = {
           },
         ],
         actions: [
-          manualAction("mark-stress", [{ mechanicId: "mark-stress", role: "cost" }]),
+          // The switch's activation: turning it on marks the Stress.
+          manualAction("transform", [
+            { mechanicId: "mark-stress", role: "cost" },
+            { mechanicId: "transform", role: "effect" },
+          ]),
           manualAction("spend-hope", [{ mechanicId: "spend-hope", role: "cost" }], {
             condition: toggleCondition("transformed"),
           }),

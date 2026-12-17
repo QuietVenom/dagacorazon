@@ -43,10 +43,14 @@ import {
   type CardActionResult,
   type CardCompletedRollResult,
   type CardExternalInstruction,
+  type CardRollRequest,
 } from "@/lib/card-runtime";
+import { withRollEdges } from "@/lib/sheet-rolls";
+import { sourceShortName } from "@/components/player-character-sheet/presentation";
 import {
   CARD_ROLL_RESULT_EVENT,
   requestCardRoll,
+  requestCardRollBonus,
 } from "@/lib/card-roll-bridge";
 import { getCard } from "@/lib/card-catalog";
 import { resourceLanguage, t, type Language, type LocalizedText } from "@/lib/i18n-core";
@@ -321,10 +325,26 @@ export function PlayerCharacterContainer({
       // on the card, never by their identifiers.
       const content = getCard(request.source.definitionId, resourceLanguage(language))?.content;
       const feature = content?.features.find((item) => item.id === request.source.featureId)?.name;
-      requestCardRoll({
+      const named = {
         ...request,
         label: request.label ?? (content ? [content.name, feature].filter(Boolean).filter((part, index, parts) => parts.indexOf(part) === index).join(" · ") : undefined),
-      });
+      };
+      // What the Sheet's state gives the roll, read after the action applied.
+      const stats = resolvePlayerCharacterStatsWithCards(result.character, result.cards);
+      const prepared = (roll: CardRollRequest) =>
+        withRollEdges(roll, stats, (source) => sourceShortName(source, language));
+      // A roll that holds only a bonus, or only advantage or disadvantage,
+      // joins the roll being prepared; with none it waits for the next one.
+      const bonus = request.bonusOnly ? request.bonuses?.[0] : undefined;
+      const pressed = request.bonusOnly ? request.edges?.[0] : undefined;
+      const edge = pressed ? { ...pressed, label: named.label ?? pressed.label } : undefined;
+      if (bonus || edge) {
+        requestCardRollBonus({
+          bonus,
+          edge,
+          fallback: prepared({ ...named, edges: edge ? [edge] : undefined }),
+        });
+      } else requestCardRoll(prepared(named));
     }
   };
 
@@ -357,10 +377,17 @@ export function PlayerCharacterContainer({
     );
     // Named by the Companion, never by the roll's identifiers.
     if (result.rollRequests[0]) {
-      requestCardRoll({
-        ...result.rollRequests[0],
-        label: result.companion.name.trim() || t(copy.companionRollLabel, language),
-      });
+      // The Companion gains what applies to its owner, also on its rolls.
+      requestCardRoll(
+        withRollEdges(
+          {
+            ...result.rollRequests[0],
+            label: result.companion.name.trim() || t(copy.companionRollLabel, language),
+          },
+          resolvePlayerCharacterStatsWithCards(result.character, cards),
+          (source) => sourceShortName(source, language),
+        ),
+      );
     }
     if (result.guidance[0]) {
       setNotice(

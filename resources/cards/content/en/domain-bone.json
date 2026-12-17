@@ -53,7 +53,10 @@
         {
           "id": "main",
           "name": "Strategic Approach",
-          "rulesText": "After a long rest, place a number of tokens equal to your Knowledge on this card (minimum 1). The first time you move within Close range of an adversary and make an attack against them, you can spend one token to choose one of the following options:\n\n- You make the attack with advantage.\n\n- You clear a Stress on an ally within Melee range of the adversary.\n\n- You add a d8 to your damage roll.\n\nWhen you take a long rest, clear all unspent tokens."
+          "rulesText": "After a long rest, place a number of tokens equal to your Knowledge on this card (minimum 1). The first time you move within Close range of an adversary and make an attack against them, you can spend one token to choose one of the following options:\n\n- You make the attack with advantage.\n\n- You clear a Stress on an ally within Melee range of the adversary.\n\n- You add a d8 to your damage roll.\n\nWhen you take a long rest, clear all unspent tokens.",
+          "labels": {
+            "effect.add-d8-to-damage": "Add a d8 to the Damage"
+          }
         }
       ]
     },

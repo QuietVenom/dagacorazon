@@ -192,6 +192,16 @@ export function validateFeatureActions(
       action.selections.forEach((selection, selectionIndex) => {
         const selectionPath = `${actionPath}.selections[${selectionIndex}]`;
         if (
+          isRecord(selection) &&
+          selection.kind === "experience" &&
+          typeof selection.id === "string" &&
+          LOCAL_ID_PATTERN.test(selection.id) &&
+          !selectionIds.has(selection.id)
+        ) {
+          selectionIds.add(selection.id);
+          return;
+        }
+        if (
           !isRecord(selection) ||
           typeof selection.id !== "string" ||
           !LOCAL_ID_PATTERN.test(selection.id) ||
@@ -303,6 +313,12 @@ export function validateFeatureActions(
     }
     if (alternatives !== undefined && !Array.isArray(alternatives)) {
       issues.push({ path: `${actionPath}.alternatives`, message: "Action alternatives must be an array." });
+    }
+    if (
+      action.alternativeChoice !== undefined &&
+      (action.alternativeChoice !== "several" || !Array.isArray(alternatives) || alternatives.length < 2)
+    ) {
+      issues.push({ path: `${actionPath}.alternativeChoice`, message: "Only an action with two or more alternatives can take several." });
     }
     if (
       Array.isArray(action.steps) &&

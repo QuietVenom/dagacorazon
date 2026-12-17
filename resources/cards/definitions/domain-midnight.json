@@ -1165,6 +1165,21 @@
                 "stateId": "in-shadow",
                 "value": true
               }
+            },
+            {
+              "id": "attack-advantage",
+              "kind": "statModifier",
+              "stat": "attackRollEdge",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "in-shadow",
+                "value": true
+              }
             }
           ],
           "actions": []

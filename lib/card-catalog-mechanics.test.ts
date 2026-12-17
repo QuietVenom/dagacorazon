@@ -31,7 +31,8 @@ describe("representative card mechanics", () => {
         rollType: "feature",
         dice: expect.objectContaining({ die: 6, upgrades: [{ level: 5, die: 8 }] }),
       })],
-      actions: [expect.objectContaining({ id: "rally-die", usageStateId: "rally-use" })],
+      // Rolling the die is free: the session use has its own check box.
+      actions: [expect.not.objectContaining({ usageStateId: expect.anything() })],
     });
     expect(feature("class.druid", "wildtouch")).toMatchObject({
       mechanicalCoverage: "manual",

@@ -262,6 +262,11 @@
                 "kind": "constant",
                 "value": 1
               }
+            },
+            {
+              "id": "advantage",
+              "kind": "rollEdge",
+              "edge": "advantage"
             }
           ],
           "actions": [
@@ -275,6 +280,10 @@
                 {
                   "mechanicId": "stress-mark",
                   "role": "cost"
+                },
+                {
+                  "mechanicId": "advantage",
+                  "role": "effect"
                 }
               ]
             }
@@ -599,6 +608,7 @@
                   "role": "cost"
                 }
               ],
+              "alternativeChoice": "several",
               "alternatives": [
                 {
                   "id": "clear-hp",

@@ -7,9 +7,13 @@ export const CARD_ROLL_REQUEST_EVENT = "dagacorazon:card-roll-request";
 export const CARD_ROLL_RESULT_EVENT = "dagacorazon:card-roll-result";
 export const CARD_ROLL_BONUS_EVENT = "dagacorazon:card-roll-bonus";
 
-/** A bonus for the roll being prepared, and the roll to prepare without one. */
+/**
+ * A bonus, or a source of advantage or disadvantage, for the roll being
+ * prepared, and the roll to prepare when none is.
+ */
 export interface CardRollBonusRequest {
-  bonus: { id: string; label: string; value: number };
+  bonus?: { id: string; label: string; value: number };
+  edge?: NonNullable<CardRollRequest["edges"]>[number];
   fallback: CardRollRequest;
 }
 
@@ -17,6 +21,8 @@ export function completeCardRollRequest(
   request: CardRollRequest,
   values: readonly number[],
   resultId: string,
+  /** The d6 of advantage or disadvantage rolled with a Duality Roll. */
+  edge?: CardCompletedRollResult["edge"],
 ): CardCompletedRollResult {
   if (
     values.length !== request.dice.length ||
@@ -31,7 +37,9 @@ export function completeCardRollRequest(
     ...die,
     value: values[index],
   }));
-  const total = values.reduce((sum, value) => sum + value, request.modifier);
+  const total =
+    values.reduce((sum, value) => sum + value, request.modifier) +
+    (edge ? (edge.kind === "advantage" ? edge.value : -edge.value) : 0);
   const duality =
     dice.length === 2 &&
     dice[0].tone === "hope" &&
@@ -43,6 +51,7 @@ export function completeCardRollRequest(
     rollType: request.rollType,
     dice,
     modifier: request.modifier,
+    edge,
     total,
     outcome: critical
       ? "critical"

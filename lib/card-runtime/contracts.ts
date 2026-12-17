@@ -1,5 +1,6 @@
 import type { BeastformFavorite, BeastformSelection } from "@/lib/beastform-types";
 import type { CardCondition } from "@/lib/card-types/primitives";
+import type { RollEdge } from "@/lib/roll-bonuses";
 import type {
   CardResource,
   CardResourceOperation,
@@ -106,6 +107,11 @@ export interface CardRollRequest {
   bonuses?: Array<{ id: string; label: string; value: number }>;
   /** The roll holds only its bonuses; the next Duality Roll takes them. */
   bonusOnly?: boolean;
+  /**
+   * Named sources of advantage and disadvantage of a Duality Roll. The dice
+   * interface's control arrives on their sum and the player may change it.
+   */
+  edges?: RollEdge[];
 }
 
 export interface CardTraitChoice {
@@ -151,6 +157,8 @@ export interface CardCompletedRollResult {
   rollType: CardRollType | "duality";
   dice: Array<{ sides: number; value: number; tone?: "hope" | "fear" | "damage" | "neutral" }>;
   modifier: number;
+  /** The d6 of advantage or disadvantage, already in `total`. */
+  edge?: { kind: "advantage" | "disadvantage"; value: number };
   total: number;
   outcome?: "success" | "failure" | "critical";
   trait?: PlayerTraitKey | "spellcast";
@@ -286,6 +294,8 @@ export interface ExecuteCardActionInput {
   lifecycleWindow?: "longRest";
   trigger?: CardTriggerContext;
   alternativeId?: string;
+  /** The alternatives picked, for an action that takes several. */
+  alternativeIds?: string[];
   selections?: Readonly<Record<string, string>>;
   inputs?: Readonly<Record<string, number>>;
   spellcastTrait?: PlayerTraitKey;

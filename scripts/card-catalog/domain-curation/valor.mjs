@@ -389,9 +389,15 @@ export const manifest = {
           kind: "roll",
           rollType: "feature",
           dice: { count: constant(1), die: 6 },
+        }, {
+          // "Then place this card in your vault": it does not depend on the roll.
+          id: "vault-card",
+          kind: "cardMove",
+          destination: "vault",
         }],
         actions: [manualAction("feature-roll", [
           { mechanicId: "feature-roll", role: "effect" },
+          { mechanicId: "vault-card", role: "effect" },
         ])],
       }),
     },

@@ -13,7 +13,11 @@ export const manifest = {
     entry("not-good-enough", () => ({ mechanicalCoverage: "structured", states: [], mechanics: [{ id: "reroll-ones-twos", kind: "rollTransform", operation: "rerollSelected", rollType: "damage", eligibleFaces: [1, 2] }], actions: [{ id: "reroll-ones-twos", trigger: { kind: "roll", rollType: "damage", timing: "resolved" }, selections: [], steps: steps(["reroll-ones-twos"] ) }] })),
     resourceEntry("whirlwind", "hope", "spend", 1),
     entry("a-soldiers-bond", ({ constant, usage, manualAction }) => ({ mechanicalCoverage: "partial", states: [usage("bond-use", "A Soldier's Bond", "longRest", "onActivation")], mechanics: [{ id: "gain-hope", kind: "resource", resource: "hope", operation: "gain", amount: constant(3) }, { id: "ally-guidance", kind: "external", target: "ally", effect: "allies-gain-hope" }], actions: [manualAction("use-bond", steps(["gain-hope"], ["ally-guidance"]), { usageStateId: "bond-use" })] })),
-    resourceEntry("reckless", "stress", "mark", 1),
+    // "Mark a Stress to gain advantage on an attack": the press sets it.
+    entry("reckless", ({ constant, manualAction }) => ({ mechanicalCoverage: "partial", states: [], mechanics: [
+      { id: "stress-mark", kind: "resource", resource: "stress", operation: "mark", amount: constant(1) },
+      { id: "advantage", kind: "rollEdge", edge: "advantage" },
+    ], actions: [manualAction("reckless", steps(["stress-mark", "cost"], ["advantage"]))] })),
     entry("scramble", ({ usage, manualAction }) => ({ mechanicalCoverage: "partial", states: [usage("scramble-use", "Scramble", "rest", "onActivation")], mechanics: [], actions: [manualAction("scramble", [], { usageStateId: "scramble-use" })] })),
     resourceEntry("versatile-fighter", "stress", "mark", 1),
     entry("deadly-focus", ({ constant, usage, toggleCondition, manualAction }) => ({ mechanicalCoverage: "partial", states: [usage("focus-use", "Deadly Focus", "rest", "onActivation"), { id: "focused", kind: "toggle", label: "Focused target reminder", default: false, transitions: [{ event: "rest", operation: "clear" }] }], mechanics: [{ id: "focus", kind: "state", stateId: "focused", operation: "set", value: true },
@@ -28,7 +32,7 @@ export const manifest = {
       { id: "clear-hp", kind: "resource", resource: "hp", operation: "clear", amount: constant(1) },
       { id: "clear-armor", kind: "resource", resource: "armorSlots", operation: "clear", amount: constant(1) },
       { id: "target-guidance", kind: "external", target: "gm", effect: "target-marks-hit-point" },
-    ], actions: [{ id: "champions-edge", trigger: { kind: "dualityRoll", timing: "resolved" }, condition: { kind: "dualityOutcome", value: "critical" }, selections: [], steps: steps(["hope-cost", "cost"]), alternatives: [
+    ], actions: [{ id: "champions-edge", trigger: { kind: "dualityRoll", timing: "resolved" }, condition: { kind: "dualityOutcome", value: "critical" }, selections: [], steps: steps(["hope-cost", "cost"]), alternativeChoice: "several", alternatives: [
       { id: "clear-hp", label: "Clear 1 Hit Point", steps: steps(["clear-hp"]) },
       { id: "clear-armor", label: "Clear 1 Armor Slot", steps: steps(["clear-armor"]) },
       { id: "target", label: "Target marks 1 Hit Point", steps: steps(["target-guidance"]) },

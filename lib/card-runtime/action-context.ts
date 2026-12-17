@@ -116,6 +116,7 @@ export function actionSteps(
   action: CardActionDefinition,
   alternativeId: string | undefined,
   context: EvaluationContext,
+  alternativeIds?: readonly string[],
 ): CardActionDefinition["steps"] {
   const alternatives = action.alternatives ?? [];
   if (alternatives.length === 0) {
@@ -123,6 +124,21 @@ export function actionSteps(
       throw new CardActionError("invalid-alternative");
     }
     return action.steps;
+  }
+  if (action.alternativeChoice === "several") {
+    // One or more, none twice; the action's own steps run once for each.
+    const picked = alternativeIds ?? [];
+    if (picked.length === 0 || new Set(picked).size !== picked.length) {
+      throw new CardActionError("invalid-alternative");
+    }
+    return alternatives
+      .filter((item) => picked.includes(item.id))
+      .flatMap((item, _index, chosen) => {
+        if (chosen.length !== picked.length || !conditionMatches(item.condition, context)) {
+          throw new CardActionError("invalid-alternative");
+        }
+        return [...action.steps, ...item.steps];
+      });
   }
   const alternative = alternatives.find((item) => item.id === alternativeId);
   if (!alternative || !conditionMatches(alternative.condition, context)) {

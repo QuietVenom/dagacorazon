@@ -32,11 +32,12 @@ One task per approved case; each starts with a test that fails today.
 
 ## 3. The 28 owner decisions
 
-- [ ] 3.1 Owner answers `decisiones-29.md`; each answer copied to `findings.md`
-- [ ] 3.2 Add a task and a spec delta for each answer that changes something; implement them
-- [ ] 3.3 For every answer, also "stays": bring the spec in force, `AGENTS.md`, and the manifest's reasons to the answer with MODIFIED or REMOVED deltas, so no two documents state the behaviour differently
-- [ ] 3.4 Search the specs in force for each card and rule touched by the nine cases and the decisions; fix any statement that still disagrees
-- [ ] 3.5 Delete `decisiones-29.md` and `revision-9-casos.md`
+- [x] 3.1 Owner answers `decisiones-29.md`; each answer copied to `findings.md`
+- [x] 3.2 Add a task and a spec delta for each answer that changes something; implement them
+- [x] 3.3 For every answer, also "stays": bring the spec in force, `AGENTS.md`, and the manifest's reasons to the answer with MODIFIED or REMOVED deltas, so no two documents state the behaviour differently
+- [x] 3.4 Search the specs in force for each card and rule touched by the nine cases and the decisions; fix any statement that still disagrees
+- [x] 3.5 Delete `decisiones-29.md` and `revision-9-casos.md`
+- [x] 3.6 Advantage and disadvantage (decision 30, owner 2026-12-16): before designing the control in the dice interface, review every card and feature whose text grants or imposes advantage or disadvantage on a roll, and list for each whether player-owned state the Sheet holds can prepare it (the Vampire's Feed with no tokens) or it stays the player's choice at the roll. The list decides where the dice interface's control is set from; the work goes in a change of its own
 
 ## 3b. Intake from the remaining translation stages
 
@@ -44,6 +45,6 @@ One task per approved case; each starts with a test that fails today.
 
 ## 4. Close
 
-- [ ] 4.1 Translation skill: a scout's mechanics remark is marked unverified, and the scout reads the spec in force before flagging; record the lesson
-- [ ] 4.2 Types, lint, tests, build; `openspec validate --strict`
-- [ ] 4.3 Owner reviews the applied cases in the app, desktop and phone
+- [x] 4.1 Translation skill: a scout's mechanics remark is marked unverified, and the scout reads the spec in force before flagging; record the lesson
+- [x] 4.2 Types, lint, tests, build; `openspec validate --strict`
+- [x] 4.3 Owner reviews the applied cases in the app, desktop and phone

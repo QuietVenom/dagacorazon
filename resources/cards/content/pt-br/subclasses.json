@@ -439,7 +439,6 @@
           "name": "Salta-sombras",
           "rulesText": "Você pode se mover de sombra em sombra. Quando você se mover para uma área de escuridão ou para uma sombra projetada por outra criatura ou objeto, pode marcar um Estresse para desaparecer de onde está e reaparecer em outra sombra dentro do alcance Longe. Quando reaparecer, você fica Encoberto.",
           "labels": {
-            "state.cloaked": "Encoberto",
             "action.shadow-step": "Saltar entre sombras"
           }
         }
@@ -481,11 +480,7 @@
           "name": "Ato de desaparecimento",
           "rulesText": "Marque um Estresse para ficar Encoberto a qualquer momento. Quando estiver Encoberto por esta característica, você limpa automaticamente a condição Imobilizado, se a tiver. Você permanece Encoberto dessa forma até rolar com Medo ou até o seu próximo descanso.",
           "labels": {
-            "state.cloaked": "Encoberto (Ato de desaparecimento)",
-            "option.cloaked.inactive": "Inativo",
-            "option.cloaked.active": "Ativo",
-            "action.vanish": "Desaparecer",
-            "action.end-vanish": "Encerrar desaparecimento"
+            "action.vanish": "Desaparecer"
           }
         }
       ]
@@ -877,7 +872,6 @@
           "name": "Adepto",
           "rulesText": "Quando você usar uma Experiência, pode marcar um Estresse em vez de gastar uma Esperança. Se fizer isso, dobre o seu modificador de Experiência nesse teste.",
           "labels": {
-            "state.experience-modifier": "Modificador de Experiência",
             "action.use-adept": "Usar Adepto"
           }
         }

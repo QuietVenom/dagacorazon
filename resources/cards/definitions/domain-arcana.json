@@ -55,6 +55,16 @@
                 },
                 "die": 8
               }
+            },
+            {
+              "id": "spend-hope",
+              "kind": "resource",
+              "resource": "hope",
+              "operation": "spend",
+              "amount": {
+                "kind": "constant",
+                "value": 1
+              }
             }
           ],
           "actions": [
@@ -68,6 +78,19 @@
                 {
                   "mechanicId": "charge",
                   "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "spend-hope",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "spend-hope",
+                  "role": "cost"
                 }
               ]
             },
@@ -724,7 +747,8 @@
               "dice": {
                 "count": {
                   "kind": "reference",
-                  "source": "spellcastTrait"
+                  "source": "spellcastTrait",
+                  "min": 1
                 },
                 "die": 8,
                 "modifier": {
@@ -1119,19 +1143,6 @@
                   "role": "effect"
                 }
               ]
-            }
-          ],
-          "attackProfiles": [
-            {
-              "id": "telekinetic-throw",
-              "label": "Telekinetic Throw",
-              "range": "Far",
-              "trait": "spellcast",
-              "damage": {
-                "kind": "fixed",
-                "expression": "d12+4",
-                "damageType": "Physical"
-              }
             }
           ]
         }
@@ -1706,13 +1717,6 @@
               "trait": "spellcast",
               "attack": false,
               "difficulty": 15
-            },
-            {
-              "id": "activate",
-              "kind": "state",
-              "stateId": "projecting",
-              "operation": "set",
-              "value": true
             }
           ],
           "actions": [
@@ -1725,19 +1729,6 @@
               "steps": [
                 {
                   "mechanicId": "spellcast-roll",
-                  "role": "effect"
-                }
-              ]
-            },
-            {
-              "id": "start-projection",
-              "trigger": {
-                "kind": "manual"
-              },
-              "selections": [],
-              "steps": [
-                {
-                  "mechanicId": "activate",
                   "role": "effect"
                 }
               ],

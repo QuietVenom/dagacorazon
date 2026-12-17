@@ -204,7 +204,7 @@ describe("a card action is never blocked by context the Sheet cannot know", () =
         }
       }
     }
-    expect(triggered).toBe(36);
+    expect(triggered).toBe(35);
     // What is left unavailable is owned state: nothing stored to spend, a card
     // to choose, or a resource the test character does not have marked.
     const blocked = outcomes.filter((outcome) => !outcome.endsWith(": ok"));
@@ -214,6 +214,7 @@ describe("a card action is never blocked by context the Sheet cannot know", () =
         "class.sorcerer#channel-for-damage: invalid-selection",
         "subclass.warrior.call-of-the-slayer.foundation#spend-slayer-die-attack: invalid-state",
         "subclass.warrior.call-of-the-slayer.foundation#spend-slayer-die-damage: invalid-state",
+        "domain.blade.champions-edge#champions-edge: invalid-alternative",
         "domain.bone.swift-step#swift-step: invalid-alternative",
       ]
     `);

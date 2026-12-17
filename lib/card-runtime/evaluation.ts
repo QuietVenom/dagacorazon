@@ -116,6 +116,45 @@ function cardStatModifiers(
 }
 
 /**
+ * A tracker that declares disadvantage while it is empty gives it to every
+ * Duality Roll (the Vampire's Feed tokens): the declaration is the rule.
+ */
+function emptyTrackerEdges(
+  instance: CharacterCardInstance,
+  definition: CardDefinition,
+  feature: CardFeatureDefinition,
+): PlayerStatModifier[] {
+  return feature.states.flatMap((state) => {
+    if (
+      (state.kind !== "tokens" && state.kind !== "counter") ||
+      state.whenEmpty !== "rollDisadvantage"
+    ) {
+      return [];
+    }
+    const held = instance.states[cardStateKey(feature.id, state.id)];
+    if (!held || !("value" in held) || held.value !== 0) return [];
+    return [
+      {
+        id: `${instance.id}:${feature.id}:${state.id}:rollEdge`,
+        stat: "rollEdge" as const,
+        operation: "add" as const,
+        value: -1,
+        active: true,
+        priority: 40,
+        source: {
+          id: instance.id,
+          type: modifierSourceType(definition),
+          label: definition.id,
+          definitionId: definition.id,
+          featureId: feature.id,
+          mechanicId: state.id,
+        },
+      },
+    ];
+  });
+}
+
+/**
  * True when a value reads a number the cards themselves can change (a trait,
  * the Spellcast trait, Proficiency). Such a modifier is valued after the
  * others, from the stats they give, so resolving it never resolves the stats
@@ -212,6 +251,9 @@ export function deriveActiveCardModifiers(
         feature,
       };
       if (!conditionMatches(feature.activation, context)) continue;
+      if (isCardInstanceActive(instance)) {
+        direct.push(...emptyTrackerEdges(instance, definition, feature));
+      }
       for (const mechanic of feature.mechanics) {
         if (
           mechanic.kind !== "statModifier" ||

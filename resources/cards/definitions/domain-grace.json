@@ -33,6 +33,11 @@
                 "kind": "constant",
                 "value": 1
               }
+            },
+            {
+              "id": "advantage",
+              "kind": "rollEdge",
+              "edge": "advantage"
             }
           ],
           "actions": [
@@ -46,6 +51,10 @@
                 {
                   "mechanicId": "spend-hope",
                   "role": "cost"
+                },
+                {
+                  "mechanicId": "advantage",
+                  "role": "effect"
                 }
               ]
             }
@@ -689,11 +698,7 @@
               "id": "current-tokens",
               "kind": "tokens",
               "label": "Current Tokens",
-              "minimum": 0,
-              "maximum": {
-                "kind": "constant",
-                "value": 25
-              }
+              "minimum": 0
             }
           ],
           "mechanics": [
@@ -719,25 +724,14 @@
               }
             },
             {
-              "id": "spend-tokens",
-              "kind": "state",
-              "stateId": "current-tokens",
-              "operation": "spend",
-              "amount": {
-                "kind": "reference",
-                "source": "actionInput",
-                "inputId": "tokens"
-              }
-            },
-            {
               "id": "damage-bonus",
-              "kind": "external",
-              "target": "table",
-              "effect": "damage-roll-bonus",
-              "amount": {
+              "kind": "statModifier",
+              "stat": "damageRolls",
+              "operation": "add",
+              "value": {
                 "kind": "reference",
-                "source": "actionInput",
-                "inputId": "tokens",
+                "source": "tracker",
+                "trackerId": "current-tokens",
                 "multiplier": 5
               }
             }
@@ -769,45 +763,8 @@
                     "value": 1
                   },
                   "maximum": {
-                    "kind": "reference",
-                    "source": "tracker",
-                    "trackerId": "current-tokens",
-                    "multiplier": -1,
-                    "offset": 25
-                  },
-                  "default": 1
-                }
-              ]
-            },
-            {
-              "id": "spend-tokens",
-              "trigger": {
-                "kind": "manual"
-              },
-              "selections": [],
-              "steps": [
-                {
-                  "mechanicId": "spend-tokens",
-                  "role": "cost"
-                },
-                {
-                  "mechanicId": "damage-bonus",
-                  "role": "effect"
-                }
-              ],
-              "inputs": [
-                {
-                  "id": "tokens",
-                  "kind": "number",
-                  "label": "Spend Tokens (+5 each)",
-                  "minimum": {
                     "kind": "constant",
-                    "value": 1
-                  },
-                  "maximum": {
-                    "kind": "reference",
-                    "source": "tracker",
-                    "trackerId": "current-tokens"
+                    "value": 12
                   },
                   "default": 1
                 }

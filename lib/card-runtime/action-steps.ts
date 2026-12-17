@@ -34,6 +34,7 @@ import {
   definitionFor,
   resolveAvailableSpellcastTraits,
   hasFoundationCard,
+  isCardInstanceActive,
 } from "@/lib/card-runtime/collection";
 import {
   firstUnmetCondition,
@@ -292,11 +293,20 @@ export function executeActionSteps(input: {
           : undefined,
       });
     } else if (mechanic.kind === "state") {
+      // A state held by another card: the active card of that definition.
+      const holder = mechanic.on
+        ? cards.find(
+            (candidate) =>
+              candidate.definitionId === mechanic.on!.definitionId &&
+              isCardInstanceActive(candidate),
+          )
+        : source;
+      if (!holder) throw new CardActionError("inactive-card");
       cards = mutateCardState({
         character,
         cards,
-        instanceId: source.id,
-        featureId: feature.id,
+        instanceId: holder.id,
+        featureId: mechanic.on?.featureId ?? feature.id,
         stateId: mechanic.stateId,
         operation: mechanic.operation,
         value: mechanic.operation === "set" && mechanic.value === undefined && mechanic.amount
@@ -392,11 +402,52 @@ export function executeActionSteps(input: {
       const selection = action.selections.find(
         (candidate) => candidate.id === mechanic.selectionId,
       );
-      if (!selection) throw new CardActionError("invalid-selection");
+      if (!selection || selection.kind !== "card") throw new CardActionError("invalid-selection");
       const selected = selectedCard(command, mechanic.selectionId, selection.zone);
       cards = updateDomainLocations(cards, {
         [selected.id]: mechanic.destination,
       });
+    } else if (mechanic.kind === "experienceRoll") {
+      // The Experience the player picked, at the declared multiple. It holds
+      // only its bonus: the dice interface adds it to the roll being prepared.
+      const experience = character.experiences.find(
+        (candidate) => candidate.id === command.selections?.[mechanic.selectionId],
+      );
+      if (!experience) throw new CardActionError("invalid-selection");
+      const value = experience.modifier * mechanic.multiplier;
+      rollRequests.push({
+        id: `${source.id}:${feature.id}:${action.id}:${mechanic.id}`,
+        characterId: character.id,
+        rollType: "trait",
+        dice: [
+          { sides: 12, tone: "hope" },
+          { sides: 12, tone: "fear" },
+        ],
+        modifier: value,
+        bonuses: [{ id: `${source.id}:${experience.id}`, label: experience.name, value }],
+        bonusOnly: true,
+        source: runtimeSource(source, definition, feature, action, mechanic.id),
+      });
+    } else if (mechanic.kind === "rollEdge") {
+      // Advantage or disadvantage alone: the dice interface adds it to the
+      // roll being prepared, or holds it for the next one.
+      const id = `${source.id}:${feature.id}:${action.id}:${mechanic.id}`;
+      rollRequests.push({
+        id,
+        characterId: character.id,
+        rollType: "trait",
+        dice: [
+          { sides: 12, tone: "hope" },
+          { sides: 12, tone: "fear" },
+        ],
+        modifier: 0,
+        edges: [{ id, label: definition.id, edge: mechanic.edge }],
+        bonusOnly: true,
+        source: runtimeSource(source, definition, feature, action, mechanic.id),
+      });
+    } else if (mechanic.kind === "cardMove") {
+      // The card that owns the action moves itself (Unbreakable).
+      cards = updateDomainLocations(cards, { [source.id]: mechanic.destination });
     } else if (mechanic.kind === "cardSwap") {
       const incoming = selectedCard(command, mechanic.incomingSelectionId);
       if (mechanic.recallCost === "pay") {

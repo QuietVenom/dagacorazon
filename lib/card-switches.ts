@@ -117,6 +117,8 @@ const STEP_OPERATIONS = new Set(["increment", "decrement", "spend", "advance"]);
 
 const sets = (mechanic: CardMechanic, stateId: string, value: SwitchValue) =>
   mechanic.kind === "state" &&
+  // A state held by another card is not this feature's switch.
+  mechanic.on === undefined &&
   mechanic.stateId === stateId &&
   mechanic.operation === "set" &&
   mechanic.value === value;

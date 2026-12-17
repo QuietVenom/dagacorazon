@@ -14,7 +14,10 @@
         {
           "name": "Make a Scene",
           "rulesText": "Spend 3 Hope to temporarily Distract a target within Close range, giving them a -2 penalty to their Difficulty.",
-          "id": "hope-make-a-scene"
+          "id": "hope-make-a-scene",
+          "labels": {
+            "action.make-a-scene": "Make a Scene"
+          }
         },
         {
           "name": "Rally",
@@ -103,7 +106,10 @@
         {
           "name": "Rogue's Dodge",
           "rulesText": "Spend 3 Hope to gain a +2 bonus to your Evasion until the next time an attack succeeds against you. Otherwise, this bonus lasts until your next rest.",
-          "id": "hope-rogues-dodge"
+          "id": "hope-rogues-dodge",
+          "labels": {
+            "action.rogues-dodge": "Rogue's Dodge"
+          }
         },
         {
           "name": "Cloaked",

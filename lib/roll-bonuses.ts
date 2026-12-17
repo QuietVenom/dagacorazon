@@ -96,6 +96,98 @@ export function damageRollBonus(
   ]);
 }
 
+/** The stats that hold the advantage or disadvantage a roll arrives with. */
+export const ROLL_EDGE_STATS = [
+  "rollEdge",
+  "attackRollEdge",
+  "agilityRollEdge",
+  "agilityRollIgnoresDisadvantage",
+] as const satisfies readonly PlayerStatKey[];
+
+export type RollEdgeKind = "advantage" | "disadvantage" | "ignoreDisadvantage";
+
+/**
+ * One source of advantage or disadvantage on a Duality Roll. With `trait` it
+ * counts only while the roll is made with that trait, which the player may
+ * pick in the dice interface.
+ */
+export interface RollEdge {
+  id: string;
+  /** The name shown under the control; the sender of the roll writes it. */
+  label: string;
+  edge: RollEdgeKind;
+  trait?: TraitKey;
+  source?: AppliedPlayerStatModifier["source"];
+}
+
+function edgesOf(
+  stats: ResolvedPlayerStats,
+  key: (typeof ROLL_EDGE_STATS)[number],
+  trait?: TraitKey,
+): RollEdge[] {
+  const stat = stats[key];
+  if (!stat.available) return [];
+  return stat.applied
+    .filter((modifier) => modifier.operation === "add" && modifier.value !== 0)
+    .map((modifier) => ({
+      id: modifier.id,
+      label: modifier.source.label,
+      edge:
+        key === "agilityRollIgnoresDisadvantage"
+          ? ("ignoreDisadvantage" as const)
+          : modifier.value > 0
+            ? ("advantage" as const)
+            : ("disadvantage" as const),
+      trait,
+      source: modifier.source,
+    }));
+}
+
+/**
+ * The advantage and disadvantage a Duality Roll of this kind arrives with,
+ * from state the Sheet holds. Nothing here reads a roll's result.
+ */
+export function dualityRollEdges(
+  stats: ResolvedPlayerStats,
+  kind: DualityRollKind = {},
+): RollEdge[] {
+  return [
+    ...edgesOf(stats, "rollEdge"),
+    ...(kind.attack ? edgesOf(stats, "attackRollEdge") : []),
+    ...edgesOf(stats, "agilityRollEdge", "agility"),
+    ...edgesOf(stats, "agilityRollIgnoresDisadvantage", "agility"),
+  ];
+}
+
+export type RollEdgePosition = "none" | "advantage" | "disadvantage";
+
+/** The sources that count for a roll made with this trait. */
+export function rollEdgesFor(
+  edges: readonly RollEdge[] | undefined,
+  trait?: string,
+): RollEdge[] {
+  const counted = (edges ?? []).filter((edge) => !edge.trait || edge.trait === trait);
+  return counted.some((edge) => edge.edge === "ignoreDisadvantage")
+    ? counted.filter((edge) => edge.edge !== "disadvantage")
+    : counted;
+}
+
+/**
+ * What the control arrives on: each advantage cancels one disadvantage, and
+ * at most one d6 is rolled (SRD, "Advantage & Disadvantage").
+ */
+export function netRollEdge(
+  edges: readonly RollEdge[] | undefined,
+  trait?: string,
+): RollEdgePosition {
+  const net = rollEdgesFor(edges, trait).reduce(
+    (sum, edge) =>
+      sum + (edge.edge === "advantage" ? 1 : edge.edge === "disadvantage" ? -1 : 0),
+    0,
+  );
+  return net > 0 ? "advantage" : net < 0 ? "disadvantage" : "none";
+}
+
 /** One trait a roll can be made with, when the rule leaves it to the player. */
 export interface RollTraitChoice {
   trait: TraitKey;

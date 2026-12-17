@@ -230,7 +230,7 @@ describe("Specialization and Mastery amplifications", () => {
     expectError(() => executeCardAction({
       character: character(), cards: [transcendence], sourceInstanceId: "transcendence",
       featureId: "transcendence", actionId: "become-transcendent",
-    }), "invalid-selection");
+    }), "condition-not-met");
     let selected = mutateCardState({
       character: character(), cards: [transcendence], instanceId: "transcendence",
       featureId: "transcendence", stateId: "first-benefit", operation: "set", value: "severe-threshold",
@@ -248,10 +248,14 @@ describe("Specialization and Mastery amplifications", () => {
     const base = resolvePlayerCharacterStatsWithCards(activated.character, []);
     expect(stats.severeThreshold.value - base.severeThreshold.value).toBe(4);
     expect(stats.evasion.value - base.evasion.value).toBe(2);
-    expectError(() => mutateCardState({
+    // The same benefit may be taken twice, and adds up (owner, 2026-12-16).
+    const doubled = mutateCardState({
       character: activated.character, cards, instanceId: "transcendence",
       featureId: "transcendence", stateId: "second-benefit", operation: "set", value: "severe-threshold",
-    }), "invalid-state");
+    });
+    const doubledStats = resolvePlayerCharacterStatsWithCards(activated.character, doubled);
+    expect(doubledStats.severeThreshold.value - base.severeThreshold.value).toBe(8);
+    expect(doubledStats.evasion.value).toBe(base.evasion.value);
     expectError(() => executeCardAction({
       character: activated.character, cards, sourceInstanceId: "transcendence",
       featureId: "transcendence", actionId: "become-transcendent",

@@ -136,7 +136,16 @@ export function validateFeatureMechanics(
         issues,
       );
     } else if (mechanic.kind === "state") {
-      if (!stateIds.has(String(mechanic.stateId))) {
+      if (mechanic.on !== undefined) {
+        // The state belongs to another card; the catalog checks it exists.
+        if (
+          !isRecord(mechanic.on) ||
+          typeof mechanic.on.definitionId !== "string" ||
+          typeof mechanic.on.featureId !== "string"
+        ) {
+          issues.push({ path: `${mechanicPath}.on`, message: "Expected the card and feature that hold the state." });
+        }
+      } else if (!stateIds.has(String(mechanic.stateId))) {
         issues.push({ path: `${mechanicPath}.stateId`, message: "References an unknown card state." });
       }
       if (
@@ -192,6 +201,11 @@ export function validateFeatureMechanics(
       if (mechanic.destination !== "loadout" && mechanic.destination !== "vault") {
         issues.push({ path: `${mechanicPath}.destination`, message: "Unknown card destination." });
       }
+    } else if (mechanic.kind === "experienceRoll") {
+      if (typeof mechanic.selectionId !== "string" || !mechanic.selectionId) issues.push({ path: `${mechanicPath}.selectionId`, message: "Expected the selection that picks the Experience." });
+      if (!isFiniteNumber(mechanic.multiplier) || mechanic.multiplier < 1) issues.push({ path: `${mechanicPath}.multiplier`, message: "Expected a multiplier of 1 or more." });
+    } else if (mechanic.kind === "rollEdge") {
+      if (mechanic.edge !== "advantage" && mechanic.edge !== "disadvantage") issues.push({ path: `${mechanicPath}.edge`, message: "Expected advantage or disadvantage." });
     } else if (mechanic.kind === "cardMove") {
       if (mechanic.destination !== "loadout" && mechanic.destination !== "vault") issues.push({ path: `${mechanicPath}.destination`, message: "Unknown card destination." });
       if (mechanic.permanent !== undefined && typeof mechanic.permanent !== "boolean") issues.push({ path: `${mechanicPath}.permanent`, message: "Expected a boolean permanent flag." });

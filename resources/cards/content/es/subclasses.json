@@ -439,7 +439,6 @@
           "name": "Saltasombras",
           "rulesText": "Puedes moverte de sombra en sombra. Cuando te muevas a una zona de oscuridad o a una sombra proyectada por otra criatura u objeto, puedes marcar un Estrés para desaparecer de donde estás y reaparecer en otra sombra dentro del alcance Lejos. Cuando reaparezcas, estás Encubierto.",
           "labels": {
-            "state.cloaked": "Encubierto",
             "action.shadow-step": "Saltar entre sombras"
           }
         }
@@ -481,11 +480,7 @@
           "name": "Acto de desaparición",
           "rulesText": "Marca un Estrés para quedar Encubierto en cualquier momento. Cuando estés Encubierto por este rasgo, limpias automáticamente la condición Inmovilizado si la tienes. Permaneces Encubierto de este modo hasta que tires con Miedo o hasta tu próximo descanso.",
           "labels": {
-            "state.cloaked": "Encubierto (Acto de desaparición)",
-            "option.cloaked.inactive": "Inactivo",
-            "option.cloaked.active": "Activo",
-            "action.vanish": "Desaparecer",
-            "action.end-vanish": "Terminar desaparición"
+            "action.vanish": "Desaparecer"
           }
         }
       ]
@@ -877,7 +872,6 @@
           "name": "Adepto",
           "rulesText": "Cuando uses una Experiencia, puedes marcar un Estrés en lugar de gastar una Esperanza. Si lo haces, duplica tu modificador de Experiencia para esa tirada.",
           "labels": {
-            "state.experience-modifier": "Modificador de Experiencia",
             "action.use-adept": "Usar Adepto"
           }
         }

@@ -345,6 +345,10 @@ function projectStats(
   values.damageRolls = available(0);
   // Added only to damage whose type is physical (Combat Training).
   values.physicalDamageRolls = available(0);
+  values.rollEdge = available(0);
+  values.attackRollEdge = available(0);
+  values.agilityRollEdge = available(0);
+  values.agilityRollIgnoresDisadvantage = available(0);
 
   for (const trait of [
     "agility",

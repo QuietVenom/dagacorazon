@@ -66,7 +66,12 @@
           "rulesText": "Después de un descanso largo, coloca en esta carta una cantidad de fichas igual a tu Conocimiento (mínimo 1). La primera vez que te muevas hasta quedar dentro del alcance Cerca de un adversario y hagas un ataque contra él, puedes gastar una ficha para elegir una de las siguientes opciones:\n\n- Haces el ataque con ventaja.\n\n- Limpias un Estrés de un aliado dentro del alcance Cuerpo a cuerpo del adversario.\n\n- Sumas un d8 a tu tirada de daño.\n\nCuando tomes un descanso largo, retira todas las fichas que no hayas gastado.",
           "labels": {
             "state.strategy-tokens": "Fichas de estrategia",
-            "action.spend-strategy-token": "Gastar ficha de estrategia"
+            "action.spend-strategy-token": "Gastar ficha de estrategia",
+            "alternative.spend-strategy-token.advantage": "Atacar con ventaja",
+            "alternative.spend-strategy-token.clear-stress": "Limpiar un Estrés de un aliado",
+            "alternative.spend-strategy-token.damage": "Sumar un d8 a la tirada de daño",
+            "effect.ally-clears-stress": "El aliado limpia un Estrés",
+            "effect.add-d8-to-damage": "Sumar un d8 a la tirada de daño"
           }
         }
       ]
@@ -150,7 +155,8 @@
           "rulesText": "Nombra y describe tu movimiento de combate característico. Una vez por descanso, cuando realices este movimiento característico como parte de una acción que estés haciendo, puedes tirar un d20 como tu Dado de Esperanza. Con un éxito, limpia un Estrés.",
           "labels": {
             "state.signature-use": "Movimiento característico",
-            "action.signature-move": "Movimiento característico"
+            "action.signature-move": "Movimiento característico",
+            "action.clear-stress": "Limpiar Estrés"
           }
         }
       ]

@@ -183,7 +183,8 @@ describe("Daggerheart card catalog", () => {
 
     // Celestial Trance is partial: it owns the Trance toggle of the rest module.
     // Purposeful Design is structured: it owns the chosen Experience.
-    expect(coverage("ancestry")).toEqual({ structured: 6, partial: 19, manual: 11 });
+    // Surefooted is structured: it owns the ignored disadvantage on Agility.
+    expect(coverage("ancestry")).toEqual({ structured: 7, partial: 19, manual: 10 });
     expect(coverage("community")).toEqual({ partial: 3, manual: 6 });
 
     for (const card of CARD_DEFINITIONS.filter(
@@ -197,7 +198,7 @@ describe("Daggerheart card catalog", () => {
         expect(
           item.mechanics.every(
             (mechanic) =>
-              ["statModifier", "resource", "state", "attackRange"].includes(mechanic.kind) ||
+              ["statModifier", "resource", "state", "attackRange", "rollEdge"].includes(mechanic.kind) ||
               // A feature that works as a weapon rolls its own attack and damage.
               (mechanic.kind === "roll" &&
                 (mechanic.rollType === "damage" || mechanic.rollType === "attack")),

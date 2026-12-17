@@ -5,7 +5,6 @@ import {
   applyCardLifecycleEventWithCharacter,
   completeLongRest,
   completeShortRest,
-  deriveCardAttackProfiles,
   executeCardAction,
   mutateCardState,
   resolvePlayerCharacterStatsWithCards,
@@ -116,14 +115,6 @@ describe("curated Ancestry and Community runtime", () => {
     expect(resolveWeaponAttackWithCards(sheet, cards, weapon()).item.range).toBe("Very Close");
     expect(weapon().range).toBe("Melee");
 
-    const profiles = deriveCardAttackProfiles(sheet, [
-      alwaysCard("ancestry.drakona", "drakona"),
-      alwaysCard("ancestry.ribbet", "ribbet"),
-    ]);
-    expect(profiles).toEqual(expect.arrayContaining([
-      expect.objectContaining({ name: "Elemental Breath", trait: "instinct", range: "Very Close", damage: "d8", damageType: "Magical" }),
-      expect.objectContaining({ name: "Long Tongue", trait: "finesse", range: "Close", damage: "d12", damageType: "Physical" }),
-    ]));
   });
 
   it("applies only player-confirmed costs and keeps usage correctable", () => {
@@ -149,7 +140,6 @@ describe("curated Ancestry and Community runtime", () => {
     ["ancestry.drakona", "scales", "use-scales", "stress", 1],
     ["ancestry.dwarf", "thick-skin", "use-thick-skin", "stress", 2],
     ["ancestry.dwarf", "increased-fortitude", "use-increased-fortitude", "hope", 3],
-    ["ancestry.elf", "quick-reactions", "use-quick-reactions", "stress", 1],
     ["ancestry.faerie", "luckbender", "use-luckbender", "hope", 3],
     ["ancestry.faerie", "wings", "use-wings", "stress", 1],
     ["ancestry.faun", "kick", "use-kick", "stress", 1],
@@ -380,7 +370,7 @@ describe("curated Class feature runtime", () => {
     expect(ended[0].states["prayer-dice.prayer-dice"]).toEqual({ kind: "storedResults", values: [] });
   });
 
-  it("rolls only the level-scaled Rally Die and consumes its correctable session use", () => {
+  it("rolls the level-scaled Rally Die freely: the session use is its own mark", () => {
     const bard = classCard("class.bard", "bard");
     const highLevel = {
       ...character(),
@@ -390,17 +380,22 @@ describe("curated Class feature runtime", () => {
       character: highLevel, cards: [bard], sourceInstanceId: "bard",
       featureId: "rally", actionId: "rally-die",
     });
-    expect(rolled.cards[0].states["rally.rally-use"]).toEqual({ kind: "usage", used: 1 });
+    expect(rolled.cards[0].states["rally.rally-use"]).toEqual({ kind: "usage", used: 0 });
     expect(rolled.externalInstructions).toEqual([]);
     expect(rolled.rollRequests[0]).toMatchObject({
       rollType: "feature", dice: [{ sides: 8, tone: "neutral" }],
       source: { definitionId: "class.bard", featureId: "rally" },
     });
     expect(rolled.character.marked.stress).toBe(highLevel.marked.stress);
-    expectCardError(() => executeCardAction({
-      character: highLevel, cards: rolled.cards, sourceInstanceId: "bard",
+    // The player marks the use when giving out the dice; the die still rolls.
+    const marked = mutateCardState({
+      character: highLevel, cards: rolled.cards, instanceId: "bard",
+      featureId: "rally", stateId: "rally-use", operation: "increment",
+    });
+    expect(executeCardAction({
+      character: highLevel, cards: marked, sourceInstanceId: "bard",
       featureId: "rally", actionId: "rally-die",
-    }), "usage-exhausted");
+    }).rollRequests).toHaveLength(1);
   });
 
   it("keeps Prayer Dice as stored marks the player spends and applies by hand", () => {
@@ -659,31 +654,12 @@ describe("curated Class feature runtime", () => {
     expect(session.cards[0].states["slayer.slayer-dice"]).toEqual({ kind: "dicePool", remaining: 0 });
   });
 
-  it("derives Spirit Weapon without mutating the equipped weapon", () => {
+  it("leaves Spirit Weapon's reach in the text: the equipped weapon keeps its own range", () => {
     const seraph = classCard("subclass.seraph.divine-wielder.foundation", "divine-wielder");
     const equipped = weapon();
-    const sheet = {
-      ...character({ equipment: [equipped] }),
-      spellcastTraits: ["presence" as const],
-      spellcastTrait: "presence" as const,
-    };
-    const spirit = deriveCardAttackProfiles(sheet, [seraph]).find(
-      (profile) =>
-        profile.sourceFeatureId === "spirit-weapon" &&
-        profile.trait === "presence",
-    );
-    expect(spirit).toMatchObject({
-      range: "Close", trait: "presence", damage: "d8", damageType: "Magical",
-      sourceDefinitionId: "subclass.seraph.divine-wielder.foundation",
-    });
-    expect(equipped).toMatchObject({ range: "Melee", damageType: "Physical" });
-  });
-
-  it("does not invent a Spellcast attack profile without an available Spellcast trait", () => {
-    const seraph = classCard("subclass.seraph.divine-wielder.foundation", "divine-wielder");
-    const sheet = { ...character({ equipment: [weapon()] }), spellcastTrait: undefined };
-    expect(deriveCardAttackProfiles(sheet, [])).toEqual([]);
-    expect(deriveCardAttackProfiles(sheet, [seraph])).toContainEqual(expect.objectContaining({ sourceFeatureId: "spirit-weapon", trait: "strength" }));
+    const sheet = character({ equipment: [equipped] });
+    // Optional reach: moving the range would break the rules that read it.
+    expect(resolveWeaponAttackWithCards(sheet, [seraph], equipped).item.range).toBe("Melee");
   });
 
   it("uses the highest available Spellcast trait for Thorn Skin while keeping its marks correctable", () => {
@@ -801,25 +777,29 @@ describe("curated Class feature runtime", () => {
     expect(spent.rollRequests[0].dice).toHaveLength(2);
   });
 
-  it("enforces reviewed tracker caps and safe integer corrections", () => {
+  it("keeps Never Upstaged tokens uncapped, whole, and worth +5 damage each", () => {
     const upstaged = domainCard("domain.grace.never-upstaged", "loadout", "upstaged");
-    const atCap = mutateCardState({
+    const base = resolvePlayerCharacterStatsWithCards(character(), [upstaged]).damageRolls.value;
+    const many = mutateCardState({
       character: character(),
       cards: [upstaged],
       instanceId: "upstaged",
       featureId: "main",
       stateId: "current-tokens",
       operation: "set",
-      value: 25,
+      value: 26,
     });
+    expect(many[0].states["main.current-tokens"]).toEqual({ kind: "tokens", value: 26 });
+    expect(resolvePlayerCharacterStatsWithCards(character(), many).damageRolls.value).toBe(base + 130);
     expectCardError(
       () => mutateCardState({
         character: character(),
-        cards: atCap,
+        cards: [upstaged],
         instanceId: "upstaged",
         featureId: "main",
         stateId: "current-tokens",
-        operation: "increment",
+        operation: "set",
+        value: 1.5,
       }),
       "invalid-state",
     );
@@ -830,8 +810,7 @@ describe("curated Class feature runtime", () => {
         instanceId: "upstaged",
         featureId: "main",
         stateId: "current-tokens",
-        operation: "set",
-        value: 1.5,
+        operation: "decrement",
       }),
       "invalid-state",
     );
@@ -891,7 +870,6 @@ describe("curated Class feature runtime", () => {
     const construct = domainCard("domain.codex.book-of-exota", "loadout", "exota");
     const wizard = classCard("subclass.wizard.school-of-war.foundation", "wizard-foundation");
     const sheet = { ...character({ hope: 3 }), spellcastTrait: "knowledge" as const };
-    expect(deriveCardAttackProfiles(sheet, [construct, wizard]).some((candidate) => candidate.sourceFeatureId === "create-construct")).toBe(false);
     const damage = executeCardAction({ character: sheet, cards: [construct, wizard], sourceInstanceId: "exota", featureId: "create-construct", actionId: "construct-damage" });
     // The construct's damage is not the character's: a Feature Roll.
     expect(damage.rollRequests[0]).toMatchObject({ rollType: "feature", modifier: 3 });

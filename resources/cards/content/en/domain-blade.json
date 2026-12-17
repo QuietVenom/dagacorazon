@@ -108,7 +108,10 @@
         {
           "id": "main",
           "name": "Champion’s Edge",
-          "rulesText": "When you critically succeed on an attack, you can spend up to 3 Hope and choose one of the following options for each Hope spent:\n\n- You clear a Hit Point.\n\n- You clear an Armor Slot.\n\n- The target must mark an additional Hit Point.\n\nYou can’t choose the same option more than once."
+          "rulesText": "When you critically succeed on an attack, you can spend up to 3 Hope and choose one of the following options for each Hope spent:\n\n- You clear a Hit Point.\n\n- You clear an Armor Slot.\n\n- The target must mark an additional Hit Point.\n\nYou can’t choose the same option more than once.",
+          "labels": {
+            "action.champions-edge": "Champion’s Edge"
+          }
         }
       ]
     },
@@ -130,7 +133,10 @@
         {
           "id": "main",
           "name": "Battle-Hardened",
-          "rulesText": "Once per long rest when you would make a Death Move, you can spend a Hope to clear a Hit Point instead."
+          "rulesText": "Once per long rest when you would make a Death Move, you can spend a Hope to clear a Hit Point instead.",
+          "labels": {
+            "action.battle-hardened": "Battle-Hardened"
+          }
         }
       ]
     },
@@ -196,7 +202,10 @@
         {
           "id": "main",
           "name": "Gore and Glory",
-          "rulesText": "When you critically succeed on a weapon attack, gain an additional Hope or clear an additional Stress.\n\nAdditionally, when you deal enough damage to defeat an enemy, gain a Hope or clear a Stress."
+          "rulesText": "When you critically succeed on a weapon attack, gain an additional Hope or clear an additional Stress.\n\nAdditionally, when you deal enough damage to defeat an enemy, gain a Hope or clear a Stress.",
+          "labels": {
+            "action.gore-and-glory": "Gore and Glory"
+          }
         }
       ]
     },
@@ -207,7 +216,10 @@
         {
           "id": "main",
           "name": "Reaper’s Strike",
-          "rulesText": "Once per long rest, spend a Hope to make an attack roll. The GM tells you which targets within range it would succeed against. Choose one of these targets and force them to mark 5 Hit Points."
+          "rulesText": "Once per long rest, spend a Hope to make an attack roll. The GM tells you which targets within range it would succeed against. Choose one of these targets and force them to mark 5 Hit Points.",
+          "labels": {
+            "action.reapers-strike": "Reaper’s Strike"
+          }
         }
       ]
     },

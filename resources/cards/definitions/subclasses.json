@@ -486,6 +486,21 @@
               }
             },
             {
+              "id": "air-agility-advantage",
+              "kind": "statModifier",
+              "stat": "agilityRollEdge",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "channeling",
+                "value": "air"
+              }
+            },
+            {
               "id": "fire-damage-roll",
               "kind": "roll",
               "rollType": "damage",
@@ -1689,20 +1704,7 @@
         {
           "id": "shadow-stepper",
           "mechanicalCoverage": "partial",
-          "states": [
-            {
-              "id": "cloaked",
-              "kind": "toggle",
-              "label": "Cloaked",
-              "default": false,
-              "transitions": [
-                {
-                  "event": "rest",
-                  "operation": "clear"
-                }
-              ]
-            }
-          ],
+          "states": [],
           "mechanics": [
             {
               "id": "mark-stress",
@@ -1717,9 +1719,13 @@
             {
               "id": "cloak",
               "kind": "state",
+              "on": {
+                "definitionId": "class.rogue",
+                "featureId": "cloaked"
+              },
               "stateId": "cloaked",
               "operation": "set",
-              "value": true
+              "value": "active"
             }
           ],
           "actions": [
@@ -1855,24 +1861,7 @@
         {
           "id": "vanishing-act",
           "mechanicalCoverage": "partial",
-          "states": [
-            {
-              "id": "cloaked",
-              "kind": "mode",
-              "label": "Cloaked (Vanishing Act)",
-              "options": [
-                "inactive",
-                "active"
-              ],
-              "default": "inactive",
-              "transitions": [
-                {
-                  "event": "rest",
-                  "operation": "clear"
-                }
-              ]
-            }
-          ],
+          "states": [],
           "mechanics": [
             {
               "id": "mark-stress",
@@ -1887,16 +1876,13 @@
             {
               "id": "set-cloaked",
               "kind": "state",
+              "on": {
+                "definitionId": "class.rogue",
+                "featureId": "cloaked"
+              },
               "stateId": "cloaked",
               "operation": "set",
               "value": "active"
-            },
-            {
-              "id": "end-cloaked",
-              "kind": "state",
-              "stateId": "cloaked",
-              "operation": "set",
-              "value": "inactive"
             }
           ],
           "actions": [
@@ -1913,19 +1899,6 @@
                 },
                 {
                   "mechanicId": "set-cloaked",
-                  "role": "effect"
-                }
-              ]
-            },
-            {
-              "id": "end-vanish",
-              "trigger": {
-                "kind": "manual"
-              },
-              "selections": [],
-              "steps": [
-                {
-                  "mechanicId": "end-cloaked",
                   "role": "effect"
                 }
               ]
@@ -2088,18 +2061,6 @@
                   "role": "cost"
                 }
               ]
-            }
-          ],
-          "attackProfiles": [
-            {
-              "id": "spirit-weapon",
-              "label": "Spirit",
-              "range": "Close",
-              "trait": "spellcast",
-              "damage": {
-                "kind": "equippedMeleeWeapon",
-                "damageType": "Magical"
-              }
             }
           ]
         },
@@ -3153,7 +3114,26 @@
                   "role": "effect"
                 }
               ],
-              "usageStateId": "transcendence-use"
+              "usageStateId": "transcendence-use",
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "cardModeChosen",
+                    "definitionId": "subclass.sorcerer.elemental-origin.mastery",
+                    "featureId": "transcendence",
+                    "stateId": "first-benefit",
+                    "unset": "none"
+                  },
+                  {
+                    "kind": "cardModeChosen",
+                    "definitionId": "subclass.sorcerer.elemental-origin.mastery",
+                    "featureId": "transcendence",
+                    "stateId": "second-benefit",
+                    "unset": "none"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -3930,16 +3910,7 @@
         {
           "id": "adept",
           "mechanicalCoverage": "structured",
-          "states": [
-            {
-              "id": "experience-modifier",
-              "kind": "selectedValue",
-              "label": "Experience modifier",
-              "minimum": 1,
-              "maximum": 10,
-              "default": 2
-            }
-          ],
+          "states": [],
           "mechanics": [
             {
               "id": "mark-stress",
@@ -3952,33 +3923,31 @@
               }
             },
             {
-              "id": "experience-bonus",
-              "kind": "rollModifier",
-              "rollType": "trait",
-              "operation": "add",
-              "value": {
-                "kind": "reference",
-                "source": "tracker",
-                "trackerId": "experience-modifier"
-              },
-              "appliesTo": "triggeringRoll"
+              "id": "double-experience",
+              "kind": "experienceRoll",
+              "selectionId": "experience",
+              "multiplier": 2
             }
           ],
           "actions": [
             {
               "id": "use-adept",
               "trigger": {
-                "kind": "traitRoll",
-                "timing": "before"
+                "kind": "manual"
               },
-              "selections": [],
+              "selections": [
+                {
+                  "id": "experience",
+                  "kind": "experience"
+                }
+              ],
               "steps": [
                 {
                   "mechanicId": "mark-stress",
                   "role": "cost"
                 },
                 {
-                  "mechanicId": "experience-bonus",
+                  "mechanicId": "double-experience",
                   "role": "effect"
                 }
               ]

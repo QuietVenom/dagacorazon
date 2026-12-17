@@ -10,7 +10,10 @@ import { traitCopy } from "@/components/player-character-sheet/copy";
 import { spellcastAttackLabel } from "@/lib/game-terms";
 import { t, ui, useLanguage, type LocalizedText } from "@/lib/i18n";
 import { DIE_SIDES } from "@/lib/dice";
+import { rollEdgesFor, type RollEdgePosition } from "@/lib/roll-bonuses";
+import { isDualityRequest } from "@/lib/sheet-rolls";
 import {
+  isDualityPool,
   activeDiceSides,
   poolDiceCount,
 } from "@/lib/dice-roller/planning";
@@ -67,12 +70,44 @@ const texts = {
     es: "Recomendada",
     pt: "Recomendada",
   },
+  edge: {
+    en: "Advantage or disadvantage",
+    es: "Ventaja o desventaja",
+    pt: "Vantagem ou desvantagem",
+  },
+  edgeNone: { en: "None", es: "Ninguna", pt: "Nenhuma" },
+  edgeAdvantage: { en: "Advantage", es: "Ventaja", pt: "Vantagem" },
+  edgeDisadvantage: { en: "Disadvantage", es: "Desventaja", pt: "Desvantagem" },
+  edgeIgnored: {
+    en: "ignores disadvantage",
+    es: "ignora la desventaja",
+    pt: "ignora a desvantagem",
+  },
+  edgeWaiting: {
+    en: "Waiting for a roll: tap a trait or an attack.",
+    es: "Esperando una tirada: toca un atributo o un ataque.",
+    pt: "Aguardando uma rolagem: toque um atributo ou um ataque.",
+  },
   cancelRoll: {
     en: "Cancel roll",
     es: "Cancelar tirada",
     pt: "Cancelar rolagem",
   },
 } satisfies Record<string, LocalizedText>;
+
+const EDGE_POSITIONS: ReadonlyArray<{
+  value: RollEdgePosition;
+  text: keyof typeof texts;
+}> = [
+  { value: "none", text: "edgeNone" },
+  { value: "advantage", text: "edgeAdvantage" },
+  { value: "disadvantage", text: "edgeDisadvantage" },
+];
+
+/** The d6 of a Duality Roll as it reads in a sum: `+ d6` or `− d6`. */
+function edgeSign(edge: "advantage" | "disadvantage"): string {
+  return edge === "advantage" ? "+" : "−";
+}
 
 export function DiceRollerPanel({
   controller,
@@ -94,6 +129,19 @@ export function DiceRollerPanel({
   const cardRequest =
     draft.purpose.kind === "card" ? draft.purpose.request : null;
   const requiresSpellcastSource = cardRequest ? rollNeedsChoice(cardRequest) : false;
+  // Advantage and disadvantage belong to a Duality Roll: the prepared one, or
+  // the one the Duality button makes. A damage or feature roll offers none.
+  const preparedDuality = cardRequest ? isDualityRequest(cardRequest) : false;
+  // By hand that is the two d12, or no dice yet (the Duality button's roll).
+  const manualDuality =
+    draft.purpose.kind === "manual" && isDualityPool(draft.pool);
+  const offersEdge =
+    preparedDuality ||
+    manualDuality ||
+    (draft.purpose.kind === "manual" && totalDice === 0);
+  const edgeSources = preparedDuality
+    ? rollEdgesFor(cardRequest?.edges, cardRequest?.trait)
+    : [];
   // A Spellcast Roll that is also an Attack Roll says so.
   const rollKind =
     cardRequest?.rollType === "spellcast" && cardRequest.attack
@@ -215,6 +263,56 @@ export function DiceRollerPanel({
               </div>
             </fieldset>
           )}
+          {offersEdge && (
+            <fieldset
+              data-roll-edge={draft.edge}
+              className="mb-3 rounded-md border border-edge p-2"
+            >
+              <legend className="px-1 font-display text-[10px] font-semibold tracking-wider text-gold uppercase">
+                {t(texts.edge, language)}
+              </legend>
+              <div className="grid grid-cols-3 gap-1">
+                {EDGE_POSITIONS.map((position) => (
+                  <label
+                    key={position.value}
+                    className="flex min-h-11 cursor-pointer items-center justify-center rounded border border-edge px-1 text-center text-[10px] leading-tight font-semibold text-mist has-checked:border-gold has-checked:bg-gold/10 has-checked:text-bone has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold"
+                  >
+                    <input
+                      type="radio"
+                      name="dice-roll-edge"
+                      value={position.value}
+                      checked={draft.edge === position.value}
+                      onChange={() => controller.setEdge(position.value)}
+                      className="sr-only"
+                    />
+                    {t(texts[position.text], language)}
+                  </label>
+                ))}
+              </div>
+              {edgeSources.map((source, index) => (
+                <p
+                  key={`${source.id}-${index}`}
+                  data-roll-edge-source={source.edge}
+                  className="mt-1.5 text-[10px] text-mist"
+                >
+                  <span className="text-bone">{source.label}</span>:{" "}
+                  {t(
+                    source.edge === "advantage"
+                      ? texts.edgeAdvantage
+                      : source.edge === "disadvantage"
+                        ? texts.edgeDisadvantage
+                        : texts.edgeIgnored,
+                    language,
+                  ).toLowerCase()}
+                </p>
+              ))}
+              {cardRequest?.bonusOnly && (cardRequest.edges?.length ?? 0) > 0 ? (
+                <p data-roll-edge-waiting className="mt-1.5 text-[10px] text-gold">
+                  {t(texts.edgeWaiting, language)}
+                </p>
+              ) : null}
+            </fieldset>
+          )}
           {sourceDetached && !cardRequest && (
             <p
               className="mb-3 text-center text-[10px] text-mist"
@@ -294,6 +392,11 @@ export function DiceRollerPanel({
                     </span>
                   </span>
                 )}
+                {(preparedDuality || manualDuality) && draft.edge !== "none" && (
+                  <span data-roll-edge-die className="text-mist">
+                    {edgeSign(draft.edge)} <span className="text-bone">1d6</span>
+                  </span>
+                )}
               </>
             )}
           </div>
@@ -352,7 +455,9 @@ export function DiceRollerPanel({
             </button>
             <button
               type="button"
-              onClick={controller.rollDraft}
+              onClick={() =>
+                controller.rollDraft(t(ui.hope, language), t(ui.fear, language))
+              }
               disabled={totalDice === 0 || isBusy || requiresSpellcastSource}
               aria-describedby={isBusy ? "dice-roll-status" : undefined}
               className="flex-2 rounded-md border border-gold/40 bg-linear-to-r from-gold/20 to-gold-bright/25 px-2 py-2 font-display text-xs font-bold tracking-wider text-bone uppercase transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
@@ -453,12 +558,24 @@ export function DiceRollerPanel({
                           language,
                         )}`}
                   </div>
-                  {result.modifier !== 0 ? (
+                  {result.modifier !== 0 || result.edge ? (
                     <div className="text-xs text-mist">
                       {result.hope} + {result.fear}
                       {result.modifier > 0
                         ? ` + ${result.modifier}`
-                        : ` − ${Math.abs(result.modifier)}`}
+                        : result.modifier < 0
+                          ? ` − ${Math.abs(result.modifier)}`
+                          : ""}
+                      {result.edge ? (
+                        <span data-duality-edge={result.edge.kind}>
+                          {` ${edgeSign(result.edge.kind)} ${result.edge.value} (d6 · ${t(
+                            result.edge.kind === "advantage"
+                              ? texts.edgeAdvantage
+                              : texts.edgeDisadvantage,
+                            language,
+                          ).toLowerCase()})`}
+                        </span>
+                      ) : null}
                     </div>
                   ) : null}
                 </>

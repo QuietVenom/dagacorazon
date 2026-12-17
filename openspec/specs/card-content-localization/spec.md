@@ -67,7 +67,7 @@ The test suite SHALL check, on the real documents: coverage per family and langu
 - **THEN** the coverage check fails and names the card
 
 ### Requirement: A language version carries the labels of each feature's controls
-Each control a feature declares (an action, a state, a state's option, an action's input or alternative, an external result) SHALL have a label keyed by its identifier within the feature. English labels SHALL be derived from the card definitions when the catalog loads and SHALL NOT be written in the English content documents. A language version SHALL supply one non-empty text for every label key of the English feature and no other key; the catalog SHALL refuse a version that does not, naming the card, the feature, and the key.
+Each control a feature declares (an action, a state, a state's option, an action's input or alternative, an external result) SHALL have a label keyed by its identifier within the feature. An English label SHALL be the control's identifier in words, derived from the card definitions when the catalog loads. A reviewed manifest SHALL write an English label only where the derived one reads wrong (an apostrophe, a hyphen, a small word, "HP"), and catalog generation SHALL write those labels, and no others, into the English content documents. Generation SHALL fail when a manifest entry names no card feature, and the catalog SHALL refuse to load an English label that names no declared control, naming the card, the feature, and the key. A language version SHALL supply one non-empty text for every label key of the English feature and no other key; the catalog SHALL refuse a version that does not, naming the card, the feature, and the key.
 
 #### Scenario: Complete labels
 - **WHEN** a Spanish feature supplies a text for every label key of the English feature
@@ -84,6 +84,18 @@ Each control a feature declares (an action, a state, a state's option, an action
 #### Scenario: Labels are part of the stale-source check
 - **WHEN** an English label changes after its translation was stamped
 - **THEN** the stale-source check reports that card
+
+#### Scenario: An English label written by the manifest
+- **WHEN** the manifest writes "Champion’s Edge" for the action of Champion's Edge
+- **THEN** the card is served in English with that label, and its other controls keep the label derived from their identifier
+
+#### Scenario: A manifest entry for no feature
+- **WHEN** the manifest holds an entry whose card and feature do not exist
+- **THEN** catalog generation fails and names the entry
+
+#### Scenario: A written English label for no control
+- **WHEN** an English content document writes a label whose key no control of the feature declares
+- **THEN** the catalog reports the card, the feature, and the key, and does not load
 
 ### Requirement: Transformation content exists in Spanish and Brazilian Portuguese
 Every Transformation card SHALL have a Spanish and a Brazilian Portuguese version of its name, description, guide, feature names, rules text, and control labels, and the family SHALL be declared complete for both languages in the coverage check.
@@ -255,7 +267,6 @@ A section the application reads from a guide by the heading of its source SHALL 
 - **WHEN** the Ranger Companion rules are opened with the interface in Portuguese
 - **THEN** the module shows the Portuguese text of the Companion section
 
-
 ### Requirement: Every family and every guide is declared complete in every language
 Every card family SHALL be declared complete in Spanish and in Brazilian Portuguese, and every family whose English cards have a guide SHALL be declared complete for guides in both languages. The translation checks SHALL fail when a family or its guides are missing from that declaration, so a card or a guide added in English is translated in the change that adds it.
 
@@ -266,3 +277,4 @@ Every card family SHALL be declared complete in Spanish and in Brazilian Portugu
 #### Scenario: A family taken out of the declaration
 - **WHEN** a family is removed from the complete list of a language
 - **THEN** the translation checks fail
+
