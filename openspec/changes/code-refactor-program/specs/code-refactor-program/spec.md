@@ -18,6 +18,24 @@ A child change of the program SHALL NOT change what the player sees or what a st
 - **WHEN** code to be refactored has a behaviour that no test covers
 - **THEN** a test of that behaviour is added and passes before the code is changed
 
+### Requirement: A refactor names and resolves its tests
+Each child change SHALL list, in its tasks, the test files that belong to the area it refactors, and SHALL resolve them in the same change: grouped by the module they test, renamed where a name changed, and merged where two files test the same thing. No test SHALL be deleted or weakened to make the refactor pass.
+
+#### Scenario: A module is renamed
+- **WHEN** a child change renames a module that has tests
+- **THEN** its tasks name those test files, and the tests are moved and renamed with the module in the same change
+
+#### Scenario: Two files test one thing
+- **WHEN** two test files of the area cover the same module after the refactor
+- **THEN** they are grouped into one, and every case they held still runs
+
+### Requirement: A refactor covers the project's own code only
+A child change SHALL cover all the code this project wrote for its area, wherever it lives. It SHALL NOT modify a library the project downloads; it changes how the project's code uses that library.
+
+#### Scenario: The dice use a physics library
+- **WHEN** the dice module is refactored
+- **THEN** the project's own dice code is in scope, including the code that drives the physics library, and the library's files are unchanged
+
 ### Requirement: The pilot comes first and the skills learn from it
 The dice module SHALL be the first area refactored. Before any other area is refactored, what the pilot taught SHALL be reviewed and applied to the `dagacorazon-code-architecture` and `dagacorazon-code-review` skills.
 

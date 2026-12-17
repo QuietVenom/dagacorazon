@@ -23,5 +23,5 @@ None. A refactor changes the shape of the code, never a requirement of the produ
 ## Impact
 
 - Planning only in this change: `openspec/changes/code-refactor-program/`.
-- Later, through child changes: `lib/dice-roller/`, `components/dice-roller/`, `components/dice-physics-overlay.tsx`, `lib/card-roll-bridge.ts`, `lib/sheet-rolls.ts`, `lib/roll-bonuses.ts`; then `components/player-character-sheet/`, `components/player-character-container.tsx`, `components/player-character-builder/`, and the `lib/` modules they use.
+- Later, through child changes: all the code this project wrote for the dice (`lib/dice-roller/`, `lib/dice-physics/`, `components/dice-roller/`, `components/dice-physics-overlay.tsx`, `lib/card-roll-bridge.ts`, `lib/sheet-rolls.ts`, `lib/roll-bonuses.ts`, and what feeds them), with its tests and without modifying any downloaded library; then `components/player-character-sheet/`, `components/player-character-container.tsx`, `components/player-character-builder/`, and the `lib/` modules they use.
 - The skills `.codex/skills/dagacorazon-code-architecture/` and `.codex/skills/dagacorazon-code-review/`.

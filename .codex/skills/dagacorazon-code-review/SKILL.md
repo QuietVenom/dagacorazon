@@ -73,7 +73,7 @@ did not run the app). Say plainly when nothing was found.
 
 ## Refactor
 
-A refactor changes the shape of the code and nothing the player can see.
+A refactor changes the shape of the code and nothing the player can see. It covers the code this project wrote; a downloaded library is never modified.
 
 1. **Say the goal** in one sentence, with the rule it restores.
 2. **Start green.** Run types, lint, and tests before the first edit. A
@@ -87,9 +87,12 @@ A refactor changes the shape of the code and nothing the player can see.
    left behind "for now".
 6. **Stay in scope.** Code the change does not need is left alone; a wider
    cleanup is proposed to the owner, not done.
-7. **Update what describes it:** `design.md`, spec deltas, `AGENTS.md`, and
+7. **Name the tests.** List the test files of the area in the change's
+   tasks and resolve them in the same change: grouped by the module they
+   test, renamed with it, merged where two files test one thing.
+8. **Update what describes it:** `design.md`, spec deltas, `AGENTS.md`, and
    the skills, in the same change.
-8. **Finish green:** `pnpm tsc --noEmit`, `pnpm lint`, `pnpm test`,
+9. **Finish green:** `pnpm tsc --noEmit`, `pnpm lint`, `pnpm test`,
    `pnpm build`, and, for anything on screen, the verification steps of
    `dagacorazon-ui-design`.
 
