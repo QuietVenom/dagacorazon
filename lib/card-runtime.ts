@@ -88,6 +88,7 @@ export {
   deriveRecallCostReductions,
   resolveAttackRange,
   deriveActiveCardDamageProficiencyModifiers,
+  deriveCardWeaponDamageBonuses,
   resolveCardRollDiceCount,
 } from "@/lib/card-runtime/passive-effects";
 export {
@@ -130,3 +131,4 @@ export {
   completeLongRest,
   completeShortRest,
 } from "@/lib/card-runtime/lifecycle";
+export { resolveCardRollModifier } from "@/lib/card-runtime/action-steps";

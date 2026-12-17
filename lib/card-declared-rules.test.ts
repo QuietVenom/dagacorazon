@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { CARD_DEFINITIONS, swapsAncestryFeature } from "@/lib/card-catalog";
+import { CARD_DEFINITIONS, getCardContent, swapsAncestryFeature } from "@/lib/card-catalog";
 import {
   createCharacterCardInstance,
   deriveRecallCostReductions,
@@ -95,6 +95,60 @@ describe("a card feature that works as a weapon", () => {
       }
     }
     expect(missing).toEqual([]);
+  });
+});
+
+describe("a rule that deals the dice it rolls as its own damage", () => {
+  it("declares that damage as a Damage Roll of the card", () => {
+    const missing: string[] = [];
+    for (const card of CARD_DEFINITIONS) {
+      const content = getCardContent(card.id, "en")?.content;
+      for (const feature of card.features) {
+        const text = content?.features.find((candidate) => candidate.id === feature.id)?.rulesText ?? "";
+        const rolls = feature.mechanics.some(
+          (mechanic) => mechanic.kind === "roll" && mechanic.rollType === "damage",
+        );
+        if (/deal that much (physical |magic )?damage/i.test(text) && !rolls) missing.push(`${card.id}#${feature.id}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+});
+
+describe("dice a rule adds to another roll", () => {
+  // "add a d6 to your damage roll", "an extra 2d6 damage": the player rolls
+  // them and adds them to a roll that already took its bonuses, so they are a
+  // Feature Roll. Declared as a Damage Roll they would take the bonuses twice.
+  const addsDice =
+    /\b(?:add|adds|gain|gains)\b[^.]*?\d*d\d+\b[^.]*?\bto (?:your|their|the|that) damage roll|\ban extra \d*d\d+\b[^.]*?\bdamage\b/gi;
+  /** True when the only dice the text names are dice added to another roll. */
+  const onlyAddsDice = (text: string) =>
+    text.search(addsDice) !== -1 && !/\d*d\d+\b/i.test(text.replace(addsDice, ""));
+
+  it("is never declared as a Damage Roll", () => {
+    const offenders: string[] = [];
+    for (const card of CARD_DEFINITIONS) {
+      const content = getCardContent(card.id, "en")?.content;
+      for (const feature of card.features) {
+        const text = content?.features.find((candidate) => candidate.id === feature.id)?.rulesText ?? "";
+        const damage = feature.mechanics.some(
+          (mechanic) => mechanic.kind === "roll" && mechanic.rollType === "damage",
+        );
+        // A spell that deals its own damage and also adds dice keeps its
+        // Damage Roll (Rain of Blades, Cinder Grasp).
+        if (onlyAddsDice(text) && damage) offenders.push(`${card.id}#${feature.id}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("reads the three reviewed cards, and not a spell with damage of its own", () => {
+    const text = (id: string) => getCardContent(id, "en")?.content.features[0].rulesText ?? "";
+    for (const id of ["chokehold", "spellcharge", "twilight-toll"]) {
+      expect(onlyAddsDice(text(`domain.midnight.${id}`)), id).toBe(true);
+    }
+    expect(onlyAddsDice(text("domain.midnight.rain-of-blades"))).toBe(false);
+    expect(onlyAddsDice(text("domain.arcana.cinder-grasp"))).toBe(false);
   });
 });
 

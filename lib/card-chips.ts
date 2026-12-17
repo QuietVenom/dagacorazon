@@ -56,3 +56,19 @@ export function isOneStepAction(
             mechanic.kind === "triggerMutation"))),
   );
 }
+
+/** True when the action rolls a Spellcast Roll (Attack). */
+export function rollsSpellcastAttack(
+  feature: CardFeatureDefinition,
+  action: CardActionDefinition,
+): boolean {
+  return action.steps.some((step) =>
+    feature.mechanics.some(
+      (mechanic) =>
+        mechanic.id === step.mechanicId &&
+        mechanic.kind === "roll" &&
+        mechanic.rollType === "spellcast" &&
+        mechanic.attack === true,
+    ),
+  );
+}

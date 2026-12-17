@@ -88,6 +88,7 @@
           "name": "Presas",
           "rulesText": "Faça um ataque usando um Traço à sua escolha para morder um alvo dentro do alcance Corpo a corpo. Em caso de sucesso, cause d6 de dano físico usando sua Proficiência.",
           "labels": {
+            "action.attack-roll": "Teste de ataque",
             "action.damage-roll": "Rolagem de dano"
           }
         },
@@ -119,7 +120,10 @@
         {
           "id": "howling-rampage",
           "name": "Fúria uivante",
-          "rulesText": "Quando você marcar seu último Estresse enquanto estiver na Forma de lobo, você entra em fúria. Role um número de d20 igual ao seu Tier e cause dano físico igual ao total obtido nesses dados a todas as criaturas dentro do alcance Muito perto. Em seguida, você sai da Forma de lobo."
+          "rulesText": "Quando você marcar seu último Estresse enquanto estiver na Forma de lobo, você entra em fúria. Role um número de d20 igual ao seu Tier e cause dano físico igual ao total obtido nesses dados a todas as criaturas dentro do alcance Muito perto. Em seguida, você sai da Forma de lobo.",
+          "labels": {
+            "action.damage-roll": "Rolagem de dano"
+          }
         }
       ]
     }

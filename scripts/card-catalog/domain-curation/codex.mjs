@@ -12,16 +12,19 @@ const cost = (constant, manualAction, resource, amount, id) => ({
   actions: [manualAction(id, [{ mechanicId: id, role: "cost" }])],
 });
 
-const rollAndDamage = (constant, manualAction, { difficulty, count, die, modifier, damageType = "magic", attackProfile }) => ({
+const rollAndDamage = (constant, manualAction, { difficulty, count, die, modifier, damageType = "magic", attackProfile, weaponRoll = false }) => ({
   mechanicalCoverage: "partial",
   states: [],
   ...(attackProfile ? { attackProfiles: [attackProfile] } : {}),
   mechanics: [
     { id: "spellcast-roll", kind: "roll", rollType: "spellcast", trait: "spellcast", ...(difficulty === undefined ? {} : { difficulty }) },
+    // A second Spellcast Roll the text makes: using what was summoned as a weapon.
+    ...(weaponRoll ? [{ id: "weapon-spellcast-roll", kind: "roll", rollType: "spellcast", trait: "spellcast" }] : []),
     { id: "damage-roll", kind: "roll", rollType: "damage", damageType, dice: { count, die, ...(modifier ? { modifier } : {}) } },
   ],
   actions: [
     manualAction("spellcast-roll", [{ mechanicId: "spellcast-roll", role: "effect" }]),
+    ...(weaponRoll ? [manualAction("weapon-attack", [{ mechanicId: "weapon-spellcast-roll", role: "effect" }])] : []),
     manualAction("damage-roll", [{ mechanicId: "damage-roll", role: "effect" }]),
   ],
 });
@@ -41,7 +44,7 @@ export const manifest = {
     {
       cardId: "domain.codex.book-of-ava", featureId: "ice-spike",
       build: ({ constant, reference, manualAction }) => rollAndDamage(constant, manualAction, {
-        difficulty: 12, count: reference("proficiency"), die: 6, damageType: "physical",
+        difficulty: 12, count: reference("proficiency"), die: 6, damageType: "physical", weaponRoll: true,
         attackProfile: { id: "ice-spike", label: "Ice Spike", range: "Far", trait: "spellcast", damage: { kind: "fixed", expression: "d6", damageType: "Physical" } },
       }),
     },
@@ -133,12 +136,13 @@ export const manifest = {
         mechanics: [
           { id: "spend-hope", kind: "resource", resource: "hope", operation: "spend", amount: constant(1) },
           { id: "spellcast-roll", kind: "roll", rollType: "spellcast", trait: "spellcast" },
-          { id: "damage-roll", kind: "roll", rollType: "damage", damageType: "physical", dice: { count: constant(2), die: 10, modifier: constant(3) } },
+          // The construct's damage, not the character's: a Feature Roll takes no bonus.
+          { id: "construct-damage", kind: "roll", rollType: "feature", dice: { count: constant(2), die: 10, modifier: constant(3) } },
         ],
         actions: [
           manualAction("spend-hope", [{ mechanicId: "spend-hope", role: "cost" }]),
           manualAction("spellcast-roll", [{ mechanicId: "spellcast-roll", role: "effect" }]),
-          manualAction("damage-roll", [{ mechanicId: "damage-roll", role: "effect" }]),
+          manualAction("construct-damage", [{ mechanicId: "construct-damage", role: "effect" }]),
         ],
       }),
     },

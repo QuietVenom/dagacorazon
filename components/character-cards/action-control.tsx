@@ -9,6 +9,8 @@ import {
   resolveAvailableSpellcastTraits,
   resolveCardDiceSize,
   resolveCardRollDiceCount,
+  resolveCardRollModifier,
+  resolveHighestAvailableSpellcastTraitValue,
   resolveWhenCharacterContextAvailable,
   type CardCompletedRollResult,
   type CharacterCardInstance,
@@ -21,6 +23,7 @@ import type {
 } from "@/lib/card-types";
 import type { PlayerCharacterSheet } from "@/lib/player-character";
 import { getCard } from "@/lib/card-catalog";
+import { spellcastAttackLabel } from "@/lib/game-terms";
 import { cardActionErrorText } from "@/lib/card-ui";
 import { copy } from "@/components/character-cards/copy";
 import { cardOptionName } from "@/components/ui/card-english-name";
@@ -214,11 +217,18 @@ export function CardActionControl({
               inputs,
             }),
           );
-          const modifier = roll.dice?.modifier
-            ? resolveWhenCharacterContextAvailable(() =>
-                evaluateCardNumericExpression(roll.dice!.modifier!, context),
-              )
-            : 0;
+          // The same total the dice interface receives: the roll's own
+          // modifier, what its kind receives, and its trait. With several
+          // Spellcast sources or a free trait, the one that arrives chosen.
+          const modifier = resolveWhenCharacterContextAvailable(() => {
+            const flat = resolveCardRollModifier(roll, context);
+            const picked = flat.traitChoices
+              ? Math.max(...flat.traitChoices.map((choice) => choice.value))
+              : roll.trait === "spellcast"
+                ? resolveHighestAvailableSpellcastTraitValue(character, cards)
+                : 0;
+            return flat.modifier + picked;
+          });
           if (count === undefined || modifier === undefined) {
             return (
               <div
@@ -236,16 +246,20 @@ export function CardActionControl({
           const die = roll.dice
             ? resolveCardDiceSize(roll.dice, character, cards)
             : undefined;
+          const flat = modifier > 0 ? `+${modifier}` : modifier < 0 ? `${modifier}` : "";
           const expression = roll.dice
-            ? `${count}d${die}${modifier > 0 ? `+${modifier}` : modifier < 0 ? modifier : ""}`
-            : "d12 + d12";
+            ? `${count}d${die}${flat}`
+            : `d12 + d12${flat ? ` ${flat}` : ""}`;
+          const kind =
+            roll.rollType === "spellcast" && roll.attack
+              ? t(spellcastAttackLabel, language)
+              : labels.rollType(roll.rollType);
           return (
             <p
               key={roll.id}
               className="rounded border border-gold-dim/50 bg-gold/5 px-3 py-2 text-xs text-gold"
             >
-              <strong>{labels.rollType(roll.rollType)}</strong> ·{" "}
-              {expression}
+              <strong>{kind}</strong> · {expression}
               {roll.difficulty !== undefined
                 ? ` · ${labels.term("difficulty")} ${roll.difficulty}`
                 : ""}

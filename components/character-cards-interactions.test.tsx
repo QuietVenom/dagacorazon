@@ -74,7 +74,7 @@ describe("Character card interactions", () => {
       definitionId: "domain.sage.wild-surge",
       location: { kind: "domain", zone: "loadout" },
     });
-    wildSurge.states["main.wild-surge"] = { kind: "counter", value: 2 };
+    wildSurge.states["main.wild-surge-die"] = { kind: "stepDie", face: 2 };
     const thornSkin = createCharacterCardInstance({
       id: "thorn-numeric",
       definitionId: "domain.sage.thorn-skin",
@@ -100,7 +100,7 @@ describe("Character card interactions", () => {
     for (const [name, index = 0] of [
       ["Increase Unstoppable Die"],
       ["Increase Slayer Dice"],
-      ["Increase Wild Surge", 0],
+      ["Increase Wild Surge Die", 0],
       ["Decrease Current Tokens"],
     ] as const) {
       const control = inCards(() => screen.getAllByRole("button", { name }))[index];
@@ -126,8 +126,8 @@ describe("Character card interactions", () => {
     expect(onStateChange).toHaveBeenCalledWith(
       wildSurge.id,
       "main",
-      "wild-surge",
-      "increment",
+      "wild-surge-die",
+      "advance",
       undefined,
     );
     expect(onStateChange).toHaveBeenCalledWith(

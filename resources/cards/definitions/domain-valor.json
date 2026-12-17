@@ -229,11 +229,20 @@
       "features": [
         {
           "id": "main",
-          "mechanicalCoverage": "manual",
+          "mechanicalCoverage": "structured",
           "states": [],
-          "mechanics": [],
-          "actions": [],
-          "manualReason": "Its successful Melee weapon attack context and Strength damage bonus remain visible guidance handled by the shared weapon attack and damage controls."
+          "mechanics": [
+            {
+              "id": "melee-damage",
+              "kind": "weaponDamageBonus",
+              "scope": "allWeapons",
+              "withinRange": "Melee",
+              "highestTrait": [
+                "strength"
+              ]
+            }
+          ],
+          "actions": []
         }
       ]
     },
@@ -1088,6 +1097,12 @@
               }
             },
             {
+              "id": "attack-roll",
+              "kind": "roll",
+              "rollType": "attack",
+              "trait": "strength"
+            },
+            {
               "id": "damage-roll",
               "kind": "roll",
               "rollType": "damage",
@@ -1116,6 +1131,19 @@
                 {
                   "mechanicId": "spend-two-hope",
                   "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "attack-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "attack-roll",
+                  "role": "effect"
                 }
               ]
             },

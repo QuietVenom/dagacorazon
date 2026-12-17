@@ -29,6 +29,7 @@
           "rulesText": "Haz una tirada de conjuro (12) para invocar una gran estaca de hielo dentro del alcance Lejos. Si la usas como arma, haz en su lugar la tirada de conjuro contra la Dificultad del objetivo. Con un éxito, inflige d6 de daño físico usando tu Competencia.",
           "labels": {
             "action.spellcast-roll": "Tirada de conjuro",
+            "action.weapon-attack": "Ataque con el arma",
             "action.damage-roll": "Tirada de daño"
           }
         }
@@ -227,7 +228,7 @@
           "labels": {
             "action.spend-hope": "Gastar Esperanza",
             "action.spellcast-roll": "Tirada de conjuro",
-            "action.damage-roll": "Tirada de daño"
+            "action.construct-damage": "Daño del constructo"
           }
         }
       ]

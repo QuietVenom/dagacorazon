@@ -166,7 +166,7 @@
           "rulesText": "Uma vez por descanso longo, você pode criar um espaço de serenidade natural dentro do alcance Perto. Quando você passar alguns minutos repousando dentro do espaço, limpe uma quantidade de Estresse igual ao seu Instinto, distribuída como quiser entre você e seus aliados.",
           "labels": {
             "state.clarity-of-nature": "Clareza da natureza",
-            "state.self-clear": "Estresse limpo em você",
+            "input.use-clarity-of-nature.self": "Estresse limpo em você",
             "action.use-clarity-of-nature": "Usar Clareza da natureza"
           }
         },
@@ -175,7 +175,7 @@
           "name": "Regeneração",
           "rulesText": "Toque uma criatura e gaste 3 Esperanças. Essa criatura limpa 1d4 Pontos de Vida.",
           "labels": {
-            "action.regenerate-ally": "Regenerar um aliado"
+            "action.regenerate-creature": "Regenerar uma criatura"
           }
         }
       ]
@@ -594,7 +594,7 @@
           "labels": {
             "state.flying": "Voando",
             "action.take-flight": "Alçar voo",
-            "action.carry-ally": "Carregar um aliado",
+            "action.carry-creature": "Carregar uma criatura",
             "action.wing-strike": "Golpe alado"
           }
         }

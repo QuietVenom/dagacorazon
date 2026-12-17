@@ -138,6 +138,11 @@ export interface ResolvedBeastform {
   trait: PlayerTraitKey;
   traitBonus: number;
   evasionBonus: number;
+  /**
+   * The form's "bonus to damage rolls": added to every Damage Roll of the
+   * character while the form lasts, never folded into the form's attack.
+   */
+  damageRollBonus?: number;
   attack: BeastformAttackDefinition;
   advantages: Array<{ id: string; label: string }>;
   features: Array<BeastformFeatureDefinition & BeastformFeatureContent>;

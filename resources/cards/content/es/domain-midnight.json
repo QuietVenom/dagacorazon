@@ -84,7 +84,7 @@
           "rulesText": "Cuando te coloques detrás de una criatura de aproximadamente tu tamaño, puedes marcar un Estrés para atraparla en una llave de estrangulamiento, lo que la deja Vulnerable temporalmente.\n\nCuando una criatura ataque a un objetivo que esté Vulnerable de esta manera, inflige 2d6 de daño adicional.",
           "labels": {
             "action.mark-stress": "Marcar Estrés",
-            "action.damage-roll": "Tirada de daño"
+            "action.extra-damage": "Daño adicional"
           }
         }
       ]
@@ -248,8 +248,8 @@
           "rulesText": "Cuando recibas daño mágico, coloca una cantidad de fichas igual a la cantidad de Puntos de Vida que marcaste en esta carta. Puedes almacenar una cantidad de fichas igual a tu Atributo de Conjuro.\n\nCuando tengas éxito en un ataque contra un objetivo, puedes gastar cualquier cantidad de fichas para sumar un d6 por cada ficha gastada a tu tirada de daño.",
           "labels": {
             "state.spellcharge-tokens": "Fichas actuales",
-            "action.spend-tokens-and-damage-roll": "Gastar fichas y tirada de daño",
-            "input.spend-tokens-and-damage-roll.tokens": "Fichas"
+            "action.spend-tokens-and-roll": "Gastar fichas y tirar",
+            "input.spend-tokens-and-roll.tokens": "Fichas"
           }
         }
       ]
@@ -280,8 +280,8 @@
           "rulesText": "Elige un objetivo dentro del alcance Lejos. Cuando tengas éxito en una tirada de acción contra él que no derive en hacer una tirada de daño, coloca una ficha en esta carta. Cuando inflijas daño a este objetivo, gasta cualquier cantidad de fichas para sumar un d12 por cada ficha gastada a tu tirada de daño. Solo puedes mantener Tañido crepuscular sobre una criatura a la vez.\n\nCuando elijas un nuevo objetivo o tomes un descanso, retira todas las fichas que no hayas gastado.",
           "labels": {
             "state.twilight-tokens": "Fichas actuales",
-            "action.spend-tokens-and-damage-roll": "Gastar fichas y tirada de daño",
-            "input.spend-tokens-and-damage-roll.tokens": "Fichas"
+            "action.spend-tokens-and-roll": "Gastar fichas y tirar",
+            "input.spend-tokens-and-roll.tokens": "Fichas"
           }
         }
       ]

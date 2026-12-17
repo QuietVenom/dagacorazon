@@ -7,8 +7,13 @@ import { copy } from "@/components/character-cards/copy";
 import { trainingCopy } from "@/components/player-character-builder/level-up-copy";
 import { resourceLanguage, t, type Language } from "@/lib/i18n-core";
 import { companionCreationProgress } from "@/lib/player-character-builder/companion";
-import type { PlayerCharacterSheet } from "@/lib/player-character";
+import type {
+  PlayerCharacterSheet,
+  ResolvedPlayerStats,
+} from "@/lib/player-character";
+import { NO_ROLL_BONUS, damageRollBonus } from "@/lib/roll-bonuses";
 import { rangeCopy } from "@/components/player-character-sheet/copy";
+import { sourceShortName } from "@/components/player-character-sheet/presentation";
 import { CardCarousel } from "@/components/character-cards/card-carousel";
 import { SheetCard } from "@/components/character-cards/card-template";
 import {
@@ -39,10 +44,16 @@ export function RangerCompanionPanel({
   character,
   hasMastery,
   loyalFriendUse,
+  stats,
+  damageProficiencyBonus = 0,
   onChange,
   onAction,
   onOpenRest,
 }: {
+  /** The owner's resolved stats: the Companion gains what applies to them. */
+  stats?: ResolvedPlayerStats;
+  /** The owner's active bonuses to Proficiency for damage only. */
+  damageProficiencyBonus?: number;
   /** Opens the rest module; without it the downtime control acts here. */
   onOpenRest?: () => void;
   language: Language;
@@ -221,8 +232,25 @@ export function RangerCompanionPanel({
   const loyalFriendText = loyalFriend?.rulesText;
   const loyalFriendName = loyalFriend?.name ?? "Loyal Friend";
   const trainingCount = trainingRows.length + (hasMastery ? 1 : 0);
+  // The damage the roll opens with: the owner's Proficiency in the
+  // Companion's die, plus what applies to the owner's Damage Rolls.
+  const damageBonus = stats
+    ? damageRollBonus(stats, companion.attack.type)
+    : NO_ROLL_BONUS;
+  const damageDice =
+    stats?.proficiency.available && companion.attack.damageDie > 0
+      ? Math.max(0, Math.floor(stats.proficiency.value) + damageProficiencyBonus)
+      : null;
   const attackDie =
-    companion.attack.damageDie > 0 ? `d${companion.attack.damageDie}` : "—";
+    companion.attack.damageDie > 0
+      ? `${damageDice ?? ""}d${companion.attack.damageDie}${
+          damageBonus.total > 0
+            ? `+${damageBonus.total}`
+            : damageBonus.total < 0
+              ? damageBonus.total
+              : ""
+        }`
+      : "—";
   const attackType = t(
     companion.attack.type === "magic"
       ? copy.companionMagic
@@ -481,6 +509,19 @@ export function RangerCompanionPanel({
               <strong className="font-mono text-ash">{attackDie}</strong>{" "}
               {attackType} — {t(copy.companionAttackRule, language)}
             </p>
+            {damageBonus.parts.length > 0 ? (
+              <p
+                data-companion-damage-bonus
+                className="text-[12.5px] leading-[1.3] text-gold-bright"
+              >
+                {damageBonus.parts
+                  .map(
+                    (part) =>
+                      `${part.value >= 0 ? "+" : "−"}${Math.abs(part.value)} ${sourceShortName(part.source, language)}`,
+                  )
+                  .join(" · ")}
+              </p>
+            ) : null}
           </section>
         </MiniFrame>
 

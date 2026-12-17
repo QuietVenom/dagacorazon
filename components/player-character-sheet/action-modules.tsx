@@ -1,12 +1,16 @@
 import { InfoButton } from "@/components/ui/info-button";
+import {
+  ROLL_TRAITS,
+  damageRollBonus,
+  dualityRollBonus,
+  traitChoicesFor,
+} from "@/lib/roll-bonuses";
 import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import { t, type Language } from "@/lib/i18n-core";
 import type { EquipmentEffect } from "@/lib/equipment-effects";
 import {
   resolveWeaponAttack,
-  resolveWeaponDamageBonus,
-  isPhysicalDamageType,
   type PlayerCharacterSheet,
   type PlayerEquipmentItem,
   type ResolvedPlayerStat,
@@ -46,9 +50,9 @@ import {
   damageRoll,
   effectSummary,
   modifierTitle,
-  appliedBonuses,
   signed,
   sourceShortName,
+  weaponDamageBonus,
   statDelta,
   statLabel,
 } from "@/components/player-character-sheet/presentation";
@@ -73,7 +77,8 @@ export function TraitsModule({
   compact?: boolean;
 }) {
   // A bonus to every action and reaction roll joins the roll, not the Trait.
-  const actionBonus = stats.actionRolls.available ? stats.actionRolls.value : 0;
+  const traitRollBonus = dualityRollBonus(stats);
+  const actionBonus = traitRollBonus.total;
   const rollProps = (key: (typeof traitKeys)[number]) => {
     const stat = stats[key];
     const name = t(traitCopy[key].label, language);
@@ -104,7 +109,7 @@ export function TraitsModule({
       >
         {t(copy.actionRollBonus, language).replace(
           "{list}",
-          appliedBonuses(stats.actionRolls)
+          traitRollBonus.parts
             .map(
               (modifier) =>
                 `${signed(modifier.value)} ${sourceShortName(modifier.source, language)}`,
@@ -500,8 +505,9 @@ export function ActionModule({
   /** Called with the reason when the player presses an effect they cannot use. */
   onUnavailable: (reason: string) => void;
 }) {
-  const damageReady =
-    stats.proficiency.available && stats.damageRolls.available;
+  const damageReady = stats.proficiency.available;
+  // What an Attack Roll receives beyond its trait.
+  const attackBonus = dualityRollBonus(stats, { attack: true }).total;
   // Cards that raise Proficiency for damage only (never the Proficiency stat).
   const damageProficiencyBonuses =
     cards.length > 0
@@ -511,9 +517,7 @@ export function ActionModule({
     stats.proficiency.value +
     damageProficiencyBonuses.reduce((sum, entry) => sum + entry.value, 0);
   // Flat damage bonuses; the physical-only one applies to physical damage.
-  const damageBonus = (type: string) =>
-    stats.damageRolls.value +
-    (isPhysicalDamageType(type) ? stats.physicalDamageRolls.value : 0);
+  const damageBonus = (type: string) => damageRollBonus(stats, type).total;
   const named = (entry: { en: string; es: string; pt: string }, name: string) =>
     t(entry, language).replace("{name}", name);
   /** The plate props that prepare an attack roll. */
@@ -571,11 +575,6 @@ export function ActionModule({
     equipment: readonly { name: string; value: number }[] = [],
   ) => {
     if (!damageReady) return null;
-    const fromStat = (stat: ResolvedPlayerStat) =>
-      appliedBonuses(stat).map((modifier) => ({
-          name: sourceShortName(modifier.source, language),
-          value: modifier.value,
-        }));
     const notes = [
       ...damageProficiencyBonuses.map((entry) => ({
         name: `${t(copy.proficiency, language)} · ${sourceShortName(
@@ -584,10 +583,10 @@ export function ActionModule({
         )}`,
         value: entry.value,
       })),
-      ...fromStat(stats.damageRolls),
-      ...(isPhysicalDamageType(type)
-        ? fromStat(stats.physicalDamageRolls)
-        : []),
+      ...damageRollBonus(stats, type).parts.map((part) => ({
+        name: sourceShortName(part.source, language),
+        value: part.value,
+      })),
       ...equipment,
     ];
     return notes.map((note, index) => (
@@ -655,6 +654,13 @@ export function ActionModule({
     if (!weapon && slotKey === "primary") {
       // With no primary weapon the character still has the unarmed attack.
       const name = t(copy.unarmedStrike, language);
+      // Strength or Finesse, or another trait the GM allows: picked at the roll.
+      const choices = traitChoicesFor(stats, ROLL_TRAITS, UNARMED_ATTACK.traits);
+      const best =
+        choices.find((choice) => choice.recommended) ??
+        choices.find((choice) =>
+          (UNARMED_ATTACK.traits as readonly string[]).includes(choice.trait),
+        );
       return (
         <AttackSlot
           key={slotKey}
@@ -665,6 +671,29 @@ export function ActionModule({
           notes={damageBonusNotes(UNARMED_ATTACK.damageType)}
           plates={
             <>
+              <RollPlate
+                value={best ? signed(best.value + attackBonus) : "—"}
+                label={
+                  best?.recommended
+                    ? statLabel(best.trait, language)
+                    : t(copy.unarmedAttackPlate, language)
+                }
+                {...(choices.length > 0
+                  ? {
+                      rollLabel: named(copy.rollAttack, name),
+                      onRoll: () =>
+                        onRoll(
+                          sheetAttackRoll({
+                            characterId: character.id,
+                            sourceId: UNARMED_ATTACK.sourceId,
+                            modifier: attackBonus,
+                            traitChoices: choices,
+                            label: named(copy.attackRollLabel, name),
+                          }),
+                        ),
+                    }
+                  : {})}
+              />
               <RollPlate
                 value={
                   damageReady
@@ -701,9 +730,7 @@ export function ActionModule({
       );
     }
     const attackReady =
-      weapon.trait !== undefined &&
-      stats[weapon.trait].available &&
-      stats.attackRolls.available;
+      weapon.trait !== undefined && stats[weapon.trait].available;
     const attack = !attackReady
       ? undefined
       : cards.length > 0
@@ -712,7 +739,14 @@ export function ActionModule({
     const resolvedRange = attack?.item.range ?? weapon.range;
     // What other equipment adds to this weapon's damage (Paired, Bonded).
     const weaponDamage = damageReady
-      ? resolveWeaponDamageBonus(character, weapon, stats, resolvedRange)
+      ? weaponDamageBonus({
+          character,
+          cards,
+          weapon,
+          stats,
+          range: resolvedRange,
+          language,
+        })
       : { bonus: 0, sources: [] };
     const resourceEffects = weapon.effects.filter(
       (effect): effect is Extract<EquipmentEffect, { kind: "resource" }> =>
@@ -823,9 +857,7 @@ export function ActionModule({
 
   const beastformTrait = activeBeastform?.attack.trait;
   const beastformAttackReady =
-    beastformTrait !== undefined &&
-    stats[beastformTrait].available &&
-    stats.attackRolls.available;
+    beastformTrait !== undefined && stats[beastformTrait].available;
 
   return (
     <Frame aria-label={t(copy.actionModule, language)} {...frameProps}>
@@ -850,11 +882,7 @@ export function ActionModule({
                 <RollPlate
                   value={
                     beastformAttackReady
-                      ? signed(
-                          stats[beastformTrait].value +
-                            stats.attackRolls.value +
-                            stats.actionRolls.value,
-                        )
+                      ? signed(stats[beastformTrait].value + attackBonus)
                       : "—"
                   }
                   label={statLabel(beastformTrait, language)}
@@ -863,9 +891,7 @@ export function ActionModule({
                         activeBeastform.definitionId,
                         activeBeastform.name,
                         beastformTrait,
-                        stats[beastformTrait].value +
-                          stats.attackRolls.value +
-                          stats.actionRolls.value,
+                        stats[beastformTrait].value + attackBonus,
                       )
                     : {})}
                 />

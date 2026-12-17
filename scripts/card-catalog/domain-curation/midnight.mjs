@@ -67,11 +67,12 @@ export const manifest = {
         mechanicalCoverage: "partial", states: [],
         mechanics: [
           { id: "mark-stress", kind: "resource", resource: "stress", operation: "mark", amount: constant(1) },
-          { id: "damage-roll", kind: "roll", rollType: "damage", dice: { count: constant(2), die: 6 } },
+          // Dice added to another damage roll: a Feature Roll, which takes no bonus.
+          { id: "extra-damage", kind: "roll", rollType: "feature", dice: { count: constant(2), die: 6 } },
         ],
         actions: [
           manualAction("mark-stress", [{ mechanicId: "mark-stress", role: "cost" }]),
-          manualAction("damage-roll", [{ mechanicId: "damage-roll", role: "effect" }]),
+          manualAction("extra-damage", [{ mechanicId: "extra-damage", role: "effect" }]),
         ],
       }),
     },
@@ -176,11 +177,11 @@ export const manifest = {
         states: [{ id: "spellcharge-tokens", kind: "tokens", label: "Current Tokens", minimum: 0, maximum: reference("spellcastTrait", { min: 1 }) }],
         mechanics: [
           { id: "spend-tokens", kind: "state", stateId: "spellcharge-tokens", operation: "spend", amount: reference("actionInput", { inputId: "tokens" }) },
-          { id: "damage-roll", kind: "roll", rollType: "damage", dice: { count: reference("actionInput", { inputId: "tokens" }), die: 6 } },
+          { id: "extra-damage", kind: "roll", rollType: "feature", dice: { count: reference("actionInput", { inputId: "tokens" }), die: 6 } },
         ],
-        actions: [manualAction("spend-tokens-and-damage-roll", [
+        actions: [manualAction("spend-tokens-and-roll", [
           { mechanicId: "spend-tokens", role: "cost" },
-          { mechanicId: "damage-roll", role: "effect" },
+          { mechanicId: "extra-damage", role: "effect" },
         ], { inputs: [input("tokens", "Spend Tokens", constant(1), reference("tracker", { trackerId: "spellcharge-tokens" }), 1)] })],
       }),
     },
@@ -202,11 +203,11 @@ export const manifest = {
         states: [{ id: "twilight-tokens", kind: "tokens", label: "Current Tokens", minimum: 0, transitions: [{ event: "rest", operation: "clear" }] }],
         mechanics: [
           { id: "spend-tokens", kind: "state", stateId: "twilight-tokens", operation: "spend", amount: reference("actionInput", { inputId: "tokens" }) },
-          { id: "damage-roll", kind: "roll", rollType: "damage", dice: { count: reference("actionInput", { inputId: "tokens" }), die: 12 } },
+          { id: "extra-damage", kind: "roll", rollType: "feature", dice: { count: reference("actionInput", { inputId: "tokens" }), die: 12 } },
         ],
-        actions: [manualAction("spend-tokens-and-damage-roll", [
+        actions: [manualAction("spend-tokens-and-roll", [
           { mechanicId: "spend-tokens", role: "cost" },
-          { mechanicId: "damage-roll", role: "effect" },
+          { mechanicId: "extra-damage", role: "effect" },
         ], { inputs: [input("tokens", "Spend Tokens", constant(1), reference("tracker", { trackerId: "twilight-tokens" }), 1)] })],
       }),
     },

@@ -40,6 +40,7 @@
           "name": "Aliento elemental",
           "rulesText": "Elige un elemento para tu aliento (como electricidad, fuego o hielo). Puedes usar este aliento contra un objetivo o un grupo de objetivos dentro del alcance Muy cerca, tratándolo como un arma de Instinto que inflige d8 de daño mágico usando tu Competencia.",
           "labels": {
+            "action.attack-roll": "Tirada de ataque",
             "action.damage-roll": "Tirada de daño"
           }
         }
@@ -352,6 +353,7 @@
           "rulesText": "Puedes usar tu larga lengua para agarrar cosas dentro del alcance Cerca. Marca un Estrés para usar tu lengua como un arma de Fineza con alcance Cerca que inflige d12 de daño físico usando tu Competencia.",
           "labels": {
             "action.use-long-tongue": "Usar Lengua prensil",
+            "action.attack-roll": "Tirada de ataque",
             "action.damage-roll": "Tirada de daño"
           }
         }

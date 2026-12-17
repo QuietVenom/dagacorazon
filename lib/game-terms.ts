@@ -94,6 +94,19 @@ export function rollLabel(roll: RollName, count: "one" | "many" = "one"): Locali
   };
 }
 
+/**
+ * A Spellcast Roll that, by its text, can itself damage a target: it is also
+ * an Attack Roll. The name the player sees on the button and in the dice.
+ */
+export const spellcastAttackLabel: LocalizedText = {
+  en: "Spellcast Roll (Attack)",
+  es: "Tirada de conjuro (ataque)",
+  pt: "Teste de conjuração (ataque)",
+};
+
+/** What a control that rolls a Spellcast Roll (Attack) adds to its name. */
+export const attackSuffix: LocalizedText = { en: "(Attack)", es: "(ataque)", pt: "(ataque)" };
+
 /** A weapon's Burden: the field's name and its two values, by the stored value. */
 export const burdenLabel: LocalizedText = { en: "Burden", es: "Carga", pt: "Carga" };
 export const burdenCopy = {

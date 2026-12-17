@@ -230,6 +230,7 @@
           "rulesText": "Gaste 2 Esperanças para golpear o chão onde você está e fazer um teste de Força contra todos os alvos dentro do alcance Muito perto. Os alvos contra os quais você tiver sucesso são arremessados para trás até o alcance Longe e devem fazer um teste de reação (17). Os alvos que falharem sofrem 4d10+8 de dano. Os alvos que tiverem sucesso sofrem metade do dano.",
           "labels": {
             "action.spend-two-hope": "Gastar duas Esperanças",
+            "action.attack-roll": "Teste de ataque",
             "action.damage-roll": "Rolagem de dano"
           }
         }

@@ -74,6 +74,23 @@ describe("cards on the Sheet", () => {
     expect(screen.queryByRole("article", { name: "Whirlwind" })).toBeNull();
   });
 
+  it("renders the rules text: a list, emphasised option names, and a note, with no Markdown source", () => {
+    renderSheet(6, [
+      always("guardian", "class.guardian"),
+      always("troubadour", "subclass.bard.troubadour.foundation"),
+    ]);
+    showFeatures();
+    const note = card("Guardian").querySelector(".rules-text blockquote");
+    expect(note?.querySelector("strong")?.textContent).toBe("Tip:");
+    const songs = [...card("Troubadour — Foundation").querySelectorAll(".rules-text li em")].map((name) => name.textContent);
+    expect(songs).toEqual(["Relaxing Song:", "Epic Song:", "Heartbreaking Song:"]);
+    for (const name of ["Guardian", "Troubadour — Foundation"]) {
+      for (const text of card(name).querySelectorAll(".rules-text")) {
+        expect(text.textContent).not.toMatch(/\*|^\s*[->] |\n\s*[->] /);
+      }
+    }
+  });
+
   it("shows the complete official text on the card, with nothing to open", () => {
     renderSheet(6);
     showFeatures();
@@ -281,6 +298,30 @@ describe("cards on the Sheet", () => {
         expect(options("Filter by domain")).toEqual(["All", "Blade", "Bone"]);
         expect(options("Filter by level")).toEqual(["All", "1", "2", "3"]);
         expect(names()).toHaveLength(4);
+      });
+
+      it("names each Domain in the interface language and filters by it", () => {
+        const base = createTestPlayerCharacter();
+        const cards = [
+          always("seraph", "class.seraph"),
+          vaulted("domain.blade.a-soldiers-bond"),
+          vaulted("domain.bone.untouchable"),
+        ];
+        renderCharacterCardsPanel({
+          character: base,
+          cards,
+          resolvedCards: cards.map((card) => getCard(card.definitionId, "es")!),
+          language: "es",
+          onExecute: vi.fn(),
+          onStateChange: vi.fn(),
+        });
+        const group = screen.getByRole("group", { name: "Filtrar por dominio" });
+        const labels = within(group).getAllByRole("button").map((button) => button.textContent!.trim());
+        expect(labels.slice(1)).toEqual(["Filo", "Hueso"]);
+        fireEvent.click(within(group).getByRole("button", { name: "Hueso" }));
+        const vault = track("Cartas de dominio en la Bóveda");
+        expect(within(vault).getAllByRole("article")).toHaveLength(1);
+        expect(within(vault).getByRole("heading", { level: 3 }).textContent).toContain(getCard("domain.bone.untouchable", "es")!.content.name);
       });
 
       it("combines both filters and recounts the position", () => {

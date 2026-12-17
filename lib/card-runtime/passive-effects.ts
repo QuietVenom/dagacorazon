@@ -3,11 +3,17 @@ import type {
   CardFeatureDefinition,
   CardMechanic,
 } from "@/lib/card-types/features";
-import type { PlayerCharacterSheet } from "@/lib/player-character";
+import type {
+  PlayerCharacterSheet,
+  PlayerEquipmentItem,
+  ResolvedPlayerStats,
+} from "@/lib/player-character";
+import { rangeIsWithin } from "@/lib/equipment-effects";
 import {
   cardStateKey,
   type ActiveCardDamageImmunity,
   type ActiveCardDamageProficiencyModifier,
+  type CardPassiveMechanicSource,
   type CharacterCardInstance,
 } from "@/lib/card-runtime/contracts";
 import {
@@ -125,6 +131,61 @@ export function resolveCardRollDiceCount(input: {
     input.character,
     input.cards,
   ).reduce((total, declaration) => total + declaration.value, 0);
+}
+
+export interface CardWeaponDamageBonus {
+  value: number;
+  source: CardPassiveMechanicSource;
+}
+
+/**
+ * What active cards add to the damage of one equipped weapon (Body Basher,
+ * Cruel Precision): the highest of the declared traits, for a weapon in the
+ * declared scope whose own range is within the declared one. Nothing when
+ * the value is 0 or less.
+ */
+export function deriveCardWeaponDamageBonuses(
+  character: PlayerCharacterSheet,
+  cards: readonly CharacterCardInstance[],
+  weapon: Pick<PlayerEquipmentItem, "equippedSlot">,
+  range: string | undefined,
+  stats: ResolvedPlayerStats,
+): CardWeaponDamageBonus[] {
+  const slot = weapon.equippedSlot;
+  if (slot !== "primary" && slot !== "secondary") return [];
+  const bonuses: CardWeaponDamageBonus[] = [];
+  for (const instance of getActiveCardInstances(cards)) {
+    for (const { definition, feature } of resolveEffectiveCardFeatures(instance)) {
+      const context: EvaluationContext = { character, cards, source: instance, feature };
+      if (!conditionMatches(feature.activation, context)) continue;
+      for (const mechanic of feature.mechanics) {
+        if (
+          mechanic.kind !== "weaponDamageBonus" ||
+          !conditionMatches(mechanic.condition, context) ||
+          (mechanic.scope === "primaryWeapon" && slot !== "primary") ||
+          (mechanic.scope === "secondaryWeapon" && slot !== "secondary") ||
+          (mechanic.withinRange && !rangeIsWithin(range, mechanic.withinRange))
+        ) {
+          continue;
+        }
+        const values = mechanic.highestTrait
+          .filter((trait) => stats[trait].available)
+          .map((trait) => stats[trait].value);
+        const value = values.length > 0 ? Math.max(...values) : 0;
+        if (value <= 0) continue;
+        bonuses.push({
+          value,
+          source: {
+            instanceId: instance.id,
+            definitionId: definition.id,
+            featureId: feature.id,
+            mechanicId: mechanic.id,
+          },
+        });
+      }
+    }
+  }
+  return bonuses;
 }
 
 /**

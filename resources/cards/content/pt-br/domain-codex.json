@@ -29,6 +29,7 @@
           "rulesText": "Faça um teste de conjuração (12) para invocar uma grande estaca de gelo dentro do alcance Longe. Se você a usar como arma, faça o teste de conjuração contra a Dificuldade do alvo em vez disso. Em caso de sucesso, cause d6 de dano físico usando sua Proficiência.",
           "labels": {
             "action.spellcast-roll": "Teste de conjuração",
+            "action.weapon-attack": "Ataque com a arma",
             "action.damage-roll": "Rolagem de dano"
           }
         }
@@ -227,7 +228,7 @@
           "labels": {
             "action.spend-hope": "Gastar Esperança",
             "action.spellcast-roll": "Teste de conjuração",
-            "action.damage-roll": "Rolagem de dano"
+            "action.construct-damage": "Dano do constructo"
           }
         }
       ]

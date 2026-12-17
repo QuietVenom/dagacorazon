@@ -163,11 +163,10 @@ describe("Character Sheet shell", () => {
     // attack every character has (SRD: Strength or Finesse, [Proficiency]d4).
     expect(within(action).getAllByText("No item equipped")).toHaveLength(1);
     expect(action.textContent).toContain("Unarmed");
-    // Only its damage: the attack is rolled from the Traits, with the Trait
-    // the GM allows.
+    // Its attack and its damage; the trait is picked in the dice interface.
     expect(
-      within(action).queryByRole("button", { name: /^Attack Roll: Unarmed/ }),
-    ).toBeNull();
+      within(action).getByRole("button", { name: /^Attack Roll: Unarmed Strike/ }),
+    ).toBeTruthy();
     expect(
       within(action).getByRole("button", { name: /^Damage Roll: Unarmed Strike/ }),
     ).toBeTruthy();

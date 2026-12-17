@@ -256,10 +256,12 @@ describe("representative card mechanics", () => {
     expect(
       state("domain.splendor.zone-of-protection", "protection-die"),
     ).toMatchObject({ kind: "stepDie", die: 6, initialFace: 1 });
-    expect(state("domain.sage.wild-surge", "wild-surge")).toMatchObject({
-      kind: "counter",
-      minimum: 0,
-      maximum: { kind: "constant", value: 6 },
+    // A d6 the player advances; passing 6 ends the mode.
+    expect(state("domain.sage.wild-surge", "wild-surge-die")).toMatchObject({
+      kind: "stepDie",
+      die: 6,
+      initialFace: 1,
+      overflow: { stateId: "surging", value: "inactive" },
     });
   });
 

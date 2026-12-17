@@ -74,7 +74,13 @@ describe("Beastform catalog", () => {
     expect(resolveBeastformSelection({
       ...standard("beastform.legendary-beast"),
       sourceDefinitionIds: ["beastform.agile-scout"],
-    }, 3)).toMatchObject({ traitBonus: 2, evasionBonus: 4, attack: { damage: "d4+6" } });
+    }, 3)).toMatchObject({
+      traitBonus: 2,
+      evasionBonus: 4,
+      // The +6 is a bonus to every Damage Roll while the form lasts.
+      damageRollBonus: 6,
+      attack: { damage: "d4" },
+    });
 
     const sources = ["beastform.agile-scout", "beastform.pack-predator"];
     const advantages = sources.flatMap((id) => {
@@ -135,10 +141,11 @@ describe("Beastform catalog", () => {
     ]));
     const behemoth = resolveBeastformSelection(standard("beastform.massive-behemoth"), 4);
     expect(behemoth.features.find((feature) => feature.id === "undaunted")?.effects).toContainEqual({ kind: "thresholdModifier", value: 2 });
+    // The die steps up; the +9 is a bonus to every Damage Roll, not the form's.
     expect(resolveBeastformSelection({
       ...standard("beastform.mythic-beast"),
       sourceDefinitionIds: ["beastform.powerful-beast"],
-    }, 4).attack.damage).toBe("d12+13");
+    }, 4)).toMatchObject({ damageRollBonus: 9, attack: { damage: "d12+4" } });
   });
 });
 

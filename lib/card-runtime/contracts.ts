@@ -75,6 +75,15 @@ export interface CardRollRequest {
   characterId: string;
   rollType: CardRollType;
   trait?: PlayerTraitKey | "spellcast";
+  /** A Spellcast Roll that is also an Attack Roll. */
+  attack?: boolean;
+  /**
+   * The traits this roll can be made with when the rule leaves it to the
+   * player. Not in `modifier` until one is selected in the dice interface;
+   * a tie has no recommendation and stays unchosen.
+   */
+  traitChoices?: CardTraitChoice[];
+  selectedTraitChoice?: CardTraitChoice;
   difficulty?: number;
   dice: Array<{ sides: number; tone?: "hope" | "fear" | "damage" | "neutral" }>;
   modifier: number;
@@ -97,6 +106,12 @@ export interface CardRollRequest {
   bonuses?: Array<{ id: string; label: string; value: number }>;
   /** The roll holds only its bonuses; the next Duality Roll takes them. */
   bonusOnly?: boolean;
+}
+
+export interface CardTraitChoice {
+  trait: PlayerTraitKey;
+  value: number;
+  recommended?: boolean;
 }
 
 export interface CardSpellcastSource {

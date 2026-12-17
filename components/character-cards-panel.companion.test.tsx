@@ -66,6 +66,53 @@ describe("CharacterCardsPanel Ranger Companion", () => {
     expect(withoutCompanion).not.toContain("Ranger Companion");
   });
 
+  it("shows the damage the Companion's roll opens with and names each bonus of its owner", () => {
+    const record = structuredClone(createTestPlayerCharacterRecord());
+    record.level = 4;
+    record.progression = normalizeProgressionLedger(4);
+    record.creation.classCardInstanceId = "ranger";
+    record.creation.foundationCardInstanceId = "beastbound";
+    record.creation.domainCardInstanceIds = [null, null];
+    record.cards = [
+      createCharacterCardInstance({ id: "human", definitionId: "ancestry.human", location: { kind: "always" } }),
+      createCharacterCardInstance({ id: "loreborne", definitionId: "community.loreborne", location: { kind: "always" } }),
+      createCharacterCardInstance({ id: "ranger", definitionId: "class.ranger", location: { kind: "always" } }),
+      createCharacterCardInstance({ id: "beastbound", definitionId: "subclass.ranger.beastbound.foundation", location: { kind: "always" } }),
+    ];
+    record.companion = { ...createRangerCompanion(), name: "Morrow" };
+    record.manualModifiers = [
+      { id: "blessing", stat: "damageRolls", operation: "add", value: 2, active: true, source: { id: "blessing", type: "temporary", label: "Blessing" } },
+    ];
+    const hydrated = projectPlayerCharacterRecord(record, "en", { equipment: createTestPlayerCharacterDefinitions().equipment });
+    const panel = (
+      <CharacterCardsPanel
+        language="en" character={hydrated.character} cards={hydrated.cards} resolvedCards={hydrated.resolvedCards}
+        companion={hydrated.companion} externalInstructions={[]} restPlanning={false} longRestPlanning={false}
+        onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()}
+        onCompanionChange={vi.fn()} onCompanionAction={vi.fn()}
+      />
+    );
+    const markup = mountedMarkup(panel);
+    const die = hydrated.companion!.attack.damageDie;
+    // The owner's Proficiency in the Companion's die, plus the bonus.
+    expect(markup).toMatch(new RegExp(`>\\d+d${die}\\+2<`));
+    expect(markup).toMatch(/data-companion-damage-bonus[^>]*>\+2 Blessing</);
+
+    // With nothing added, the line is absent.
+    record.manualModifiers = [];
+    const plain = projectPlayerCharacterRecord(record, "en", { equipment: createTestPlayerCharacterDefinitions().equipment });
+    const plainMarkup = mountedMarkup(
+      <CharacterCardsPanel
+        language="en" character={plain.character} cards={plain.cards} resolvedCards={plain.resolvedCards}
+        companion={plain.companion} externalInstructions={[]} restPlanning={false} longRestPlanning={false}
+        onExecute={vi.fn()} onRecall={vi.fn()} onStateChange={vi.fn()} onRestMove={vi.fn()}
+        onCompanionChange={vi.fn()} onCompanionAction={vi.fn()}
+      />,
+    );
+    expect(plainMarkup).not.toContain("data-companion-damage-bonus");
+    expect(plainMarkup).toMatch(new RegExp(`>\\d+d${die}<`));
+  });
+
   it("offers Companion Stress and availability corrections", () => {
     const hydrated = beastbound();
     const markup = mountedMarkup(

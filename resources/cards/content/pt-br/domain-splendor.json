@@ -254,8 +254,8 @@
             "action.spellcast-roll": "Teste de conjuração",
             "action.spend-hope": "Gastar Esperança",
             "input.spend-hope.hope": "Esperança",
-            "action.three-target-damage-roll": "Rolagem de dano (três dados)",
-            "action.four-target-damage-roll": "Rolagem de dano (quatro dados)"
+            "action.reaction-success-damage-roll": "Rolagem de dano (reação com sucesso)",
+            "action.reaction-failure-damage-roll": "Rolagem de dano (reação com falha)"
           }
         }
       ]

@@ -2,18 +2,56 @@ import type { Language } from "@/lib/i18n-core";
 import { resourceLanguage, t } from "@/lib/i18n-core";
 import { getCard } from "@/lib/card-catalog";
 import type { EquipmentEffect } from "@/lib/equipment-effects";
-import type {
-  PlayerEquipmentItem,
-  PlayerEquipmentSlot,
-  PlayerStatKey,
-  PlayerStatModifier,
-  ResolvedPlayerStat,
+import {
+  resolveWeaponDamageBonus,
+  type PlayerCharacterSheet,
+  type PlayerEquipmentItem,
+  type PlayerEquipmentSlot,
+  type PlayerStatKey,
+  type PlayerStatModifier,
+  type ResolvedPlayerStat,
+  type ResolvedPlayerStats,
 } from "@/lib/player-character";
+import {
+  deriveCardWeaponDamageBonuses,
+  type CharacterCardInstance,
+} from "@/lib/card-runtime";
 import {
   copy,
   statCopy,
   traitCopy,
 } from "@/components/player-character-sheet/copy";
+
+/**
+ * What equipment and active cards add to one weapon's damage, each named:
+ * Paired, Bonded, Body Basher, Cruel Precision.
+ */
+export function weaponDamageBonus(input: {
+  character: PlayerCharacterSheet;
+  cards: readonly CharacterCardInstance[];
+  weapon: PlayerEquipmentItem;
+  stats: ResolvedPlayerStats;
+  range: string | undefined;
+  language: Language;
+}): { bonus: number; sources: { name: string; value: number }[] } {
+  const { character, cards, weapon, stats, range, language } = input;
+  const equipment = resolveWeaponDamageBonus(character, weapon, stats, range);
+  const fromCards =
+    cards.length > 0
+      ? deriveCardWeaponDamageBonuses(character, cards, weapon, range, stats)
+      : [];
+  return {
+    bonus:
+      equipment.bonus + fromCards.reduce((sum, entry) => sum + entry.value, 0),
+    sources: [
+      ...equipment.sources,
+      ...fromCards.map((entry) => ({
+        name: sourceShortName({ ...entry.source, label: "" }, language),
+        value: entry.value,
+      })),
+    ],
+  };
+}
 
 /** The flat bonuses a stat received: its added, non-zero modifiers. */
 export function appliedBonuses(stat: ResolvedPlayerStat) {

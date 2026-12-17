@@ -296,6 +296,76 @@ describe("DiceRoller global client boundary", () => {
     window.removeEventListener(CARD_ROLL_RESULT_EVENT, published);
   });
 
+  it("offers the traits of an attack whose trait the player picks, with the recommended one chosen", async () => {
+    setReducedMotion(true);
+    const user = userEvent.setup();
+    renderRoller();
+    const published = vi.fn();
+    window.addEventListener(CARD_ROLL_RESULT_EVENT, published);
+
+    requestCardRoll({
+      ...cardRequest("free-trait"),
+      rollType: "attack",
+      trait: undefined,
+      modifier: 1,
+      traitChoices: [
+        { trait: "strength", value: 2, recommended: true },
+        { trait: "finesse", value: 0 },
+        { trait: "instinct", value: 3 },
+      ],
+    });
+
+    const strength = (await screen.findByRole("radio", { name: /Strength/ })) as HTMLInputElement;
+    expect(strength.checked).toBe(true);
+    // The player can take another trait the GM allows; the total follows.
+    await user.click(screen.getByRole("radio", { name: /Instinct/ }));
+    expect((screen.getByLabelText("Mod") as HTMLInputElement).value).toBe("4");
+    await user.click(screen.getByRole("button", { name: "Roll" }));
+
+    await waitFor(() => expect(published).toHaveBeenCalledOnce());
+    expect((published.mock.calls[0][0] as CustomEvent).detail).toMatchObject({
+      trait: "instinct",
+      modifier: 4,
+    });
+    window.removeEventListener(CARD_ROLL_RESULT_EVENT, published);
+  });
+
+  it("waits for a trait when the highest is tied", async () => {
+    setReducedMotion(true);
+    const user = userEvent.setup();
+    renderRoller();
+
+    requestCardRoll({
+      ...cardRequest("tied-trait"),
+      rollType: "attack",
+      trait: undefined,
+      modifier: 0,
+      traitChoices: [
+        { trait: "strength", value: 2 },
+        { trait: "finesse", value: 2 },
+      ],
+    });
+
+    const roll = () => screen.getByRole("button", { name: "Roll" }) as HTMLButtonElement;
+    await screen.findByRole("radio", { name: /Strength/ });
+    expect(screen.getAllByRole("radio").some((radio) => (radio as HTMLInputElement).checked)).toBe(false);
+    expect(roll().disabled).toBe(true);
+    await user.click(screen.getByRole("radio", { name: /Finesse/ }));
+    expect(roll().disabled).toBe(false);
+  });
+
+  it("names a Spellcast Roll (Attack) by its kind", async () => {
+    setReducedMotion(true);
+    renderRoller();
+    requestCardRoll({ ...spellcastRequest("attack-kind", [1, 3]), attack: true });
+    const kind = await waitFor(() => {
+      const element = document.querySelector("[data-roll-kind]");
+      expect(element).not.toBeNull();
+      return element!;
+    });
+    expect(kind.textContent).toBe("Spellcast Roll (Attack)");
+  });
+
   it("uses the only available Foundation directly without rendering a selector", async () => {
     setReducedMotion(true);
     const user = userEvent.setup();

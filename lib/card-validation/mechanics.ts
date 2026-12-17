@@ -2,6 +2,7 @@ import {
   CARD_EFFECT_EXPIRATIONS,
   CARD_ROLL_TYPES,
 } from "@/lib/card-types/primitives";
+import { EQUIPMENT_RANGES } from "@/lib/equipment-effects";
 import { PLAYER_STAT_KEYS } from "@/lib/player-stat";
 import { isPlayerResourceOperation } from "@/lib/player-resource";
 import {
@@ -44,7 +45,12 @@ export function validateFeatureMechanics(
     if (mechanic.condition !== undefined) validateCondition(mechanic.condition, `${mechanicPath}.condition`, stateIds, issues);
     if (mechanic.kind === "roll") {
       if (!isOneOf(mechanic.rollType, CARD_ROLL_TYPES)) issues.push({ path: `${mechanicPath}.rollType`, message: "Unknown roll type." });
-      if (mechanic.trait !== undefined && mechanic.trait !== "spellcast" && !isOneOf(mechanic.trait, TRAIT_KEYS)) issues.push({ path: `${mechanicPath}.trait`, message: "Expected a canonical English trait key." });
+      if (mechanic.trait !== undefined && mechanic.trait !== "spellcast" && mechanic.trait !== "choice" && !isOneOf(mechanic.trait, TRAIT_KEYS)) issues.push({ path: `${mechanicPath}.trait`, message: "Expected a canonical English trait key." });
+      if (mechanic.trait === "choice" && mechanic.rollType !== "attack") issues.push({ path: `${mechanicPath}.trait`, message: "Only an Attack Roll leaves its trait to the player." });
+      if (mechanic.rollType === "attack" && mechanic.trait === undefined) issues.push({ path: `${mechanicPath}.trait`, message: "An Attack Roll states its trait, or `choice`." });
+      // A Spellcast Roll states whether it is a Spellcast Roll (Attack).
+      if (mechanic.rollType === "spellcast" && typeof mechanic.attack !== "boolean") issues.push({ path: `${mechanicPath}.attack`, message: "A Spellcast Roll declares whether it is an attack." });
+      if (mechanic.rollType !== "spellcast" && mechanic.attack !== undefined) issues.push({ path: `${mechanicPath}.attack`, message: "Only a Spellcast Roll declares whether it is an attack." });
       if (mechanic.difficulty !== undefined && !isFiniteNumber(mechanic.difficulty)) issues.push({ path: `${mechanicPath}.difficulty`, message: "Expected a finite difficulty." });
       if (mechanic.dice !== undefined) validateDice(mechanic.dice, `${mechanicPath}.dice`, stateIds, issues);
       if (mechanic.modifier !== undefined) validateExpression(mechanic.modifier, `${mechanicPath}.modifier`, stateIds, issues);
@@ -73,6 +79,12 @@ export function validateFeatureMechanics(
       }
       if (mechanic.scope !== undefined && mechanic.scope !== "active" && mechanic.scope !== "owned") {
         issues.push({ path: `${mechanicPath}.scope`, message: "Unknown stat modifier scope." });
+      }
+    } else if (mechanic.kind === "weaponDamageBonus") {
+      if (!isOneOf(mechanic.scope, ["allWeapons", "primaryWeapon", "secondaryWeapon"] as const)) issues.push({ path: `${mechanicPath}.scope`, message: "Unknown weapon scope." });
+      if (mechanic.withinRange !== undefined && !isOneOf(mechanic.withinRange, EQUIPMENT_RANGES)) issues.push({ path: `${mechanicPath}.withinRange`, message: "Unknown range." });
+      if (!Array.isArray(mechanic.highestTrait) || mechanic.highestTrait.length === 0 || !mechanic.highestTrait.every((trait) => isOneOf(trait, TRAIT_KEYS))) {
+        issues.push({ path: `${mechanicPath}.highestTrait`, message: "Expected one or more canonical English trait keys." });
       }
     } else if (mechanic.kind === "damageProficiencyModifier") {
       if (mechanic.operation !== "add") {

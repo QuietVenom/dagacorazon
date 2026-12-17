@@ -8,6 +8,8 @@ import {
   featureOverrides,
 } from "./dsl.mjs";
 
+import { applySpellcastRollKinds } from "./roll-kinds.mjs";
+
 export function applyFeatureOverrides(groups) {
   for (const group of groups) {
     for (const card of group.definitions) {
@@ -41,5 +43,6 @@ export function applyCatalogPolicies(groups) {
   applyDomainCardPolicies(groups);
   // Last, so the declaration survives any override or policy of the feature.
   applyDowntimeDeclarations(groups);
+  applySpellcastRollKinds(groups);
   return groups;
 }

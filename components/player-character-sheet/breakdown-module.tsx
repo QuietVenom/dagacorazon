@@ -11,8 +11,6 @@ import { t, type Language } from "@/lib/i18n-core";
 import { parseDamageExpression } from "@/lib/dice";
 import {
   resolveWeaponAttack,
-  isPhysicalDamageType,
-  resolveWeaponDamageBonus,
   type PlayerBaseStatPart,
   type PlayerCharacterSheet,
   type PlayerEquipmentItem,
@@ -26,6 +24,12 @@ import {
   type CharacterCardInstance,
   type getActiveBeastform,
 } from "@/lib/card-runtime";
+import {
+  ROLL_BONUS_STATS,
+  damageRollBonus,
+  dualityRollBonus,
+  type RollBonus,
+} from "@/lib/roll-bonuses";
 import { SCAR_LIMIT, clampScars } from "@/lib/player-scars";
 import { FloatingModule } from "@/components/ui/floating-module";
 import { PillGroup, VitalRow } from "@/components/ui/primitives";
@@ -36,13 +40,14 @@ import {
   traitKeys,
 } from "@/components/player-character-sheet/copy";
 import {
-  appliedBonuses,
   damageRoll,
   signed,
   sourceName,
   sourceShortName,
   statLabel,
+  weaponDamageBonus,
 } from "@/components/player-character-sheet/presentation";
+import { UNARMED_ATTACK } from "@/lib/sheet-rolls";
 import { stateControlClass } from "@/components/player-character-sheet/state-module";
 
 /** One number of the Sheet with what it is made of. */
@@ -115,15 +120,6 @@ function parseThresholds(value: string | undefined): [number, number] | null {
 }
 
 /** The modifiers of a stat as parts, without its base (for a summed row). */
-function modifierParts(stat: ResolvedPlayerStat, language: Language) {
-  return stat.available
-    ? appliedBonuses(stat).map((modifier) => ({
-          label: sourceName(modifier.source, language),
-          value: signed(modifier.value),
-        }))
-    : [];
-}
-
 /**
  * Every derived number the Sheet shows, with its base and each source. Pure:
  * it reads the resolved stats and never changes the character.
@@ -201,6 +197,12 @@ export function buildBreakdown({
       ? t(damageTypeCopy[type as keyof typeof damageTypeCopy], language)
       : type;
 
+  const bonusParts = (bonus: RollBonus) =>
+    bonus.parts.map((part) => ({
+      label: sourceName(part.source, language),
+      value: signed(part.value),
+    }));
+
   const damageRow = (
     key: string,
     name: string,
@@ -209,13 +211,12 @@ export function buildBreakdown({
     weapon?: PlayerEquipmentItem,
     range?: string,
   ): BreakdownRow | null => {
-    if (!stats.proficiency.available || !stats.damageRolls.available) return null;
+    if (!stats.proficiency.available) return null;
     const equipment = weapon
-      ? resolveWeaponDamageBonus(character, weapon, stats, range)
+      ? weaponDamageBonus({ character, cards, weapon, stats, range, language })
       : { bonus: 0, sources: [] };
-    const physical = isPhysicalDamageType(damageType) ? stats.physicalDamageRolls : null;
-    const bonus =
-      stats.damageRolls.value + (physical?.value ?? 0) + equipment.bonus;
+    const rollBonus = damageRollBonus(stats, damageType);
+    const bonus = rollBonus.total + equipment.bonus;
     const flat = parseDamageExpression(damage)?.modifier ?? 0;
     const proficiencyBonuses =
       cards.length > 0
@@ -241,8 +242,7 @@ export function buildBreakdown({
           value: signed(entry.value),
         })),
         ...(flat !== 0 ? [{ label: name, value: signed(flat) }] : []),
-        ...modifierParts(stats.damageRolls, language),
-        ...(physical ? modifierParts(physical, language) : []),
+        ...bonusParts(rollBonus),
         ...equipment.sources.map((source) => ({
           label: source.name,
           value: signed(source.value),
@@ -254,17 +254,15 @@ export function buildBreakdown({
   const attackRows: BreakdownRow[] = [];
   if (activeBeastform) {
     const trait = activeBeastform.attack.trait;
-    if (stats[trait].available && stats.attackRolls.available) {
+    if (stats[trait].available) {
+      const bonus = dualityRollBonus(stats, { attack: true });
       attackRows.push({
         key: "beastform-attack",
         label: named(copy.attackRollLabel, activeBeastform.name),
-        total: signed(
-          stats[trait].value + stats.attackRolls.value + stats.actionRolls.value,
-        ),
+        total: signed(stats[trait].value + bonus.total),
         parts: [
           { label: statLabel(trait, language), value: signed(stats[trait].value) },
-          ...modifierParts(stats.actionRolls, language),
-          ...modifierParts(stats.attackRolls, language),
+          ...bonusParts(bonus),
         ],
       });
     }
@@ -276,13 +274,34 @@ export function buildBreakdown({
     );
     if (damage) attackRows.push(damage);
   } else {
+    if (!activeWeapons.some((weapon) => weapon.equippedSlot === "primary")) {
+      // No Primary weapon: the unarmed attack every character has. Its trait
+      // is picked at the roll, so the row shows what is added to any of them.
+      const name = t(copy.unarmedStrike, language);
+      const bonus = dualityRollBonus(stats, { attack: true });
+      attackRows.push({
+        key: "unarmed-attack",
+        label: named(copy.attackRollLabel, name),
+        total: `${t(copy.breakdownTraitPicked, language)} ${signed(bonus.total)}`,
+        parts: [
+          ...UNARMED_ATTACK.traits.map((trait) => ({
+            label: statLabel(trait, language),
+            value: signed(stats[trait].value),
+          })),
+          ...bonusParts(bonus),
+        ],
+      });
+      const damage = damageRow(
+        "unarmed-damage",
+        name,
+        UNARMED_ATTACK.damage,
+        UNARMED_ATTACK.damageType,
+      );
+      if (damage) attackRows.push(damage);
+    }
     for (const weapon of activeWeapons) {
       let range = weapon.range as string | undefined;
-      if (
-        weapon.trait &&
-        stats[weapon.trait].available &&
-        stats.attackRolls.available
-      ) {
+      if (weapon.trait && stats[weapon.trait].available) {
         const attack =
           cards.length > 0
             ? resolveWeaponAttackWithCards(character, cards, weapon)
@@ -298,8 +317,7 @@ export function buildBreakdown({
               label: statLabel(attack.trait, language),
               value: signed(stats[attack.trait].value),
             },
-            ...modifierParts(stats.actionRolls, language),
-            ...modifierParts(stats.attackRolls, language),
+            ...bonusParts(dualityRollBonus(stats, { attack: true })),
             ...(scoped !== 0
               ? [{ label: t(copy.breakdownEquipment, language), value: signed(scoped) }]
               : []),
@@ -351,15 +369,8 @@ export function buildBreakdown({
       key: "rolls",
       title: t(copy.breakdownRolls, language),
       rows: [
-        statRow(stats.actionRolls, statLabel("actionRolls", language), language, signed),
-        statRow(stats.attackRolls, statLabel("attackRolls", language), language, signed),
-        statRow(stats.spellcastRolls, statLabel("spellcastRolls", language), language, signed),
-        statRow(stats.damageRolls, statLabel("damageRolls", language), language, signed),
-        statRow(
-          stats.physicalDamageRolls,
-          statLabel("physicalDamageRolls", language),
-          language,
-          signed,
+        ...ROLL_BONUS_STATS.map((key) =>
+          statRow(stats[key], statLabel(key, language), language, signed),
         ),
         ...attackRows,
       ],

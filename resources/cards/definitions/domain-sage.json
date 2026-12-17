@@ -149,7 +149,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -276,7 +277,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "fire-flies-damage-roll",
@@ -399,7 +401,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -472,7 +475,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -613,7 +617,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -708,7 +713,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             },
             {
               "id": "damage-roll",
@@ -1060,6 +1066,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 13
             },
             {
@@ -1398,17 +1405,30 @@
           "mechanicalCoverage": "partial",
           "states": [
             {
-              "id": "wild-surge",
-              "kind": "counter",
+              "id": "surging",
+              "kind": "mode",
               "label": "Wild Surge",
-              "initial": {
-                "kind": "constant",
-                "value": 0
-              },
-              "minimum": 0,
-              "maximum": {
-                "kind": "constant",
-                "value": 6
+              "options": [
+                "inactive",
+                "active"
+              ],
+              "default": "inactive",
+              "transitions": [
+                {
+                  "event": "rest",
+                  "operation": "clear"
+                }
+              ]
+            },
+            {
+              "id": "wild-surge-die",
+              "kind": "stepDie",
+              "label": "Wild Surge Die",
+              "die": 6,
+              "initialFace": 1,
+              "overflow": {
+                "stateId": "surging",
+                "value": "inactive"
               },
               "transitions": [
                 {
@@ -1439,6 +1459,36 @@
                 "kind": "constant",
                 "value": 1
               }
+            },
+            {
+              "id": "start-surge",
+              "kind": "state",
+              "stateId": "surging",
+              "operation": "set",
+              "value": "active"
+            },
+            {
+              "id": "reset-die",
+              "kind": "state",
+              "stateId": "wild-surge-die",
+              "operation": "set",
+              "value": 1
+            },
+            {
+              "id": "roll-bonus",
+              "kind": "statModifier",
+              "stat": "actionRolls",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "tracker",
+                "trackerId": "wild-surge-die"
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "surging",
+                "value": "active"
+              }
             }
           ],
           "actions": [
@@ -1452,6 +1502,14 @@
                 {
                   "mechanicId": "mark-stress",
                   "role": "cost"
+                },
+                {
+                  "mechanicId": "start-surge",
+                  "role": "effect"
+                },
+                {
+                  "mechanicId": "reset-die",
+                  "role": "effect"
                 }
               ],
               "usageStateId": "wild-surge-use"
@@ -1487,6 +1545,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 13
             },
             {
@@ -1589,6 +1648,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 15
             },
             {
@@ -1761,6 +1821,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 18
             }
           ],
@@ -1829,6 +1890,21 @@
               "amount": {
                 "kind": "constant",
                 "value": 1
+              }
+            },
+            {
+              "id": "damage-bonus",
+              "kind": "statModifier",
+              "stat": "damageRolls",
+              "operation": "add",
+              "value": {
+                "kind": "constant",
+                "value": 10
+              },
+              "condition": {
+                "kind": "toggle",
+                "stateId": "transformed",
+                "value": true
               }
             },
             {
@@ -1922,7 +1998,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "blizzard-damage-roll",

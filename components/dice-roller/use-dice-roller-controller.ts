@@ -69,6 +69,8 @@ export interface DiceRollerController {
   clearPool: () => void;
   setModifier: (modifier: number) => void;
   selectSpellcastSource: (instanceId: string) => void;
+  /** Picks the trait of a roll whose rule leaves it to the player. */
+  selectTraitChoice: (trait: string) => void;
   cancelCardRequest: () => void;
   rollDraft: () => void;
   rollDuality: (hopeLabel: string, fearLabel: string) => void;
@@ -114,13 +116,40 @@ function withSpellcastSource(
   };
 }
 
+/** The request rolled with one of its offered traits: its trait and value. */
+function withTraitChoice(
+  request: CardRollRequest,
+  selected: NonNullable<CardRollRequest["selectedTraitChoice"]>,
+): CardRollRequest {
+  const baseModifier = request.modifier - (request.selectedTraitChoice?.value ?? 0);
+  return {
+    ...request,
+    trait: selected.trait,
+    modifier: clampRollModifier(baseModifier + selected.value),
+    selectedTraitChoice: { ...selected },
+  };
+}
+
+/** True while the roll still waits for a source or a trait to be picked. */
+export function rollNeedsChoice(request: CardRollRequest): boolean {
+  return (
+    ((request.spellcastSources?.length ?? 0) > 1 && !request.selectedSpellcastSource) ||
+    ((request.traitChoices?.length ?? 0) > 0 && !request.selectedTraitChoice)
+  );
+}
+
 function draftFromRequest(incoming: CardRollRequest): DiceDraft {
   // Several sources and none chosen: the selector opens on the one with the
   // unique highest trait. A tie has no recommendation and stays unchosen.
   const recommended = incoming.selectedSpellcastSource
     ? undefined
     : incoming.spellcastSources?.find((source) => source.recommended);
-  const request = recommended ? withSpellcastSource(incoming, recommended) : incoming;
+  const sourced = recommended ? withSpellcastSource(incoming, recommended) : incoming;
+  // A trait the rule leaves open arrives on the recommended one, if any.
+  const recommendedTrait = sourced.selectedTraitChoice
+    ? undefined
+    : sourced.traitChoices?.find((choice) => choice.recommended);
+  const request = recommendedTrait ? withTraitChoice(sourced, recommendedTrait) : sourced;
   const modifier = clampRollModifier(request.modifier);
   return {
     pool: poolFromRequest(request),
@@ -339,6 +368,21 @@ export function useDiceRollerController(): DiceRollerController {
     });
   }, []);
 
+  const selectTraitChoice = useCallback((trait: string) => {
+    setDraft((current) => {
+      if (current.purpose.kind !== "card") return current;
+      const request = current.purpose.request;
+      const selected = request.traitChoices?.find((choice) => choice.trait === trait);
+      if (!selected) return current;
+      const nextRequest = withTraitChoice(request, selected);
+      return {
+        ...current,
+        modifier: nextRequest.modifier,
+        purpose: { kind: "card", request: nextRequest },
+      };
+    });
+  }, []);
+
   const cancelCardRequest = useCallback(() => {
     setDraft({
       pool: {},
@@ -352,12 +396,7 @@ export function useDiceRollerController(): DiceRollerController {
 
   const rollDraft = useCallback(() => {
     if (isBusy || poolDiceCount(draft.pool) === 0) return;
-    if (
-      draft.purpose.kind === "card" &&
-      draft.purpose.request.spellcastSources &&
-      draft.purpose.request.spellcastSources.length > 1 &&
-      !draft.purpose.request.selectedSpellcastSource
-    ) {
+    if (draft.purpose.kind === "card" && rollNeedsChoice(draft.purpose.request)) {
       return;
     }
     const id = newAttemptId(draft.purpose.kind);
@@ -502,6 +541,7 @@ export function useDiceRollerController(): DiceRollerController {
     clearPool,
     setModifier,
     selectSpellcastSource,
+    selectTraitChoice,
     cancelCardRequest,
     rollDraft,
     rollDuality,

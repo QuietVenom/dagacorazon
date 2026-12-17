@@ -202,6 +202,7 @@
           "rulesText": "Faça um teste de conjuração contra um alvo dentro do alcance Longe. Em caso de sucesso, você pode usar a mente para movê-lo para qualquer lugar dentro do alcance Longe da posição original dele. Você pode arremessar o alvo erguido como um ataque fazendo um teste de conjuração adicional contra o segundo alvo que você está tentando atacar. Em caso de sucesso, cause d12+4 de dano físico ao segundo alvo usando a sua Proficiência. Então, este feitiço termina.",
           "labels": {
             "action.move-object": "Mover objeto",
+            "action.throw-object": "Arremessar objeto",
             "action.damage-roll": "Rolagem de dano"
           }
         }

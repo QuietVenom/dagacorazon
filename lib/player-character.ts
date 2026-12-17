@@ -1,4 +1,5 @@
 import type { PlayerConditionKey } from "@/lib/player-conditions";
+import { dualityRollBonus } from "@/lib/roll-bonuses";
 import {
   equipmentEffectIsOn,
   rangeIsWithin,
@@ -435,16 +436,20 @@ export function resolveWeaponAttack(
   const scoped = character.equipment.flatMap((source) =>
     source.effects.filter(
       (effect): effect is EquipmentStatEffect =>
-        effect.kind === "stat" && effectAppliesToWeapon(effect, source, weapon),
+        effect.kind === "stat" &&
+        equipmentEffectIsOn(source, effect) &&
+        effectAppliesToWeapon(effect, source, weapon),
     ),
   );
   const scopedFor = (stat: PlayerStatKey) =>
     scoped.filter((effect) => effect.stat === stat).reduce((sum, effect) => sum + effect.value, 0);
   const traitValue = stats[trait].value + scopedFor(trait);
-  const attackRollBonus =
-    stats.attackRolls.value + stats.actionRolls.value + scopedFor("attackRolls");
+  const attackStatBonus = dualityRollBonus(stats, { attack: true }).total;
+  const attackRollBonus = attackStatBonus + scopedFor("attackRolls");
   const spellcastRollBonus = options.spellcast
-    ? stats.spellcastRolls.value + scopedFor("spellcastRolls")
+    ? dualityRollBonus(stats, { attack: true, spellcast: true }).total -
+      attackStatBonus +
+      scopedFor("spellcastRolls")
     : 0;
   const scopedBonus = scopedFor(trait) + scopedFor("attackRolls") + (options.spellcast ? scopedFor("spellcastRolls") : 0);
 

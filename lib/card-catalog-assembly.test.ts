@@ -198,8 +198,9 @@ describe("Daggerheart card catalog", () => {
           item.mechanics.every(
             (mechanic) =>
               ["statModifier", "resource", "state", "attackRange"].includes(mechanic.kind) ||
-              // A feature that works as a weapon rolls its own damage.
-              (mechanic.kind === "roll" && mechanic.rollType === "damage"),
+              // A feature that works as a weapon rolls its own attack and damage.
+              (mechanic.kind === "roll" &&
+                (mechanic.rollType === "damage" || mechanic.rollType === "attack")),
           ),
         ).toBe(true);
       }

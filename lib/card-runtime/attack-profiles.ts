@@ -5,6 +5,7 @@ import {
   type PlayerTraitKey,
   type ResolvedWeaponAttack,
 } from "@/lib/player-character";
+import { dualityRollBonus } from "@/lib/roll-bonuses";
 import type { CharacterCardInstance } from "@/lib/card-runtime/contracts";
 import { resolveAttackRange } from "@/lib/card-runtime/passive-effects";
 import {
@@ -76,14 +77,7 @@ export function deriveCardAttackProfiles(
           ? resolveAvailableSpellcastTraits(character, cards)
           : [profile.trait];
         for (const trait of availableTraits) {
-          if (
-            !stats[trait].available ||
-            !stats.attackRolls.available ||
-            (profile.trait === "spellcast" &&
-              !stats.spellcastRolls.available)
-          ) {
-            continue;
-          }
+          if (!stats[trait].available) continue;
           profiles.push({
             id: `${instance.id}:${feature.id}:${profile.id}${
               profile.trait === "spellcast" || profile.trait === "choice" ? `:${trait}` : ""
@@ -97,11 +91,10 @@ export function deriveCardAttackProfiles(
               profile.trait === "spellcast" || profile.trait === "choice" ? availableTraits : undefined,
             attackBonus:
               stats[trait].value +
-              stats.attackRolls.value +
-              stats.actionRolls.value +
-              (profile.trait === "spellcast"
-                ? stats.spellcastRolls.value
-                : 0),
+              dualityRollBonus(stats, {
+                attack: true,
+                spellcast: profile.trait === "spellcast",
+              }).total,
             damage:
               profile.damage.kind === "fixed"
                 ? profile.damage.expression

@@ -357,7 +357,7 @@ export const trainingCopy = {
     description: text(
       "Your companion gains a permanent +1 bonus to a Companion Experience of your choice.",
       "Tu compañero gana un bonificador permanente de +1 a una Experiencia del compañero que elijas.",
-      "Seu companheiro ganha um bônus permanente de +1 em uma Experiência do companheiro à sua escolha.",
+      "Seu companheiro ganha um bônus permanente de +1 em uma Experiência do companheiro que você escolher.",
     ),
   },
   "light-in-the-dark": {
@@ -404,8 +404,8 @@ export const trainingCopy = {
     name: text("Bonded", "Vinculado", "Vinculado"),
     description: text(
       "When you mark your last Hit Point, your companion rushes to your side to comfort you. Roll a number of d6s equal to the unmarked Stress slots they have and mark them. If any roll a 6, your companion helps you up. Clear your last Hit Point and return to the scene.",
-      "Cuando marcas tu último Punto de vida, tu compañero corre a tu lado para reconfortarte. Tira tantos d6 como espacios de Estrés sin marcar tenga y márcalos. Si alguno obtiene un 6, tu compañero te ayuda a levantarte. Limpia tu último Punto de vida y vuelve a la escena.",
-      "Quando você marca seu último Ponto de vida, seu companheiro corre para confortá-lo. Role um número de d6 igual aos espaços de Estresse não marcados dele e marque-os. Se algum resultado for 6, seu companheiro ajuda você a se levantar. Limpe seu último Ponto de vida e volte à cena.",
+      "Cuando marcas tu último Punto de Vida, tu compañero corre a tu lado para reconfortarte. Tira tantos d6 como espacios de Estrés sin marcar tenga y márcalos. Si alguno obtiene un 6, tu compañero te ayuda a levantarte. Limpia tu último Punto de Vida y vuelve a la escena.",
+      "Quando você marca seu último Ponto de Vida, seu companheiro corre para confortar você. Role um número de d6 igual aos espaços de Estresse não marcados dele e marque-os. Se algum resultado for 6, seu companheiro ajuda você a se levantar. Limpe seu último Ponto de Vida e volte à cena.",
     ),
   },
   aware: {

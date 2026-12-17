@@ -362,6 +362,7 @@ export function validateMechanicReachability(
     if (
       mechanic.kind === "statModifier" ||
       mechanic.kind === "damageProficiencyModifier" ||
+      mechanic.kind === "weaponDamageBonus" ||
       mechanic.kind === "resourceRestriction" ||
       mechanic.kind === "usageLimitBonus" ||
       mechanic.kind === "attackRange" ||

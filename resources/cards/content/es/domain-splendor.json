@@ -254,8 +254,8 @@
             "action.spellcast-roll": "Tirada de conjuro",
             "action.spend-hope": "Gastar Esperanza",
             "input.spend-hope.hope": "Esperanza",
-            "action.three-target-damage-roll": "Tirada de daño (tres dados)",
-            "action.four-target-damage-roll": "Tirada de daño (cuatro dados)"
+            "action.reaction-success-damage-roll": "Tirada de daño (reacción con éxito)",
+            "action.reaction-failure-damage-roll": "Tirada de daño (reacción fallida)"
           }
         }
       ]

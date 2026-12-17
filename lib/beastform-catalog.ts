@@ -98,12 +98,6 @@ function stepDamageDie(damage: string, steps: number): string {
   });
 }
 
-function addDamageBonus(damage: string, bonus: number): string {
-  const match = damage.match(/^(d\d+)(?:\+(-?\d+))?$/);
-  if (!match) return `${damage}+${bonus}`;
-  const total = Number(match[2] ?? 0) + bonus;
-  return total === 0 ? match[1] : `${match[1]}${total > 0 ? "+" : ""}${total}`;
-}
 
 function requireBaseProfile(definition: BeastformDefinition) {
   if (!definition.trait || definition.traitBonus === undefined || definition.evasionBonus === undefined || !definition.attack) {
@@ -185,7 +179,8 @@ export function resolveBeastformSelection(
       trait: profile.trait,
       traitBonus: profile.traitBonus + definition.composition.traitBonus,
       evasionBonus: profile.evasionBonus + definition.composition.evasionBonus,
-      attack: { ...profile.attack, damage: addDamageBonus(stepDamageDie(profile.attack.damage, definition.composition.damageDieSteps), definition.composition.damageBonus) },
+      damageRollBonus: definition.composition.damageBonus,
+      attack: { ...profile.attack, damage: stepDamageDie(profile.attack.damage, definition.composition.damageDieSteps) },
       ...parts,
       sourceDefinitionIds: selection.sourceDefinitionIds,
     };

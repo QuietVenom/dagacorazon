@@ -28,7 +28,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -132,7 +133,15 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 12
+            },
+            {
+              "id": "weapon-spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -158,6 +167,19 @@
               "steps": [
                 {
                   "mechanicId": "spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "weapon-attack",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "weapon-spellcast-roll",
                   "role": "effect"
                 }
               ]
@@ -218,7 +240,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -379,7 +402,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -442,6 +466,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 13
             }
           ],
@@ -530,6 +555,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 14
             }
           ],
@@ -590,6 +616,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 15
             }
           ],
@@ -619,6 +646,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 13
             },
             {
@@ -670,7 +698,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -717,7 +746,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -858,7 +888,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -886,7 +917,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -975,7 +1007,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -1013,13 +1046,13 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             },
             {
-              "id": "damage-roll",
+              "id": "construct-damage",
               "kind": "roll",
-              "rollType": "damage",
-              "damageType": "physical",
+              "rollType": "feature",
               "dice": {
                 "count": {
                   "kind": "constant",
@@ -1061,14 +1094,14 @@
               ]
             },
             {
-              "id": "damage-roll",
+              "id": "construct-damage",
               "trigger": {
                 "kind": "manual"
               },
               "selections": [],
               "steps": [
                 {
-                  "mechanicId": "damage-roll",
+                  "mechanicId": "construct-damage",
                   "role": "effect"
                 }
               ]
@@ -1148,7 +1181,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -1177,6 +1211,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 15
             },
             {
@@ -1267,6 +1302,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 15
             },
             {
@@ -1351,6 +1387,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 16
             }
           ],
@@ -1442,7 +1479,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             },
             {
               "id": "feature-roll",
@@ -1568,6 +1606,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 13
             }
           ],
@@ -1609,6 +1648,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 14
             }
           ],
@@ -1789,7 +1829,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -1951,6 +1992,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 15
             }
           ],
@@ -1991,7 +2033,8 @@
               "id": "enervation-spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -2051,6 +2094,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 18
             },
             {
@@ -2142,6 +2186,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 18
             }
           ],

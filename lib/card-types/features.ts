@@ -2,6 +2,7 @@ import type { CARD_ACTION_LIFECYCLE_EVENTS } from "@/lib/card-types/primitives";
 import type { BeastformSelection } from "@/lib/beastform-types";
 import type { PlayerTraitKey } from "@/lib/player-character";
 import type { PlayerStatKey } from "@/lib/player-stat";
+import type { EquipmentRange } from "@/lib/equipment-effects";
 import type {
   CardActionStepRole,
   CardCondition,
@@ -151,7 +152,17 @@ export type CardMechanic =
       id: string;
       kind: "roll";
       rollType: CardRollType;
-      trait?: PlayerTraitKey | "spellcast";
+      /**
+       * `choice` is an Attack Roll whose trait the card leaves to the player:
+       * it is picked at each roll in the dice interface and never stored.
+       */
+      trait?: PlayerTraitKey | "spellcast" | "choice";
+      /**
+       * A Spellcast Roll states whether it is a Spellcast Roll (Attack): one
+       * that, by the official text, can itself damage a target. Required on
+       * every Spellcast Roll; never derived.
+       */
+      attack?: boolean;
       difficulty?: number;
       dice?: DiceExpression;
       stateDieId?: string;
@@ -178,6 +189,20 @@ export type CardMechanic =
       value: NumericExpression;
       expires?: CardEffectExpiration;
       scope?: "active" | "owned";
+      condition?: CardCondition;
+    }
+  | {
+      /**
+       * An always-on bonus to the damage of equipped weapons, named under
+       * each weapon's damage plate: the highest of the listed traits, nothing
+       * when that is 0 or less. `withinRange` is read against the weapon's
+       * own range.
+       */
+      id: string;
+      kind: "weaponDamageBonus";
+      scope: "allWeapons" | "primaryWeapon" | "secondaryWeapon";
+      withinRange?: EquipmentRange;
+      highestTrait: PlayerTraitKey[];
       condition?: CardCondition;
     }
   | {

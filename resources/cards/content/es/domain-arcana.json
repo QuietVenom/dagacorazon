@@ -202,6 +202,7 @@
           "rulesText": "Haz una tirada de conjuro contra un objetivo dentro del alcance Lejos. Con un éxito, puedes usar tu mente para moverlo a cualquier lugar dentro del alcance Lejos de su posición original. Puedes arrojar al objetivo levantado como un ataque haciendo una tirada de conjuro adicional contra el segundo objetivo al que intentas atacar. Con un éxito, inflige d12+4 de daño físico al segundo objetivo usando tu Competencia. Después, este conjuro termina.",
           "labels": {
             "action.move-object": "Mover objeto",
+            "action.throw-object": "Lanzar objeto",
             "action.damage-roll": "Tirada de daño"
           }
         }

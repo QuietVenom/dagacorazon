@@ -15,6 +15,7 @@ import { ManageDomainLoadoutButton } from "@/components/domain-loadout/manager";
 import { Fragment, useId, useMemo, useRef, useState } from "react";
 import { BeastformControl } from "@/components/character-cards/beastform-control";
 import { copy } from "@/components/character-cards/copy";
+import { domainCopy } from "@/components/player-character-sheet/copy";
 import { beastformVocabulary } from "@/lib/card-labeler";
 import { RangerCompanionPanel } from "@/components/character-cards/ranger-companion-panel";
 import {
@@ -31,7 +32,10 @@ import {
   BEASTBOUND_MASTERY_DEFINITION_ID,
   LOYAL_FRIEND_USE,
 } from "@/lib/ranger-companion";
-import { cardUseSpent } from "@/lib/card-runtime";
+import {
+  cardUseSpent,
+  resolvePlayerCharacterStatsWithCards,
+} from "@/lib/card-runtime";
 import {
   deriveActiveCardDamageImmunities,
   deriveActiveCardDamageProficiencyModifiers,
@@ -358,7 +362,7 @@ export function CharacterCardsWorkspace({
                       { value: "all", label: t(copy.vaultAll, language) },
                       ...vaultDomains.map((domain) => ({
                         value: domain as string,
-                        label: domain as string,
+                        label: t(domainCopy[domain], language),
                       })),
                     ]}
                   />
@@ -557,6 +561,11 @@ export function CharacterCardsWorkspace({
                   commands.changeState(instance.id, LOYAL_FRIEND_USE.featureId, LOYAL_FRIEND_USE.stateId, operation, value),
               };
             })()}
+            stats={resolvePlayerCharacterStatsWithCards(character, cards)}
+            damageProficiencyBonus={damageProficiencyModifiers.reduce(
+              (sum, entry) => sum + entry.value,
+              0,
+            )}
             onChange={rangerCompanion.change}
             onAction={rangerCompanion.execute}
             onOpenRest={rangerCompanion.openRest}

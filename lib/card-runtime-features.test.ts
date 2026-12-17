@@ -746,7 +746,7 @@ describe("curated Class feature runtime", () => {
     });
   });
 
-  it("keeps Copycat text opaque and Spellcharge dice attached to damage guidance", () => {
+  it("keeps Copycat text opaque and Spellcharge dice a Feature Roll", () => {
     const copycat = domainCard("domain.grace.copycat", "loadout", "copycat");
     const noted = mutateCardState({ character: character(), cards: [copycat], instanceId: "copycat", featureId: "main", stateId: "copied-feature", operation: "set", value: "Arcane Reflection" });
     expect(noted[0].states["main.copied-feature"]).toEqual({ kind: "textNote", value: "Arcane Reflection" });
@@ -755,14 +755,15 @@ describe("curated Class feature runtime", () => {
 
     const charge = domainCard("domain.midnight.spellcharge", "loadout", "charge");
     charge.states["main.spellcharge-tokens"] = { kind: "tokens", value: 3 };
-    const spent = executeCardAction({ character: character(), cards: [charge], sourceInstanceId: "charge", featureId: "main", actionId: "spend-tokens-and-damage-roll", inputs: { tokens: 2 } });
-    expect(spent.rollRequests[0]).toMatchObject({ rollType: "damage" });
+    const spent = executeCardAction({ character: character(), cards: [charge], sourceInstanceId: "charge", featureId: "main", actionId: "spend-tokens-and-roll", inputs: { tokens: 2 } });
+    // Dice added to another damage roll: a Feature Roll, which takes no bonus.
+    expect(spent.rollRequests[0]).toMatchObject({ rollType: "feature", modifier: 0 });
     expect(spent.rollRequests[0].dice).toHaveLength(2);
     expect(spent.externalInstructions).toEqual([]);
     expect(spent.cards[0].states["main.spellcharge-tokens"]).toEqual({ kind: "tokens", value: 1 });
   });
 
-  it("bounds dynamic token spends and keeps their Damage Roll provenance atomic", () => {
+  it("bounds dynamic token spends and keeps their roll provenance atomic", () => {
     const charge = domainCard("domain.midnight.spellcharge", "loadout", "charge");
     charge.states["main.spellcharge-tokens"] = { kind: "tokens", value: 2 };
     const before = structuredClone(charge);
@@ -772,7 +773,7 @@ describe("curated Class feature runtime", () => {
         cards: [charge],
         sourceInstanceId: "charge",
         featureId: "main",
-        actionId: "spend-tokens-and-damage-roll",
+        actionId: "spend-tokens-and-roll",
         inputs: { tokens: 3 },
       }),
       "invalid-action-input",
@@ -784,17 +785,17 @@ describe("curated Class feature runtime", () => {
       cards: [charge],
       sourceInstanceId: "charge",
       featureId: "main",
-      actionId: "spend-tokens-and-damage-roll",
+      actionId: "spend-tokens-and-roll",
       inputs: { tokens: 2 },
     });
     expect(spent.cards[0].states["main.spellcharge-tokens"]).toEqual({ kind: "tokens", value: 0 });
     expect(spent.rollRequests[0]).toMatchObject({
-      rollType: "damage",
+      rollType: "feature",
       source: {
         definitionId: "domain.midnight.spellcharge",
         featureId: "main",
-        actionId: "spend-tokens-and-damage-roll",
-        mechanicId: "damage-roll",
+        actionId: "spend-tokens-and-roll",
+        mechanicId: "extra-damage",
       },
     });
     expect(spent.rollRequests[0].dice).toHaveLength(2);
@@ -891,8 +892,9 @@ describe("curated Class feature runtime", () => {
     const wizard = classCard("subclass.wizard.school-of-war.foundation", "wizard-foundation");
     const sheet = { ...character({ hope: 3 }), spellcastTrait: "knowledge" as const };
     expect(deriveCardAttackProfiles(sheet, [construct, wizard]).some((candidate) => candidate.sourceFeatureId === "create-construct")).toBe(false);
-    const damage = executeCardAction({ character: sheet, cards: [construct, wizard], sourceInstanceId: "exota", featureId: "create-construct", actionId: "damage-roll" });
-    expect(damage.rollRequests[0]).toMatchObject({ rollType: "damage", damageType: "physical", modifier: 3 });
+    const damage = executeCardAction({ character: sheet, cards: [construct, wizard], sourceInstanceId: "exota", featureId: "create-construct", actionId: "construct-damage" });
+    // The construct's damage is not the character's: a Feature Roll.
+    expect(damage.rollRequests[0]).toMatchObject({ rollType: "feature", modifier: 3 });
     expect(damage.rollRequests[0].dice).toHaveLength(2);
     expect(Object.keys(damage.cards[0].states)).not.toContain("create-construct.active");
   });

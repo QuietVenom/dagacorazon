@@ -35,6 +35,7 @@ import {
   cardUseSpent,
   recallDomainCard,
   resolvePlayerCharacterStatsWithCards,
+  deriveActiveCardDamageProficiencyModifiers,
   rearrangeDomainCardsForRest,
   type CharacterCardInstance,
   type ExecuteCardActionInput,
@@ -618,6 +619,10 @@ export function PlayerCharacterContainer({
             hydrated.character,
             record.cards,
           ),
+          damageProficiencyBonus: deriveActiveCardDamageProficiencyModifiers(
+            hydrated.character,
+            record.cards,
+          ).reduce((sum, entry) => sum + entry.value, 0),
         }),
       );
     } catch (error) {

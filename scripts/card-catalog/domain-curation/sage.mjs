@@ -397,23 +397,46 @@ export const manifest = {
     {
       cardId: "domain.sage.wild-surge",
       featureId: "main",
-      build: ({ constant, usage, manualAction }) => ({
+      build: ({ constant, reference, usage, manualAction, modeCondition }) => ({
         mechanicalCoverage: "partial",
         states: [
           {
-            id: "wild-surge",
-            kind: "counter",
+            id: "surging",
+            kind: "mode",
             label: "Wild Surge",
-            initial: constant(0),
-            minimum: 0,
-            maximum: constant(6),
+            options: ["inactive", "active"],
+            default: "inactive",
+            transitions: [{ event: "rest", operation: "clear" }],
+          },
+          {
+            id: "wild-surge-die",
+            kind: "stepDie",
+            label: "Wild Surge Die",
+            die: 6,
+            initialFace: 1,
+            overflow: { stateId: "surging", value: "inactive" },
             transitions: [{ event: "rest", operation: "clear" }],
           },
           usage("wild-surge-use", "Wild Surge", "longRest", "onActivation"),
         ],
-        mechanics: [markStress(constant)],
+        mechanics: [
+          markStress(constant),
+          { id: "start-surge", kind: "state", stateId: "surging", operation: "set", value: "active" },
+          { id: "reset-die", kind: "state", stateId: "wild-surge-die", operation: "set", value: 1 },
+          // The die's current value on every Duality Roll while the mode is on.
+          {
+            id: "roll-bonus",
+            kind: "statModifier",
+            stat: "actionRolls",
+            operation: "add",
+            value: reference("tracker", { trackerId: "wild-surge-die" }),
+            condition: modeCondition("surging", "active"),
+          },
+        ],
         actions: [manualAction("activate-wild-surge", [
           { mechanicId: "mark-stress", role: "cost" },
+          { mechanicId: "start-surge", role: "effect" },
+          { mechanicId: "reset-die", role: "effect" },
         ], { usageStateId: "wild-surge-use" })],
       }),
     },
@@ -527,6 +550,14 @@ export const manifest = {
         mechanics: [
           markStress(constant),
           spendHope(constant),
+          {
+            id: "damage-bonus",
+            kind: "statModifier",
+            stat: "damageRolls",
+            operation: "add",
+            value: constant(10),
+            condition: toggleCondition("transformed"),
+          },
           {
             id: "clear-armor-slot",
             kind: "resource",

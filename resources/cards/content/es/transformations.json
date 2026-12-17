@@ -88,6 +88,7 @@
           "name": "Colmillos",
           "rulesText": "Haz un ataque usando un Atributo de tu elección para morder a un objetivo dentro del alcance Cuerpo a cuerpo. Con un éxito, inflige d6 de daño físico usando tu Competencia.",
           "labels": {
+            "action.attack-roll": "Tirada de ataque",
             "action.damage-roll": "Tirada de daño"
           }
         },
@@ -119,7 +120,10 @@
         {
           "id": "howling-rampage",
           "name": "Furia aullante",
-          "rulesText": "Cuando marcas tu último Estrés mientras estás en Forma de lobo, entras en furia. Tira tantos d20 como tu Tier e inflige el resultado como daño físico a todas las criaturas dentro del alcance Muy cerca; después, sales de la Forma de lobo."
+          "rulesText": "Cuando marcas tu último Estrés mientras estás en Forma de lobo, entras en furia. Tira tantos d20 como tu Tier e inflige el resultado como daño físico a todas las criaturas dentro del alcance Muy cerca; después, sales de la Forma de lobo.",
+          "labels": {
+            "action.damage-roll": "Tirada de daño"
+          }
         }
       ]
     }

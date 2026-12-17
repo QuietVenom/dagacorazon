@@ -17,6 +17,7 @@
       "feature.scales.label.action.use-scales": "e13a1f0be8cd4036",
       "feature.elemental-breath.name": "d1f327824111b293",
       "feature.elemental-breath.rulesText": "dee22916f30f1211",
+      "feature.elemental-breath.label.action.attack-roll": "4972377dee25f5bb",
       "feature.elemental-breath.label.action.damage-roll": "cbbfc632c5c21f5f"
     },
     "ancestry.dwarf": {
@@ -160,6 +161,7 @@
       "feature.long-tongue.name": "55717f0165e939d3",
       "feature.long-tongue.rulesText": "160ffe85a19d8cce",
       "feature.long-tongue.label.action.use-long-tongue": "2922dc5d50b0b6da",
+      "feature.long-tongue.label.action.attack-roll": "4972377dee25f5bb",
       "feature.long-tongue.label.action.damage-roll": "cbbfc632c5c21f5f"
     },
     "ancestry.simiah": {
@@ -768,6 +770,7 @@
       "feature.main.name": "f410d53a7a4787a7",
       "feature.main.rulesText": "fbc1a5af9b626cf9",
       "feature.main.label.action.move-object": "1874cf1336711517",
+      "feature.main.label.action.throw-object": "c0f75938f31349b0",
       "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
     },
     "domain.arcana.arcana-touched": {
@@ -1123,6 +1126,7 @@
       "feature.ice-spike.name": "c06510420e65dd4f",
       "feature.ice-spike.rulesText": "d434bbaca7ea04d7",
       "feature.ice-spike.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.ice-spike.label.action.weapon-attack": "d24083212427e69b",
       "feature.ice-spike.label.action.damage-roll": "cbbfc632c5c21f5f"
     },
     "domain.codex.book-of-illiat": {
@@ -1209,7 +1213,7 @@
       "feature.create-construct.rulesText": "1d5792dae4618e59",
       "feature.create-construct.label.action.spend-hope": "a107c023108e7e2d",
       "feature.create-construct.label.action.spellcast-roll": "5117c86384629eff",
-      "feature.create-construct.label.action.damage-roll": "cbbfc632c5c21f5f"
+      "feature.create-construct.label.action.construct-damage": "34c7988af19978bb"
     },
     "domain.codex.book-of-grynn": {
       "name": "e54a7b2f76c70e19",
@@ -1511,7 +1515,7 @@
       "feature.main.name": "75782731d2cd59d2",
       "feature.main.rulesText": "e7d3379ddf20f7c8",
       "feature.main.label.action.mark-stress": "a29bbfd1142fbdba",
-      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+      "feature.main.label.action.extra-damage": "20f0295fde46c213"
     },
     "domain.midnight.veil-of-night": {
       "name": "39ea4217c96b6697",
@@ -1587,8 +1591,8 @@
       "feature.main.name": "1fc1c186ef3e9d9c",
       "feature.main.rulesText": "5ee99f4e56dd90b3",
       "feature.main.label.state.spellcharge-tokens": "9a5634c35ded4e6a",
-      "feature.main.label.action.spend-tokens-and-damage-roll": "93683c897d820df2",
-      "feature.main.label.input.spend-tokens-and-damage-roll.tokens": "76198ae9e954c863"
+      "feature.main.label.action.spend-tokens-and-roll": "482d2abffae70e64",
+      "feature.main.label.input.spend-tokens-and-roll.tokens": "76198ae9e954c863"
     },
     "domain.midnight.night-terror": {
       "name": "ea1b94aa518d3744",
@@ -1603,8 +1607,8 @@
       "feature.main.name": "25f68b2e48a3a79d",
       "feature.main.rulesText": "18841039fa9474fa",
       "feature.main.label.state.twilight-tokens": "9a5634c35ded4e6a",
-      "feature.main.label.action.spend-tokens-and-damage-roll": "93683c897d820df2",
-      "feature.main.label.input.spend-tokens-and-damage-roll.tokens": "76198ae9e954c863"
+      "feature.main.label.action.spend-tokens-and-roll": "482d2abffae70e64",
+      "feature.main.label.input.spend-tokens-and-roll.tokens": "76198ae9e954c863"
     },
     "domain.midnight.eclipse": {
       "name": "de24e677d5541604",
@@ -1739,7 +1743,10 @@
       "name": "937424071d16a82b",
       "feature.main.name": "937424071d16a82b",
       "feature.main.rulesText": "868e76c3fd78ab68",
-      "feature.main.label.state.wild-surge": "937424071d16a82b",
+      "feature.main.label.state.surging": "937424071d16a82b",
+      "feature.main.label.option.surging.inactive": "ac7c949f1211b781",
+      "feature.main.label.option.surging.active": "92340695899bd2d8",
+      "feature.main.label.state.wild-surge-die": "83819e23f0ca5246",
       "feature.main.label.state.wild-surge-use": "937424071d16a82b",
       "feature.main.label.action.activate-wild-surge": "0eec5371cfc8516e"
     },
@@ -1913,8 +1920,8 @@
       "feature.main.label.action.spellcast-roll": "5117c86384629eff",
       "feature.main.label.action.spend-hope": "a107c023108e7e2d",
       "feature.main.label.input.spend-hope.hope": "8c765f98fcd0ce73",
-      "feature.main.label.action.three-target-damage-roll": "7c773dd77f9c6b6b",
-      "feature.main.label.action.four-target-damage-roll": "b0ee281d6cb3c6b8"
+      "feature.main.label.action.reaction-success-damage-roll": "7484ec458eae921c",
+      "feature.main.label.action.reaction-failure-damage-roll": "ce1b1e5f68d11bc5"
     },
     "domain.splendor.overwhelming-aura": {
       "name": "c751e71a46fa38a7",
@@ -2051,6 +2058,7 @@
       "feature.main.name": "60f1cfcafb4c53c3",
       "feature.main.rulesText": "00550337e98496a5",
       "feature.main.label.action.spend-two-hope": "95b6171426517a6c",
+      "feature.main.label.action.attack-roll": "4972377dee25f5bb",
       "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
     },
     "domain.valor.hold-the-line": {
@@ -2168,11 +2176,11 @@
       "feature.clarity-of-nature.name": "12ab88f7af1e5aab",
       "feature.clarity-of-nature.rulesText": "e04c08f30fa2502e",
       "feature.clarity-of-nature.label.state.clarity-of-nature": "12ab88f7af1e5aab",
-      "feature.clarity-of-nature.label.state.self-clear": "3c18398caf78bebb",
+      "feature.clarity-of-nature.label.input.use-clarity-of-nature.self": "3c18398caf78bebb",
       "feature.clarity-of-nature.label.action.use-clarity-of-nature": "69a05df55e7b520d",
       "feature.regeneration.name": "35de2da495048b4f",
       "feature.regeneration.rulesText": "79e3cdc166a8ae3e",
-      "feature.regeneration.label.action.regenerate-ally": "2cc29d80464473e2"
+      "feature.regeneration.label.action.regenerate-creature": "b5c676f81165f2bb"
     },
     "subclass.druid.warden-of-renewal.specialization": {
       "name": "1e625efef360739d",
@@ -2380,7 +2388,7 @@
       "feature.wings-of-light.rulesText": "11cbfd5578017aeb",
       "feature.wings-of-light.label.state.flying": "75a4c2fe3b9e4d3c",
       "feature.wings-of-light.label.action.take-flight": "c58a270abee25519",
-      "feature.wings-of-light.label.action.carry-ally": "1f10b83579acd097",
+      "feature.wings-of-light.label.action.carry-creature": "a3863941d91c3080",
       "feature.wings-of-light.label.action.wing-strike": "306edb342be03a98"
     },
     "subclass.seraph.winged-sentinel.specialization": {
@@ -2632,6 +2640,7 @@
       "guide": "c87efade164edb5d",
       "feature.fangs.name": "0b1a1097d6611d1f",
       "feature.fangs.rulesText": "0c1edb40570bf740",
+      "feature.fangs.label.action.attack-roll": "4972377dee25f5bb",
       "feature.fangs.label.action.damage-roll": "cbbfc632c5c21f5f",
       "feature.feed.name": "396c3cb18f811a18",
       "feature.feed.rulesText": "afa2c952e96cf920",
@@ -2646,7 +2655,8 @@
       "feature.wolf-form.label.state.wolf-form-active": "cbf31e7925b7cf36",
       "feature.wolf-form.label.action.enter-wolf-form": "8b0ead6fd31528e0",
       "feature.howling-rampage.name": "feee169124f5cdf5",
-      "feature.howling-rampage.rulesText": "0e22f9833f4296e1"
+      "feature.howling-rampage.rulesText": "0e22f9833f4296e1",
+      "feature.howling-rampage.label.action.damage-roll": "cbbfc632c5c21f5f"
     }
   },
   "pt-br": {
@@ -2667,6 +2677,7 @@
       "feature.scales.label.action.use-scales": "e13a1f0be8cd4036",
       "feature.elemental-breath.name": "d1f327824111b293",
       "feature.elemental-breath.rulesText": "dee22916f30f1211",
+      "feature.elemental-breath.label.action.attack-roll": "4972377dee25f5bb",
       "feature.elemental-breath.label.action.damage-roll": "cbbfc632c5c21f5f"
     },
     "ancestry.dwarf": {
@@ -2810,6 +2821,7 @@
       "feature.long-tongue.name": "55717f0165e939d3",
       "feature.long-tongue.rulesText": "160ffe85a19d8cce",
       "feature.long-tongue.label.action.use-long-tongue": "2922dc5d50b0b6da",
+      "feature.long-tongue.label.action.attack-roll": "4972377dee25f5bb",
       "feature.long-tongue.label.action.damage-roll": "cbbfc632c5c21f5f"
     },
     "ancestry.simiah": {
@@ -3418,6 +3430,7 @@
       "feature.main.name": "f410d53a7a4787a7",
       "feature.main.rulesText": "fbc1a5af9b626cf9",
       "feature.main.label.action.move-object": "1874cf1336711517",
+      "feature.main.label.action.throw-object": "c0f75938f31349b0",
       "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
     },
     "domain.arcana.arcana-touched": {
@@ -3773,6 +3786,7 @@
       "feature.ice-spike.name": "c06510420e65dd4f",
       "feature.ice-spike.rulesText": "d434bbaca7ea04d7",
       "feature.ice-spike.label.action.spellcast-roll": "5117c86384629eff",
+      "feature.ice-spike.label.action.weapon-attack": "d24083212427e69b",
       "feature.ice-spike.label.action.damage-roll": "cbbfc632c5c21f5f"
     },
     "domain.codex.book-of-illiat": {
@@ -3859,7 +3873,7 @@
       "feature.create-construct.rulesText": "1d5792dae4618e59",
       "feature.create-construct.label.action.spend-hope": "a107c023108e7e2d",
       "feature.create-construct.label.action.spellcast-roll": "5117c86384629eff",
-      "feature.create-construct.label.action.damage-roll": "cbbfc632c5c21f5f"
+      "feature.create-construct.label.action.construct-damage": "34c7988af19978bb"
     },
     "domain.codex.book-of-grynn": {
       "name": "e54a7b2f76c70e19",
@@ -4161,7 +4175,7 @@
       "feature.main.name": "75782731d2cd59d2",
       "feature.main.rulesText": "e7d3379ddf20f7c8",
       "feature.main.label.action.mark-stress": "a29bbfd1142fbdba",
-      "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
+      "feature.main.label.action.extra-damage": "20f0295fde46c213"
     },
     "domain.midnight.veil-of-night": {
       "name": "39ea4217c96b6697",
@@ -4237,8 +4251,8 @@
       "feature.main.name": "1fc1c186ef3e9d9c",
       "feature.main.rulesText": "5ee99f4e56dd90b3",
       "feature.main.label.state.spellcharge-tokens": "9a5634c35ded4e6a",
-      "feature.main.label.action.spend-tokens-and-damage-roll": "93683c897d820df2",
-      "feature.main.label.input.spend-tokens-and-damage-roll.tokens": "76198ae9e954c863"
+      "feature.main.label.action.spend-tokens-and-roll": "482d2abffae70e64",
+      "feature.main.label.input.spend-tokens-and-roll.tokens": "76198ae9e954c863"
     },
     "domain.midnight.night-terror": {
       "name": "ea1b94aa518d3744",
@@ -4253,8 +4267,8 @@
       "feature.main.name": "25f68b2e48a3a79d",
       "feature.main.rulesText": "18841039fa9474fa",
       "feature.main.label.state.twilight-tokens": "9a5634c35ded4e6a",
-      "feature.main.label.action.spend-tokens-and-damage-roll": "93683c897d820df2",
-      "feature.main.label.input.spend-tokens-and-damage-roll.tokens": "76198ae9e954c863"
+      "feature.main.label.action.spend-tokens-and-roll": "482d2abffae70e64",
+      "feature.main.label.input.spend-tokens-and-roll.tokens": "76198ae9e954c863"
     },
     "domain.midnight.eclipse": {
       "name": "de24e677d5541604",
@@ -4389,7 +4403,10 @@
       "name": "937424071d16a82b",
       "feature.main.name": "937424071d16a82b",
       "feature.main.rulesText": "868e76c3fd78ab68",
-      "feature.main.label.state.wild-surge": "937424071d16a82b",
+      "feature.main.label.state.surging": "937424071d16a82b",
+      "feature.main.label.option.surging.inactive": "ac7c949f1211b781",
+      "feature.main.label.option.surging.active": "92340695899bd2d8",
+      "feature.main.label.state.wild-surge-die": "83819e23f0ca5246",
       "feature.main.label.state.wild-surge-use": "937424071d16a82b",
       "feature.main.label.action.activate-wild-surge": "0eec5371cfc8516e"
     },
@@ -4563,8 +4580,8 @@
       "feature.main.label.action.spellcast-roll": "5117c86384629eff",
       "feature.main.label.action.spend-hope": "a107c023108e7e2d",
       "feature.main.label.input.spend-hope.hope": "8c765f98fcd0ce73",
-      "feature.main.label.action.three-target-damage-roll": "7c773dd77f9c6b6b",
-      "feature.main.label.action.four-target-damage-roll": "b0ee281d6cb3c6b8"
+      "feature.main.label.action.reaction-success-damage-roll": "7484ec458eae921c",
+      "feature.main.label.action.reaction-failure-damage-roll": "ce1b1e5f68d11bc5"
     },
     "domain.splendor.overwhelming-aura": {
       "name": "c751e71a46fa38a7",
@@ -4701,6 +4718,7 @@
       "feature.main.name": "60f1cfcafb4c53c3",
       "feature.main.rulesText": "00550337e98496a5",
       "feature.main.label.action.spend-two-hope": "95b6171426517a6c",
+      "feature.main.label.action.attack-roll": "4972377dee25f5bb",
       "feature.main.label.action.damage-roll": "cbbfc632c5c21f5f"
     },
     "domain.valor.hold-the-line": {
@@ -4818,11 +4836,11 @@
       "feature.clarity-of-nature.name": "12ab88f7af1e5aab",
       "feature.clarity-of-nature.rulesText": "e04c08f30fa2502e",
       "feature.clarity-of-nature.label.state.clarity-of-nature": "12ab88f7af1e5aab",
-      "feature.clarity-of-nature.label.state.self-clear": "3c18398caf78bebb",
+      "feature.clarity-of-nature.label.input.use-clarity-of-nature.self": "3c18398caf78bebb",
       "feature.clarity-of-nature.label.action.use-clarity-of-nature": "69a05df55e7b520d",
       "feature.regeneration.name": "35de2da495048b4f",
       "feature.regeneration.rulesText": "79e3cdc166a8ae3e",
-      "feature.regeneration.label.action.regenerate-ally": "2cc29d80464473e2"
+      "feature.regeneration.label.action.regenerate-creature": "b5c676f81165f2bb"
     },
     "subclass.druid.warden-of-renewal.specialization": {
       "name": "1e625efef360739d",
@@ -5030,7 +5048,7 @@
       "feature.wings-of-light.rulesText": "11cbfd5578017aeb",
       "feature.wings-of-light.label.state.flying": "75a4c2fe3b9e4d3c",
       "feature.wings-of-light.label.action.take-flight": "c58a270abee25519",
-      "feature.wings-of-light.label.action.carry-ally": "1f10b83579acd097",
+      "feature.wings-of-light.label.action.carry-creature": "a3863941d91c3080",
       "feature.wings-of-light.label.action.wing-strike": "306edb342be03a98"
     },
     "subclass.seraph.winged-sentinel.specialization": {
@@ -5282,6 +5300,7 @@
       "guide": "c87efade164edb5d",
       "feature.fangs.name": "0b1a1097d6611d1f",
       "feature.fangs.rulesText": "0c1edb40570bf740",
+      "feature.fangs.label.action.attack-roll": "4972377dee25f5bb",
       "feature.fangs.label.action.damage-roll": "cbbfc632c5c21f5f",
       "feature.feed.name": "396c3cb18f811a18",
       "feature.feed.rulesText": "afa2c952e96cf920",
@@ -5296,7 +5315,8 @@
       "feature.wolf-form.label.state.wolf-form-active": "cbf31e7925b7cf36",
       "feature.wolf-form.label.action.enter-wolf-form": "8b0ead6fd31528e0",
       "feature.howling-rampage.name": "feee169124f5cdf5",
-      "feature.howling-rampage.rulesText": "0e22f9833f4296e1"
+      "feature.howling-rampage.rulesText": "0e22f9833f4296e1",
+      "feature.howling-rampage.label.action.damage-roll": "cbbfc632c5c21f5f"
     }
   }
 }

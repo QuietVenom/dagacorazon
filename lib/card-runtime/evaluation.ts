@@ -42,8 +42,9 @@ import { deriveBeastformModifiers } from "@/lib/card-runtime/beastform-profile";
 export function resolveHighestAvailableSpellcastTraitValue(
   character: PlayerCharacterSheet,
   cards: readonly CharacterCardInstance[],
+  resolvedStats?: ResolvedPlayerStats,
 ): number {
-  const stats = resolvePlayerCharacterStatsWithCards(character, cards);
+  const stats = resolvedStats ?? resolvePlayerCharacterStatsWithCards(character, cards);
   const traits = resolveAvailableSpellcastTraits(character, cards);
   if (traits.length === 0) {
     throw new CardActionError(
@@ -114,11 +115,22 @@ function cardStatModifiers(
   return modifiers;
 }
 
-function expressionReferencesTrait(expression: NumericExpression): boolean {
+/**
+ * True when a value reads a number the cards themselves can change (a trait,
+ * the Spellcast trait, Proficiency). Such a modifier is valued after the
+ * others, from the stats they give, so resolving it never resolves the stats
+ * again.
+ */
+function expressionReferencesDerivedStat(expression: NumericExpression): boolean {
   if (expression.kind === "sum") {
-    return expression.terms.some(expressionReferencesTrait);
+    return expression.terms.some(expressionReferencesDerivedStat);
   }
-  return expression.kind === "reference" && expression.source === "trait";
+  return (
+    expression.kind === "reference" &&
+    (expression.source === "trait" ||
+      expression.source === "spellcastTrait" ||
+      expression.source === "proficiency")
+  );
 }
 
 function availableStatValue(
@@ -208,7 +220,7 @@ export function deriveActiveCardModifiers(
         ) {
           continue;
         }
-        if (expressionReferencesTrait(mechanic.value)) {
+        if (expressionReferencesDerivedStat(mechanic.value)) {
           derived.push({ instance, definition, feature, mechanic });
         } else {
           const value = evaluateAvailableCardNumericExpression(
@@ -440,10 +452,19 @@ export function evaluateCardNumericExpression(
       value = availableStatValue(stats, "level");
       break;
     case "proficiency":
-      value = availableStatValue(stats, "proficiency");
+      // The Proficiency the Sheet shows: cards and a Beastform can raise it.
+      value = availableStatValue(
+        context.resolvedStats ??
+          resolvePlayerCharacterStatsWithCards(context.character, context.cards),
+        "proficiency",
+      );
       break;
     case "spellcastTrait": {
-      value = resolveHighestAvailableSpellcastTraitValue(context.character, context.cards);
+      value = resolveHighestAvailableSpellcastTraitValue(
+        context.character,
+        context.cards,
+        context.resolvedStats,
+      );
       break;
     }
     case "trait":

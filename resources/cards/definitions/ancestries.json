@@ -94,6 +94,12 @@
           "states": [],
           "mechanics": [
             {
+              "id": "attack-roll",
+              "kind": "roll",
+              "rollType": "attack",
+              "trait": "instinct"
+            },
+            {
               "id": "damage-roll",
               "kind": "roll",
               "rollType": "damage",
@@ -108,6 +114,19 @@
             }
           ],
           "actions": [
+            {
+              "id": "attack-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "attack-roll",
+                  "role": "effect"
+                }
+              ]
+            },
             {
               "id": "damage-roll",
               "trigger": {
@@ -1086,6 +1105,12 @@
               }
             },
             {
+              "id": "attack-roll",
+              "kind": "roll",
+              "rollType": "attack",
+              "trait": "finesse"
+            },
+            {
               "id": "damage-roll",
               "kind": "roll",
               "rollType": "damage",
@@ -1110,6 +1135,19 @@
                 {
                   "mechanicId": "stress-cost",
                   "role": "cost"
+                }
+              ]
+            },
+            {
+              "id": "attack-roll",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "attack-roll",
+                  "role": "effect"
                 }
               ]
             },

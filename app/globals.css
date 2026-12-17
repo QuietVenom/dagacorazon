@@ -136,6 +136,42 @@ body::before {
   scrollbar-color: var(--color-edge) transparent;
 }
 
+/* A card feature's rules text: size and colour come from where it is shown. */
+.rules-text {
+  white-space: normal;
+}
+.rules-text > * + * {
+  margin-top: 0.55em;
+}
+.rules-text ul,
+.rules-text ol {
+  padding-left: 1.15em;
+}
+.rules-text ul {
+  list-style: disc;
+}
+.rules-text ol {
+  list-style: decimal;
+}
+.rules-text li + li {
+  margin-top: 0.2em;
+}
+.rules-text li > p {
+  display: inline;
+}
+.rules-text li::marker {
+  color: var(--color-gold-dim);
+}
+.rules-text strong {
+  font-weight: 700;
+}
+.rules-text blockquote {
+  padding: 0.4em 0.7em;
+  border-left: 2px solid var(--color-gold-dim);
+  background: rgba(212, 168, 67, 0.06);
+  border-radius: 0 6px 6px 0;
+}
+
 /* Shared Markdown rendering for react-markdown content. */
 .info-prose {
   color: var(--color-bone);

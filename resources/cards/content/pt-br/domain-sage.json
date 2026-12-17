@@ -238,7 +238,10 @@
           "name": "Onda selvagem",
           "rulesText": "Uma vez por descanso longo, marque um Estresse para canalizar o mundo natural ao seu redor e se fortalecer. Descreva como sua aparência muda e, em seguida, coloque um d6 nesta carta com o valor 1 voltado para cima.\n\nEnquanto o Dado de Onda selvagem estiver ativo, você soma o valor dele a todo teste de ação que fizer. Depois de somar o valor dele a um teste, aumente em um o valor do Dado de Onda selvagem. Quando o valor do dado for exceder 6 ou você fizer um descanso, esta forma termina e você deve marcar um Estresse adicional.",
           "labels": {
-            "state.wild-surge": "Onda selvagem",
+            "state.surging": "Onda selvagem",
+            "option.surging.inactive": "Inativa",
+            "option.surging.active": "Ativa",
+            "state.wild-surge-die": "Dado de Onda selvagem",
             "state.wild-surge-use": "Onda selvagem",
             "action.activate-wild-surge": "Ativar Onda selvagem"
           }

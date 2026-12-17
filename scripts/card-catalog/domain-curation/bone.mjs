@@ -31,7 +31,8 @@ export const manifest = {
     entry("signature-move", ({ usage, manualAction }) => ({ mechanicalCoverage: "partial", states: [usage("signature-use", "Signature Move", "rest", "onActivation")], mechanics: [], actions: [manualAction("signature-move", [], { usageStateId: "signature-use" })] })),
     resourceEntry("rapid-riposte", "stress", "mark", 1),
     resourceEntry("recovery", "hope", "spend", 1),
-    entry("cruel-precision", ({ manualFeature }) => manualFeature("Choosing Finesse or Agility for each successful weapon hit is a contextual Damage Roll bonus and creates no persistent card state.")),
+    // The higher of Finesse and Agility on the damage of every equipped weapon.
+    entry("cruel-precision", () => ({ mechanicalCoverage: "structured", states: [], mechanics: [{ id: "weapon-damage", kind: "weaponDamageBonus", scope: "allWeapons", highestTrait: ["finesse", "agility"] }], actions: [] })),
     resourceEntry("breaking-blow", "stress", "mark", 1),
     resourceEntry("wrangle", "hope", "spend", 1),
     entry("on-the-brink", ({ manualFeature }) => manualFeature("Suppressing Minor damage belongs to the future authoritative damage-resolution surface; this card currently preserves the complete rule text.")),

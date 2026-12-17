@@ -135,7 +135,7 @@ export const manifest = {
           { mechanicId: "gain-hope", role: "effect" },
         ], {
           usageStateId: "share-burden-use",
-          inputs: [input("stress", "Stress Transferred", { kind: "constant", value: 1 }, reference("resource", { resource: "hope", resourceValue: "remainingCapacity" }), 1)],
+          inputs: [input("stress", "Stress Transferred", { kind: "constant", value: 1 }, reference("resource", { resource: "stress", resourceValue: "remainingCapacity" }), 1)],
         })],
       }),
     },

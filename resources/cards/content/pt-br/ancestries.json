@@ -40,6 +40,7 @@
           "name": "Sopro elemental",
           "rulesText": "Escolha um elemento para o seu sopro (como eletricidade, fogo ou gelo). Você pode usar esse sopro contra um alvo ou grupo de alvos dentro do alcance Muito perto, tratando-o como uma arma de Instinto que causa d8 de dano mágico usando sua Proficiência.",
           "labels": {
+            "action.attack-roll": "Teste de ataque",
             "action.damage-roll": "Rolagem de dano"
           }
         }
@@ -352,6 +353,7 @@
           "rulesText": "Você pode usar sua longa língua para agarrar coisas dentro do alcance Perto. Marque um Estresse para usar sua língua como uma arma de Finesse de alcance Perto que causa d12 de dano físico usando sua Proficiência.",
           "labels": {
             "action.use-long-tongue": "Usar Língua preênsil",
+            "action.attack-roll": "Teste de ataque",
             "action.damage-roll": "Rolagem de dano"
           }
         }

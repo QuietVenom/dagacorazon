@@ -141,7 +141,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "spend-tokens",
@@ -336,7 +337,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -464,7 +466,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -525,6 +528,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 15
             },
             {
@@ -621,6 +625,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 12
             },
             {
@@ -708,7 +713,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -795,7 +801,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -937,6 +944,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 15
             },
             {
@@ -1044,7 +1052,15 @@
               "id": "movement-spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
+            },
+            {
+              "id": "throw-spellcast-roll",
+              "kind": "roll",
+              "rollType": "spellcast",
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -1074,6 +1090,19 @@
               "steps": [
                 {
                   "mechanicId": "movement-spellcast-roll",
+                  "role": "effect"
+                }
+              ]
+            },
+            {
+              "id": "throw-object",
+              "trigger": {
+                "kind": "manual"
+              },
+              "selections": [],
+              "steps": [
+                {
+                  "mechanicId": "throw-spellcast-roll",
                   "role": "effect"
                 }
               ]
@@ -1399,6 +1428,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 14
             },
             {
@@ -1562,6 +1592,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": true,
               "difficulty": 16
             },
             {
@@ -1673,6 +1704,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 15
             },
             {
@@ -1792,7 +1824,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "mark-stress",

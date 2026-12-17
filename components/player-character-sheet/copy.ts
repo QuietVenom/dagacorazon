@@ -56,10 +56,14 @@ export const copy = {
   // The slot heading: three plates leave room for a short name only.
   unarmedShort: { en: "Unarmed", es: "Sin armas", pt: "Desarmado" },
   unarmedNote: {
-    en: "Attack with Strength or Finesse from your Traits, as the GM decides.",
-    es: "Ataca con Fuerza o Fineza desde tus Atributos, según decida el MJ.",
-    pt: "Ataque com Força ou Finesse pelos seus Atributos, conforme o MJ decidir.",
+    en: "Pick the trait when you roll: Strength or Finesse, or another if the GM allows.",
+    es: "Elige el atributo al tirar: Fuerza o Fineza, u otro si el MJ lo permite.",
+    pt: "Escolha o atributo ao rolar: Força ou Finesse, ou outro se o MJ permitir.",
   },
+  // The unarmed attack row of the breakdown: the trait is picked at the roll.
+  breakdownTraitPicked: { en: "Trait", es: "Atributo", pt: "Atributo" },
+  // The unarmed attack plate while Strength and Finesse are tied.
+  unarmedAttackPlate: { en: "Attack", es: "Ataque", pt: "Ataque" },
   viewBreakdown: { en: "View breakdown", es: "Ver desglose", pt: "Ver detalhamento" },
   traitsBreakdown: {
     en: "Trait breakdown",

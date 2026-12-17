@@ -53,6 +53,7 @@ localized labels; unknown values fall back to the first available tab.
 | `CardStateBox` | Full-width `field` box: label left, correction controls right |
 | `CardStepperState` | A `CardStateBox` with − and + for a bounded use or counter |
 | `CardCarousel` | Control row (caller's selectors left, optional trailing control, previous and next right) over a native horizontal snap track. `resetKey` returns it to the start. `aside` puts a module beside the track. `emptyMessage` for no cards |
+| `RulesText` (`character-cards/rules-text.tsx`) | A card feature's rules text rendered from its Markdown: bullets with a `gold-dim` marker, emphasised option names, a note as a gold-edged box. Takes the size and colour of where it sits (`.rules-text` in `globals.css`) | Every place the Sheet prints a feature's `rulesText`. Never print that field raw: its lists and notes would show as source characters |
 | `CardWatermark` (`card-watermark.tsx`) | Faint drawing behind the card by kind |
 
 **Card tag (content that is not by the rules).** `SheetCard` takes a `tag`: a
@@ -135,3 +136,10 @@ in `globals.css`.
 - A failing card is contained by `card-error-boundary.tsx`; the rest of the
   screen keeps working.
 - Rule conflicts are a notice with a link to fix them, never a blocked screen.
+
+## Rolls and their bonuses
+
+- A number a roll adds comes from `lib/roll-bonuses.ts`; a component never reads a roll bonus stat itself. A bonus that makes a plate larger is named under the plate with its source (`data-damage-bonus`, `data-action-roll-bonus`, `data-companion-damage-bonus`).
+- A card control that rolls a Spellcast Roll (Attack) carries the suffix from `attackSuffix`; the dice interface names the kind under the roll's label (`data-roll-kind`).
+- A roll whose trait the rule leaves to the player (the unarmed attack, a feature with a free trait) offers the traits in the dice interface (`data-trait-choice`), two per row, with the recommended one chosen; a tie stays unchosen and the roll button waits. No Sheet control stores the choice.
+- The card's roll preview shows the total the dice interface will receive, from `resolveCardRollModifier`.

@@ -2,7 +2,12 @@
 
 import { Fragment } from "react";
 import { DiceIcon } from "@/components/icons";
-import type { DiceRollerController } from "@/components/dice-roller/use-dice-roller-controller";
+import {
+  rollNeedsChoice,
+  type DiceRollerController,
+} from "@/components/dice-roller/use-dice-roller-controller";
+import { traitCopy } from "@/components/player-character-sheet/copy";
+import { spellcastAttackLabel } from "@/lib/game-terms";
 import { t, ui, useLanguage, type LocalizedText } from "@/lib/i18n";
 import { DIE_SIDES } from "@/lib/dice";
 import {
@@ -51,6 +56,12 @@ const texts = {
     es: "Elige una Foundation para esta tirada",
     pt: "Escolha uma Foundation para esta rolagem",
   },
+  traitChoice: { en: "Trait", es: "Atributo", pt: "Atributo" },
+  chooseTrait: {
+    en: "Choose the trait for this roll",
+    es: "Elige el atributo para esta tirada",
+    pt: "Escolha o atributo para esta rolagem",
+  },
   recommended: {
     en: "Recommended",
     es: "Recomendada",
@@ -82,10 +93,12 @@ export function DiceRollerPanel({
   const totalDice = poolDiceCount(draft.pool);
   const cardRequest =
     draft.purpose.kind === "card" ? draft.purpose.request : null;
-  const requiresSpellcastSource =
-    Boolean(cardRequest?.spellcastSources?.length) &&
-    (cardRequest?.spellcastSources?.length ?? 0) > 1 &&
-    !cardRequest?.selectedSpellcastSource;
+  const requiresSpellcastSource = cardRequest ? rollNeedsChoice(cardRequest) : false;
+  // A Spellcast Roll that is also an Attack Roll says so.
+  const rollKind =
+    cardRequest?.rollType === "spellcast" && cardRequest.attack
+      ? t(spellcastAttackLabel, language)
+      : null;
 
   return (
     <div
@@ -108,6 +121,11 @@ export function DiceRollerPanel({
             <p className="mb-3 rounded-md border border-gold-dim bg-gold/5 px-2 py-1.5 text-center text-[10px] text-gold">
               {cardRequest.label ??
                 `${cardRequest.source.definitionId} · ${cardRequest.source.featureId}`}
+              {rollKind ? (
+                <span data-roll-kind className="block text-gold-bright">
+                  {rollKind}
+                </span>
+              ) : null}
               {cardRequest.bonuses?.map((bonus, index) => (
                 <span
                   key={`${bonus.id}-${index}`}
@@ -163,6 +181,40 @@ export function DiceRollerPanel({
                 </div>
               </fieldset>
             )}
+          {cardRequest?.traitChoices && cardRequest.traitChoices.length > 0 && (
+            <fieldset
+              data-trait-choice
+              className="mb-3 rounded-md border border-edge p-2"
+            >
+              <legend className="px-1 font-display text-[10px] font-semibold tracking-wider text-gold uppercase">
+                {t(texts.traitChoice, language)}
+              </legend>
+              <p className="mb-2 text-[10px] text-mist">
+                {t(texts.chooseTrait, language)}
+              </p>
+              <div className="grid grid-cols-2 gap-1.5">
+                {cardRequest.traitChoices.map((choice) => (
+                  <label
+                    key={choice.trait}
+                    className="flex min-h-11 cursor-pointer items-center gap-2 rounded border border-edge px-2 py-1.5 text-xs text-bone has-checked:border-gold"
+                  >
+                    <input
+                      type="radio"
+                      name={`trait-choice-${cardRequest.id}`}
+                      value={choice.trait}
+                      checked={cardRequest.selectedTraitChoice?.trait === choice.trait}
+                      onChange={() => controller.selectTraitChoice(choice.trait)}
+                    />
+                    <span>
+                      {t(traitCopy[choice.trait].label, language)}{" "}
+                      {choice.value >= 0 ? "+" : "−"}
+                      {Math.abs(choice.value)}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
           {sourceDetached && !cardRequest && (
             <p
               className="mb-3 text-center text-[10px] text-mist"

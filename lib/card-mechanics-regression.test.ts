@@ -143,6 +143,7 @@ const regressionMatrix = {
       "state",
       "triggerMutation",
       "usageLimitBonus",
+      "weaponDamageBonus",
     ],
     tests: [
       "lib/card-runtime-actions.test.ts",

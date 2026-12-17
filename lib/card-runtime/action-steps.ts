@@ -2,10 +2,19 @@ import { pickSpellcastSource, resolveSpellcastSourceChoices } from "@/lib/spellc
 import type {
   CardActionDefinition,
   CardFeatureDefinition,
+  CardMechanic,
   CardStateDefinition,
 } from "@/lib/card-types/features";
 import type { CardDefinition } from "@/lib/card-types/catalog";
 import type { PlayerCharacterSheet } from "@/lib/player-character";
+import {
+  NO_ROLL_BONUS,
+  ROLL_TRAITS,
+  damageRollBonus,
+  dualityRollBonus,
+  traitChoicesFor,
+  type RollBonus,
+} from "@/lib/roll-bonuses";
 import {
   CardActionError,
   type AppliedCardRollModifier,
@@ -16,6 +25,7 @@ import {
   type CardPassiveMechanicSource,
   type CardRollRequest,
   type CardSpellcastSource,
+  type CardTraitChoice,
   type CardTriggerContext,
   type CharacterCardInstance,
   type ExecuteCardActionInput,
@@ -211,39 +221,17 @@ export function executeActionSteps(input: {
         : mechanic.dice
           ? resolveCardDiceSize(mechanic.dice, character, cards)
           : 12;
-      let modifier = mechanic.dice?.modifier
-        ? evaluateCardNumericExpression(mechanic.dice.modifier, context)
-        : 0;
-      if (mechanic.modifier) {
-        modifier += evaluateCardNumericExpression(mechanic.modifier, context);
-      }
-      // A declared bonus to every action and reaction roll, added once.
-      const actionRollSources: CardPassiveMechanicSource[] = [];
-      if (
-        mechanic.rollType === "trait" ||
-        mechanic.rollType === "reaction" ||
-        mechanic.rollType === "spellcast" ||
-        mechanic.rollType === "attack"
-      ) {
-        const actionRolls = resolvePlayerCharacterStatsWithCards(character, cards).actionRolls;
-        if (actionRolls.available) {
-          modifier += actionRolls.value;
-          for (const applied of actionRolls.applied) {
-            const { definitionId, featureId, mechanicId } = applied.source;
-            if (definitionId && featureId && mechanicId) {
-              actionRollSources.push({ instanceId: applied.source.id, definitionId, featureId, mechanicId });
-            }
-          }
-        }
-      }
-      if (mechanic.rollType === "damage") {
-        const stats = resolvePlayerCharacterStatsWithCards(character, cards);
-        modifier += stats.damageRolls.value;
-        if (mechanic.damageType === "physical") {
-          modifier += stats.physicalDamageRolls.value;
-        }
-      }
-      let resolvedTrait = mechanic.trait;
+      const flat = resolveCardRollModifier(mechanic, context);
+      let modifier = flat.modifier;
+      const { isAttack, traitChoices } = flat;
+      const actionRollSources: CardPassiveMechanicSource[] = flat.bonus.parts.flatMap((part) => {
+        const { definitionId, featureId, mechanicId } = part.source;
+        return flat.isDuality && definitionId && featureId && mechanicId
+          ? [{ instanceId: part.source.id, definitionId, featureId, mechanicId }]
+          : [];
+      });
+      let resolvedTrait: CardRollRequest["trait"] =
+        mechanic.trait === "choice" ? undefined : mechanic.trait;
       let spellcastSources: CardSpellcastSource[] | undefined;
       let selectedSpellcastSource: CardSpellcastSource | undefined;
       if (mechanic.trait === "spellcast") {
@@ -256,9 +244,6 @@ export function executeActionSteps(input: {
           );
         }
         const resolvedStats = resolvePlayerCharacterStatsWithCards(character, cards);
-        if (!resolvedStats.spellcastRolls.available) {
-          throw new CardActionError("missing-character-context");
-        }
         spellcastSources = resolveSpellcastSourceChoices(character, resolvedStats, available);
         if (spellcastSources.length === 0) {
           throw new CardActionError("missing-character-context");
@@ -270,15 +255,15 @@ export function executeActionSteps(input: {
         if (picked.invalid) throw new CardActionError("invalid-selection");
         selectedSpellcastSource = picked.selected;
         resolvedTrait = selectedSpellcastSource?.trait ?? "spellcast";
-        modifier +=
-          resolvedStats.spellcastRolls.value +
-          (selectedSpellcastSource?.value ?? 0);
+        modifier += selectedSpellcastSource?.value ?? 0;
       }
       rollRequests.push({
         id: `${source.id}:${feature.id}:${action.id}:${mechanic.id}`,
         characterId: character.id,
         rollType: mechanic.rollType,
         trait: resolvedTrait,
+        attack: isAttack && mechanic.rollType !== "attack" ? true : undefined,
+        traitChoices,
         difficulty: mechanic.difficulty,
         dice: Array.from({ length: count }, (_, index) => ({
           sides,
@@ -487,4 +472,61 @@ export function executeActionSteps(input: {
     externalInstructions,
     manualRollChanges,
   };
+}
+
+/**
+ * What a card's roll adds to its dice before the player picks anything: the
+ * flat modifier it declares, what its kind receives, and the trait a feature
+ * attack states. A Spellcast source and a free trait are added when chosen.
+ * The request and the card's preview both come from here.
+ */
+export function resolveCardRollModifier(
+  mechanic: Extract<CardMechanic, { kind: "roll" }>,
+  context: EvaluationContext,
+): {
+  modifier: number;
+  bonus: RollBonus;
+  isDuality: boolean;
+  isAttack: boolean;
+  traitChoices?: CardTraitChoice[];
+} {
+  const { character, cards } = context;
+  let modifier = mechanic.dice?.modifier
+    ? evaluateCardNumericExpression(mechanic.dice.modifier, context)
+    : 0;
+  if (mechanic.modifier) {
+    modifier += evaluateCardNumericExpression(mechanic.modifier, context);
+  }
+  // What the roll receives comes from its declared kind, in one place.
+  const isDuality =
+    mechanic.rollType === "trait" ||
+    mechanic.rollType === "reaction" ||
+    mechanic.rollType === "spellcast" ||
+    mechanic.rollType === "attack";
+  const isAttack = mechanic.rollType === "attack" || mechanic.attack === true;
+  if (!isDuality && mechanic.rollType !== "damage") {
+    return { modifier, bonus: NO_ROLL_BONUS, isDuality, isAttack };
+  }
+  const stats = resolvePlayerCharacterStatsWithCards(character, cards);
+  const bonus = isDuality
+    ? dualityRollBonus(stats, {
+        attack: isAttack,
+        spellcast: mechanic.trait === "spellcast",
+      })
+    : damageRollBonus(stats, mechanic.damageType);
+  modifier += bonus.total;
+  // An Attack Roll of a feature: Duality Dice plus the trait it states, or
+  // one the player picks at the roll when the card leaves it open.
+  let traitChoices: CardTraitChoice[] | undefined;
+  if (mechanic.rollType === "attack") {
+    if (mechanic.trait === "choice") {
+      traitChoices = traitChoicesFor(stats, ROLL_TRAITS);
+    } else if (mechanic.trait && mechanic.trait !== "spellcast") {
+      if (!stats[mechanic.trait].available) {
+        throw new CardActionError("missing-character-context");
+      }
+      modifier += stats[mechanic.trait].value;
+    }
+  }
+  return { modifier, bonus, isDuality, isAttack, traitChoices };
 }

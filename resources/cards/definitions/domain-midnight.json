@@ -65,7 +65,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -243,7 +244,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": true
             },
             {
               "id": "damage-roll",
@@ -330,7 +332,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -384,9 +387,9 @@
               }
             },
             {
-              "id": "damage-roll",
+              "id": "extra-damage",
               "kind": "roll",
-              "rollType": "damage",
+              "rollType": "feature",
               "dice": {
                 "count": {
                   "kind": "constant",
@@ -411,14 +414,14 @@
               ]
             },
             {
-              "id": "damage-roll",
+              "id": "extra-damage",
               "trigger": {
                 "kind": "manual"
               },
               "selections": [],
               "steps": [
                 {
-                  "mechanicId": "damage-roll",
+                  "mechanicId": "extra-damage",
                   "role": "effect"
                 }
               ]
@@ -454,6 +457,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 13
             }
           ],
@@ -599,7 +603,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             },
             {
               "id": "spend-hope",
@@ -669,7 +674,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             },
             {
               "id": "spend-hope",
@@ -868,7 +874,8 @@
               "id": "spellcast-roll",
               "kind": "roll",
               "rollType": "spellcast",
-              "trait": "spellcast"
+              "trait": "spellcast",
+              "attack": false
             }
           ],
           "actions": [
@@ -1210,9 +1217,9 @@
               }
             },
             {
-              "id": "damage-roll",
+              "id": "extra-damage",
               "kind": "roll",
-              "rollType": "damage",
+              "rollType": "feature",
               "dice": {
                 "count": {
                   "kind": "reference",
@@ -1225,7 +1232,7 @@
           ],
           "actions": [
             {
-              "id": "spend-tokens-and-damage-roll",
+              "id": "spend-tokens-and-roll",
               "trigger": {
                 "kind": "manual"
               },
@@ -1236,7 +1243,7 @@
                   "role": "cost"
                 },
                 {
-                  "mechanicId": "damage-roll",
+                  "mechanicId": "extra-damage",
                   "role": "effect"
                 }
               ],
@@ -1391,9 +1398,9 @@
               }
             },
             {
-              "id": "damage-roll",
+              "id": "extra-damage",
               "kind": "roll",
-              "rollType": "damage",
+              "rollType": "feature",
               "dice": {
                 "count": {
                   "kind": "reference",
@@ -1406,7 +1413,7 @@
           ],
           "actions": [
             {
-              "id": "spend-tokens-and-damage-roll",
+              "id": "spend-tokens-and-roll",
               "trigger": {
                 "kind": "manual"
               },
@@ -1417,7 +1424,7 @@
                   "role": "cost"
                 },
                 {
-                  "mechanicId": "damage-roll",
+                  "mechanicId": "extra-damage",
                   "role": "effect"
                 }
               ],
@@ -1482,6 +1489,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 16
             }
           ],

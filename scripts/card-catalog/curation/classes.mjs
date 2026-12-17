@@ -92,6 +92,8 @@ override("class.guardian", "unstoppable", {
     { id: "activate", kind: "state", stateId: "unstoppable", operation: "set", value: "active" },
     { id: "reset-die", kind: "state", stateId: "unstoppable-die", operation: "set", value: 1 },
     { id: "condition-immunity", kind: "external", target: "table", effect: "prevent-restrained-or-vulnerable" },
+    // The die's current value on every Damage Roll while the mode is on.
+    { id: "damage-bonus", kind: "statModifier", stat: "damageRolls", operation: "add", value: reference("tracker", { trackerId: "unstoppable-die" }), condition: modeCondition("unstoppable", "active") },
   ],
   actions: [
     manualAction("become-unstoppable", [

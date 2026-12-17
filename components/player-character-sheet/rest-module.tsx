@@ -29,6 +29,7 @@ import {
   type ResolvedPlayerStats,
 } from "@/lib/player-character";
 import type { RangerCompanionRecord } from "@/lib/ranger-companion";
+import { RulesText } from "@/components/character-cards/rules-text";
 import {
   DOWNTIME_MOVES,
   MAXIMUM_DOWNTIME_MOVES,
@@ -642,7 +643,7 @@ function ReminderLine({
           {feature?.name ? ` · ${feature.name}` : ""}
         </strong>
       </p>
-      <p className="mt-0.5 whitespace-pre-line">{feature?.rulesText}</p>
+      <RulesText className="mt-0.5">{feature?.rulesText}</RulesText>
       {toggle && onStateChange ? (
         <button
           type="button"

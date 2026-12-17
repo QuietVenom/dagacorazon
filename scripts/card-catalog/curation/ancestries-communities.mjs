@@ -50,7 +50,7 @@ const elementalBreath = weaponDamage(8, "magic");
 override("ancestry.drakona", "elemental-breath", {
   mechanicalCoverage: "structured",
   attackProfiles: [{ id: "elemental-breath", label: "Elemental Breath", range: "Very Close", trait: "instinct", damage: { kind: "fixed", expression: "d8", damageType: "Magical" } }],
-  states: [], mechanics: [elementalBreath.mechanic], actions: [elementalBreath.action],
+  states: [], mechanics: [{ id: "attack-roll", kind: "roll", rollType: "attack", trait: "instinct" }, elementalBreath.mechanic], actions: [manualAction("attack-roll", [{ mechanicId: "attack-roll", role: "effect" }]), elementalBreath.action],
 });
 override("ancestry.galapa", "shell", {
   mechanicalCoverage: "structured", states: [],
@@ -98,8 +98,8 @@ const longTongue = weaponDamage(12, "physical");
 const longTongueCost = resourceCostFeature("stress", 1, "use-long-tongue");
 override("ancestry.ribbet", "long-tongue", {
   ...longTongueCost,
-  mechanics: [...longTongueCost.mechanics, longTongue.mechanic],
-  actions: [...longTongueCost.actions, longTongue.action],
+  mechanics: [...longTongueCost.mechanics, { id: "attack-roll", kind: "roll", rollType: "attack", trait: "finesse" }, longTongue.mechanic],
+  actions: [...longTongueCost.actions, manualAction("attack-roll", [{ mechanicId: "attack-roll", role: "effect" }]), longTongue.action],
   attackProfiles: [{ id: "long-tongue", label: "Long Tongue", range: "Close", trait: "finesse", damage: { kind: "fixed", expression: "d12", damageType: "Physical" } }],
 });
 

@@ -862,11 +862,20 @@
       "features": [
         {
           "id": "main",
-          "mechanicalCoverage": "manual",
+          "mechanicalCoverage": "structured",
           "states": [],
-          "mechanics": [],
-          "actions": [],
-          "manualReason": "Choosing Finesse or Agility for each successful weapon hit is a contextual Damage Roll bonus and creates no persistent card state."
+          "mechanics": [
+            {
+              "id": "weapon-damage",
+              "kind": "weaponDamageBonus",
+              "scope": "allWeapons",
+              "highestTrait": [
+                "finesse",
+                "agility"
+              ]
+            }
+          ],
+          "actions": []
         }
       ]
     },

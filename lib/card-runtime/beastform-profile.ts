@@ -96,6 +96,9 @@ export function deriveBeastformModifiers(
     { id: `${active.definitionId}-trait`, stat: active.trait, operation: "add", value: active.traitBonus, active: true, source: source("trait", active.name) },
     { id: `${active.definitionId}-evasion`, stat: "evasion", operation: "add", value: active.evasionBonus, active: true, source: source("evasion", active.name) },
   ];
+  if (active.damageRollBonus) {
+    modifiers.push({ id: `${active.definitionId}-damage-rolls`, stat: "damageRolls", operation: "add", value: active.damageRollBonus, active: true, source: source("damage-rolls", active.name) });
+  }
   for (const feature of active.features) {
     for (const effect of feature.effects) {
       if (effect.kind !== "thresholdModifier") continue;

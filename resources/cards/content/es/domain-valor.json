@@ -230,6 +230,7 @@
           "rulesText": "Gasta 2 Esperanzas para golpear el suelo donde estás y hacer una tirada de Fuerza contra todos los objetivos dentro del alcance Muy cerca. Los objetivos contra los que tengas éxito son arrojados hacia atrás hasta el alcance Lejos y deben hacer una tirada de reacción (17). Los objetivos que fallen reciben 4d10+8 de daño. Los objetivos que tengan éxito reciben la mitad del daño.",
           "labels": {
             "action.spend-two-hope": "Gastar dos Esperanzas",
+            "action.attack-roll": "Tirada de ataque",
             "action.damage-roll": "Tirada de daño"
           }
         }

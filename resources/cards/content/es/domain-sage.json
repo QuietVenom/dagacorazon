@@ -238,7 +238,10 @@
           "name": "Oleada salvaje",
           "rulesText": "Una vez por descanso largo, marca un Estrés para canalizar el mundo natural que te rodea y potenciarte. Describe cómo cambia tu apariencia y luego coloca un d6 en esta carta con el valor 1 hacia arriba.\n\nMientras el Dado de Oleada salvaje esté activo, sumas su valor a cada tirada de acción que hagas. Después de sumar su valor a una tirada, aumenta en uno el valor del Dado de Oleada salvaje. Cuando el valor del dado vaya a superar 6 o tomes un descanso, esta forma termina y debes marcar un Estrés adicional.",
           "labels": {
-            "state.wild-surge": "Oleada salvaje",
+            "state.surging": "Oleada salvaje",
+            "option.surging.inactive": "Inactiva",
+            "option.surging.active": "Activa",
+            "state.wild-surge-die": "Dado de Oleada salvaje",
             "state.wild-surge-use": "Oleada salvaje",
             "action.activate-wild-surge": "Activar Oleada salvaje"
           }

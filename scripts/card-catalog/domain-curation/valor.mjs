@@ -84,9 +84,13 @@ export const manifest = {
     {
       cardId: "domain.valor.body-basher",
       featureId: "main",
-      build: ({ manualFeature }) => manualFeature(
-        "Its successful Melee weapon attack context and Strength damage bonus remain visible guidance handled by the shared weapon attack and damage controls.",
-      ),
+      // Strength on the damage of every equipped weapon whose own range is Melee.
+      build: () => ({
+        mechanicalCoverage: "structured",
+        states: [],
+        mechanics: [{ id: "melee-damage", kind: "weaponDamageBonus", scope: "allWeapons", withinRange: "Melee", highestTrait: ["strength"] }],
+        actions: [],
+      }),
     },
     {
       cardId: "domain.valor.bold-presence",
@@ -315,6 +319,7 @@ export const manifest = {
         states: [],
         mechanics: [
           spendHope(constant, 2, "spend-two-hope"),
+          { id: "attack-roll", kind: "roll", rollType: "attack", trait: "strength" },
           {
             id: "damage-roll",
             kind: "roll",
@@ -327,6 +332,7 @@ export const manifest = {
           manualAction("spend-two-hope", [
             { mechanicId: "spend-two-hope", role: "cost" },
           ]),
+          manualAction("attack-roll", [{ mechanicId: "attack-roll", role: "effect" }]),
           manualAction("damage-roll", [
             { mechanicId: "damage-roll", role: "effect" },
           ]),

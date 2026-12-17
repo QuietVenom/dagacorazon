@@ -1,6 +1,6 @@
 import { COMPANION_KEYS } from "@/lib/player-character-record-keys";
 import { characterCreationCatalog } from "@/lib/character-creation-catalog";
-import type { CardRollRequest, CardRuntimeSource } from "@/lib/card-runtime";
+import type { CardPassiveMechanicSource, CardRollRequest, CardRuntimeSource } from "@/lib/card-runtime";
 import {
   resolvePlayerCharacterStats,
   type PlayerCharacterSheet,
@@ -9,6 +9,7 @@ import {
   type ResolvedPlayerStats,
 } from "@/lib/player-character";
 import { PlayerResourceError, applyPlayerResourceChange } from "@/lib/player-resource";
+import { damageRollBonus, dualityRollBonus } from "@/lib/roll-bonuses";
 import {
   pickSpellcastSource,
   resolveSpellcastSourceChoices,
@@ -512,6 +513,8 @@ export interface ExecuteRangerCompanionActionInput {
   amount?: number;
   requestId?: string;
   resolvedStats?: ResolvedPlayerStats;
+  /** Active bonuses to Proficiency for damage only, which cards declare. */
+  damageProficiencyBonus?: number;
   absorb?: "owner-hp" | "companion-stress";
   /** Whether Loyal Friend's use is spent, read from its card by the caller. */
   loyalFriendUsed?: boolean;
@@ -542,6 +545,7 @@ function dualityRoll(
   modifier: number,
   spellcastSources: SpellcastSourceChoice[],
   selectedSpellcastSource: SpellcastSourceChoice | undefined,
+  modifierSources: CardPassiveMechanicSource[],
 ): CardRollRequest {
   return {
     id: requestId(input),
@@ -550,6 +554,7 @@ function dualityRoll(
     trait: selectedSpellcastSource?.trait ?? "spellcast",
     dice: [{ sides: 12, tone: "hope" }, { sides: 12, tone: "fear" }],
     modifier,
+    modifierSources: modifierSources.length > 0 ? modifierSources : undefined,
     source: source(input.action, "duality-roll"),
     spellcastSources,
     selectedSpellcastSource,
@@ -636,24 +641,43 @@ export function executeRangerCompanionAction(input: ExecuteRangerCompanionAction
       trait: input.spellcastTrait,
     });
     if (picked.invalid) throw new RangerCompanionError("invalid-ranger-companion");
-    let modifier = picked.selected?.value ?? 0;
+    // A Spellcast Roll; the Attack is a Spellcast Roll (Attack). The companion
+    // gains what applies to its owner, so both go through the shared rule.
+    const bonus = dualityRollBonus(stats, {
+      attack: input.action === "attack",
+      spellcast: true,
+    });
+    let modifier = (picked.selected?.value ?? 0) + bonus.total;
+    const modifierSources: CardPassiveMechanicSource[] = bonus.parts.flatMap((part) => {
+      const { definitionId, featureId, mechanicId } = part.source;
+      return definitionId && featureId && mechanicId
+        ? [{ instanceId: part.source.id, definitionId, featureId, mechanicId }]
+        : [];
+    });
     if (input.spendHopeForExperience) {
       const experience = resolved.experiences.find((candidate) => candidate.id === input.experienceId);
       if (!experience) throw new RangerCompanionError("invalid-ranger-companion");
       character = applyResource(character, "hope", "spend", 1, stats);
       modifier += experience.modifier;
     }
-    return result(character, input.companion, [dualityRoll(input, modifier, spellcastSources, picked.selected)]);
+    return result(character, input.companion, [dualityRoll(input, modifier, spellcastSources, picked.selected, modifierSources)]);
   }
 
   if (input.action === "attack-damage") {
-    const proficiency = Math.max(0, Math.floor(stats.proficiency.value));
+    // "Their damage roll uses your Proficiency and their damage die", with
+    // what applies to the owner's own damage: a Damage Roll like a weapon's.
+    const proficiency = Math.max(
+      0,
+      Math.floor(stats.proficiency.value) + (input.damageProficiencyBonus ?? 0),
+    );
+    const damageType = /phy/i.test(resolved.attack.type) ? "physical" : "magic";
     return result(input.character, input.companion, [{
       id: requestId(input),
       characterId: input.character.id,
       rollType: "damage",
       dice: Array.from({ length: proficiency }, () => ({ sides: resolved.attack.damageDie, tone: "damage" as const })),
-      modifier: 0,
+      modifier: damageRollBonus(stats, damageType).total,
+      damageType,
       source: source(input.action, "damage-roll"),
     }]);
   }

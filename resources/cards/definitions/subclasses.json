@@ -736,14 +736,6 @@
               },
               "consume": "onActivation",
               "refresh": "longRest"
-            },
-            {
-              "id": "self-clear",
-              "kind": "selectedValue",
-              "label": "Stress cleared on self",
-              "minimum": 0,
-              "maximum": 12,
-              "default": 0
             }
           ],
           "mechanics": [
@@ -754,8 +746,8 @@
               "operation": "clear",
               "amount": {
                 "kind": "reference",
-                "source": "tracker",
-                "trackerId": "self-clear"
+                "source": "actionInput",
+                "inputId": "self"
               }
             }
           ],
@@ -772,7 +764,25 @@
                   "role": "effect"
                 }
               ],
-              "usageStateId": "clarity-of-nature"
+              "usageStateId": "clarity-of-nature",
+              "inputs": [
+                {
+                  "id": "self",
+                  "kind": "number",
+                  "label": "Stress cleared on self",
+                  "minimum": {
+                    "kind": "constant",
+                    "value": 0
+                  },
+                  "maximum": {
+                    "kind": "reference",
+                    "source": "trait",
+                    "trait": "instinct",
+                    "min": 0
+                  },
+                  "default": 0
+                }
+              ]
             }
           ]
         },
@@ -794,7 +804,7 @@
           ],
           "actions": [
             {
-              "id": "regenerate-ally",
+              "id": "regenerate-creature",
               "trigger": {
                 "kind": "manual"
               },
@@ -1757,6 +1767,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 15
             },
             {
@@ -2301,7 +2312,7 @@
               ]
             },
             {
-              "id": "carry-ally",
+              "id": "carry-creature",
               "trigger": {
                 "kind": "manual"
               },

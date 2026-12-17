@@ -124,9 +124,6 @@ describe("CharacterCardsPanel actions and rolls", () => {
     const tokens = mountedMarkup(panel, "Spend Tokens And Roll");
     expect(tokens).toContain("Feature Roll");
     expect(tokens).toContain("Tokens Spent");
-    const damage = mountedMarkup(panel, "Spend Tokens And Damage Roll");
-    expect(damage).toContain(">Spend Tokens And Damage Roll</legend>");
-    expect(damage).toContain("Damage Roll");
   });
 
   it("offers Banish's highest Feature Roll as an explicit, correctable Difficulty update", () => {

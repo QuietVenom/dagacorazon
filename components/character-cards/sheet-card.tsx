@@ -1,9 +1,10 @@
 "use client";
 
-import { cardFamilyCopy, domainCardTypeCopy } from "@/lib/game-terms";
+import { attackSuffix, cardFamilyCopy, domainCardTypeCopy } from "@/lib/game-terms";
 import { domainCopy } from "@/components/player-character-sheet/copy";
 import { useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
+import { RulesText } from "@/components/character-cards/rules-text";
 import remarkGfm from "remark-gfm";
 import {
   CardActionChoice,
@@ -28,7 +29,11 @@ import {
 import type { CharacterCardsCommands } from "@/components/character-cards/types";
 import { FloatingModule } from "@/components/ui/floating-module";
 import { getCard, swapsAncestryFeature } from "@/lib/card-catalog";
-import { fixedActionCosts, isOneStepAction } from "@/lib/card-chips";
+import {
+  fixedActionCosts,
+  isOneStepAction,
+  rollsSpellcastAttack,
+} from "@/lib/card-chips";
 import { resolveFeatureSwitches } from "@/lib/card-switches";
 import {
   optionActivations,
@@ -190,8 +195,11 @@ export function SheetCardEntry({
   const actionLabel = (
     feature: CardFeatureDefinition,
     action: CardActionDefinition,
-    name: string = labels.action(feature.id, action.id),
+    plainName: string = labels.action(feature.id, action.id),
   ) => {
+    const name = rollsSpellcastAttack(feature, action)
+      ? `${plainName} ${t(attackSuffix, language)}`
+      : plainName;
     const cost = fixedActionCosts(feature, action)
       .map((item) => `${item.amount} ${t(costLabel[item.resource], language)}`)
       .join(" + ");
@@ -356,8 +364,7 @@ export function SheetCardEntry({
         {featureName !== card.content.name ? (
           <h4 className="font-semibold text-bone">{featureName}</h4>
         ) : null}
-        {/* Items of a list sit on consecutive lines. */}
-        <p>{content?.rulesText?.replace(/\n\n(?=[-•] )/g, "\n")}</p>
+        <RulesText>{content?.rulesText}</RulesText>
         <p className="flex flex-wrap gap-x-2 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-mist">
           <span>{t(coverageCopy[feature.mechanicalCoverage], language)}</span>
           {originalPosition ? (

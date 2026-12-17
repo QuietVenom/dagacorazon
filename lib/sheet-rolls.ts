@@ -62,16 +62,20 @@ export function sheetAttackRoll(input: {
   characterId: string;
   /** The weapon's ID, or the Beastform's. */
   sourceId: string;
-  trait: PlayerTraitKey;
-  /** The trait with every attack modifier already added. */
+  /** Omitted when the player picks the trait at the roll (`traitChoices`). */
+  trait?: PlayerTraitKey;
+  /** Every attack modifier, with the trait when it is fixed. */
   modifier: number;
   label: string;
+  /** The traits offered in the dice interface; their value is not in `modifier`. */
+  traitChoices?: CardRollRequest["traitChoices"];
 }): CardRollRequest {
   return {
     id: `${input.characterId}:${SHEET_ROLL_SOURCE.attack}:${input.sourceId}`,
     characterId: input.characterId,
     rollType: "attack",
     trait: input.trait,
+    traitChoices: input.traitChoices,
     dice: duality(),
     modifier: input.modifier,
     label: input.label,

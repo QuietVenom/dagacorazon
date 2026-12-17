@@ -138,7 +138,7 @@ The Action module SHALL show, before Evasion, one block that names the condition
 - **THEN** every damage plate adds the character's Level, and removes it when Vulnerable is turned off
 
 ### Requirement: Every derived number can show where it comes from
-The Sheet SHALL offer a breakdown, usable by pointer, touch, and keyboard, as one floating module with a section for each group of derived numbers (defense, resources, Traits, rolls, Experiences), every number listed with the parts of its base value and each source with its value: Evasion, Armor Score, Armor Slots, the damage thresholds, Hit Points, Stress, Hope, Proficiency, the six Traits, the attack and damage roll modifiers, each equipped weapon's, unarmed, or active Beastform's attack and damage, and the Experiences. The base value SHALL be itemized by where it comes from: the starting or class value, the creation choice, each level-up with its Level, the equipped armor or the unarmored rule, and scars. Evasion, the Armor Score, each damage threshold, Proficiency, and the labels of Hit Points, Stress, Hope, and Armor Slots SHALL each open the module at their own section with their row marked; the Traits module SHALL carry an information control that opens the Traits section, because a Trait itself prepares a roll; a general Breakdown control SHALL open the first section. Once open, the player SHALL be free to move between sections. The module is informative: the only mark it changes is the scars count. A source that is a card SHALL be named by the card's and the feature's localized names. When a source sets a value instead of adding to it, the row SHALL start at that source and SHALL NOT list what it replaced.
+The Sheet SHALL offer a breakdown, usable by pointer, touch, and keyboard, as one floating module with a section for each group of derived numbers (defense, resources, Traits, rolls, Experiences), every number listed with the parts of its base value and each source with its value: Evasion, Armor Score, Armor Slots, the damage thresholds, Hit Points, Stress, Hope, Proficiency, the six Traits, for each kind of roll (action and reaction, attack, Spellcast, damage, physical damage) every bonus a roll of that kind receives, each equipped weapon's or active Beastform's attack and damage, the unarmed attack and damage, the Ranger Companion's Command, Attack, and damage, and the Experiences. A bonus to every action and reaction roll SHALL therefore be listed under attack rolls and under Spellcast Rolls, and a bonus to every damage roll under physical damage rolls; the Spellcast row SHALL say what a Spellcast Roll that is an attack adds; the damage rows SHALL name a bonus to Proficiency for damage. Every roll row SHALL be built from the same parts the roll is prepared with, and a bonus a piece of equipment or a card gives one weapon SHALL be named by that source under that weapon only. The base value SHALL be itemized by where it comes from: the starting or class value, the creation choice, each level-up with its Level, the equipped armor or the unarmored rule, and scars. Evasion, the Armor Score, each damage threshold, Proficiency, and the labels of Hit Points, Stress, Hope, and Armor Slots SHALL each open the module at their own section with their row marked; the Traits module SHALL carry an information control that opens the Traits section, because a Trait itself prepares a roll; a general Breakdown control SHALL open the first section. Once open, the player SHALL be free to move between sections. The module is informative: the only mark it changes is the scars count. A source that is a card SHALL be named by the card's and the feature's localized names. When a source sets a value instead of adding to it, the row SHALL start at that source and SHALL NOT list what it replaced.
 
 #### Scenario: Open from a number
 - **WHEN** the player activates the Major threshold
@@ -147,6 +147,14 @@ The Sheet SHALL offer a breakdown, usable by pointer, touch, and keyboard, as on
 #### Scenario: Evasion with two sources
 - **WHEN** a card and an armor both change Evasion and the player opens the breakdown
 - **THEN** Evasion lists its base value, the card and feature by name with its value, and the armor with its value
+
+#### Scenario: A bonus to every roll
+- **WHEN** a Demigod opens the breakdown's rolls section
+- **THEN** Gifted's +1 is listed under action and reaction rolls, attack rolls, Spellcast Rolls, damage rolls, and physical damage rolls, and each of those rows totals +1
+
+#### Scenario: Unarmed
+- **WHEN** the same character with Proficiency 6 has no weapon in the Primary slot and no active Beastform
+- **THEN** a row for the unarmed damage shows 6d4+1 with the dice and Gifted's +1 as its parts
 
 ### Requirement: Scars cross out Hope slots
 The Hope row of the breakdown SHALL hold the character's scars as a player-owned count with remove and add controls, from zero to the six Hope slots, and SHALL say what a scar does. Each scar SHALL lower the Hope maximum by one everywhere the Sheet shows or enforces it; adding a scar SHALL drop marked Hope that no longer fits. The Sheet SHALL never add a scar from a roll or any other event. Only the active, saved Sheet offers the controls.
@@ -446,7 +454,7 @@ Every interactive control on the Sheet SHALL have a visible focus indicator and 
 - **THEN** the dice control does not cover the gold controls or a card's controls
 
 ### Requirement: Roll bonuses are declared once and named where they apply
-The Sheet SHALL add a declared bonus to every action and reaction roll (the `actionRolls` stat) once to each Duality Roll it prepares, and SHALL add a damage-only Proficiency bonus to every damage it shows without changing the Proficiency stat. Each SHALL be named with its source beside the control it changes. The Builder SHALL name each card that gives a bonus to Experiences and say that the choice is made on that card in the Sheet.
+The Sheet SHALL add a declared bonus to every action and reaction roll (the `actionRolls` stat) once to each Duality Roll it prepares, and SHALL add a damage-only Proficiency bonus to every damage it shows without changing the Proficiency stat. Each SHALL be named with its source beside the control it changes. The unarmed attack SHALL have an attack plate beside its damage plate. A Trait button prepares a Trait Roll and SHALL NOT add the bonus to attack rolls. The Builder SHALL name each card that gives a bonus to Experiences and say that the choice is made on that card in the Sheet.
 
 #### Scenario: A bonus to action and reaction rolls reaches the Trait buttons
 - **WHEN** the character holds a card that declares `actionRolls` +1
@@ -462,6 +470,10 @@ The Sheet SHALL add a declared bonus to every action and reaction roll (the `act
 #### Scenario: The Builder points to the Sheet for an Experience bonus
 - **WHEN** the character holds a card with an Experience bonus to choose
 - **THEN** the Builder's Experiences section names that card and says the choice is made in the Character Sheet
+
+#### Scenario: Unarmed with a bonus to attack rolls
+- **WHEN** a character with No Mercy on has no weapon in the Primary slot
+- **THEN** the unarmed attack plate prepares its roll with No Mercy's +1, and a Trait button prepares the Trait plus the bonus to every roll only
 
 ### Requirement: A state with several positions is one row of check boxes
 A card SHALL show a mode with three or more positions and at most six options besides its empty position, whose options are chosen by actions of its feature, as one group of check boxes two per row, with no button per option and no drop-down. A mode that no action chooses SHALL keep its drop-down. Picking a box SHALL run the single action that chooses that option and does more, or otherwise change the state; picking the box that is on SHALL clear the choice when the mode has an empty position, as a plain change. A cost shared by every option SHALL be stated once beside the label. The control SHALL be derived from the feature's declarations.

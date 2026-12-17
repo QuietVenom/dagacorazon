@@ -84,7 +84,7 @@
           "rulesText": "Quando você se posicionar atrás de uma criatura mais ou menos do seu tamanho, pode marcar um Estresse para prendê-la em um mata-leão, deixando-a Vulnerável temporariamente.\n\nQuando uma criatura atacar um alvo que esteja Vulnerável dessa forma, ela causa 2d6 de dano adicional.",
           "labels": {
             "action.mark-stress": "Marcar Estresse",
-            "action.damage-roll": "Rolagem de dano"
+            "action.extra-damage": "Dano adicional"
           }
         }
       ]
@@ -248,8 +248,8 @@
           "rulesText": "Quando você sofrer dano mágico, coloque um número de fichas igual ao número de Pontos de Vida que você marcou nesta carta. Você pode armazenar um número de fichas igual ao seu Traço de Conjuração.\n\nQuando você tiver sucesso em um ataque contra um alvo, pode gastar qualquer número de fichas para somar um d6 por ficha gasta à sua rolagem de dano.",
           "labels": {
             "state.spellcharge-tokens": "Fichas atuais",
-            "action.spend-tokens-and-damage-roll": "Gastar fichas e rolagem de dano",
-            "input.spend-tokens-and-damage-roll.tokens": "Fichas"
+            "action.spend-tokens-and-roll": "Gastar fichas e rolar",
+            "input.spend-tokens-and-roll.tokens": "Fichas"
           }
         }
       ]
@@ -280,8 +280,8 @@
           "rulesText": "Escolha um alvo dentro do alcance Longe. Quando você tiver sucesso em um teste de ação contra ele que não resulte em fazer uma rolagem de dano, coloque uma ficha nesta carta. Quando você causar dano a esse alvo, gaste qualquer número de fichas para somar um d12 por ficha gasta à sua rolagem de dano. Você só pode manter Badalada crepuscular sobre uma criatura por vez.\n\nQuando você escolher um novo alvo ou fizer um descanso, remova todas as fichas não gastas.",
           "labels": {
             "state.twilight-tokens": "Fichas atuais",
-            "action.spend-tokens-and-damage-roll": "Gastar fichas e rolagem de dano",
-            "input.spend-tokens-and-damage-roll.tokens": "Fichas"
+            "action.spend-tokens-and-roll": "Gastar fichas e rolar",
+            "input.spend-tokens-and-roll.tokens": "Fichas"
           }
         }
       ]

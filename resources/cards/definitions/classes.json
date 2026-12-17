@@ -408,6 +408,22 @@
               "kind": "external",
               "target": "table",
               "effect": "prevent-restrained-or-vulnerable"
+            },
+            {
+              "id": "damage-bonus",
+              "kind": "statModifier",
+              "stat": "damageRolls",
+              "operation": "add",
+              "value": {
+                "kind": "reference",
+                "source": "tracker",
+                "trackerId": "unstoppable-die"
+              },
+              "condition": {
+                "kind": "mode",
+                "stateId": "unstoppable",
+                "value": "active"
+              }
             }
           ],
           "actions": [
@@ -934,6 +950,7 @@
               "kind": "roll",
               "rollType": "spellcast",
               "trait": "spellcast",
+              "attack": false,
               "difficulty": 10
             },
             {

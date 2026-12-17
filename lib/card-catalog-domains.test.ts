@@ -85,7 +85,8 @@ describe("reviewed Domain mappings", () => {
   it("maps the reviewed Midnight rolls, independent costs, and token spends", () => {
     expect(feature("domain.midnight.chokehold").mechanics).toEqual([
       expect.objectContaining({ kind: "resource", resource: "stress" }),
-      expect.objectContaining({ kind: "roll", rollType: "damage", dice: expect.objectContaining({ die: 6 }) }),
+      // Dice added to another damage roll: a Feature Roll, which takes no bonus.
+      expect.objectContaining({ kind: "roll", rollType: "feature", dice: expect.objectContaining({ die: 6 }) }),
     ]);
     for (const id of ["glyph-of-nightfall", "hush"]) {
       expect(feature(`domain.midnight.${id}`).actions.map((action) => action.id)).toEqual([
@@ -98,7 +99,7 @@ describe("reviewed Domain mappings", () => {
       "spellcast-roll",
     ]);
     expect(feature("domain.midnight.spellcharge").actions).toEqual([
-      expect.objectContaining({ id: "spend-tokens-and-damage-roll" }),
+      expect.objectContaining({ id: "spend-tokens-and-roll" }),
     ]);
     expect(feature("domain.midnight.night-terror")).toMatchObject({
       states: [expect.objectContaining({ refresh: "longRest" })],

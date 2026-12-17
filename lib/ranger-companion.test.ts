@@ -118,6 +118,13 @@ describe("Ranger Companion runtime", () => {
     expect(JSON.stringify(result)).not.toContain("adversaryId");
   });
 
+  it.each(["command", "attack"] as const)("adds the bonuses of any Spellcast Roll to %s, each once", (action) => {
+    const plain = executeRangerCompanionAction({ character: character(), companion: createRangerCompanion(), action });
+    const owner = character({ baseStats: { ...createTestPlayerCharacter().baseStats, actionRolls: 1, spellcastRolls: 2 } });
+    const boosted = executeRangerCompanionAction({ character: owner, companion: createRangerCompanion(), action });
+    expect(boosted.rollRequests[0].modifier).toBe(plain.rollRequests[0].modifier + 3);
+  });
+
   it("spends Hope only when an Experience is explicitly selected", () => {
     const owner = character({ marked: { ...createTestPlayerCharacter().marked, hope: 2 } });
     const passive = executeRangerCompanionAction({ character: owner, companion: createRangerCompanion(), action: "command" });
@@ -149,7 +156,8 @@ describe("Ranger Companion runtime", () => {
       ]);
       // The runtime picks nothing: the dice interface opens on the recommended one.
       expect(request.selectedSpellcastSource).toBeUndefined();
-      expect(request.modifier).toBe(0);
+      // No trait yet: only the test character's +1 to Spellcast Rolls, from its equipment.
+      expect(request.modifier).toBe(1);
     });
 
     it("recommends none on a tie and takes the source asked for", () => {
@@ -158,7 +166,8 @@ describe("Ranger Companion runtime", () => {
 
       const asked = executeRangerCompanionAction({ character: multiclass(1, 3), companion: createRangerCompanion(), action: "command", spellcastSourceId: "ranger-foundation" });
       expect(asked.rollRequests[0].selectedSpellcastSource?.trait).toBe("agility");
-      expect(asked.rollRequests[0].modifier).toBe(1);
+      // Agility 1 and the equipment's +1 to Spellcast Rolls.
+      expect(asked.rollRequests[0].modifier).toBe(2);
       expect(() => executeRangerCompanionAction({ character: multiclass(1, 3), companion: createRangerCompanion(), action: "command", spellcastSourceId: "nobody" })).toThrow("invalid-ranger-companion");
     });
 

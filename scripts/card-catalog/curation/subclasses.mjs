@@ -8,6 +8,7 @@ import {
   override,
   manualFeature,
   manualAction,
+  input,
 } from "../dsl.mjs";
 
 override("subclass.bard.troubadour.foundation", "gifted-performer", {
@@ -48,14 +49,16 @@ override("subclass.bard.wordsmith.foundation", "heart-of-a-poet", {
 });
 override("subclass.druid.warden-of-renewal.foundation", "clarity-of-nature", {
   mechanicalCoverage: "partial",
-  states: [
-    usage("clarity-of-nature", "Clarity of Nature", "longRest", "onActivation"),
-    { id: "self-clear", kind: "selectedValue", label: "Stress cleared on self", minimum: 0, maximum: 12, default: 0 },
-  ],
+  states: [usage("clarity-of-nature", "Clarity of Nature", "longRest", "onActivation")],
   mechanics: [
-    { id: "clear-self-stress", kind: "resource", resource: "stress", operation: "clear", amount: reference("tracker", { trackerId: "self-clear" }) },
+    { id: "clear-self-stress", kind: "resource", resource: "stress", operation: "clear", amount: reference("actionInput", { inputId: "self" }) },
   ],
-  actions: [manualAction("use-clarity-of-nature", [{ mechanicId: "clear-self-stress", role: "effect" }], { usageStateId: "clarity-of-nature" })],
+  // The rule clears Stress equal to the Instinct, shared with allies: the
+  // Druid's own part is asked for at each use and never exceeds the Instinct.
+  actions: [manualAction("use-clarity-of-nature", [{ mechanicId: "clear-self-stress", role: "effect" }], {
+    usageStateId: "clarity-of-nature",
+    inputs: [input("self", "Stress cleared on self", constant(0), reference("trait", { trait: "instinct", min: 0 }), 0)],
+  })],
 });
 override("subclass.druid.warden-of-renewal.foundation", "regeneration", {
   mechanicalCoverage: "partial",
@@ -63,7 +66,7 @@ override("subclass.druid.warden-of-renewal.foundation", "regeneration", {
   mechanics: [
     { id: "hope-cost", kind: "resource", resource: "hope", operation: "spend", amount: constant(3) },
   ],
-  actions: [manualAction("regenerate-ally", [{ mechanicId: "hope-cost", role: "cost" }])],
+  actions: [manualAction("regenerate-creature", [{ mechanicId: "hope-cost", role: "cost" }])],
 });
 override("subclass.guardian.stalwart.foundation", "unwavering", {
   mechanicalCoverage: "structured", states: [],
@@ -141,7 +144,7 @@ override("subclass.seraph.winged-sentinel.foundation", "wings-of-light", {
   ],
   actions: [
     manualAction("take-flight", [{ mechanicId: "start-flying", role: "effect" }]),
-    manualAction("carry-ally", [{ mechanicId: "carry-stress", role: "cost" }]),
+    manualAction("carry-creature", [{ mechanicId: "carry-stress", role: "cost" }]),
     manualAction("wing-strike", [{ mechanicId: "hope-cost", role: "cost" }]),
   ],
 });
