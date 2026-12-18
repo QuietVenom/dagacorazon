@@ -1,7 +1,7 @@
 "use client";
 
 import { InfoButton } from "@/components/ui/info-button";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { t, type Language } from "@/lib/i18n-core";
 import type { PlayerCharacterSheet } from "@/lib/player-character";
 import { copy, domainCopy } from "@/components/player-character-sheet/copy";
@@ -56,14 +56,17 @@ export function IdentityFacts({
 /**
  * An "i" control that opens the character's identity in a bubble under the
  * header, in place of a summary line under the name. The nearest positioned ancestor
- * sets the bubble's width.
+ * sets the bubble's width. The identity rows are read-only; `action` is the
+ * one control the bubble offers, at its foot.
  */
 export function IdentityInfo({
   language,
   character,
+  action,
 }: {
   language: Language;
   character: PlayerCharacterSheet;
+  action?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const bubbleId = useId();
@@ -115,6 +118,7 @@ export function IdentityInfo({
           className="absolute inset-x-0 top-full z-30 mt-1.5 animate-fade-in rounded-xl border border-gold-dim bg-ink/95 px-3 pb-1.5 pt-1 shadow-[0_10px_30px_rgba(0,0,0,0.55)] backdrop-blur"
         >
           <IdentityFacts language={language} character={character} />
+          {action}
         </div>
       ) : null}
     </>

@@ -113,6 +113,11 @@ export function characterFilename(name: string | null | undefined): string {
   return `${slug(name ?? "") || "personaje"}.character.json`;
 }
 
+/** The name of the character sheet PDF of a character. */
+export function characterPdfFilename(name: string | null | undefined): string {
+  return `${slug(name ?? "") || "personaje"}.pdf`;
+}
+
 /* ──────────────────────────── Detection ─────────────────────────── */
 
 /**

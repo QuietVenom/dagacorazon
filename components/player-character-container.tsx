@@ -778,6 +778,7 @@ export function PlayerCharacterContainer({
         language={language}
         character={hydrated.character}
         cards={record.cards}
+        companion={hydrated.companion}
         assessment={hydrated.assessment}
         projectedStats={hydrated.projectedStats}
         cardsContent={cardsPanel}

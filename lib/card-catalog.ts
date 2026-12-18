@@ -190,6 +190,14 @@ export function resolveCardContentLanguage(
   return translatedContentById[requestedLanguage].has(id) ? requestedLanguage : "en";
 }
 
+/**
+ * Whether a class feature is the class's Hope Feature: its ID starts with
+ * `hope-`. The one place that reads that convention.
+ */
+export function isHopeFeature(featureId: string): boolean {
+  return featureId.startsWith("hope-");
+}
+
 export function getCardDefinition(id: string): CardDefinition | undefined {
   return definitionsById.get(id);
 }

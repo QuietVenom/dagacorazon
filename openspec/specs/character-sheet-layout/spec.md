@@ -329,7 +329,7 @@ The Vault tab SHALL show the Vault's cards as full cards without action controls
 - **THEN** the Loadout and Vault manager opens and a recall marks Stress as before
 
 ### Requirement: The identity control opens the whole identity
-The State module SHALL NOT repeat the identity as a line of text under the character's name. Beside the name, an identity control with an accessible name SHALL open a bubble under the header with the same identity rows as Details, SHALL expose whether the bubble is open, and SHALL close with the control, the Escape key, or a press outside the bubble. The bubble SHALL NOT move the layout and SHALL be read-only.
+The State module SHALL NOT repeat the identity as a line of text under the character's name. Beside the name, an identity control with an accessible name SHALL open a bubble under the header with the same identity rows as Details, SHALL expose whether the bubble is open, and SHALL close with the control, the Escape key, or a press outside the bubble. The bubble SHALL NOT move the layout. Its identity rows SHALL be read-only. At its foot, in both layouts, the bubble SHALL hold a Download PDF action, and the Sheet SHALL offer that action nowhere else.
 
 #### Scenario: A multiclass character on a phone
 - **WHEN** the player presses the identity control of a character with a completed Multiclass
@@ -338,6 +338,10 @@ The State module SHALL NOT repeat the identity as a line of text under the chara
 #### Scenario: Closing the bubble
 - **WHEN** the bubble is open and the player presses Escape
 - **THEN** the bubble closes and focus returns to the identity control
+
+#### Scenario: Finding the download
+- **WHEN** the player opens the identity bubble on a phone or on a desktop
+- **THEN** a Download PDF button is at its foot
 
 ### Requirement: Details are read-only in three columns
 The Details tab SHALL show identity and description as label and value rows, the background questions with their answers, and the connection questions with their answers, in three columns that scroll on their own on a desktop, all read-only, with one link above them to the matching Builder section. In the phone layout the three blocks SHALL stack at their full height with no scroll of their own, and the view SHALL scroll as one. The identity rows SHALL be heritage, Class and Subclass, one Multiclass row for each completed Multiclass with its Class and Subclass, pronouns, and Domains. A Subclass SHALL be named by the highest card the character holds on it (Foundation, Specialization, or Mastery), for the first Class and for a Multiclass.

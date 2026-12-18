@@ -3,6 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   BrowserDownloadError,
+  downloadFile,
   downloadJsonFile,
 } from "@/lib/browser-download";
 
@@ -41,6 +42,22 @@ describe("downloadJsonFile", () => {
     expect(() => downloadJsonFile("brew.json", "{}")).toThrow(
       BrowserDownloadError,
     );
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:download");
+    expect(document.body.querySelector("a")).toBeNull();
+  });
+});
+
+describe("downloadFile", () => {
+  it("hands over a binary file and keeps nothing of it", () => {
+    const click = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+    downloadFile("aster-vale.pdf", new Uint8Array([37, 80, 68, 70]), "application/pdf");
+
+    expect(click).toHaveBeenCalledOnce();
+    const blob = vi.mocked(URL.createObjectURL).mock.calls[0][0] as Blob;
+    expect(blob.type).toBe("application/pdf");
+    expect(blob.size).toBe(4);
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:download");
     expect(document.body.querySelector("a")).toBeNull();
   });

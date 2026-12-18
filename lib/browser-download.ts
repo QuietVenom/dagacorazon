@@ -6,17 +6,19 @@ export class BrowserDownloadError extends Error {
 }
 
 /**
- * Download already-serialized JSON and always release temporary browser
- * objects. Serialization and filenames remain the caller's responsibility.
+ * Hand the browser a file it saves, and always release the temporary browser
+ * objects: the file lives in memory only until the browser has taken it.
+ * Contents and filenames remain the caller's responsibility.
  */
-export function downloadJsonFile(
+export function downloadFile(
   filename: string,
-  contents: string,
+  contents: BlobPart,
+  type: string,
 ): void {
   let url: string | undefined;
   let anchor: HTMLAnchorElement | undefined;
   try {
-    const blob = new Blob([contents], { type: "application/json" });
+    const blob = new Blob([contents], { type });
     url = URL.createObjectURL(blob);
     anchor = document.createElement("a");
     anchor.href = url;
@@ -30,4 +32,9 @@ export function downloadJsonFile(
     anchor?.remove();
     if (url) URL.revokeObjectURL(url);
   }
+}
+
+/** Download already-serialized JSON. */
+export function downloadJsonFile(filename: string, contents: string): void {
+  downloadFile(filename, contents, "application/json");
 }

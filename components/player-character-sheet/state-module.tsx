@@ -355,6 +355,7 @@ export function StateModule({
   editHref,
   assessment,
   restControl,
+  identityAction,
   onVitalChange,
   onUseExperience,
   breakdownControl,
@@ -375,6 +376,11 @@ export function StateModule({
   editHref?: string;
   assessment?: PlayerCharacterAssessment;
   restControl?: ReactNode;
+  // ARCHITECTURE EXCEPTION: rule 9. This file was past 400 lines and gained
+  // the `damageControl` and `identityAction` slots. It is split by
+  // `code-refactor-program`. Approved by the owner, 2026-12-17.
+  /** The control at the foot of the identity bubble. */
+  identityAction?: ReactNode;
   onVitalChange: VitalChange;
 }) {
   const tier = characterTier(stats.level.value);
@@ -415,7 +421,7 @@ export function StateModule({
                 {character.name}
               </h1>
             </div>
-            <IdentityInfo language={language} character={character} />
+            <IdentityInfo language={language} character={character} action={identityAction} />
             <div
               data-stat-key="level"
               data-tier={tier}
@@ -552,6 +558,7 @@ export function CompactStateModule({
   editHref,
   assessment,
   restControl,
+  identityAction,
   damageControl,
   onVitalChange,
 }: {
@@ -562,6 +569,8 @@ export function CompactStateModule({
   editHref?: string;
   assessment?: PlayerCharacterAssessment;
   restControl?: ReactNode;
+  /** The control at the foot of the identity bubble. */
+  identityAction?: ReactNode;
   /** The last cell of the thresholds bar: opens the damage calculator. */
   damageControl?: ReactNode;
   onVitalChange: VitalChange;
@@ -601,7 +610,7 @@ export function CompactStateModule({
             {character.name}
           </h1>
         </div>
-        <IdentityInfo language={language} character={character} />
+        <IdentityInfo language={language} character={character} action={identityAction} />
         <div
           data-stat-key="level"
           data-tier={tier}

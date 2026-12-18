@@ -372,7 +372,8 @@ export function assertValidRangerCompanion(
   }
 }
 
-const DAMAGE_DIE_STEPS: RangerCompanionDamageDie[] = [6, 8, 10, 12];
+/** The damage dice a Companion can have, smallest first. */
+export const DAMAGE_DIE_STEPS: readonly RangerCompanionDamageDie[] = [6, 8, 10, 12];
 const RANGE_STEPS: RangerCompanionAttackRange[] = ["Melee", "Very Close", "Close", "Far"];
 
 export function resolveRangerCompanion(

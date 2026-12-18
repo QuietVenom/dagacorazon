@@ -188,7 +188,14 @@ export interface PlayerCharacterSheet {
   gold?: { handfuls: number; bags: number; chests: number };
   startingSupplyIds?: string[];
   experiences: PlayerExperience[];
-  features: { id: string; name: string; source: string; description: string }[];
+  features: {
+    id: string;
+    name: string;
+    source: string;
+    description: string;
+    /** The card instance and the feature of it this entry is projected from. */
+    card?: { instanceId: string; featureId: string };
+  }[];
   notes: string;
   /** Read-only, inert player-authored narrative. Never parsed into mechanics. */
   narrative?: PlayerNarrative;

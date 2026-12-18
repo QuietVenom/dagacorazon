@@ -2,6 +2,7 @@ import type { InventoryManagement } from "@/components/player-character-sheet/in
 import type { ReactNode } from "react";
 import type { Language } from "@/lib/i18n-core";
 import type { CharacterCardInstance } from "@/lib/card-runtime";
+import type { ResolvedRangerCompanion } from "@/lib/ranger-companion";
 import type { PlayerCharacterSheet as PlayerCharacterSheetData } from "@/lib/player-character";
 import type {
   PlayerCharacterAssessment,
@@ -12,6 +13,8 @@ export interface PlayerCharacterSheetProps {
   language: Language;
   character: PlayerCharacterSheetData;
   cards?: readonly CharacterCardInstance[];
+  /** The Ranger Companion as resolved; the PDF writes it. */
+  companion?: ResolvedRangerCompanion | null;
   cardsContent?: ReactNode;
   /**
    * The Rest control shown beside the vitals. Without one, the Sheet offers a

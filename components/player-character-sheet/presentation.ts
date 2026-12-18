@@ -1,3 +1,4 @@
+import { signed } from "@/lib/game-terms";
 import type { Language } from "@/lib/i18n-core";
 import { resourceLanguage, t } from "@/lib/i18n-core";
 import { getCard } from "@/lib/card-catalog";
@@ -60,9 +61,7 @@ export function appliedBonuses(stat: ResolvedPlayerStat) {
   );
 }
 
-export function signed(value: number): string {
-  return value >= 0 ? `+${value}` : String(value);
-}
+export { signed };
 
 export function statLabel(stat: PlayerStatKey, language: Language): string {
   if (stat in traitCopy) {
@@ -98,24 +97,7 @@ export function equipmentSlot(
   return null;
 }
 
-export function damageRoll(
-  proficiency: number,
-  damage: string,
-  bonus = 0,
-): string {
-  const base = /^\d+d/i.test(damage)
-    ? damage.replace(/^\d+d/i, `${proficiency}d`)
-    : /^d/i.test(damage)
-      ? `${proficiency}${damage}`
-      : damage;
-  if (bonus === 0) return base;
-  // One flat modifier: a bonus joins the weapon's own ("d10+3" and +10 read
-  // "+13", not "+3+10").
-  const flat = /^(.*?)([+-]\d+)$/.exec(base);
-  const dice = flat ? flat[1] : base;
-  const total = (flat ? Number(flat[2]) : 0) + bonus;
-  return total === 0 ? dice : `${dice}${total > 0 ? "+" : ""}${total}`;
-}
+export { damageRoll } from "@/lib/damage-expression";
 
 /** The localized name of what gives a modifier: the card and its feature. */
 export function sourceName(

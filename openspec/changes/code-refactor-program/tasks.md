@@ -13,5 +13,7 @@
 ## 3. Character Sheet and Character Builder
 
 - [ ] 3.1 Analyse the Character Sheet and list its high-level refactor tasks here, changing no code
+- [ ] 3.1b Already known for that list: split `components/player-character-sheet/sheet.tsx` and `state-module.tsx` by responsibility, and remove their two rows from the exceptions register of the architecture skill (rule 9, approved 2026-12-17)
+- [ ] 3.1c Already known for that list: a weapon's damage plate is put together twice, in `components/player-character-sheet/action-modules.tsx` and in `lib/pdf-sheet/layout-main.ts`; make it one function in `lib/` that both read. The words Evasion, Stress, Companion, Experience, and Inventory are written in several copy files; give them one home in `lib/game-terms.ts`. `formatModifier` in the Builder repeats `signed`
 - [ ] 3.2 Analyse the Character Builder and list its high-level refactor tasks here, changing no code
 - [ ] 3.3 Owner approves the order; each task becomes its own child change, done one at a time; each names the tests to group and resolve with it, changes no stored identifier or record field, and passes the sample documents test

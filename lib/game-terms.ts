@@ -1,5 +1,6 @@
 import type { CardFamily, DomainCardType } from "@/lib/card-types/primitives";
 import type { LocalizedText } from "@/lib/i18n-core";
+import type { PlayerDomain, PlayerStatKey } from "@/lib/player-character";
 
 /** Ranges and damage types as the glossary gives them, keyed by their English value. */
 export const rangeCopy = {
@@ -15,6 +16,50 @@ export const damageTypeCopy = {
   Magical: { en: "Magical", es: "Mágico", pt: "Mágico" },
   "Physical & Magical": { en: "Physical & Magical", es: "Físico y mágico", pt: "Físico e mágico" },
 } satisfies Record<string, LocalizedText>;
+
+/** The six traits and what each is rolled for. */
+export const traitCopy: Record<
+  Extract<PlayerStatKey, "agility" | "strength" | "finesse" | "instinct" | "presence" | "knowledge">,
+  { label: LocalizedText; actions: LocalizedText }
+> = {
+  agility: {
+    label: { en: "Agility", es: "Agilidad", pt: "Agilidade" },
+    actions: { en: "Sprint · Leap · Maneuver", es: "Correr · Saltar · Maniobrar", pt: "Correr · Saltar · Manobrar" },
+  },
+  strength: {
+    label: { en: "Strength", es: "Fuerza", pt: "Força" },
+    actions: { en: "Lift · Smash · Grapple", es: "Levantar · Destrozar · Forcejear", pt: "Erguer · Esmagar · Agarrar" },
+  },
+  finesse: {
+    label: { en: "Finesse", es: "Fineza", pt: "Finesse" },
+    actions: { en: "Control · Hide · Tinker", es: "Controlar · Ocultarse · Manipular", pt: "Controlar · Esconder-se · Manipular" },
+  },
+  instinct: {
+    label: { en: "Instinct", es: "Instinto", pt: "Instinto" },
+    actions: { en: "Perceive · Sense · Navigate", es: "Percibir · Sentir · Orientarse", pt: "Perceber · Sentir · Navegar" },
+  },
+  presence: {
+    label: { en: "Presence", es: "Presencia", pt: "Presença" },
+    actions: { en: "Charm · Perform · Deceive", es: "Encantar · Actuar · Engañar", pt: "Encantar · Atuar · Enganar" },
+  },
+  knowledge: {
+    label: { en: "Knowledge", es: "Conocimiento", pt: "Conhecimento" },
+    actions: { en: "Recall · Analyze · Comprehend", es: "Recordar · Analizar · Comprender", pt: "Recordar · Analisar · Compreender" },
+  },
+};
+
+/** The nine domains. */
+export const domainCopy: Record<PlayerDomain, LocalizedText> = {
+  Arcana: { en: "Arcana", es: "Arcana", pt: "Arcana" },
+  Blade: { en: "Blade", es: "Filo", pt: "Lâmina" },
+  Bone: { en: "Bone", es: "Hueso", pt: "Osso" },
+  Codex: { en: "Codex", es: "Códice", pt: "Códice" },
+  Grace: { en: "Grace", es: "Gracia", pt: "Graça" },
+  Midnight: { en: "Midnight", es: "Medianoche", pt: "Meia-noite" },
+  Sage: { en: "Sage", es: "Sabio", pt: "Sábio" },
+  Splendor: { en: "Splendor", es: "Esplendor", pt: "Esplendor" },
+  Valor: { en: "Valor", es: "Valor", pt: "Valor" },
+};
 
 /** The kind of a card, as the Sheet and the Builder name it over the card. */
 export const cardFamilyCopy = {
@@ -113,3 +158,7 @@ export const burdenCopy = {
   "One-Handed": { en: "One-Handed", es: "Una mano", pt: "Uma mão" },
   "Two-Handed": { en: "Two-Handed", es: "Dos manos", pt: "Duas mãos" },
 } satisfies Record<"One-Handed" | "Two-Handed", LocalizedText>;
+
+/** A modifier as the game writes it: `+2`, `-1`, `+0`. */
+export const signed = (value: number): string =>
+  value >= 0 ? `+${value}` : String(value);

@@ -46,6 +46,7 @@ import {
 import { copy } from "@/components/player-character-sheet/copy";
 import { copy as cardsCopy } from "@/components/character-cards/copy";
 import { BEASTBOUND_FOUNDATION_DEFINITION_ID } from "@/lib/ranger-companion";
+import { DownloadPdf } from "@/components/player-character-sheet/download-pdf";
 import {
   Toast,
   ToastRegion,
@@ -79,6 +80,7 @@ export function PlayerCharacterSheet({
   language,
   character,
   cards = [],
+  companion = null,
   cardsContent,
   restControl,
   subtitle,
@@ -334,6 +336,17 @@ export function PlayerCharacterSheet({
     "flex min-h-0 min-w-0 flex-1 flex-col max-desk:overflow-y-auto";
   const scrollPanel = "min-h-0 min-w-0 flex-1 sheet-fixed:overflow-y-auto";
 
+  // ARCHITECTURE EXCEPTION: rule 9. This file was past 400 lines and gained
+  // the wiring of the damage calculator and of Download PDF. It is split by
+  // `code-refactor-program`. Approved by the owner, 2026-12-17.
+  const downloadPdf = (
+    <DownloadPdf
+      language={language}
+      character={currentCharacter}
+      cards={cards}
+      companion={companion}
+    />
+  );
   const rest = restControl ?? (
     <details className="group/rest relative flex-1">
       <summary
@@ -489,6 +502,7 @@ export function PlayerCharacterSheet({
             assessment={assessment}
             onVitalChange={changeVital}
             restControl={rest}
+            identityAction={downloadPdf}
             damageControl={damageControl(
               "w-11 rounded-md pointer-coarse:relative pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2 pointer-coarse:after:inset-x-0 pointer-coarse:after:content-['']",
             )}
@@ -561,6 +575,7 @@ export function PlayerCharacterSheet({
             onVitalChange={changeVital}
             onUseExperience={applyExperience}
             restControl={rest}
+            identityAction={downloadPdf}
             breakdownControl={breakdown}
             damageControl={damageControl("w-7 rounded-[4px_8px_8px_4px]")}
           />

@@ -4,7 +4,7 @@ import {
 } from "@/lib/player-character-acquisition";
 import { findDomainGrant } from "@/lib/player-character-domain-grants";
 import { companionLevel } from "@/lib/player-character-builder/companion";
-import { getCard, getCardDefinition } from "@/lib/card-catalog";
+import { getCard, getCardDefinition, isHopeFeature } from "@/lib/card-catalog";
 import {
   getActiveCardInstances,
   isMixedAncestryInstance,
@@ -592,7 +592,7 @@ function activeFeatures(
     // when content written by the table brings class features (tasks 23.14l).
     return resolvedCards[index].content.features
       .filter((feature) =>
-        (!secondaryClassInstanceIds.has(instance.id) || !feature.id.startsWith("hope-")) &&
+        (!secondaryClassInstanceIds.has(instance.id) || !isHopeFeature(feature.id)) &&
         (effectiveFeatureIds === null || effectiveFeatureIds.has(feature.id)),
       )
       .map((feature) => ({
@@ -600,6 +600,7 @@ function activeFeatures(
         name: feature.name,
         source: resolvedCards[index].content.name,
         description: feature.rulesText,
+        card: { instanceId: instance.id, featureId: feature.id },
       }));
   });
 }
@@ -614,12 +615,12 @@ function resolveCharacterCard(
   return {
     ...resolved,
     features: resolved.features.filter(
-      (feature) => !feature.id.startsWith("hope-"),
+      (feature) => !isHopeFeature(feature.id),
     ),
     content: {
       ...resolved.content,
       features: resolved.content.features.filter(
-        (feature) => !feature.id.startsWith("hope-"),
+        (feature) => !isHopeFeature(feature.id),
       ),
     },
   };

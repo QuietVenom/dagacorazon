@@ -181,3 +181,16 @@ in `globals.css`.
 - The rule and the marks come from `lib/damage-calculator.ts`; the component
   holds only the number and the two switches while it is open. The result is
   a toast.
+
+## Download PDF — `player-character-sheet/download-pdf.tsx`
+
+The one control of the identity bubble, at its foot under a hairline (`border-t border-edge`); the identity rows above it stay read-only. `IdentityInfo` takes it as `action`, the Sheet builds it, and it is offered nowhere else.
+
+| Part | Rule |
+| --- | --- |
+| Button | Full width, 44 px, the secondary gold outline (`border-gold-dim bg-field text-gold`), `DownloadIcon` and the label. Never removed or `disabled` while it works: `aria-disabled`, so the focus stays on it and a second press does nothing. |
+| What is on | One `text-xs text-ash` line under the button naming every switch, mode, form, and condition that is on (`activeModes` in `lib/pdf-sheet/active-modes.ts`); absent when nothing is on. It is state on the surface, not a result. |
+| Progress and result | One `role="status"` line: "Preparing the PDF…", then "PDF downloaded." with the names of what had no room. It stays in the bubble rather than a toast, because the bubble is where the player is looking and the list can be long. |
+| Failure | A `role="alert"` line in `text-blood-bright` that says what to do; pressing again retries. |
+
+The PDF library and the template are loaded by the press (`import()` inside the handler), never with the Sheet.

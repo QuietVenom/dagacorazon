@@ -2,7 +2,6 @@ import type { PlayerCharacterDescriptionDetailKey } from "@/lib/player-character
 import { rollLabel } from "@/lib/game-terms";
 import type { LocalizedText } from "@/lib/i18n-core";
 import type {
-  PlayerDomain,
   PlayerStatKey,
 } from "@/lib/player-character";
 
@@ -292,49 +291,8 @@ export const statCopy: Partial<Record<PlayerStatKey, LocalizedText>> = {
   severeThreshold: { en: "Severe Threshold", es: "Umbral Severo", pt: "Limiar Severo" },
 };
 
-export const traitCopy: Record<
-  Extract<PlayerStatKey, "agility" | "strength" | "finesse" | "instinct" | "presence" | "knowledge">,
-  { label: LocalizedText; actions: LocalizedText }
-> = {
-  agility: {
-    label: { en: "Agility", es: "Agilidad", pt: "Agilidade" },
-    actions: { en: "Sprint · Leap · Maneuver", es: "Correr · Saltar · Maniobrar", pt: "Correr · Saltar · Manobrar" },
-  },
-  strength: {
-    label: { en: "Strength", es: "Fuerza", pt: "Força" },
-    actions: { en: "Lift · Smash · Grapple", es: "Levantar · Destrozar · Forcejear", pt: "Erguer · Esmagar · Agarrar" },
-  },
-  finesse: {
-    label: { en: "Finesse", es: "Fineza", pt: "Finesse" },
-    actions: { en: "Control · Hide · Tinker", es: "Controlar · Ocultarse · Manipular", pt: "Controlar · Esconder-se · Manipular" },
-  },
-  instinct: {
-    label: { en: "Instinct", es: "Instinto", pt: "Instinto" },
-    actions: { en: "Perceive · Sense · Navigate", es: "Percibir · Sentir · Orientarse", pt: "Perceber · Sentir · Navegar" },
-  },
-  presence: {
-    label: { en: "Presence", es: "Presencia", pt: "Presença" },
-    actions: { en: "Charm · Perform · Deceive", es: "Encantar · Actuar · Engañar", pt: "Encantar · Atuar · Enganar" },
-  },
-  knowledge: {
-    label: { en: "Knowledge", es: "Conocimiento", pt: "Conhecimento" },
-    actions: { en: "Recall · Analyze · Comprehend", es: "Recordar · Analizar · Comprender", pt: "Recordar · Analisar · Compreender" },
-  },
-};
+export { damageTypeCopy, domainCopy, rangeCopy, traitCopy } from "@/lib/game-terms";
 
-export const domainCopy: Record<PlayerDomain, LocalizedText> = {
-  Arcana: { en: "Arcana", es: "Arcana", pt: "Arcana" },
-  Blade: { en: "Blade", es: "Filo", pt: "Lâmina" },
-  Bone: { en: "Bone", es: "Hueso", pt: "Osso" },
-  Codex: { en: "Codex", es: "Códice", pt: "Códice" },
-  Grace: { en: "Grace", es: "Gracia", pt: "Graça" },
-  Midnight: { en: "Midnight", es: "Medianoche", pt: "Meia-noite" },
-  Sage: { en: "Sage", es: "Sabio", pt: "Sábio" },
-  Splendor: { en: "Splendor", es: "Esplendor", pt: "Esplendor" },
-  Valor: { en: "Valor", es: "Valor", pt: "Valor" },
-};
-
-export { damageTypeCopy, rangeCopy } from "@/lib/game-terms";
 
 export const traitKeys = [
   "agility",

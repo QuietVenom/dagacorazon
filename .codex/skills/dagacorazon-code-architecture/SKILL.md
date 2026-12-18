@@ -101,4 +101,5 @@ An exception found in code without a row here is a defect to report.
 
 | Date | Rule | Where | Why | Approved by |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| 2026-12-17 | 9 | `components/player-character-sheet/sheet.tsx` | Past 400 lines, it gained the wiring of the damage calculator and of Download PDF (about 25 lines). Splitting it is the work of `code-refactor-program`, not of a feature. Ends when that change splits the file. | Owner |
+| 2026-12-17 | 9 | `components/player-character-sheet/state-module.tsx` | Past 400 lines, it gained the `damageControl` and `identityAction` slots (about 15 lines). Same reason and same end. | Owner |
