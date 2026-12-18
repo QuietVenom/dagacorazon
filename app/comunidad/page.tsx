@@ -1,6 +1,7 @@
 import { t, ui } from "@/lib/i18n-core";
 import { getCurrentLanguage } from "@/lib/i18n-server";
 import { CommunityIcon } from "@/components/icons";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const texts = {
   title: { en: "Community", es: "La Comunidad", pt: "A Comunidade" },
@@ -15,6 +16,9 @@ const texts = {
     pt: "Estamos construindo esta seção. Quando estiver pronta você poderá publicar suas criações, explorar as de outras pessoas e levá-las direto para sua Oficina ou sua Mesa.",
   },
 };
+
+export const generateMetadata = () =>
+  pageMetadata({ path: "/comunidad", title: texts.title, description: texts.subtitle });
 
 export default async function CommunityPage() {
   const language = await getCurrentLanguage();

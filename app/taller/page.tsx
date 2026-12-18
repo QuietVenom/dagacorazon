@@ -1,5 +1,6 @@
 import { t } from "@/lib/i18n-core";
 import { getCurrentLanguage } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
 import { WorkshopGrid } from "@/components/workshop-grid";
 
 const texts = {
@@ -15,6 +16,9 @@ const texts = {
     pt: "Por enquanto suas criações ficam neste navegador. Em breve: conta com Google e backup na nuvem.",
   },
 };
+
+export const generateMetadata = () =>
+  pageMetadata({ path: "/taller", title: texts.title, description: texts.subtitle });
 
 export default async function WorkshopPage() {
   const language = await getCurrentLanguage();

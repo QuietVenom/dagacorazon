@@ -5,6 +5,7 @@ import { equipmentDefinitions } from "@/lib/equipment-catalog";
 import { isUuidV7 } from "@/lib/id";
 import { t, type LocalizedText } from "@/lib/i18n-core";
 import { getCurrentLanguage } from "@/lib/i18n-server";
+import { PRIVATE_PAGE } from "@/lib/page-metadata";
 import { PLAYER_CHARACTER_REFERENCE_RECORD } from "@/lib/player-character-record";
 
 const metadataTitle = {
@@ -15,7 +16,7 @@ const metadataTitle = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const language = await getCurrentLanguage();
-  return { title: t(metadataTitle, language) };
+  return { title: t(metadataTitle, language), ...PRIVATE_PAGE };
 }
 
 export default async function CharacterSheetPage({

@@ -1,11 +1,13 @@
 import Image from "next/image";
-import type { Metadata } from "next";
 import { t } from "@/lib/i18n-core";
 import { getCurrentLanguage } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Acerca de — Dagacorazón",
-};
+export const generateMetadata = () =>
+  pageMetadata({
+    path: "/about",
+    title: { en: "About", es: "Acerca de", pt: "Sobre" },
+  });
 
 const texts = {
   aboutTitle: { en: "About Dagacorazón", es: "Acerca de Dagacorazón", pt: "Sobre o Dagacorazón" },

@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
 import { InstallPage } from "@/components/app-install/install-page";
 import { installCopy } from "@/components/app-install/copy";
-import { t } from "@/lib/i18n-core";
-import { getCurrentLanguage } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const language = await getCurrentLanguage();
-  return { title: `${t(installCopy.title, language)} — Dagacorazón` };
-}
+export const generateMetadata = () =>
+  pageMetadata({ path: "/instalar", title: installCopy.title });
 
 export default function Page() {
   return <InstallPage />;

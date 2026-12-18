@@ -5,6 +5,7 @@ import Link from "next/link";
 import { GiHammerDrop } from "react-icons/gi";
 import { t } from "@/lib/i18n-core";
 import { getCurrentLanguage } from "@/lib/i18n-server";
+import { pageMetadata } from "@/lib/page-metadata";
 import {
   CommunityIcon,
   LogoIcon,
@@ -66,6 +67,8 @@ const doors: {
   { path: "/personaje", title: texts.charactersTitle, desc: texts.charactersDesc, Icon: SwordIcon },
   { path: "/comunidad", title: texts.communityTitle, desc: texts.communityDesc, Icon: CommunityIcon },
 ];
+
+export const generateMetadata = () => pageMetadata({ path: "/" });
 
 export default async function HomePage() {
   const language = await getCurrentLanguage();
